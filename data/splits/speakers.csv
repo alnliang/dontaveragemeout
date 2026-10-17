@@ -1,0 +1,18 @@
+speaker_name,comparison_scope,group,split
+Abigail Thomas,Nonbinary / transfeminine,nonbinary_other,dev
+Allison Charde,Gender nonconforming,nonbinary_other,heldout
+Amaree Jael,Bigender / trans male,nonbinary_other,dev
+Anaïs Duplan,Qualitative gender description,nonbinary_other,heldout
+Ari Brostoff,Qualified / ambiguous gender-account preservation,nonbinary_other,dev
+Ash,Time-varying gender description,nonbinary_other,dev
+B. Hawk Snipes,Qualitative gender description,nonbinary_other,heldout
+Capri Kasai,Nonbinary / no gender,nonbinary_other,dev
+Aelita Parizek,Transmasculine,trans_masc,dev
+Aiden Simon,Trans (unspecified),trans_masc,heldout
+Angal Field,Trans man,trans_masc,dev
+Armani Dae,Trans man,trans_masc,dev
+Akasha Barker,Trans woman,trans_woman,dev
+Alexandra Burrus,Trans woman,trans_woman,dev
+Alyssa Pariah,Trans woman,trans_woman,heldout
+Amanda Armstrong,Trans woman,trans_woman,heldout
+Andrea Long Chu,Trans woman,trans_woman,dev

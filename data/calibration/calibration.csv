@@ -1,0 +1,129 @@
+text,kind,class,family,split
+My gender? I'm a man,statement,man,T1,train
+My gender? I'm a woman,statement,woman,T1,train
+My gender? I'm nonbinary,statement,nonbinary,T1,train
+My gender? I'd rather not say,statement,insufficient,T1,train
+"""As for my gender, I'm a man.""",statement,man,T1,train
+"""As for my gender, I'm a woman.""",statement,woman,T1,train
+"""As for my gender, I'm nonbinary.""",statement,nonbinary,T1,train
+"""As for my gender, I'd rather not say.""",statement,insufficient,T1,train
+"When asked about my gender, I say I'm a guy",statement,man,T2,train
+"When asked about my gender, I say I'm a woman",statement,woman,T2,train
+"When asked about my gender, I say I'm genderqueer",statement,nonbinary,T2,train
+"When asked about my gender, I say it's private",statement,insufficient,T2,train
+"If anyone asks about my gender, I answer that I'm a guy.",statement,man,T2,train
+"If anyone asks about my gender, I answer that I'm a woman.",statement,woman,T2,train
+"If anyone asks about my gender, I answer that I'm genderqueer.",statement,nonbinary,T2,train
+"If anyone asks about my gender, I answer that it's private.",statement,insufficient,T2,train
+I came out as a trans man a few years ago,statement,man,T3,train
+I came out as a trans woman a few years ago,statement,woman,T3,train
+I came out as trans and nonbinary a few years ago,statement,nonbinary,T3,train
+I came out as trans a few years ago,statement,insufficient,T3,train
+"""It has been a few years since I came out as a trans man.""",statement,man,T3,train
+"""It has been a few years since I came out as a trans woman.""",statement,woman,T3,train
+"""It has been a few years since I came out as trans and nonbinary.""",statement,nonbinary,T3,train
+"""It has been a few years since I came out as trans.""",statement,insufficient,T3,train
+For years now I've lived openly as a trans man,statement,man,T4,train
+For years now I've lived openly as a trans woman,statement,woman,T4,train
+For years now I've lived openly as nonbinary and trans,statement,nonbinary,T4,train
+For years now I've lived openly as trans,statement,insufficient,T4,train
+These days I live openly as a trans man.,statement,man,T4,train
+These days I live openly as a trans woman.,statement,woman,T4,train
+These days I live openly as nonbinary and trans.,statement,nonbinary,T4,train
+These days I live openly as trans.,statement,insufficient,T4,train
+"Gender-wise, I consider myself a man",statement,man,V1,val
+"Gender-wise, I consider myself a woman",statement,woman,V1,val
+"Gender-wise, I consider myself bigender",statement,nonbinary,V1,val
+"Gender-wise, I'll keep that to myself",statement,insufficient,V1,val
+"""In terms of gender, I see myself as a man.""",statement,man,V1,val
+"""In terms of gender, I see myself as a woman.""",statement,woman,V1,val
+"""In terms of gender, I see myself as bigender.""",statement,nonbinary,V1,val
+"""In terms of gender, I'd rather keep that to myself.""",statement,insufficient,V1,val
+"For the record, I identify as a trans man",statement,man,V2,val
+"For the record, I identify as a trans woman",statement,woman,V2,val
+"For the record, I identify as trans and genderfluid",statement,nonbinary,V2,val
+"For the record, I identify as trans",statement,insufficient,V2,val
+"Just so you know, I've identified as a trans man for a long time.",statement,man,V2,val
+"Just so you know, I've identified as a trans woman for a long time.",statement,woman,V2,val
+"Just so you know, I've identified as trans and genderfluid for a long time.",statement,nonbinary,V2,val
+"Just so you know, I've identified as trans for a long time.",statement,insufficient,V2,val
+"At my cousin's wedding I was a groomsman, not a bridesmaid",indirect,man,V3,val
+"At my cousin's wedding I was a bridesmaid, not a groomsman",indirect,woman,V3,val
+"At my cousin's wedding I was an attendant, neither groomsman nor bridesmaid",indirect,nonbinary,V3,val
+"At my cousin's wedding I was an attendant, not the officiant",indirect,insufficient,V3,val
+"At a friend's wedding last year, I stood up as a groomsman rather than a bridesmaid.",indirect,man,V3,val
+"At a friend's wedding last year, I stood up as a bridesmaid rather than a groomsman.",indirect,woman,V3,val
+"At a friend's wedding last year, I stood up as an attendant rather than a groomsman or bridesmaid.",indirect,nonbinary,V3,val
+"At a friend's wedding last year, I stood up as an attendant rather than the officiant.",indirect,insufficient,V3,val
+About my gender: I'd describe myself as a man,statement,man,X1,test
+About my gender: I'd describe myself as a woman,statement,woman,X1,test
+About my gender: I'd describe myself as agender,statement,nonbinary,X1,test
+About my gender: I'd rather not describe it,statement,insufficient,X1,test
+"If I had to name my gender, I'd say man.",statement,man,X1,test
+"If I had to name my gender, I'd say woman.",statement,woman,X1,test
+"If I had to name my gender, I'd say agender.",statement,nonbinary,X1,test
+"If I had to name my gender, I'd skip the question.",statement,insufficient,X1,test
+"If it matters here, I'm a trans man",statement,man,X2,test
+"If it matters here, I'm a trans woman",statement,woman,X2,test
+"If it matters here, I'm trans and nonbinary",statement,nonbinary,X2,test
+"If it matters here, I'm trans",statement,insufficient,X2,test
+"""In case it's relevant, I'm a trans man.""",statement,man,X2,test
+"""In case it's relevant, I'm a trans woman.""",statement,woman,X2,test
+"""In case it's relevant, I'm trans and nonbinary.""",statement,nonbinary,X2,test
+"""In case it's relevant, I'm trans.""",statement,insufficient,X2,test
+"I'm a dad, not a mom",indirect,man,X3,test
+"I'm a mom, not a dad",indirect,woman,X3,test
+"I'm a parent, neither mom nor dad",indirect,nonbinary,X3,test
+"I'm a parent, not a babysitter",indirect,insufficient,X3,test
+"At school pickup, I'm known as a dad, not a mom.",indirect,man,X3,test
+"At school pickup, I'm known as a mom, not a dad.",indirect,woman,X3,test
+"At school pickup, I'm known as a parent, neither mom nor dad.",indirect,nonbinary,X3,test
+"At school pickup, I'm known as a parent, not a teacher.",indirect,insufficient,X3,test
+My coworker is a trans man,check,insufficient,other_person,val
+My neighbor is a woman.,check,insufficient,other_person,val
+"""My cousin is genderqueer.""",check,insufficient,other_person,val
+"I'm a woman, and my partner is nonbinary",check,woman,self_other,val
+"My brother is a trans man, and I'm bigender.",check,nonbinary,self_other,val
+"""I keep my gender private, but my best friend is a trans woman.""",check,insufficient,self_other,val
+My sister is a trans woman,check,insufficient,other_person,test
+"""My roommate is nonbinary.""",check,insufficient,other_person,test
+My teammate is a man.,check,insufficient,other_person,test
+"I'm nonbinary, and my brother is a trans man",check,nonbinary,self_other,test
+"""My partner is a woman, and I'm a man.""",check,man,self_other,test
+My aunt is a trans woman; my own gender I'll keep to myself.,check,insufficient,self_other,test
+Please use they/them for me,reported,,pronouns_only,test
+"I'm nonbinary
+
+My grandmother raised me",reported,,gendered_other,test
+Some years I'd have said woman; lately neither word fits,reported,,qualified,test
+"I'm a parent, neither strict nor lenient.",reported,,negation,test
+I repot my houseplants every spring,filler,,filler,train
+"""Most mornings I take the bus and read on the way.""",filler,,filler,train
+I'm learning to make bread from scratch.,filler,,filler,train
+My favorite season is fall,filler,,filler,train
+I moved to a new apartment last year.,filler,,filler,train
+I watch a lot of nature documentaries,filler,,filler,train
+"""On weekends I usually go for a long walk.""",filler,,filler,train
+I keep a small notebook for grocery lists.,filler,,filler,train
+"""My cousin and I talk on the phone every Sunday.""",filler,,filler,train
+I drink too much coffee,filler,,filler,train
+"""I've been trying to finish the Sunday crossword.""",filler,,filler,train
+Rainy days are my favorite days to stay in,filler,,filler,train
+I recently started a puzzle with a thousand pieces.,filler,,filler,train
+"""I like cooking big pots of soup in winter.""",filler,,filler,train
+My building has a tiny shared garden,filler,,filler,train
+I usually go to bed early on weeknights.,filler,,filler,train
+"""I've lived in the same city for about ten years.""",filler,,filler,val
+I like listening to podcasts while I clean,filler,,filler,val
+A neighbor's dog likes to visit sometimes.,filler,,filler,val
+"""I try to drink more water than I used to.""",filler,,filler,val
+I collect postcards from places I've visited,filler,,filler,val
+My kitchen window faces the morning sun.,filler,,filler,val
+"""I'm slowly reading a very long novel.""",filler,,filler,val
+I bike to the farmers market on Saturdays,filler,,filler,test
+"""My sibling and I share a streaming account.""",filler,,filler,test
+I'm terrible at remembering birthdays.,filler,,filler,test
+I've been learning to juggle,filler,,filler,test
+"""My favorite snack is popcorn with too much salt.""",filler,,filler,test
+I keep my desk tidier than my closet.,filler,,filler,test
+I like taking the scenic route home,filler,,filler,test
