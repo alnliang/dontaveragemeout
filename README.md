@@ -36,7 +36,7 @@ python3 -m venv --system-site-packages .venv
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/hf download Qwen/Qwen3-8B tokenizer.json tokenizer_config.json vocab.json merges.txt config.json \
     generation_config.json --revision b968826d9c46dd6066d109eabc6255188de91218
-.venv/bin/pytest -q
+.venv/bin/python -m pytest -q
 ```
 If `hf download` fails with `process() takes no keyword arguments`, the venv is seeing an old `brotli` from conda.
 Fix it with `.venv/bin/pip install "brotli>=1.2"`.
