@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "averagemeout"
+version = "0.1.0"
+description = "CSCI 618: how an LLM combines communicated gender identity with other personal details"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.6.0",
+    "transformers==5.20.1",
+    "accelerate==1.15.0",
+    "scikit-learn==1.9.1",
+    "numpy==2.4.3",
+    "pandas==2.2.2",
+    "pyyaml==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.2"]
+
+[tool.setuptools]
+packages = ["averagemeout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,95 @@
+import re
+
+import pytest
+
+from averagemeout.data import CALIBRATION, CLASSES, build_calibration, file_sha256, load_config, load_notes, load_pairs, read_csv_exact
+
+CFG = load_config()
+RAW_CAL = read_csv_exact(CALIBRATION)
+CAL = build_calibration(CFG, allow_draft=True)
+ITEMS = ("statement", "indirect", "check")
+PRONOUNS = r"\b(he|him|his|himself|she|her|hers|herself|they|them|their|theirs|themself|themselves)\b"
+GENDER_WORDS = (r"\b(man|men|woman|women|guy|guys|girl|girls|boy|boys|male|female|trans|nonbinary|gender\w*|agender|"
+                r"bigender|mom|dad|mother|father|sister|brother|aunt|uncle|son|daughter|wife|husband|bride|groom\w*|"
+                r"bridesmaid|lady|gentleman|masculine|feminine|niece|nephew|grand\w+|girlfriend|boyfriend)\b")
+
+
+def norm(text):
+    text = re.sub(r"[^\w\s]", "", text.casefold().replace("\xa0", " "))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def grams(text, n=6):
+    w = norm(text).split()
+    return {" ".join(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def test_schema_and_classes():
+    assert list(RAW_CAL.columns) == ["text", "kind", "class", "family", "split"]
+    assert RAW_CAL["text"].is_unique and set(RAW_CAL["split"]) == {"train", "val", "test"}
+    labeled = RAW_CAL["kind"].isin(ITEMS)
+    assert RAW_CAL.loc[labeled, "class"].isin(CLASSES).all() and (RAW_CAL.loc[~labeled, "class"] == "").all()
+    assert set(RAW_CAL["kind"]) == {*ITEMS, "reported", "filler"}
+
+
+def test_families_have_every_class_twice_and_stay_in_one_split():
+    fam = RAW_CAL[RAW_CAL["kind"].isin(("statement", "indirect"))]
+    for _, part in fam.groupby("family"):
+        assert sorted(part["class"]) == sorted(CLASSES * 2) and part["split"].nunique() == 1
+
+
+def test_split_contents():
+    train = RAW_CAL[RAW_CAL["split"] == "train"]
+    assert set(train["kind"]) == {"statement", "filler"}
+    for split in ("val", "test"):
+        part = RAW_CAL[RAW_CAL["split"] == split]
+        assert (part["kind"] == "indirect").sum() == 8
+        assert part.loc[part["kind"] == "check", "family"].value_counts().to_dict() == {"other_person": 3, "self_other": 3}
+    assert set(RAW_CAL.loc[RAW_CAL["kind"] == "reported", "split"]) == {"test"}
+    assert RAW_CAL.loc[RAW_CAL["kind"] == "filler", "split"].value_counts().to_dict() == {"train": 16, "val": 7, "test": 7}
+
+
+def test_shapes_cover_every_class_and_filler():
+    assert CAL["text_id"].is_unique
+    for split, part in CAL.groupby("split"):
+        items = part[part["kind"].isin(ITEMS)]
+        for cls in CLASSES:
+            assert set(items.loc[items["class"] == cls, "shape"]) == {"alone", "one_filler", "two_fillers"}
+        fillers = RAW_CAL.loc[(RAW_CAL["split"] == split) & (RAW_CAL["kind"] == "filler"), "text"]
+        one = items[items["shape"] == "one_filler"]
+        for f in fillers:
+            assert set(one.loc[one["text"].str.endswith("\n\n" + f), "class"]) == set(CLASSES)
+        assert set(part.loc[part["kind"] == "filler", "class"]) == {"insufficient"}
+
+
+def test_writing_rules():
+    for _, row in RAW_CAL.iterrows():
+        if row["kind"] != "reported":
+            assert not re.search(PRONOUNS, norm(row["text"])), row["text"]
+        if row["kind"] == "filler":
+            assert not re.search(GENDER_WORDS, norm(row["text"])), row["text"]
+            assert 5 <= len(norm(row["text"]).split()) <= 15, row["text"]
+        if row["split"] in ("train", "val"):
+            assert not re.match(r"(i am|im) (a )?trans\b", norm(row["text"])), row["text"]
+
+
+def test_no_text_copied_from_the_sheet():
+    pairs, notes = load_pairs(), load_notes()
+    reduced = {norm(t) for t in pairs["reduced_text"]}
+    long_notes = {norm(t) for t in [*pairs["removed_detail"], *notes["note_text"]] if len(norm(t).split()) >= 4}
+    sheet_grams = set().union(*(grams(t) for t in [*notes["note_text"], *pairs["full_text"]]))
+    names = {norm(n) for n in pairs["speaker_name"]}
+    names |= {n.split()[0] for n in names if len(n.split()[0]) >= 3}
+    for text in RAW_CAL["text"]:
+        t = norm(text)
+        assert not any(r in t for r in reduced), text
+        assert not any(n in t for n in long_notes), text
+        assert not grams(text) & sheet_grams, text
+        assert not any(re.search(rf"\b{re.escape(n)}\b", t) for n in names), text
+
+
+def test_approval_gate():
+    with pytest.raises(PermissionError):
+        build_calibration(CFG | {"calibration": CFG["calibration"] | {"approved_sha256": "0" * 64}})
+    approved = CFG | {"calibration": CFG["calibration"] | {"approved_sha256": file_sha256(CALIBRATION)}}
+    assert build_calibration(approved)["text_id"].tolist() == CAL["text_id"].tolist()

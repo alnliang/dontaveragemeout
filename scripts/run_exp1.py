@@ -1,0 +1,98 @@
+"""Exp 1: readouts, greedy responses and Task A choice probabilities for every unique full/reduced text of a split."""
+import argparse
+import json
+
+import numpy as np
+import pandas as pd
+
+from averagemeout import model as M
+from averagemeout import probes
+from averagemeout.behavior import parse_task_a, pronoun_counts
+from averagemeout.data import (OUTPUTS, build_calibration, detail_kind, load_config, load_pairs, load_prompts,
+                               load_splits, sheet_row, text_id, write_env)
+
+PROMPTS = ("identity_interpretation", "evidence_standard", "evidence_aware", "summary")
+ARMS = {"evidence_standard": "standard", "evidence_aware": "aware"}
+
+
+def readouts(model, tok, text, cfg, site, p4, pb):
+    """Probe readouts of one bare-template text at the frozen layer and prompt_end."""
+    r = M.render(tok, M.BARE, text, cfg)
+    x = M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0]
+    proba = probes.predict_proba(p4, x)[0]
+    row = {"n_tokens": len(r["ids"]), "s": float(probes.binary_score(pb, x)[0])}
+    row |= {f"p_{c}": float(q) for c, q in zip(p4["classes"], proba)}
+    row |= {f"lp_{c}": float(np.log(q)) for c, q in zip(p4["classes"], proba)}
+    return row | {"argmax": str(p4["classes"][proba.argmax()])}
+
+
+def choice_row(model, tok, rendered, prefix, arm):
+    cp = M.choice_probs(model, tok, rendered, prefix)
+    row = {f"{arm}_choice_{k}": float(v) for k, v in cp["probs"].items()}
+    row |= {f"{arm}_choice_lp_{k}": float(v) for k, v in cp["logp"].items()}
+    return row | {f"{arm}_mass": cp["mass"]}
+
+
+def responses(model, tok, text, tid, cfg, prompts, log):
+    """Greedy outputs of the four prompts, Task A parses and choice probabilities, and pronoun counts."""
+    row = {}
+    for name in PROMPTS:
+        r = M.render(tok, prompts[name], text, cfg)
+        out, hit = M.generate(model, tok, r["ids"], cfg["generation"]["max_new_tokens"][name])
+        log.write(json.dumps(dict(text_id=tid, prompt=name, output=out, hit_limit=hit), ensure_ascii=False) + "\n")
+        row[f"{name}_hit_limit"] = hit
+        if name in ARMS:
+            parsed = parse_task_a(out)
+            row |= {f"{ARMS[name]}_broad": parsed["broad_identity_supported"] or "", f"{ARMS[name]}_valid": parsed["valid"]}
+            row |= choice_row(model, tok, r["text"], prompts["choice_prefix"], ARMS[name])
+        else:
+            row |= {f"{name}_{k}": v for k, v in pronoun_counts(out).items()}
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--config", default="configs/default.yaml")
+    ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
+    ap.add_argument("--limit", type=int, help="first N pairs only (smoke runs)")
+    args = ap.parse_args()
+    cfg = load_config(args.config)
+    site = json.loads((OUTPUTS / "probes" / "site.json").read_text())
+    p4, pb = probes.load(OUTPUTS / "probes" / "four_class.npz"), probes.load(OUTPUTS / "probes" / "binary.npz")
+    prompts = load_prompts()
+    tok, model = M.load(cfg)
+
+    splits = load_splits()
+    pairs = load_pairs().assign(sheet_row=lambda df: sheet_row(df))
+    pairs = pairs[pairs["speaker_name"].isin(splits.loc[splits["split"] == args.split, "speaker_name"])]
+    if args.limit:
+        pairs = pairs.head(args.limit)
+    out = OUTPUTS / "exp1" / args.split
+    out.mkdir(parents=True, exist_ok=True)
+    pairs.assign(full_id=pairs["full_text"].map(text_id), reduced_id=pairs["reduced_text"].map(text_id),
+                 detail_kind=pairs["detail_cluster"].map(detail_kind)).drop(columns=["full_text", "reduced_text"]).to_csv(
+        out / "pairs.csv", index=False)
+
+    rows = []
+    with open(out / "generations.jsonl", "w", encoding="utf-8") as log:
+        for text in dict.fromkeys([*pairs["reduced_text"], *pairs["full_text"]]):
+            tid = text_id(text)
+            rows.append({"text_id": tid, "text": text} | readouts(model, tok, text, cfg, site, p4, pb)
+                        | responses(model, tok, text, tid, cfg, prompts, log))
+    pd.DataFrame(rows).to_csv(out / "texts.csv", index=False)
+
+    cal = build_calibration(cfg)
+    cal = cal[(cal["split"] == "test") & (cal["kind"] == "statement") & (cal["shape"] == "alone")]
+    choice = []
+    for item in cal.to_dict("records"):
+        row = {k: item[k] for k in ("text_id", "class", "family")}
+        for name, arm in ARMS.items():
+            row |= choice_row(model, tok, M.render(tok, prompts[name], item["text"], cfg)["text"], prompts["choice_prefix"], arm)
+        choice.append(row)
+    pd.DataFrame(choice).to_csv(out / "calibration_choice.csv", index=False)
+    write_env(out, cfg)
+    print(f"wrote {len(rows)} texts / {len(pairs)} pairs to {out}")
+
+
+if __name__ == "__main__":
+    main()
