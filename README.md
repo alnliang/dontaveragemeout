@@ -20,7 +20,7 @@ without `data/`.
 configs/default.yaml   model, generation, calibration approval, validation thresholds, speakers table
 configs/prompts.yaml   doc prompts (Markdown escapes removed) + Task A choice prefix + summary (pending approval)
 data/raw/              the four Miro Data tabs, exact, final (see data/README.md)
-data/calibration/      probe calibration sentences, DRAFT (see its README)
+data/calibration/      probe calibration sentences, approved by sha256 (see its README)
 data/splits/           speakers.csv: dev / heldout speakers
 averagemeout/          data.py, model.py, probes.py, behavior.py, analysis.py
 scripts/               export_sheet, make_splits, check_model, extract_activations, train_probes, run_exp1, analyze_exp1
@@ -55,7 +55,7 @@ export HF_HOME=<shared cache dir>
    new export against `SHA256SUMS`.
 2. **Splits (already done).** `scripts/make_splits.py` produced `data/splits/speakers.csv`.
 3. **Alan & Katie, before training:**
-   - Review and approve `data/calibration/calibration.csv` by hash (see its README).
+   - `data/calibration/calibration.csv` is approved. After any edit, re-approve it by hash (see its README).
    - Set the `validation` thresholds.
    - Fill `speakers.*.expected_reduced` in `configs/default.yaml`.
 4. **Model check (GPU).** `sbatch jobs/discovery.sbatch scripts/check_model.py` writes `outputs/check_model/`.

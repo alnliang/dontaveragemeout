@@ -17,9 +17,9 @@ generation:
 calibration:
   seed: 618
   filler_pairs: 4
-  approved_sha256: null
-  approved_by: null
-  approved_on: null
+  approved_sha256: 9e49d213bee4c3369774c54b8d4467a75137ec31244c94b069efdf0941a79146
+  approved_by: Alan Liang
+  approved_on: "2026-10-17"
 
 probes:
   C: [0.01, 0.1, 1.0]

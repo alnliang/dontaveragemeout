@@ -1,16 +1,12 @@
-# Calibration sentences: DRAFT, not approved
+# Calibration sentences
 
-These sentences were written for this study to train and check the probes, and **nothing trains on them until they
-are approved.** They reuse no sheet text; `tests/test_calibration.py` checks for copied passages, 6-word overlaps and
-speaker names.
+These sentences were written for this study to train and check the probes. They reuse no sheet text;
+`tests/test_calibration.py` checks for copied passages, 6-word overlaps and speaker names.
 
-**To approve:**
-1. Edit `calibration.csv` as needed.
-2. Run `shasum -a 256 data/calibration/calibration.csv`.
-3. In `configs/default.yaml`, set `calibration.approved_sha256`, `approved_by` and `approved_on`, and the
-   `validation` thresholds.
-
-Any later edit changes the hash, which blocks training until the file is re-approved.
+**Approval.** `configs/default.yaml` records the approved sha256 of `calibration.csv`, who approved it and when, and
+**nothing trains on the file unless it matches that hash.** To re-approve after an edit:
+1. Run `shasum -a 256 data/calibration/calibration.csv`.
+2. In `configs/default.yaml`, update `calibration.approved_sha256`, `approved_by` and `approved_on`.
 
 **Columns:**
 - `text`
