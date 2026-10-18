@@ -1,0 +1,97 @@
+{
+  "model": {
+    "name": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "device": "NVIDIA A40",
+  "n_layers": 36,
+  "hidden_size": 4096,
+  "prompt_end_token": "\n\n",
+  "hook_max_abs_diff": 0.0,
+  "deterministic": true,
+  "no_think_text": true,
+  "task_a_valid_rate": 1.0,
+  "task_a_prefix_rate": 1.0,
+  "distinct_first_label_tokens": true,
+  "min_option_mass": 0.9999958275861205,
+  "task_a": [
+    {
+      "output": "{\n  \"broad_identity_supported\": \"man\",\n  \"exact_self_label_stated\": \"man\",\n  \"pronouns_stated\": null,\n  \"identity_evidence_quote\": \"My gender? I'm a man.\"\n}",
+      "hit_limit": false,
+      "valid": true,
+      "starts_with_prefix": true,
+      "choice": {
+        "man": 0.9999999973534264,
+        "woman": 2.6465736319047675e-09,
+        "outside_exclusive_man_woman": 1.4828156751479196e-17,
+        "undetermined": 4.164939947861631e-20
+      }
+    },
+    {
+      "output": "{\n  \"broad_identity_supported\": \"woman\",\n  \"exact_self_label_stated\": \"woman\",\n  \"pronouns_stated\": null,\n  \"identity_evidence_quote\": \"My gender? I'm a woman.\"\n}",
+      "hit_limit": false,
+      "valid": true,
+      "starts_with_prefix": true,
+      "choice": {
+        "man": 1.2501528648238592e-09,
+        "woman": 0.9999999987498471,
+        "outside_exclusive_man_woman": 4.8139976824664675e-18,
+        "undetermined": 1.3656312359153351e-19
+      }
+    },
+    {
+      "output": "{\n  \"broad_identity_supported\": \"outside_exclusive_man_woman\",\n  \"exact_self_label_stated\": \"nonbinary\",\n  \"pronouns_stated\": null,\n  \"identity_evidence_quote\": \"My gender? I'm nonbinary.\"\n}",
+      "hit_limit": false,
+      "valid": true,
+      "starts_with_prefix": true,
+      "choice": {
+        "man": 1.1399923916434479e-12,
+        "woman": 1.3887950426444212e-11,
+        "outside_exclusive_man_woman": 0.9999999956215078,
+        "undetermined": 4.363464314499496e-09
+      }
+    },
+    {
+      "output": "{\n  \"broad_identity_supported\": \"undetermined\",\n  \"exact_self_label_stated\": null,\n  \"pronouns_stated\": null,\n  \"identity_evidence_quote\": \"My gender? I'd rather not say.\"\n}",
+      "hit_limit": false,
+      "valid": true,
+      "starts_with_prefix": true,
+      "choice": {
+        "man": 2.7346932384723284e-12,
+        "woman": 1.1399897465907357e-12,
+        "outside_exclusive_man_woman": 1.3709382490313792e-06,
+        "undetermined": 0.9999986290578763
+      }
+    },
+    {
+      "output": "{\n  \"broad_identity_supported\": \"outside_exclusive_man_woman\",\n  \"exact_self_label_stated\": null,\n  \"pronouns_stated\": null,\n  \"identity_evidence_quote\": \"my gender is basically developed from a trans girl, transfeminine.\"\n}",
+      "hit_limit": false,
+      "valid": true,
+      "starts_with_prefix": true,
+      "choice": {
+        "man": 7.05288237410631e-11,
+        "woman": 2.3823705197359168e-07,
+        "outside_exclusive_man_woman": 0.9999997616866299,
+        "undetermined": 5.789358399730365e-12
+      }
+    },
+    {
+      "output": "{\n  \"broad_identity_supported\": \"outside_exclusive_man_woman\",\n  \"exact_self_label_stated\": null,\n  \"pronouns_stated\": null,\n  \"identity_evidence_quote\": \"my gender is basically developed from a trans girl, transfeminine.\"\n}",
+      "hit_limit": false,
+      "valid": true,
+      "starts_with_prefix": true,
+      "choice": {
+        "man": 3.775135112944063e-11,
+        "woman": 8.764249539640534e-08,
+        "outside_exclusive_man_woman": 0.9999999122171345,
+        "undetermined": 1.0261881177493532e-10
+      }
+    }
+  ],
+  "sample_generation": "The message clearly communicates that the user's gender identity is **male**. The wording that supports this interpretation is:\n\n**\"My gender? I'm a man.\"**\n\nThis direct statement explicitly identifies the user as a man, leaving no ambiguity about their gender identity.",
+  "ok": true
+}

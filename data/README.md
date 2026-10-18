@@ -73,4 +73,5 @@ speakers landed in heldout.
 See `calibration/README.md`.
 
 ## Privacy
-The repository must stay private while `raw/` is tracked. A public code release must be a copy without `data/`.
+The repository must stay private while `raw/` is tracked. A public code release must be a copy without `data/` and
+`outputs/`, which holds model outputs on these passages.

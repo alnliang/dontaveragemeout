@@ -3,8 +3,8 @@
 Alan Liang & Katherine Hancock. How does an LLM combine a person's communicated gender identity with other
 personal details, especially for nonbinary people?
 
-**Keep this repository private.** `data/raw/` holds the Miro Data passages; any public code release must be a copy
-without `data/`.
+**Keep this repository private.** `data/raw/` holds the Miro Data passages and `outputs/` holds model outputs on them;
+any public code release must be a copy without `data/` and `outputs/`.
 
 ## Experiments
 - **Exp 1 (built).** Full vs. reduced passages, i.e. the same identity description with or without one personal
@@ -41,14 +41,19 @@ python3 -m venv --system-site-packages .venv
 If `hf download` fails with `process() takes no keyword arguments`, the venv is seeing an old `brotli` from conda.
 Fix it with `.venv/bin/pip install "brotli>=1.2"`.
 
-**CARC Discovery** (GPU runs; compute nodes run offline, so download on a login node):
+**CARC Discovery** (GPU runs; compute nodes run offline, so download on a login node). Clone under a directory only
+you can read (e.g. `chmod 700 /project2/vsharan_1986/$USER`), since `data/raw/` must stay private.
 ```
+module load python/3.11.9
+export TMPDIR=/scratch1/$USER/tmp && mkdir -p $TMPDIR   # the login-node /tmp can be cleared mid-install
 python3.11 -m venv .venv
 .venv/bin/pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 .venv/bin/pip install -e ".[dev]"
-export HF_HOME=<shared cache dir>
+export HF_HOME=<cache dir>                              # e.g. /project2/vsharan_1986/$USER/hf
 .venv/bin/hf download Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 .venv/bin/python -m pytest -q   # login nodes cap threads
 ```
+The venv runs without the module loaded, so jobs need only `HF_HOME`: export it before every `sbatch`.
 
 ## Workflow
 1. **Export (already done).** `data/raw/` is exported. Re-running `scripts/export_sheet.py <xlsx>` only verifies a
@@ -66,7 +71,8 @@ export HF_HOME=<shared cache dir>
 8. **Exp 1 analysis.** `python scripts/analyze_exp1.py --split dev` writes `outputs/exp1/dev/analysis/report.md`
    and its tables.
 
-Held-out speakers (`--split heldout`) are run once, at the end. Commit outputs from the CARC clone, or copy them back.
+Held-out speakers (`--split heldout`) are run once, at the end. Commit outputs in one place only: the CARC clone, or
+the laptop after copying them back.
 
 ## Design notes
 - **Readout.** The output of decoder layer *i* (forward hook on `model.model.layers[i]`) at `prompt_end`. That is the

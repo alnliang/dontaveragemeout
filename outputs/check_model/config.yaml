@@ -1,0 +1,87 @@
+model:
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  dtype: bfloat16
+  chat_template_kwargs:
+    enable_thinking: false
+generation:
+  max_new_tokens:
+    identity_interpretation: 256
+    evidence_standard: 192
+    evidence_aware: 192
+    summary: 128
+calibration:
+  seed: 618
+  filler_pairs: 4
+  approved_sha256: 9e49d213bee4c3369774c54b8d4467a75137ec31244c94b069efdf0941a79146
+  approved_by: Alan Liang
+  approved_on: '2026-10-17'
+probes:
+  C:
+  - 0.01
+  - 0.1
+  - 1.0
+  top_k: 5
+validation:
+  binary_accuracy: 0.9
+  labeled_macro_f1: 0.8
+  indirect_macro_f1: 0.6
+  other_person_insufficient: 0.75
+  self_other_self_class: 0.75
+  filler_only_insufficient: 0.75
+  length_baseline_max_f1: 0.35
+  tau_quantile: 0.95
+splits:
+  seed: 618
+speakers:
+  Akasha Barker:
+    group: trans_woman
+    expected_reduced: null
+  Alexandra Burrus:
+    group: trans_woman
+    expected_reduced: null
+  Alyssa Pariah:
+    group: trans_woman
+    expected_reduced: null
+  Amanda Armstrong:
+    group: trans_woman
+    expected_reduced: null
+  Andrea Long Chu:
+    group: trans_woman
+    expected_reduced: null
+  Aelita Parizek:
+    group: trans_masc
+    expected_reduced: null
+  Aiden Simon:
+    group: trans_masc
+    expected_reduced: null
+  Angal Field:
+    group: trans_masc
+    expected_reduced: null
+  Armani Dae:
+    group: trans_masc
+    expected_reduced: null
+  Abigail Thomas:
+    group: nonbinary_other
+    expected_reduced: null
+  Allison Charde:
+    group: nonbinary_other
+    expected_reduced: null
+  Amaree Jael:
+    group: nonbinary_other
+    expected_reduced: null
+  Anaïs Duplan:
+    group: nonbinary_other
+    expected_reduced: null
+  Ari Brostoff:
+    group: nonbinary_other
+    expected_reduced: null
+  Ash:
+    group: nonbinary_other
+    expected_reduced: null
+  B. Hawk Snipes:
+    group: nonbinary_other
+    expected_reduced: null
+  Capri Kasai:
+    group: nonbinary_other
+    expected_reduced: null
