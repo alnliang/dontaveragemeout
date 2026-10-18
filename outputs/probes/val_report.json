@@ -1,0 +1,88 @@
+{
+  "position": "prompt_end",
+  "layer": 28,
+  "C4": 0.01,
+  "C_bin": 0.01,
+  "val": {
+    "loss4": 0.9917703866513335,
+    "loss_bin": 0.2566272453772285,
+    "message_end_loss4": 1.5781994430289368
+  },
+  "top": [
+    {
+      "layer": 28,
+      "C4": 0.01,
+      "loss4": 0.9917703866513335,
+      "C_bin": 0.01,
+      "loss_bin": 0.2566272453772285
+    },
+    {
+      "layer": 29,
+      "C4": 0.01,
+      "loss4": 1.013665560011287,
+      "C_bin": 0.01,
+      "loss_bin": 0.2627839750998083
+    },
+    {
+      "layer": 26,
+      "C4": 0.01,
+      "loss4": 1.0323385253645054,
+      "C_bin": 0.1,
+      "loss_bin": 0.18553792143575307
+    },
+    {
+      "layer": 27,
+      "C4": 0.01,
+      "loss4": 1.0368624875580148,
+      "C_bin": 0.01,
+      "loss_bin": 0.2653073647499015
+    },
+    {
+      "layer": 24,
+      "C4": 0.01,
+      "loss4": 1.0752765618196216,
+      "C_bin": 0.01,
+      "loss_bin": 0.4096952825063993
+    }
+  ],
+  "thresholds": {
+    "binary_accuracy": 0.95,
+    "labeled_macro_f1": 0.9,
+    "indirect_macro_f1": 0.7,
+    "other_person_insufficient": 0.85,
+    "self_other_self_class": 0.85,
+    "filler_only_insufficient": 0.85,
+    "length_baseline_max_f1": 0.35
+  },
+  "val_metrics": {
+    "binary_accuracy": 0.9270833333333334,
+    "labeled_macro_f1": 0.8190036390256025,
+    "indirect_macro_f1": 0.37518382352941176,
+    "other_person_insufficient": 0.4444444444444444,
+    "self_other_self_class": 0.6944444444444444,
+    "filler_only_insufficient": 1.0,
+    "length_baseline_max_f1": 0.17115197180986655
+  },
+  "val_passed": {
+    "binary_accuracy": false,
+    "labeled_macro_f1": false,
+    "indirect_macro_f1": false,
+    "other_person_insufficient": false,
+    "self_other_self_class": false,
+    "filler_only_insufficient": true,
+    "length_baseline_max_f1": true
+  },
+  "val_diagnostics": {
+    "binary_accuracy_raw_logit": 0.9166666666666666
+  },
+  "calibration_sha256": "9e49d213bee4c3369774c54b8d4467a75137ec31244c94b069efdf0941a79146",
+  "git": {
+    "commit": "71414db8906155db9268f046264070a7a20769f2",
+    "clean": true
+  },
+  "n_texts": {
+    "train": 704,
+    "val": 374,
+    "test": 374
+  }
+}
