@@ -61,7 +61,7 @@ The venv runs without the module loaded, so jobs need only `HF_HOME`: export it 
 2. **Splits (already done).** `scripts/make_splits.py` produced `data/splits/speakers.csv`.
 3. **Alan & Katie, before training:**
    - `data/calibration/calibration.csv` is approved. After any edit, re-approve it by hash (see its README).
-   - Set the `validation` thresholds.
+   - The `validation` thresholds are set (2026-10-18; rationale in `configs/default.yaml`).
    - Fill `speakers.*.expected_reduced` in `configs/default.yaml`.
 4. **Model check (GPU).** `sbatch jobs/discovery.sbatch scripts/check_model.py` writes `outputs/check_model/`.
 5. **Activations (GPU).** `sbatch jobs/discovery.sbatch scripts/extract_activations.py` writes

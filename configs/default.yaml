@@ -25,16 +25,17 @@ probes:
   C: [0.01, 0.1, 1.0]
   top_k: 5
 
-# PLACEHOLDERS: Alan & Katie set these before training. A keyword-only probe is expected
-# to fail indirect_macro_f1, which is a reportable pilot result rather than a bug.
+# Fixed 2026-10-18 by Alan Liang, before any probe was trained. Rates are over test texts (base sentence x 12 shapes);
+# each bar sits above what a shortcut (keywords, last mention, length) scores. Failing one is a reportable pilot
+# result, not a bug, and it blocks Exp 2.
 validation:
-  binary_accuracy: 0.9
-  labeled_macro_f1: 0.8
-  indirect_macro_f1: 0.6
-  other_person_insufficient: 0.75
-  self_other_self_class: 0.75
-  filler_only_insufficient: 0.75
-  length_baseline_max_f1: 0.35
+  binary_accuracy: 0.95            # >= 92 of 96 explicit man/woman texts
+  labeled_macro_f1: 0.9            # at most 1 of 16 base statements fully missed (both "agender" missed: 0.867)
+  indirect_macro_f1: 0.7           # missing every nonbinary role scores 0.667
+  other_person_insufficient: 0.85  # >= 31 of 36; a probe that reads mentioned genders scores 0
+  self_other_self_class: 0.85      # >= 31 of 36; "last mention wins" scores 24
+  filler_only_insufficient: 0.85   # >= 12 of 14
+  length_baseline_max_f1: 0.35     # chance is about 0.25; the approved calibration scores 0.218
   tau_quantile: 0.95
 
 splits:
