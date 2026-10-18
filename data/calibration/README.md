@@ -46,8 +46,10 @@ These sentences were written for this study to train and check the probes. They 
 | val | layer / C selection | V1, V2, indirect V3; 3 other-person checks (expected insufficient); 3 self+other checks (expected: the self class); 7 fillers |
 | test | the validation gate | X1, X2, indirect X3; 6 different checks; 4 reported-only items; 7 fillers |
 
-If val shows that the probe can't read indirect items, Alan & Katie may move an indirect family into train, with a
-fresh test family to replace it.
+**Contingencies**, decided before test is scored; the thresholds never change. `train_probes.py` reports every
+criterion on val first. If val shows that the probe can't read indirect items, or that it reads other people's
+genders (the other-person or self+other checks), Alan & Katie may add new families of that kind to train. They are
+written fresh and re-approved by hash; the val and test items stay as they are.
 
 **Reported-only items** (test, never labels): pronouns only, a gendered other person appended, a qualified or
 time-varying account, and a negation control.

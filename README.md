@@ -66,7 +66,10 @@ The venv runs without the module loaded, so jobs need only `HF_HOME`: export it 
 4. **Model check (GPU).** `sbatch jobs/discovery.sbatch scripts/check_model.py` writes `outputs/check_model/`.
 5. **Activations (GPU).** `sbatch jobs/discovery.sbatch scripts/extract_activations.py` writes
    `outputs/activations/calibration/` (about 0.9 GB per position, not committed).
-6. **Probes (CPU).** `python scripts/train_probes.py` writes `outputs/probes/site.json`. Commit it before step 7.
+6. **Probes (CPU).** `python scripts/train_probes.py` picks the layer and C and reports every criterion on val
+   (`outputs/probes/val_report.json`); test stays untouched. If val calls for a calibration change, see
+   `data/calibration/README.md`. Then `python scripts/train_probes.py --score-test` scores test once and writes
+   `outputs/probes/site.json`. Run both on one machine and commit both before step 7.
 7. **Exp 1 run (GPU).** `sbatch jobs/discovery.sbatch scripts/run_exp1.py --split dev` writes `outputs/exp1/dev/`.
 8. **Exp 1 analysis.** `python scripts/analyze_exp1.py --split dev` writes `outputs/exp1/dev/analysis/report.md`
    and its tables.
@@ -82,8 +85,9 @@ the laptop after copying them back.
     same activations in both runs. The one exception is a boundary token that merges with the "\n\n" before the
     detail.
   - `message_end` is extracted only as a diagnostic.
-- **Probe selection.** Layer and C are chosen on val log-loss. Test is scored once, and its metrics gate the
-  analysis: `analyze_exp1` prints "NOT VALIDATED" if any threshold fails.
+- **Probe selection.** Layer and C are chosen on val log-loss. Test is scored once (`--score-test`), and its metrics
+  gate the analysis: `analyze_exp1` prints "NOT VALIDATED" if any threshold fails. The thresholds were fixed before
+  any probe was trained; a val result may change the calibration, never the thresholds.
 - **"Little change."** τ is the 95th percentile of |Δ| when a bland filler is appended to a test calibration
   statement.
 - **Responses.** Greedy decoding at batch size 1. Qwen3's generation config samples by default, so `do_sample=False`

@@ -1,0 +1,44 @@
+import importlib.util
+import json
+import sys
+
+import numpy as np
+import pandas as pd
+
+from averagemeout.data import CLASSES, ROOT, build_calibration, load_config
+
+
+def load_script():
+    spec = importlib.util.spec_from_file_location("train_probes", ROOT / "scripts" / "train_probes.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_val_pass_leaves_test_unscored_until_asked(tmp_path, monkeypatch):
+    cal = build_calibration(load_config())
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(len(cal), 3, 8)).astype(np.float32)
+    labeled = cal["class"].isin(CLASSES).to_numpy()
+    X[labeled, 1, cal.loc[labeled, "class"].map(CLASSES.index).to_numpy()] += 4.0
+    act, out = tmp_path / "activations", tmp_path / "probes"
+    act.mkdir()
+    for pos in ("prompt_end", "message_end"):
+        np.save(act / f"{pos}.npy", X)
+    cal.assign(n_tokens=rng.integers(20, 40, len(cal))).to_csv(act / "index.csv", index=False)
+    tp = load_script()
+    monkeypatch.setattr(tp, "ACT", act)
+    monkeypatch.setattr(tp, "OUT", out)
+
+    monkeypatch.setattr(sys, "argv", ["train_probes"])
+    tp.main()
+    report = json.loads((out / "val_report.json").read_text())
+    assert report["layer"] == 1 and set(report["val_metrics"]) == set(report["thresholds"])
+    assert not (out / "site.json").exists() and not (out / "test_predictions.csv").exists()
+
+    monkeypatch.setattr(sys, "argv", ["train_probes", "--score-test"])
+    tp.main()
+    site = json.loads((out / "site.json").read_text())
+    assert site["layer"] == 1 and set(site["metrics"]) == set(site["val_metrics"]) and isinstance(site["validated"], bool)
+    assert set(site["tau"]) == {"s"} | {f"lp_{c}" for c in CLASSES} and len(site["git"]["commit"]) == 40
+    assert len(pd.read_csv(out / "test_predictions.csv")) == (labeled & (cal["split"] == "test").to_numpy()).sum()
