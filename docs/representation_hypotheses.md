@@ -116,15 +116,17 @@ The site is selected by the existing four-class calibration workflow, not indepe
 hypothesis. Conclusions remain conditional on that site. Model revision, token position, prompt, calibration
 hashes, and fitted file hashes must match when cached states and frozen measurements are reused.
 
-The source corpus contains **17 speakers and 13 distinct identity-only strings**. These are exploratory cases;
-they do not cover every meaning in the proposed calibration. Several speakers share the same baseline string.
+The source corpus contains **17 speakers and 13 distinct identity-only strings**. Its annotation table has one
+row per speaker, retaining separate people even when they share prepared wording. These are exploratory cases;
+they do not cover every meaning in the proposed calibration.
 More combinations of those speakers' details do not create more independent identity descriptions or people.
 Keep the held-out speaker split, review the source meanings separately, and state coverage gaps instead of
 inventing data to fill the plot.
 
-Source annotations can remain pending while producing raw caches and exploratory scores. Do not interpret a
-model score as an annotation or a claim about the person's actual identity. The original quoted/paraphrased
-Miro wording and background comparison data remain unchanged.
+Source annotations can remain pending while producing raw caches and exploratory scores. Concise
+`identity_terms` retain supported meanings beyond the axes; relation fields record the categorical reading
+and evidence fields contain its literal supporting words. Do not interpret a model score as an annotation or
+a claim about the person's actual identity. See [data/README.md](../data/README.md) for source revisions.
 
 ## 5. How this connects to Experiments 2 and 3
 

@@ -2,10 +2,10 @@ import pandas as pd
 import pytest
 
 from averagemeout.axis_data import (
-    ANNOTATION_COLUMNS, AXIS_CALIBRATION, AXIS_RELATIONS, AXIS_TARGETS,
-    load_axis_calibration, validate_axis_annotations,
+    AXIS_CALIBRATION, AXIS_RELATIONS, AXIS_TARGETS, SOURCE_ANNOTATION_COLUMNS,
+    load_axis_calibration, source_identity_rows, validate_axis_annotations,
 )
-from averagemeout.data import ROOT, read_csv_exact, text_id
+from averagemeout.data import ROOT, load_pairs, read_csv_exact, text_id
 
 
 def write(tmp_path, frame):
@@ -92,20 +92,55 @@ def test_unspecified_cannot_be_relabelled_as_excluded(tmp_path):
 
 def test_annotation_proposals_preserve_text_and_do_not_invent_human_review():
     frame = read_csv_exact(ROOT / 'data/annotations/identity_meanings_template.csv')
-    assert len(frame) == 13
+    assert list(frame.columns) == list(SOURCE_ANNOTATION_COLUMNS)
+    assert len(frame) == 17 and frame.speaker_name.nunique() == 17
     assert frame.text_id.eq(frame.text.map(text_id)).all()
-    assert frame.annotation_source.eq('assistant_proposal').all()
     assert frame.reviewer.eq('').all() and frame.review_status.eq('pending').all()
-    assert frame.communicated_meaning.ne('').all()
+    assert frame.identity_terms.ne('').all()
+    expected = source_identity_rows(load_pairs())
+    for column in ('speaker_name', 'text', 'text_type', 'text_id'):
+        assert frame[column].tolist() == expected[column].tolist()
     for axis in ('manhood', 'womanhood'):
         assert frame[f'{axis}_relation'].isin(AXIS_RELATIONS).all()
-    # The flagged Sheet1 addition must not silently alter Ash's hashed baseline.
-    ash = frame.loc[frame.speakers.eq('Ash')].iloc[0]
-    assert ash.proposed_additional_text == 'I "mostly identif[y] as a masculine person"'
-    assert ash.proposed_additional_text not in ash.text
+    # Ash's authorized exact Sheet1 addition belongs in the input itself.
+    ash = frame.loc[frame.speaker_name.eq('Ash')].iloc[0]
+    assert 'I "mostly identif[y] as a masculine person"' in ash.text
+    assert ash.text_type == 'Mixed'
     validate_axis_annotations(frame)
     with pytest.raises(PermissionError):
         validate_axis_annotations(frame, require_reviewed=True)
+
+
+def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
+    pairs = load_pairs()
+    before = pairs.copy(deep=True)
+    rows = source_identity_rows(pairs)
+    assert rows.speaker_name.nunique() == len(rows) == 17
+    amaree_inputs = pairs.loc[pairs.speaker_name.eq('Amaree Jael'), 'reduced_text']
+    assert amaree_inputs.nunique() == 2
+    assert amaree_inputs.map(lambda x: ' '.join(x.split())).nunique() == 1
+    amaree_row = rows.loc[rows.speaker_name.eq('Amaree Jael')].iloc[0]
+    assert amaree_row.text == amaree_inputs.iloc[0]
+    assert pairs.equals(before)
+    assert rows.review_status.eq('pending').all() and rows.reviewer.eq('').all()
+    bad = pairs.copy()
+    index = bad.index[bad.speaker_name.eq('Amaree Jael')][0]
+    bad.loc[index, 'reduced_text'] = 'A meaningfully different identity description.'
+    with pytest.raises(ValueError, match='Different identity baselines'):
+        source_identity_rows(bad)
+
+
+def test_shared_identity_text_allowed_only_for_distinct_speakers():
+    frame = source_identity_rows(load_pairs())
+    women = frame.loc[frame.text.eq('I am a trans woman')]
+    assert len(women) == 5 and women.text_id.nunique() == 1
+    validate_axis_annotations(women)
+    duplicate_speaker = pd.concat([women, women.iloc[[0]]], ignore_index=True)
+    with pytest.raises(ValueError, match='one annotation row per speaker_name'):
+        validate_axis_annotations(duplicate_speaker)
+    # Removing speaker identifiers must not weaken generic calibration checks.
+    with pytest.raises(ValueError, match='Duplicate'):
+        validate_axis_annotations(women.drop(columns='speaker_name'))
 
 
 def test_annotation_approval_requires_evidence_and_preserves_unknown():
@@ -114,7 +149,7 @@ def test_annotation_approval_requires_evidence_and_preserves_unknown():
         text_id=text_id(text), text=text, review_status='approved', reviewer='unit-test reviewer',
         manhood_relation='affirmed', womanhood_relation='unspecified',
         manhood_evidence='identify with manhood', womanhood_evidence='',
-        other_communicated_meaning='',
+        identity_terms='',
     )])
     result = validate_axis_annotations(frame, require_reviewed=True)
     assert result.equals(frame)

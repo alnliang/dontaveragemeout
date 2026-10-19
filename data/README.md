@@ -1,8 +1,10 @@
 # Data
 
-`raw/` holds the four tabs of the Google Sheet **CSCI 618 Miro Data**, exactly as exported.
+`raw/` holds the four tabs of the Google Sheet **CSCI 618 Miro Data**. Three remain exactly as exported;
+`miro_assembled.csv` includes the requested Ash correction recorded below.
 
-**The data is final. Never edit, normalize, re-order or re-save these files.** A re-export goes through
+Preserve source wording, quotes, and row order. A deliberate source correction must update its matching
+experimental inputs, checksums, dependent tables, and revision record together. A re-export goes through
 `scripts/export_sheet.py`, which refuses to overwrite `raw/` and only compares the new export against `SHA256SUMS`.
 All participant-derived experimental inputs come from this sheet; no external transcripts, TRANsCRIPT passages,
 or cell comments are imported. The separate researcher-written calibration texts are measurement instruments,
@@ -27,8 +29,9 @@ not additional participant data.
 
 ## Verification
 - **Sheet1:** `raw/sheet1.csv` is byte-identical to Google's CSV export of Sheet1.
-- **Other three tabs:** content-verified, not byte-verified. The Drive CSV export only reaches the first tab, so
-  these come from the same converter run on the same xlsx. `tests/test_data.py` checks that:
+- **Original other three tabs:** content-verified, not byte-verified. The Drive CSV export only reaches the first tab, so
+  these came from the same converter run on the same xlsx. The assembled tab now has the revision below.
+  `tests/test_data.py` checks that:
   - each formula tab equals, as a multiset, the Sheet1 rows of its clusters;
   - every pair satisfies `full_text == reduced_text + "\n\n" + removed_detail`;
   - each tab survives a byte-exact read/write round trip.
@@ -38,6 +41,23 @@ not additional participant data.
   - Read with `averagemeout.data.read_csv_exact`, which keeps every cell as its exact string.
   - `.gitattributes` marks `raw/*` as binary, so git never rewrites the bytes.
 - **Not exported:** the workbook's 2,680 cell comments (never read) and its formatting.
+
+## Recorded input revision — 2026-10-19
+
+At Katie's request, Ash's identity description now also contains the exact existing Sheet1 row 281:
+`I "mostly identif[y] as a masculine person"`. It is appended after the two existing identity notes with the
+same blank-line separator. All 29 Ash pairs have the same revised `reduced_text`, and their `full_text` is
+rebuilt from that baseline plus the unchanged `removed_detail`. The identity text type is now `Mixed`.
+Every other speaker's assembled rows and all other columns/details remain unchanged. Sheet1, the experimental
+details and background tabs, and the original approved calibration are unchanged. This repository revision
+does not change the external Google Sheet or Miro board.
+
+The original assembled export hash was `3e6a3b2824b633024d6472c46acbcf984b80d3eb61e9e8aaaf910d00fc421d76`.
+The revised hash is `f233929f7afee084cbbf7690dab50817fda9d8fdc9f63547bd2a6f777306ef65`, recorded in
+`raw/SHA256SUMS` and the source tests. Ash's baseline text ID changes from `2bb80bcd0f1bd5e6` to
+`1e947121ee3d17e4`. Regenerate combinations/conditions involving Ash and extract the revised text; old caches
+do not describe this input. Existing calibration caches can still be reused when their own text/model/site
+match. The separate source review table now has one row per speaker.
 
 ## Facts worth knowing
 All of these are asserted in `tests/test_data.py` unless noted.
@@ -79,10 +99,14 @@ See `calibration/README.md`.
 
 `annotations/` is separate from the frozen source files. Templates contain pending review, not completed labels:
 
-- `identity_meanings_template.csv` lists the exact baseline texts and the speakers who use each. Fill meanings
+- `identity_meanings_template.csv` lists one row per speaker, even when several use identical baseline wording.
+  `identity_terms` preserves concise meanings outside the two axis labels; the relation fields are proposed
+  codes and the evidence fields contain literal supporting words. Review meanings
   from what the text communicates, not a working identity label attached to the person. For example, a baseline
   that says only "trans" may leave the broader gender unspecified. These meanings help define the distinctions
   to investigate; they are not added to model inputs.
+  Amaree's two original spacing variants remain in the experimental data; the review table uses the first
+  exact version, after checking that the variants differ only in whitespace.
 - `detail_eligibility_dev.csv` and `detail_eligibility_heldout.csv` contain candidate single details for combination
   experiments. Use `decision=include` only with `preserves_identity_meaning=true`; leave uncertain cases pending
   or exclude them. Detail-specific review is needed before treating removal/addition as preserving identity

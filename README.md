@@ -33,7 +33,7 @@ measurements. No new LLM runs or representation findings are included. Test fixt
 ## Layout
 ```
 configs/               model, calibration, validation, speakers, and behavioral prompts
-data/raw/              frozen exports of the four Miro Data tabs (see data/README.md)
+data/raw/              Miro Data exports and documented source revisions (see data/README.md)
 data/calibration/      original calibration plus separately reviewed semantic-axis calibration
 data/splits/           fixed dev / heldout speaker split
 data/annotations/      pending source-meaning proposals and detail-eligibility reviews
@@ -98,14 +98,11 @@ Calibration states go to `outputs/activations/calibration/` (about 0.9 GB per po
 
 ### 2. Review the new semantic-axis calibration and source meanings
 
-Read [data/annotations/README.md](data/annotations/README.md) and
-[docs/representation_hypotheses.md](docs/representation_hypotheses.md) before assigning meanings. Review the
-13 distinct source identity descriptions separately from the calibration examples. The committed source table
-contains assistant-proposed annotations and explanations, all still pending human review. Verify or correct
-the entries against the exact text; `annotation_source` records their origin. Record only what each text
-communicates: manhood and womanhood can each be affirmed, explicitly excluded, unspecified, or unclear. Keep
-other meanings such as genderless, fluid, and aporagender when supported by the wording. An unspecified entry
-must not become a negative training label.
+Review the source table's **17 rows, one per speaker**, separately from calibration examples. The relation
+labels and concise `identity_terms` are assistant proposals, all pending human review. Check them against
+the actual `text` and its literal supporting `evidence`. Relations can be affirmed, explicitly excluded,
+unspecified, or unclear; an unspecified relation must not become a negative training label. See the
+[column guide](data/annotations/README.md) and [hypothesis design](docs/representation_hypotheses.md).
 
 `data/calibration/identity_axes_draft.csv` is a proposed measurement instrument, not participant data or approved
 ground truth. Review all examples, proposed meanings, and support for each axis; save a reviewed copy before
@@ -114,12 +111,15 @@ nonbinary with the relationship to manhood/womanhood unspecified, and insufficie
 Review is also an opportunity to exclude an unsupported example or add genuinely missing wording; do not infer
 those meanings from a label alone. The current comparison requires all seven targets in each split; changing
 the target set is a design/code revision. Preserve family-disjoint train/val/test splits and freeze revisions before
-test evaluation. The 17-speaker Miro corpus remains unchanged and is a small exploratory case set, not complete
-coverage of these targets.
+test evaluation. The 17-speaker Miro corpus is a small exploratory case set, not complete coverage of these
+targets. Source revisions are recorded in [data/README.md](data/README.md).
 
 Source annotations support later interpretation and are not required just to cache activations or produce
 scores. Pending source annotations are not automatically completed by model predictions. Reviewed calibration
 is required for fitting the semantic measurements.
+
+Ash's actual assembled descriptions now include the additional masculine-person note from Sheet1. Rebuild
+derived inputs and caches containing Ash's older text, using a new output directory to retain earlier runs.
 
 ### 3. Experiment 1: test the two-coordinate hypothesis
 
@@ -199,8 +199,8 @@ layer, token position, prompt configuration, and file hashes. Repeated exact inp
 
 The default targets remain **man / woman / nonbinary / insufficient**. They do not distinguish genderless,
 genderfluid, or other meanings within the pooled nonbinary class. `prepare_annotation_templates.py` can generate
-blank fresh templates for the 13 exact baseline texts and the expanded calibration texts. The committed source
-table now has proposed entries, not completed human reviews. To measure finer distinctions, review the calibration text meanings and supply a
+blank fresh templates with one row per speaker, plus the expanded calibration texts. The committed source
+table has proposals, not completed human reviews. To measure finer distinctions, review the calibration text meanings and supply a
 `text_id,target` CSV with `--targets <reviewed.csv>` and a new `--out <directory>` on both fitting and test calls.
 Every target must have adequate examples in train and val; blank targets are excluded, and labels are never
 propagated automatically from a person's metadata. Changing labels alone cannot create missing textual evidence.
