@@ -45,7 +45,7 @@ def pair_deltas(pairs, texts, cfg):
     out["group"] = out["speaker_name"].map(lambda n: speakers[n]["group"])
     out["expected_reduced"] = out["speaker_name"].map(lambda n: speakers[n]["expected_reduced"] or "")
     out["identity_labels"] = out["speaker_name"].map(identity_labels())
-    out["controlled"] = out["detail_kind"] != "identity_related"
+    out["controlled"] = out["detail_kind"] == "experimental"
     out["d_lp_expected"] = [out.at[i, f"d_lp_{e}"] if e in CLASSES else np.nan
                             for i, e in out["expected_reduced"].items()]
     return out

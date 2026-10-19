@@ -97,6 +97,16 @@ def detail_kind(cluster):
     return kinds.pop()
 
 
+def select_experimental_pairs(pairs):
+    """Select primary Exp 1 pairs by cluster, preserving source indexes and text.
+
+    Recompute kinds so old output metadata cannot include background or
+    identity-related details in the primary experiment or its analysis.
+    """
+    kinds = pairs["detail_cluster"].map(detail_kind)
+    return pairs.loc[kinds == "experimental"].assign(detail_kind="experimental")
+
+
 def load_splits():
     """Speaker split table; asserts it covers exactly the speakers in the pairs."""
     splits = read_csv_exact(SPLITS)
