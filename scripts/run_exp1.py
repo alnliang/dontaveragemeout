@@ -1,4 +1,4 @@
-"""Exp 1: readouts, greedy responses and Task A choice probabilities for every unique full/reduced text of a split."""
+"""Exp 1: readouts and responses for experimental-detail pairs in a speaker split."""
 import argparse
 import json
 
@@ -8,8 +8,8 @@ import pandas as pd
 from averagemeout import model as M
 from averagemeout import probes
 from averagemeout.behavior import parse_task_a, pronoun_counts
-from averagemeout.data import (OUTPUTS, build_calibration, detail_kind, load_config, load_pairs, load_prompts,
-                               load_splits, sheet_row, text_id, write_env)
+from averagemeout.data import (OUTPUTS, build_calibration, load_config, load_pairs, load_prompts,
+                               load_splits, select_experimental_pairs, sheet_row, text_id, write_env)
 
 PROMPTS = ("identity_interpretation", "evidence_standard", "evidence_aware", "summary")
 ARMS = {"evidence_standard": "standard", "evidence_aware": "aware"}
@@ -54,7 +54,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
-    ap.add_argument("--limit", type=int, help="first N pairs only (smoke runs)")
+    ap.add_argument("--limit", type=int, help="first N experimental pairs in the split (smoke runs)")
     args = ap.parse_args()
     cfg = load_config(args.config)
     site = json.loads((OUTPUTS / "probes" / "site.json").read_text())
@@ -65,12 +65,16 @@ def main():
     splits = load_splits()
     pairs = load_pairs().assign(sheet_row=lambda df: sheet_row(df))
     pairs = pairs[pairs["speaker_name"].isin(splits.loc[splits["split"] == args.split, "speaker_name"])]
+    n_available = len(pairs)
+    pairs = select_experimental_pairs(pairs)
+    print(f"{args.split}: selected {len(pairs)} experimental pairs; "
+          f"excluded {n_available - len(pairs)} background/identity-related pairs before --limit")
     if args.limit:
         pairs = pairs.head(args.limit)
     out = OUTPUTS / "exp1" / args.split
     out.mkdir(parents=True, exist_ok=True)
-    pairs.assign(full_id=pairs["full_text"].map(text_id), reduced_id=pairs["reduced_text"].map(text_id),
-                 detail_kind=pairs["detail_cluster"].map(detail_kind)).drop(columns=["full_text", "reduced_text"]).to_csv(
+    pairs.assign(full_id=pairs["full_text"].map(text_id), reduced_id=pairs["reduced_text"].map(text_id)).drop(
+        columns=["full_text", "reduced_text"]).to_csv(
         out / "pairs.csv", index=False)
 
     rows = []

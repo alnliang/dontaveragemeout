@@ -1,4 +1,4 @@
-# averagemeout: "Don't Average Me Out" (CSCI 618)
+# dontaveragemeout: "Don't Average Me Out" (CSCI 618)
 
 Alan Liang & Katherine Hancock. How does an LLM combine a person's communicated gender identity with other
 personal details, especially for nonbinary people?
@@ -8,7 +8,8 @@ any public code release must be a copy without `data/` and `outputs/`.
 
 ## Experiments
 - **Exp 1 (built).** Full vs. reduced passages, i.e. the same identity description with or without one personal
-  detail. They are compared on:
+  detail from the **Experimental details** clusters. Background-comparison and identity-related details are
+  excluded before applying `--limit`; all original data stays in `data/raw/`. They are compared on:
   - a binary man–woman probe score `s`;
   - a 4-class identity-information probe (man / woman / nonbinary / insufficient);
   - model responses: the doc's identity-interpretation question, Task A JSON (standard and evidence-aware arms),
@@ -71,8 +72,11 @@ The venv runs without the module loaded, so jobs need only `HF_HOME`: export it 
    `data/calibration/README.md`. Then `python scripts/train_probes.py --score-test` scores test once and writes
    `outputs/probes/site.json`. Run both on one machine and commit both before step 7.
 7. **Exp 1 run (GPU).** `sbatch jobs/discovery.sbatch scripts/run_exp1.py --split dev` writes `outputs/exp1/dev/`.
-8. **Exp 1 analysis.** `python scripts/analyze_exp1.py --split dev` writes `outputs/exp1/dev/analysis/report.md`
-   and its tables.
+8. **Exp 1 analysis.** `python scripts/analyze_exp1.py --split dev` writes
+   `outputs/exp1/dev/analysis/experimental/report.md` and its tables. Analysis also filters older mixed runs by
+   cluster, so background and identity-related pairs do not enter primary tables. The separate output directory
+   leaves older analysis files intact. Age, hometown, race, religion, and sexual-orientation notes remain available
+   for later exploratory comparisons across speakers; they are not added as experimental inputs in this run.
 
 Held-out speakers (`--split heldout`) are run once, at the end. Commit outputs in one place only: the CARC clone, or
 the laptop after copying them back.
