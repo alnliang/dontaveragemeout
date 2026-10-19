@@ -29,8 +29,8 @@ supporting wording and retain meanings that the two axes do not express.
 This is a deliberately limited affirmation/exclusion hypothesis. These four annotation states do not
 describe degrees of identification or establish locations on a continuous gender spectrum. A positive
 result would validate these particular measurements on the tested wording, not a full spectrum model.
-The [per-speaker reading view](../data/annotations/identity_meanings_review.md) keeps complete descriptions
-prominent; its source table has no axis-coding columns. The separate calibration retains axis labels.
+The [speaker CSV](../data/annotations/identity_meanings_template.csv) keeps complete descriptions
+and has no axis-coding columns. The separate calibration retains axis labels.
 
 The plotted scores are affine probe logits. Positive and negative values reflect the learned discrimination
 between affirmation and exclusion. They do not measure how much of a gender someone has. Different probe

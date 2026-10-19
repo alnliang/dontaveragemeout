@@ -98,12 +98,11 @@ Calibration states go to `outputs/activations/calibration/` (about 0.9 GB per po
 
 ### 2. Review the new semantic-axis calibration and source meanings
 
-Open the [wrapping, per-speaker review](data/annotations/identity_meanings_review.md) to read the source
-descriptions without wide CSV cells. These **17 speaker rows** contain the actual wording, text type,
+Open the [speaker CSV](data/annotations/identity_meanings_template.csv) to read the source
+descriptions. These **17 speaker rows** contain the actual wording, text type,
 concise `identity_terms`, and text ID. The terms are assistant proposals; check them against
 the full description. This table does not require manhood/womanhood relations or evidence fields.
-See the [column guide](data/annotations/README.md). After CSV edits, regenerate the reading view with
-`python scripts/render_identity_review.py`.
+See the [column guide](data/annotations/README.md).
 
 `data/calibration/identity_axes_draft.csv` is a proposed measurement instrument, not participant data or approved
 ground truth. Review all examples, proposed meanings, and support for each axis; save a reviewed copy before

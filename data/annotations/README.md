@@ -6,13 +6,8 @@ not new ground truth about a person's gender.
 
 ## Review the proposed entries
 
-`identity_meanings_template.csv` has **17 rows, one per speaker**, even when people
+[`identity_meanings_template.csv`](identity_meanings_template.csv) has **17 rows, one per speaker**, even when people
 share identical prepared wording. The short identity terms are assistant proposals.
-Open the [readable review](identity_meanings_review.md)
-for wrapping text and one section per person. CSV files cannot store wrapping
-or column widths; this reading view provides formatting without changing the data.
-
-After editing the CSV, refresh the view with `python scripts/render_identity_review.py`.
 
 | Column | Purpose |
 |---|---|
