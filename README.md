@@ -78,8 +78,16 @@ The venv runs without the module loaded, so jobs need only `HF_HOME`: export it 
    leaves older analysis files intact. Age, hometown, race, religion, and sexual-orientation notes remain available
    for later exploratory comparisons across speakers; they are not added as experimental inputs in this run.
 
-Held-out speakers (`--split heldout`) are run once, at the end. Commit outputs in one place only: the CARC clone, or
-the laptop after copying them back.
+Held-out speakers (`--split heldout`) are run once, at the end. Outputs made on CARC are copied back to the laptop and
+committed there; the CARC copy never commits.
+
+## Branches
+- `main` holds approved states only, and it is the only code the CARC copy runs. It changes through reviewed pull
+  requests; after one is merged, run `git pull` (fast-forward only) on the laptop, then sync to CARC.
+- Work that awaits review lives on a topic branch, e.g. `calibration-v2` (a calibration revision awaiting approval
+  by hash). Delete the branch once its pull request is merged.
+- Tags mark fixed points: `calibration-v1` (the first approved calibration), `prereg-thresholds` (validation
+  thresholds fixed before any probe was trained) and `val-pass-1` (its report).
 
 ## Design notes
 - **Readout.** The output of decoder layer *i* (forward hook on `model.model.layers[i]`) at `prompt_end`. That is the
