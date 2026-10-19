@@ -42,9 +42,14 @@ def run(args):
     if build and not build.get("require_reviewed", build.get("selection_mode") == "reviewed"):
         print("Combination candidates may be unreviewed. Check cases.csv before making controlled-comparison claims.")
     bundle = None
-    if args.representation_bundle:
-        from averagemeout.representations import load_bundle, score_vectors, check_cache_compatibility
-        bundle = load_bundle(Path(args.representation_bundle))
+    bundle_path = args.representation_bundle or args.axis_bundle
+    if bundle_path:
+        from averagemeout.representations import check_cache_compatibility
+        if args.axis_bundle:
+            from averagemeout.identity_axes import load_bundle, score_vectors
+        else:
+            from averagemeout.representations import load_bundle, score_vectors
+        bundle = load_bundle(Path(bundle_path))
         check_cache_compatibility(bundle, cache_metadata(cfg, site) | {"site_sha256": file_sha256(site_file)})
         if bundle["metadata"]["source_sha256"]["binary_probe"] != probe_hashes["binary"]:
             raise ValueError("Binary probe changed since the representation readouts were frozen")
@@ -75,14 +80,16 @@ def run(args):
     if bundle is not None:
         extra = score_vectors(bundle, states)
         for col in extra:
-            if col.startswith("repr_") and "_logit_" in col:
+            if (col.startswith("repr_") and "_logit_" in col) or col in (
+                    "axis_manhood_logit", "axis_womanhood_logit", "axis_difference_logit"):
                 scores[col] = extra[col].to_numpy()
     scores.to_csv(out / "scores.csv", index=False)
     (out / "run_manifest.json").write_text(json.dumps({"source": args.source, "split": args.split,
         "cache_dir": str(cache), "site": site, "model": cfg["model"], "smoke_limit": args.limit,
         "build_manifest": build, "scores_sha256": file_sha256(out / "scores.csv"),
         "conditions_sha256": file_sha256(out / "conditions.csv"), "probe_sha256": probe_hashes,
-        "representation_models": bundle["metadata"]["frozen_file_sha256"] if bundle else None}, indent=2) + "\n")
+        "representation_models": bundle["metadata"]["frozen_file_sha256"] if bundle and args.representation_bundle else None,
+        "axis_models": bundle["metadata"]["frozen_file_sha256"] if bundle and args.axis_bundle else None}, indent=2) + "\n")
     write_env(out, cfg)
     print(f"Saved {len(index)} unique vectors to {cache}; affine scores and mappings to {out}")
 
@@ -96,7 +103,9 @@ def parser():
     ap.add_argument("--cache-dir")
     ap.add_argument("--out")
     ap.add_argument("--limit", type=int, help="First N pairs or complete combination groups, for smoke runs")
-    ap.add_argument("--representation-bundle", help="Optional frozen same-target readout directory")
+    measurements = ap.add_mutually_exclusive_group()
+    measurements.add_argument("--representation-bundle", help="Optional original frozen same-target readout directory")
+    measurements.add_argument("--axis-bundle", help="Optional frozen semantic-axis comparison directory")
     ap.add_argument("--overwrite", action="store_true")
     return ap
 

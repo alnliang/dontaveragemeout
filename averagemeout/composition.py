@@ -23,7 +23,7 @@ CASE_COLUMNS = ("group_id", "speaker_name", "split", "baseline_id", "identity_te
                 "b_sheet_rows", "a_source_note_rows", "b_source_note_rows", "a_cluster", "b_cluster",
                 "a_text_type", "b_text_type", "review_status")
 EXCLUSION_COLUMNS = ("speaker_name", "baseline_id", "detail_id", "sheet_rows", "other_detail_id", "reason")
-METRIC_PATTERN = re.compile(r"^(?:s|logit_[A-Za-z0-9_]+|repr_[A-Za-z0-9_]+_logit_[A-Za-z0-9_]+)$")
+METRIC_PATTERN = re.compile(r"^(?:s|logit_[A-Za-z0-9_]+|repr_[A-Za-z0-9_]+_logit_[A-Za-z0-9_]+|axis_(?:manhood|womanhood|difference)_logit)$")
 
 
 def stable_id(*parts):
@@ -206,7 +206,7 @@ def analyze_combinations(conditions, scores, metrics=None):
     if metrics is None:
         metrics = [c for c in scores if METRIC_PATTERN.fullmatch(c)]
     if not metrics or len(metrics) != len(set(metrics)) or any(not METRIC_PATTERN.fullmatch(c) for c in metrics):
-        raise ValueError("metrics must be affine columns: s, logit_<class>, repr_<view>_logit_<class>")
+        raise ValueError("metrics must be affine columns: s, logit_<class>, repr_<view>_logit_<class>, axis_<manhood|womanhood|difference>_logit")
     if not set(metrics) <= set(scores):
         raise ValueError(f"scores missing metrics {sorted(set(metrics) - set(scores))}")
     wanted = set(conditions.text_id)

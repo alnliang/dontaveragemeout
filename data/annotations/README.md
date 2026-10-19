@@ -9,6 +9,14 @@ artifacts, not new ground truth about a person's gender. All decisions start as
   to record what the wording supports, including distinctions that a broad
   nonbinary label would pool. A blank description of a feature means unknown, not
   absence. Multiple people with identical text share this text-level row.
+  The new `manhood_relation` and `womanhood_relation` fields separately record
+  `affirmed`, `excluded`, `unspecified`, or `unclear`. Leave them blank until
+  review. Use `manhood_evidence` and `womanhood_evidence` for literal supporting
+  wording and `other_communicated_meaning` for distinctions such as genderless,
+  fluid, or aporagender that those two relations do not exhaust. Record a reviewer
+  and set `review_status=approved` only after checking the text. A description
+  affirming womanhood without discussing manhood leaves the latter unspecified;
+  generic nonbinary wording does not establish both or neither.
 - `detail_eligibility_dev.csv` and `detail_eligibility_heldout.csv`: exact single-note
   candidates for Experiment 2, including the identity baseline and source rows.
   Review a detail once instead of reviewing every generated combination.
@@ -33,7 +41,16 @@ builder (without `--require-reviewed`) produces marked candidate inputs for
 inspection and technical smoke runs. Held-out eligibility may be annotated before
 evaluation, but selection must not be changed after seeing held-out model effects.
 
-## Optional finer calibration targets
+## Semantic-axis calibration
+
+The primary two-coordinate experiment uses the separate pending draft
+[`../calibration/identity_axes_draft.csv`](../calibration/identity_axes_draft.csv).
+Read its [review instructions](../calibration/identity_axes_README.md) and the
+[hypothesis design](../../docs/representation_hypotheses.md). These instrument
+examples are assistant-drafted, not participant text. The source annotations
+above remain a separate record: no model prediction fills or approves them.
+
+## Optional finer targets for the original binary/residual diagnostic
 
 The existing four-class measurements still pool genderless/agender and other
 nonbinary descriptions. This change does not invent finer calibration labels.

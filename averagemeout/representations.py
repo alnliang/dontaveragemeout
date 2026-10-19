@@ -278,7 +278,8 @@ def paired_effects(conditions, scores):
     missing = set(conditions["text_id"]) - set(scores["text_id"])
     if missing:
         raise ValueError(f"Missing cached states/readouts for {len(missing)} condition texts")
-    measurements = [column for column in scores if column in ("binary_coordinate", "binary_logit", "s")
+    measurements = [column for column in scores if column in ("binary_coordinate", "binary_logit", "s",
+                    "axis_manhood_logit", "axis_womanhood_logit", "axis_difference_logit")
                     or (column.startswith("repr_") and "_logit_" in column)]
     if not measurements:
         raise ValueError("No supported affine representation measurements in scores")

@@ -13,22 +13,28 @@ any public code release must be a copy without `data/` and `outputs/`.
 
 | Experiment | Question | Implemented analysis |
 |---|---|---|
-| **1. Representation comparison** | What textual distinctions does the selected binary man–woman direction capture, and what remains recoverable outside it? | Save raw activations; train fresh linear readouts on the same targets using the binary coordinate, its orthogonal residual, and the full activation. Score the existing identity-only / identity-plus-detail pairs. |
-| **2. Detail combination** | Do the effects of two personal details add, interact, or depend on order? | Build exact same-speaker I / A / B / AB / BA inputs, save activations and affine readouts, and calculate interaction and order effects. |
+| **1. Representation comparison** | Does a binary line, a pair of separately varying manhood/womanhood measurements, or a fuller representation preserve the communicated distinctions? | Fit and validate two semantic measurements on separately reviewed calibration text; compare specified one- and two-dimensional projections and full activations on the same targets. Check the predicted two-coordinate arrangement directly. The original binary/residual/full comparison remains available. |
+| **2. Detail combination** | How does adding personal information change those measurements? Do two details add, interact, or depend on order? | Build exact same-speaker I / A / B / AB / BA inputs, save activations and affine readouts, and calculate interaction and order effects, including both new semantic coordinates. |
 | **3. Causal interventions** | Do the measured components affect the model's responses? | Planned, not implemented. Requires validated readouts and informative cases from Experiments 1–2. |
 
 Here **I** is an identity description, **A** is I plus detail A, **B** is I plus detail B, and **AB / BA** contain
 both details in the two orders. The identity wording stays fixed. The existing `run_exp1.py` behavioral workflow
 remains available as a supporting diagnostic, and now also saves raw vectors and affine probe logits.
 
-These additions are implementation, not experimental findings. No new model runs or representation results are
-included. The learned two-dimensional comparison discussed as a possible extension is **not implemented**.
+The two-dimensional hypothesis is now an explicit comparison, described in
+[docs/representation_hypotheses.md](docs/representation_hypotheses.md). Its coordinates measure evidence for
+communicated identification with manhood and womanhood. They are not assigned gender strengths, and unspecified
+information is not treated as an explicit statement of neither. The axes are not forced to be orthogonal.
+
+These additions are implementation, not experimental findings. The new calibration file contains **84
+assistant-drafted calibration statements with review pending**; it must be reviewed before fitting or interpreting the new
+measurements. No new LLM runs or representation findings are included. Test fixtures only check the software.
 
 ## Layout
 ```
 configs/               model, calibration, validation, speakers, and behavioral prompts
 data/raw/              frozen exports of the four Miro Data tabs (see data/README.md)
-data/calibration/      separate probe calibration sentences, approved by sha256
+data/calibration/      original calibration plus separately reviewed semantic-axis calibration
 data/splits/           fixed dev / heldout speaker split
 data/annotations/      review templates; meanings and detail eligibility are not filled automatically
 data/derived/          reproducible combination inputs and manifests; ignored by git
@@ -90,7 +96,83 @@ python scripts/train_probes.py --score-test
 Calibration states go to `outputs/activations/calibration/` (about 0.9 GB per position). Frozen probes and
 `site.json` go to `outputs/probes/`. Keep the selected layer/token location fixed for the new comparisons.
 
-### 2. Experiment 1: compare measurements on the same task
+### 2. Review the new semantic-axis calibration and source meanings
+
+Read [data/annotations/README.md](data/annotations/README.md) and
+[docs/representation_hypotheses.md](docs/representation_hypotheses.md) before assigning meanings. Review the
+13 distinct source identity descriptions separately from the calibration examples. Record only what each text
+communicates: manhood and womanhood can each be affirmed, explicitly excluded, unspecified, or unclear. Keep
+other meanings such as genderless, fluid, and aporagender when supported by the wording. An unspecified entry
+must not become a negative training label.
+
+`data/calibration/identity_axes_draft.csv` is a proposed measurement instrument, not participant data or approved
+ground truth. Review all examples, proposed meanings, and support for each axis; save a reviewed copy before
+the normal workflow below. Its seven targets distinguish man-only, woman-only, both, genderless, another gender,
+nonbinary with the relationship to manhood/womanhood unspecified, and insufficient gender information.
+Review is also an opportunity to exclude an unsupported example or add genuinely missing wording; do not infer
+those meanings from a label alone. The current comparison requires all seven targets in each split; changing
+the target set is a design/code revision. Preserve family-disjoint train/val/test splits and freeze revisions before
+test evaluation. The 17-speaker Miro corpus remains unchanged and is a small exploratory case set, not complete
+coverage of these targets.
+
+Source annotations support later interpretation and are not required just to cache activations or produce
+scores. Pending source annotations are not automatically completed by model predictions. Reviewed calibration
+is required for fitting the semantic measurements.
+
+### 3. Experiment 1: test the two-coordinate hypothesis
+
+Replace `<reviewed.csv>` with your reviewed calibration file. The extraction command uses the frozen site from
+step 1. GPU extraction and CPU fitting are separate, so a later analysis can reuse the cached vectors. Skip the
+paired-input GPU command if its compatible raw cache already exists.
+
+```bash
+# GPU: save raw states for the reviewed semantic-axis calibration at the frozen site.
+sbatch jobs/discovery.sbatch scripts/extract_axis_calibration.py --calibration <reviewed.csv>
+
+# CPU: fit the semantic axes and same-target readouts on train; select settings on val.
+python scripts/analyze_identity_axes.py --calibration <reviewed.csv>
+
+# After reviewing validation diagnostics, evaluate the frozen measurements on test once.
+python scripts/analyze_identity_axes.py --calibration <reviewed.csv> --score-test
+
+# GPU: save unique raw vectors for the existing paired experimental inputs.
+sbatch jobs/discovery.sbatch scripts/extract_experiment_activations.py --source pairs --split dev
+
+# CPU: apply frozen measurements to existing cached participant text; no new model run.
+python scripts/analyze_identity_axes.py \
+    --activation-cache outputs/activations/experiments/dev \
+    --conditions outputs/experiments/dev/conditions.csv \
+    --scores-out outputs/identity_axes/pairs_dev.csv
+```
+
+The calibration cache defaults to `outputs/activations/axis_calibration/`; fitted measurements and reports go
+to `outputs/identity_axes/`. For each evaluation split, inspect `*_metrics.csv`, `*_predictions.csv`,
+`*_arrangement.csv`, `*_coordinates.csv`, and `*_report.json`. These are diagnostics, not an automatic declaration
+that the diagram has been validated. Reports include direct semantic-axis checks and same-target comparisons using the
+original binary coordinate, the difference between the two semantic logits, both semantic logits together,
+train-only PCA with one or two dimensions, and full activations. PCA is a variance control, not the best
+possible identity subspace. The scalar difference is a specified reduction of the two learned coordinates,
+not a unique natural man–woman scale. The workflow does not establish that every possible one-dimensional
+account fails.
+
+The direct check asks whether held-out texts explicitly communicating man-only, woman-only, both, and neither
+fall in their predicted sign regions. It also reports errors and coordinates. Unknown or unclear axis targets
+are excluded from supervised axis fitting and axis accuracy; their scores remain available for diagnostics.
+Their location alone cannot establish genderless identity. A two-dimensional scatter plot or higher
+classification accuracy, by itself, is not evidence for this specific semantic arrangement.
+
+For a plumbing check before review, `extract_axis_calibration.py --draft --calibration
+data/calibration/identity_axes_draft.csv` allows extraction from the pending file. Those cached vectors are not
+validated measurements or approval to fit the draft targets. If exact texts and model/site are unchanged,
+review-only edits can reuse this cache; the fit records both extraction-time and reviewed-file provenance.
+Changed text or excluded rows require extraction of the revised set. Do not include the draft flag in a final
+measurement run.
+
+### Optional Experiment 1 diagnostic: the original binary/residual/full comparison
+
+This earlier workflow is still useful for asking what information remains outside the selected binary
+direction. Its default four-way task pools nonbinary meanings and is not a substitute for the new semantic-axis
+comparison.
 
 ```bash
 # CPU: fresh same-target readouts, with regularization chosen on val.
@@ -98,9 +180,6 @@ python scripts/analyze_representations.py
 
 # After reviewing validation results, evaluate the frozen readouts on test once.
 python scripts/analyze_representations.py --score-test
-
-# GPU: save unique raw vectors for the existing paired experimental inputs.
-sbatch jobs/discovery.sbatch scripts/extract_experiment_activations.py --source pairs --split dev
 
 # CPU: apply the frozen binary-only, residual, and full readouts to those vectors.
 python scripts/analyze_representations.py \
@@ -124,7 +203,7 @@ not completed labels. To measure finer distinctions, review the calibration text
 Every target must have adequate examples in train and val; blank targets are excluded, and labels are never
 propagated automatically from a person's metadata. Changing labels alone cannot create missing textual evidence.
 
-### 3. Experiment 2: build the detail combinations
+### 4. Experiment 2: build the detail combinations
 
 ```bash
 # CPU: generate all eligible exact-text candidates; no model is loaded.
@@ -152,15 +231,15 @@ Candidate runs are available for feasibility work; no review is silently invente
 details make a case marked `approved`, but this does not certify that their joint combination has been reviewed.
 Optional `--max-cases-per-speaker N --seed 618` selects a reproducible subset before seeing model responses.
 
-### 4. Extract and analyze combination effects
+### 5. Extract and analyze combination effects
 
 The following runs use the candidate dataset. For reviewed data, add
 `--input-dir data/derived/combinations/dev_reviewed` to the extraction command.
 
 ```bash
-# GPU: vectors and affine scores, including the new same-target readouts.
+# GPU: vectors and affine scores, including both new semantic-axis measurements.
 sbatch jobs/discovery.sbatch scripts/run_combinations.py --split dev \
-    --representation-bundle outputs/representations
+    --axis-bundle outputs/identity_axes
 
 # CPU: use the conditions actually extracted, including after a --limit smoke run.
 python scripts/analyze_combinations.py --split dev --input-dir outputs/combinations/dev
@@ -168,7 +247,21 @@ python scripts/analyze_combinations.py --split dev --input-dir outputs/combinati
 
 Vectors are saved to `outputs/activations/combinations/dev/`; scores, executed conditions, and provenance go to
 `outputs/combinations/dev/`. Analysis writes case effects, speaker averages, an equally weighted speaker summary,
-and a report under its `analysis/` directory. To add the new readouts to an existing cache without GPU work:
+and a report under its `analysis/` directory. To add semantic-axis measurements to an existing cache without
+GPU work:
+
+```bash
+python scripts/analyze_identity_axes.py \
+    --activation-cache outputs/activations/combinations/dev \
+    --scores-out outputs/identity_axes/combinations_dev.csv
+python scripts/analyze_combinations.py --split dev --input-dir outputs/combinations/dev \
+    --scores outputs/identity_axes/combinations_dev.csv \
+    --out outputs/combinations/dev/identity_axes_analysis
+```
+
+The cached semantic-axis scoring command accepts `--conditions` for two-condition I/IA pairs. For five-condition
+combinations, use `analyze_combinations.py` as above. If you also fitted the optional original
+binary/residual/full comparison, add those readouts to the same cache separately:
 
 ```bash
 python scripts/analyze_representations.py \
@@ -217,12 +310,19 @@ activation arrays out of git. Generated combination inputs can be reproduced fro
 - **Probe selection.** Layer and C are chosen on val log-loss. Test is scored once (`--score-test`), and its metrics
   gate the analysis: `analyze_exp1` prints "NOT VALIDATED" if any threshold fails. The thresholds were fixed before
   any probe was trained; a val result may change the calibration, never the thresholds.
-- **Representation comparison.** All three views use the same targets, calibration split, frozen site, linear
+- **Original representation comparison.** All three views use the same targets, calibration split, frozen site, linear
   readout family, and C grid. They do not have equal capacity. The raw-space binary direction is `coef / scale`,
   accounting for the original probe's standardization; the residual removes its orthogonal projection. The
   training mean centers all views, and no test data is used to fit these new readouts. The original site was
   chosen by the original four-class workflow, and the calibration test was already used for that workflow's
   validation gate, so the new test report is not evidence from a new independent dataset.
+- **Semantic-axis comparison.** Affirmed and explicitly excluded targets train each binary semantic measurement;
+  unspecified and unclear targets are masked. The two affine logits remain separate, without imposed
+  orthogonality. They are evidence scores, not amounts of gender. Same-target readouts compare the specified
+  projections at the fixed site, with fit and selection restricted to train/val. Both the direct arrangement
+  check and held-out target recovery matter. Unknown is not the origin; another gender and genderless may both
+  exclude manhood and womanhood while communicating different meanings. The full seven-target comparison tests
+  how much each measurement preserves, not whether those meanings can all be fully described by two axes.
 - **Combination effects.** For an affine score, interaction is `score(AB) - score(A) - score(B) + score(I)`;
   order effect is `score(AB) - score(BA)`. Probabilities and log-probabilities are not accepted as affine
   measurements. Signed and absolute effects are reported, averaging within speakers before across speakers.

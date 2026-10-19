@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 
+from averagemeout.axis_data import ANNOTATION_COLUMNS
 from averagemeout.data import ROOT, build_calibration, load_config, load_pairs, text_id
 
 
@@ -20,6 +21,8 @@ def main():
     identities = identities.rename(columns={"reduced_text": "text"})
     identities.insert(0, "text_id", identities.text.map(text_id))
     identities["communicated_meaning"] = ""
+    for column in ANNOTATION_COLUMNS:
+        identities[column] = ""
     identities["review_status"] = "pending"
     calibration = build_calibration(load_config(args.config))
     targets = calibration[["text_id", "text", "class", "split", "kind", "family", "shape"]].copy()
@@ -28,7 +31,8 @@ def main():
     identities.to_csv(args.out / names[0], index=False)
     targets.to_csv(args.out / names[1], index=False)
     print(f"Wrote {len(identities)} identity descriptions and {len(targets)} calibration rows to {args.out}")
-    print("All new meanings/targets are blank. These are review templates, not new ground-truth labels.")
+    print("All new meanings, axis relations, evidence, and targets are blank; review before use.")
+    print("Unspecified is different from explicitly excluded. Label the text, not the person.")
 
 
 if __name__ == "__main__":
