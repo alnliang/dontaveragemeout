@@ -8,7 +8,12 @@ not new ground truth about a person's gender.
 
 `identity_meanings_template.csv` has **17 rows, one per speaker**, even when people
 share identical prepared wording. Its annotations are **assistant proposals**:
-all reviews are pending and human reviewer names are blank.
+all reviews are pending. Open the [readable review](identity_meanings_review.md)
+for wrapping text and one section per person. The axis coding is expandable so
+it does not dominate the original description. CSV files cannot store wrapping
+or column widths; this reading view provides formatting without changing the data.
+
+After editing the CSV, refresh the view with `python scripts/render_identity_review.py`.
 
 | Column | Purpose |
 |---|---|
@@ -18,7 +23,7 @@ all reviews are pending and human reviewer names are blank.
 | `identity_terms` | Concise supported terms, such as genderless, fluid, or aporagender, including meanings the two axes miss. This is not a second paraphrase of the text. |
 | `manhood_relation`, `womanhood_relation` | The proposed categorical reading: `affirmed`, `excluded`, `unspecified`, or `unclear`. |
 | `manhood_evidence`, `womanhood_evidence` | Exact supporting words from `text`; leave blank when a relation is unspecified. |
-| `review_status`, `reviewer` | Whether a human has reviewed the entry, and who. |
+| `review_status` | Whether the entry is pending, approved, or excluded. No reviewer-name field is required. |
 | `text_id` | A computed exact-text identifier used by the code; do not edit it manually. |
 
 For example, `I am a trans woman` supports `womanhood_relation=affirmed` with
@@ -28,9 +33,23 @@ does not itself establish manhood, and generic nonbinary wording does not
 establish both or neither.
 
 Check the text, terms, relations, and evidence together. Correct any proposal you
-disagree with, then enter the reviewer and mark the row `approved`; leave unresolved
+disagree with, then mark the row `approved`; leave unresolved
 cases pending. `unclear` is a valid interpretation, not a request to force a binary
 label. No long meaning summary or explanation column is required.
+
+### What the axis fields can and cannot tell us
+
+The manhood/womanhood relations are annotations for one candidate hypothesis.
+They ask whether the wording affirms or excludes each relationship. They do not
+measure strength of identification, masculinity/femininity, or a person's place
+on a spectrum. The evidence fields make these limited coding decisions checkable.
+
+Two descriptions can receive the same axis labels while communicating different
+identities: having no gender differs from having a gender outside man and woman.
+The full text remains primary, and `identity_terms` keeps useful distinctions
+visible without claiming to exhaust the description. Testing whether a model
+preserves these distinctions beyond the two-axis measurements is part of the
+project. Do not pool people solely because their axis labels match.
 
 Amaree's assembled data has two identity strings differing only in whitespace.
 The review row uses the first exact version; the code checks that the other variant

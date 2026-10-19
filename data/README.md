@@ -97,7 +97,7 @@ See `calibration/README.md`.
 
 ## Annotations and what the labels mean
 
-`annotations/` is separate from the frozen source files. Templates contain pending review, not completed labels:
+`annotations/` is separate from the versioned source files. Templates contain pending review, not completed labels:
 
 - `identity_meanings_template.csv` lists one row per speaker, even when several use identical baseline wording.
   `identity_terms` preserves concise meanings outside the two axis labels; the relation fields are proposed

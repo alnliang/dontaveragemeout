@@ -16,7 +16,7 @@ def write(tmp_path, frame):
 
 def approved():
     frame = read_csv_exact(AXIS_CALIBRATION)
-    return frame.assign(review_status='approved', reviewer='unit-test reviewer')
+    return frame.assign(review_status='approved')
 
 
 def test_draft_coverage_and_no_invented_review():
@@ -25,7 +25,8 @@ def test_draft_coverage_and_no_invented_review():
     assert frame.groupby('split').size().to_dict() == {'test': 21, 'train': 42, 'val': 21}
     assert frame.groupby('family').split.nunique().eq(1).all()
     assert set(frame.target) == set(AXIS_TARGETS)
-    assert frame.review_status.eq('pending').all() and frame.reviewer.eq('').all()
+    assert frame.review_status.eq('pending').all()
+    assert 'reviewer' not in frame.columns
     assert frame.source.eq('assistant_drafted_calibration').all()
     for axis in ('manhood', 'womanhood'):
         assert frame[f'{axis}_relation'].isin(AXIS_RELATIONS).all()
@@ -38,8 +39,9 @@ def test_review_approval_and_explicit_exclusion(tmp_path):
     frame.loc[0, 'review_status'] = 'excluded'
     result = load_axis_calibration(write(tmp_path, frame))
     assert len(result) == 83 and result.text.tolist() == frame.text.tolist()[1:]
-    frame.loc[1, 'reviewer'] = ''
-    with pytest.raises(ValueError, match='reviewer'):
+    assert 'reviewer' not in result.columns
+    frame.loc[1, 'review_status'] = 'pending'
+    with pytest.raises(PermissionError, match='Unreviewed'):
         load_axis_calibration(write(tmp_path, frame))
 
 
@@ -95,7 +97,8 @@ def test_annotation_proposals_preserve_text_and_do_not_invent_human_review():
     assert list(frame.columns) == list(SOURCE_ANNOTATION_COLUMNS)
     assert len(frame) == 17 and frame.speaker_name.nunique() == 17
     assert frame.text_id.eq(frame.text.map(text_id)).all()
-    assert frame.reviewer.eq('').all() and frame.review_status.eq('pending').all()
+    assert frame.review_status.eq('pending').all()
+    assert 'reviewer' not in frame.columns
     assert frame.identity_terms.ne('').all()
     expected = source_identity_rows(load_pairs())
     for column in ('speaker_name', 'text', 'text_type', 'text_id'):
@@ -122,7 +125,8 @@ def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
     amaree_row = rows.loc[rows.speaker_name.eq('Amaree Jael')].iloc[0]
     assert amaree_row.text == amaree_inputs.iloc[0]
     assert pairs.equals(before)
-    assert rows.review_status.eq('pending').all() and rows.reviewer.eq('').all()
+    assert rows.review_status.eq('pending').all()
+    assert 'reviewer' not in rows.columns
     bad = pairs.copy()
     index = bad.index[bad.speaker_name.eq('Amaree Jael')][0]
     bad.loc[index, 'reduced_text'] = 'A meaningfully different identity description.'
@@ -146,7 +150,7 @@ def test_shared_identity_text_allowed_only_for_distinct_speakers():
 def test_annotation_approval_requires_evidence_and_preserves_unknown():
     text = 'I identify with manhood.'
     frame = pd.DataFrame([dict(
-        text_id=text_id(text), text=text, review_status='approved', reviewer='unit-test reviewer',
+        text_id=text_id(text), text=text, review_status='approved',
         manhood_relation='affirmed', womanhood_relation='unspecified',
         manhood_evidence='identify with manhood', womanhood_evidence='',
         identity_terms='',

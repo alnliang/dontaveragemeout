@@ -26,6 +26,12 @@ axis, not zero-valued or negative examples. An identity label alone need not est
 identification with one gender does not automatically provide an explicit exclusion of another. Record the
 supporting wording and retain meanings that the two axes do not express.
 
+This is a deliberately limited affirmation/exclusion hypothesis. These four annotation states do not
+describe degrees of identification or establish locations on a continuous gender spectrum. A positive
+result would validate these particular measurements on the tested wording, not a full spectrum model.
+The [per-speaker reading view](../data/annotations/identity_meanings_review.md) keeps complete descriptions
+prominent and places the optional axis coding in expandable sections.
+
 The plotted scores are affine probe logits. Positive and negative values reflect the learned discrimination
 between affirmation and exclusion. They do not measure how much of a gender someone has. Different probe
 scales are not interchangeable, and a twice-as-large logit does not mean twice-as-strong identification.

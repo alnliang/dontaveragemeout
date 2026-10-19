@@ -18,16 +18,16 @@ AXIS_TARGETS = (
 AXIS_COLUMNS = (
     "text_id", "text", "family", "split", "target", "manhood_relation",
     "womanhood_relation", "manhood_evidence", "womanhood_evidence",
-    "review_status", "reviewer", "source",
+    "review_status", "source",
 )
 ANNOTATION_COLUMNS = (
     "identity_terms", "manhood_relation", "manhood_evidence",
-    "womanhood_relation", "womanhood_evidence", "reviewer",
+    "womanhood_relation", "womanhood_evidence",
 )
 SOURCE_ANNOTATION_COLUMNS = (
     "speaker_name", "text", "text_type", "identity_terms",
     "manhood_relation", "manhood_evidence", "womanhood_relation",
-    "womanhood_evidence", "review_status", "reviewer", "text_id",
+    "womanhood_evidence", "review_status", "text_id",
 )
 RELATIONS_BY_TARGET = {
     "man_only": ("affirmed", "excluded"),
@@ -88,8 +88,8 @@ def source_identity_rows(pairs):
 def validate_axis_annotations(frame, require_reviewed=False):
     """Validate text-meaning annotations; return a copy without inferring labels.
 
-    Pending rows may have blank axis cells. An approved row requires a reviewer,
-    both relations, and literal supporting evidence for affirmed/excluded/unclear
+    Pending rows may have blank axis cells. An approved row requires both
+    relations and literal supporting evidence for affirmed/excluded/unclear
     relations. Evidence for unspecified relations may be blank. Excluded rows are
     retained here so the review record is not lost. Source review tables have one
     row per speaker, so distinct speakers may share the same exact text/text ID.
@@ -121,9 +121,6 @@ def validate_axis_annotations(frame, require_reviewed=False):
                     raise ValueError("Approved annotations require both axis relations")
                 if row[f"{axis}_relation"] != "unspecified" and not evidence:
                     raise ValueError("Approved affirmed/excluded/unclear relations need supporting wording")
-    approved = frame[frame["review_status"] == "approved"]
-    if not approved["reviewer"].map(lambda x: bool(str(x).strip())).all():
-        raise ValueError("Approved annotations require a reviewer")
     active = frame[frame["review_status"] != "excluded"]
     if require_reviewed and not active["review_status"].eq("approved").all():
         raise PermissionError("Unreviewed annotations remain; review each active row before use")

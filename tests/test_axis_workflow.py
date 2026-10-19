@@ -41,7 +41,7 @@ def make_fixture(root, monkeypatch):
                     manhood_relation=manhood, womanhood_relation=womanhood,
                     manhood_evidence=f"{manhood} manhood" if manhood != "unspecified" else "",
                     womanhood_evidence=f"{womanhood} womanhood" if womanhood != "unspecified" else "",
-                    review_status="pending", reviewer="", source="unit_test_fixture"))
+                    review_status="pending", source="unit_test_fixture"))
                 vector = np.zeros(9, dtype=np.float32)
                 vector[:2] = [{"affirmed": 1., "excluded": -1., "unspecified": 0.}[r]
                               for r in (manhood, womanhood)]
@@ -100,7 +100,7 @@ def make_fixture(root, monkeypatch):
 
 
 def approve_fixture(fixture):
-    approved = fixture.cal.assign(review_status="approved", reviewer="unit-test reviewer")
+    approved = fixture.cal.assign(review_status="approved")
     approved.to_csv(fixture.calibration, index=False)
     return approved
 

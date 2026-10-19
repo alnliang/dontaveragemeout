@@ -21,7 +21,7 @@ def parser():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--calibration", type=Path, default=AXIS_CALIBRATION,
-                    help="all active rows must have approved meanings and a reviewer")
+                    help="all active rows must have approved meanings")
     ap.add_argument("--calibration-cache", type=Path, default=OUTPUTS / "activations" / "axis_calibration")
     ap.add_argument("--probe-dir", type=Path, default=OUTPUTS / "probes")
     ap.add_argument("--out", type=Path, default=OUTPUTS / "identity_axes")

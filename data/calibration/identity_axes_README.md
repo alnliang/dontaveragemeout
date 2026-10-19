@@ -6,7 +6,7 @@ The proposed coordinates concern **communicated identification with manhood and 
 
 ## Review before training
 
-All rows start with `review_status=pending` and a blank `reviewer`. `load_axis_calibration()` refuses active pending rows by default. Katie and Alan should read each statement and its target, relations, and supporting wording. Correct wording/labels as needed, recompute `text_id` using `averagemeout.data.text_id` after any text edit, then record the reviewer and mark the row `approved` or `excluded`. Do not approve rows automatically to make a run succeed. Excluded rows remain in the source as a review record but are not returned for modeling. Removing rows must leave every target in every split.
+All rows start with `review_status=pending`. No reviewer-name column is required. `load_axis_calibration()` refuses active pending rows by default. Katie and Alan should read each statement and its target, relations, and supporting wording. Correct wording/labels as needed, recompute `text_id` using `averagemeout.data.text_id` after any text edit, then mark the row `approved` or `excluded`. Do not approve rows automatically to make a run succeed. Excluded rows remain in the source as a review record but are not returned for modeling. Removing rows must leave every target in every split.
 
 `load_axis_calibration(require_reviewed=False)` is only for reviewing drafts and CPU pipeline checks. It is not an alternative approval route for training a research readout. The first draft uses the whole sentence as literal evidence where relations are explicit; reviewers may narrow it to a shorter exact substring.
 
@@ -45,4 +45,4 @@ All current axis-training examples explicitly establish both relations. Partiall
 
 The main experimental inputs continue to come from Miro/Sheet1. `data/annotations/identity_meanings_template.csv` has **one row per speaker**, with concise `identity_terms`, axis relations, and literal evidence. All entries are assistant proposals with review pending. Quotations and paraphrases retain their source metadata; labels do not replace reading the actual wording. Source revisions are documented in [../README.md](../README.md).
 
-Validation checks exact-text hashes, uniqueness, enum values, literal evidence, reviewer status, within-family split separation, target/relation consistency, and post-exclusion split coverage. It cannot verify the semantics of an approval; that is the reviewer's job.
+Validation checks exact-text hashes, uniqueness, enum values, literal evidence, review status, within-family split separation, target/relation consistency, and post-exclusion split coverage. It cannot verify the semantics of an approval; that is the reviewer's job.
