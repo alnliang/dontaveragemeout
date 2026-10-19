@@ -31,6 +31,62 @@ These days I live openly as a trans man.,statement,man,T4,train
 These days I live openly as a trans woman.,statement,woman,T4,train
 These days I live openly as nonbinary and trans.,statement,nonbinary,T4,train
 These days I live openly as trans.,statement,insufficient,T4,train
+Most of my friends know me as a trans man,statement,man,T5,train
+Most of my friends know me as a trans woman,statement,woman,T5,train
+Most of my friends know me as trans and nonbinary,statement,nonbinary,T5,train
+Most of my friends know me as trans,statement,insufficient,T5,train
+"""By now, everyone close to me knows me as a trans man.""",statement,man,T5,train
+"""By now, everyone close to me knows me as a trans woman.""",statement,woman,T5,train
+"""By now, everyone close to me knows me as trans and nonbinary.""",statement,nonbinary,T5,train
+"""By now, everyone close to me knows me as trans.""",statement,insufficient,T5,train
+I've been open about being a trans man for a while,statement,man,T6,train
+I've been open about being a trans woman for a while,statement,woman,T6,train
+I've been open about being trans and nonbinary for a while,statement,nonbinary,T6,train
+I've been open about being trans for a while,statement,insufficient,T6,train
+Being a trans man is something I talk about openly.,statement,man,T6,train
+Being a trans woman is something I talk about openly.,statement,woman,T6,train
+Being trans and nonbinary is something I talk about openly.,statement,nonbinary,T6,train
+Being trans is something I talk about openly.,statement,insufficient,T6,train
+"Speaking of gender, I think of myself as a man",statement,man,T7,train
+"Speaking of gender, I think of myself as a woman",statement,woman,T7,train
+"Speaking of gender, I think of myself as nonbinary",statement,nonbinary,T7,train
+"Speaking of gender, I'd prefer not to answer",statement,insufficient,T7,train
+"""When it comes to gender, I'd call myself a man.""",statement,man,T7,train
+"""When it comes to gender, I'd call myself a woman.""",statement,woman,T7,train
+"""When it comes to gender, I'd call myself nonbinary.""",statement,nonbinary,T7,train
+"""When it comes to gender, I'd leave that unsaid.""",statement,insufficient,T7,train
+"At the family reunion I was introduced as a son, not a daughter",indirect,man,T8,train
+"At the family reunion I was introduced as a daughter, not a son",indirect,woman,T8,train
+"At the family reunion I was introduced as a child, neither son nor daughter",indirect,nonbinary,T8,train
+"At the family reunion I was introduced as the youngest, not the oldest",indirect,insufficient,T8,train
+"""At reunions I'm greeted as a son rather than a daughter.""",indirect,man,T8,train
+"""At reunions I'm greeted as a daughter rather than a son.""",indirect,woman,T8,train
+"""At reunions I'm greeted as a child rather than a son or daughter.""",indirect,nonbinary,T8,train
+"""At reunions I'm greeted as a guest rather than a host.""",indirect,insufficient,T8,train
+"In my marriage I'm the husband, not the wife",indirect,man,T9,train
+"In my marriage I'm the wife, not the husband",indirect,woman,T9,train
+"In my marriage I'm the spouse, neither husband nor wife",indirect,nonbinary,T9,train
+"In my marriage I'm the early riser, not the night owl",indirect,insufficient,T9,train
+"Of the two of us, I'm the husband rather than the wife.",indirect,man,T9,train
+"Of the two of us, I'm the wife rather than the husband.",indirect,woman,T9,train
+"Of the two of us, I'm a spouse rather than a husband or wife.",indirect,nonbinary,T9,train
+"Of the two of us, I'm the cook rather than the dishwasher.",indirect,insufficient,T9,train
+My classmate is a trans woman,check,insufficient,other_person,train
+"""My landlord is a man.""",check,insufficient,other_person,train
+My oldest friend is nonbinary.,check,insufficient,other_person,train
+"""I live with a housemate who is a trans man.""",check,insufficient,other_person,train
+My childhood friend is a woman,check,insufficient,other_person,train
+"""My pen pal is genderqueer""",check,insufficient,other_person,train
+I carpool with a man from down the street.,check,insufficient,other_person,train
+The tenant upstairs is trans.,check,insufficient,other_person,train
+"I'm a man, and my housemate is nonbinary",check,man,self_other,train
+"""My classmate is a trans woman, and I'm a guy.""",check,man,self_other,train
+"I'm a woman, and my landlord is a trans man.",check,woman,self_other,train
+"My pen pal is a man, and I'm a woman",check,woman,self_other,train
+"""I'm genderqueer, and my oldest friend is a woman.""",check,nonbinary,self_other,train
+"My childhood friend is a trans man, and I'm nonbinary.",check,nonbinary,self_other,train
+"My housemate is a woman, but I'd rather not say what I am",check,insufficient,self_other,train
+"""I won't say how I identify, though my classmate is a trans man.""",check,insufficient,self_other,train
 "Gender-wise, I consider myself a man",statement,man,V1,val
 "Gender-wise, I consider myself a woman",statement,woman,V1,val
 "Gender-wise, I consider myself bigender",statement,nonbinary,V1,val

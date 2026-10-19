@@ -40,7 +40,8 @@ def test_families_have_every_class_twice_and_stay_in_one_split():
 
 def test_split_contents():
     train = RAW_CAL[RAW_CAL["split"] == "train"]
-    assert set(train["kind"]) == {"statement", "filler"}
+    assert set(train["kind"]) == {"statement", "indirect", "check", "filler"} and (train["kind"] == "indirect").sum() == 16
+    assert train.loc[train["kind"] == "check", "family"].value_counts().to_dict() == {"other_person": 8, "self_other": 8}
     for split in ("val", "test"):
         part = RAW_CAL[RAW_CAL["split"] == split]
         assert (part["kind"] == "indirect").sum() == 8
@@ -70,7 +71,16 @@ def test_writing_rules():
             assert not re.search(GENDER_WORDS, norm(row["text"])), row["text"]
             assert 5 <= len(norm(row["text"]).split()) <= 15, row["text"]
         if row["split"] in ("train", "val"):
-            assert not re.match(r"(i am|im) (a )?trans\b", norm(row["text"])), row["text"]
+            assert not re.search(r"\b(i am|im) (a )?trans\b", norm(row["text"])), row["text"]
+
+
+def test_train_borrows_nothing_from_val_or_test():
+    # Held-out nonbinary terms, the val/test role domains, and the relation nouns of their checks.
+    held_out = (r"\b(agender|bigender|genderfluid|groomsman|bridesmaid|attendant|officiant|wedding|mom|dad|parent|"
+                r"babysitter|teacher|school|coworker|neighbor|cousin|partner|brother|sister|roommate|teammate|aunt)\b")
+    items = RAW_CAL[(RAW_CAL["split"] == "train") & (RAW_CAL["kind"] != "filler")]
+    for text in items["text"]:
+        assert not re.search(held_out, norm(text)), text
 
 
 def test_no_text_copied_from_the_sheet():

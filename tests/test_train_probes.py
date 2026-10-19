@@ -4,8 +4,9 @@ import sys
 
 import numpy as np
 import pandas as pd
+import yaml
 
-from averagemeout.data import CLASSES, ROOT, build_calibration, load_config
+from averagemeout.data import CALIBRATION, CLASSES, ROOT, build_calibration, file_sha256, load_config
 
 
 def load_script():
@@ -16,7 +17,10 @@ def load_script():
 
 
 def test_val_pass_leaves_test_unscored_until_asked(tmp_path, monkeypatch):
-    cal = build_calibration(load_config())
+    cfg = load_config()
+    cfg["calibration"]["approved_sha256"] = file_sha256(CALIBRATION)   # independent of the file's approval state
+    (tmp_path / "cfg.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True))
+    cal = build_calibration(cfg)
     rng = np.random.default_rng(0)
     X = rng.normal(size=(len(cal), 3, 8)).astype(np.float32)
     labeled = cal["class"].isin(CLASSES).to_numpy()
@@ -30,13 +34,13 @@ def test_val_pass_leaves_test_unscored_until_asked(tmp_path, monkeypatch):
     monkeypatch.setattr(tp, "ACT", act)
     monkeypatch.setattr(tp, "OUT", out)
 
-    monkeypatch.setattr(sys, "argv", ["train_probes"])
+    monkeypatch.setattr(sys, "argv", ["train_probes", "--config", str(tmp_path / "cfg.yaml")])
     tp.main()
     report = json.loads((out / "val_report.json").read_text())
     assert report["layer"] == 1 and set(report["val_metrics"]) == set(report["thresholds"])
     assert not (out / "site.json").exists() and not (out / "test_predictions.csv").exists()
 
-    monkeypatch.setattr(sys, "argv", ["train_probes", "--score-test"])
+    monkeypatch.setattr(sys, "argv", ["train_probes", "--config", str(tmp_path / "cfg.yaml"), "--score-test"])
     tp.main()
     site = json.loads((out / "site.json").read_text())
     assert site["layer"] == 1 and set(site["metrics"]) == set(site["val_metrics"]) and isinstance(site["validated"], bool)
