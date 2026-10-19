@@ -22,9 +22,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     identities.to_csv(args.out / names[0], index=False)
     targets.to_csv(args.out / names[1], index=False)
-    print(f"Wrote {len(identities)} speaker review rows and {len(targets)} calibration rows to {args.out}")
-    print("All new identity terms and calibration targets are blank; review before use.")
-    print("Speaker review rows preserve descriptions without assigning manhood/womanhood coordinates.")
+    print(f"Wrote {len(identities)} speaker descriptions and {len(targets)} calibration rows to {args.out}")
+    print("New identity terms and calibration targets are blank.")
+    print("Speaker descriptions preserve the source wording without axis labels or review-status fields.")
 
 
 if __name__ == "__main__":

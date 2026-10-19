@@ -7,8 +7,8 @@ not new ground truth about a person's gender.
 ## Review the proposed entries
 
 `identity_meanings_template.csv` has **17 rows, one per speaker**, even when people
-share identical prepared wording. The short identity terms are assistant proposals;
-all reviews are pending. Open the [readable review](identity_meanings_review.md)
+share identical prepared wording. The short identity terms are assistant proposals.
+Open the [readable review](identity_meanings_review.md)
 for wrapping text and one section per person. CSV files cannot store wrapping
 or column widths; this reading view provides formatting without changing the data.
 
@@ -20,12 +20,11 @@ After editing the CSV, refresh the view with `python scripts/render_identity_rev
 | `text` | The actual identity-description input, retaining quotation marks. |
 | `text_type` | Whether that wording is quoted, paraphrased, or mixed. |
 | `identity_terms` | Concise supported terms, such as genderless, fluid, or aporagender. The full wording remains primary. |
-| `review_status` | Whether the entry is pending, approved, or excluded. |
 | `text_id` | A computed exact-text identifier used by the code; do not edit it manually. |
 
 Check the description and whether the short terms are supported by its wording.
-Correct any proposal you disagree with, then mark the row `approved`; leave
-unresolved cases pending. No manhood/womanhood coding is required for this table.
+Correct any terms that the wording does not support. The table has no approval-status
+field and requires no manhood/womanhood coding.
 The separate calibration dataset retains the labels used to fit and evaluate the
 two-axis measurements. Removing source-table annotations does not change that experiment.
 

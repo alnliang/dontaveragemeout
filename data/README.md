@@ -97,10 +97,10 @@ See `calibration/README.md`.
 
 ## Annotations and what the labels mean
 
-`annotations/` is separate from the versioned source files. Templates contain pending review, not completed labels:
+`annotations/` is separate from the versioned source files. It contains speaker descriptions and detail-eligibility records:
 
 - `identity_meanings_template.csv` lists one row per speaker, even when several use identical baseline wording.
-  It retains exact `text`, `text_type`, concise `identity_terms`, `review_status`, and `text_id`.
+  It retains exact `text`, `text_type`, concise `identity_terms`, and `text_id`.
   Manhood/womanhood relation and evidence fields belong only to the separate calibration dataset. Review meanings
   from what the text communicates, not a working identity label attached to the person. For example, a baseline
   that says only "trans" may leave the broader gender unspecified. These meanings help define the distinctions

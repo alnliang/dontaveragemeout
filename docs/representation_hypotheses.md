@@ -129,7 +129,7 @@ More combinations of those speakers' details do not create more independent iden
 Keep the held-out speaker split, review the source meanings separately, and state coverage gaps instead of
 inventing data to fill the plot.
 
-Source annotations can remain pending while producing raw caches and exploratory scores. Concise
+Source annotations are not required for producing raw caches and exploratory scores. Concise
 `identity_terms` retain supported meanings from the full descriptions. The source review table requires
 no manhood/womanhood coding. Do not interpret a model score as an annotation or
 a claim about the person's actual identity. See [data/README.md](../data/README.md) for source revisions.

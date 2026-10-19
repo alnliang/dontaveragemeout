@@ -36,7 +36,7 @@ configs/               model, calibration, validation, speakers, and behavioral 
 data/raw/              Miro Data exports and documented source revisions (see data/README.md)
 data/calibration/      original calibration plus separately reviewed semantic-axis calibration
 data/splits/           fixed dev / heldout speaker split
-data/annotations/      pending source-meaning proposals and detail-eligibility reviews
+data/annotations/      source identity terms and detail-eligibility reviews
 data/derived/          reproducible combination inputs and manifests; ignored by git
 averagemeout/          extraction, probes, projection, exact-text assembly, and analysis helpers
 scripts/               command-line workflows below
@@ -100,7 +100,7 @@ Calibration states go to `outputs/activations/calibration/` (about 0.9 GB per po
 
 Open the [wrapping, per-speaker review](data/annotations/identity_meanings_review.md) to read the source
 descriptions without wide CSV cells. These **17 speaker rows** contain the actual wording, text type,
-concise `identity_terms`, review status, and text ID. The terms are assistant proposals; check them against
+concise `identity_terms`, and text ID. The terms are assistant proposals; check them against
 the full description. This table does not require manhood/womanhood relations or evidence fields.
 See the [column guide](data/annotations/README.md). After CSV edits, regenerate the reading view with
 `python scripts/render_identity_review.py`.
@@ -116,7 +116,7 @@ test evaluation. The 17-speaker Miro corpus is a small exploratory case set, not
 targets. Source revisions are recorded in [data/README.md](data/README.md).
 
 Source annotations support later interpretation and are not required just to cache activations or produce
-scores. Pending source annotations are not automatically completed by model predictions. Reviewed calibration
+scores. Source terms are not automatically completed by model predictions. Reviewed calibration
 is required for fitting the semantic measurements.
 
 Ash's actual assembled descriptions now include the additional masculine-person note from Sheet1. Rebuild

@@ -93,12 +93,12 @@ def test_unspecified_cannot_be_relabelled_as_excluded(tmp_path):
         load_axis_calibration(write(tmp_path, frame))
 
 
-def test_annotation_proposals_preserve_text_and_do_not_invent_human_review():
+def test_source_annotations_preserve_text_without_review_metadata():
     frame = read_csv_exact(ROOT / 'data/annotations/identity_meanings_template.csv')
     assert list(frame.columns) == list(SOURCE_ANNOTATION_COLUMNS)
     assert len(frame) == 17 and frame.speaker_name.nunique() == 17
     assert frame.text_id.eq(frame.text.map(text_id)).all()
-    assert frame.review_status.eq('pending').all()
+    assert 'review_status' not in frame.columns
     assert 'reviewer' not in frame.columns
     assert frame.identity_terms.ne('').all()
     expected = source_identity_rows(load_pairs())
@@ -109,8 +109,6 @@ def test_annotation_proposals_preserve_text_and_do_not_invent_human_review():
     assert 'I "mostly identif[y] as a masculine person"' in ash.text
     assert ash.text_type == 'Mixed'
     validate_source_annotations(frame)
-    with pytest.raises(PermissionError):
-        validate_source_annotations(frame, require_reviewed=True)
 
 
 def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
@@ -124,7 +122,7 @@ def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
     amaree_row = rows.loc[rows.speaker_name.eq('Amaree Jael')].iloc[0]
     assert amaree_row.text == amaree_inputs.iloc[0]
     assert pairs.equals(before)
-    assert rows.review_status.eq('pending').all()
+    assert 'review_status' not in rows.columns
     assert 'reviewer' not in rows.columns
     bad = pairs.copy()
     index = bad.index[bad.speaker_name.eq('Amaree Jael')][0]
@@ -145,12 +143,12 @@ def test_shared_identity_text_allowed_only_for_distinct_speakers():
         validate_source_annotations(women.drop(columns='speaker_name'))
 
 
-def test_source_review_needs_no_axis_labels_and_preserves_exact_text():
-    frame = source_identity_rows(load_pairs()).assign(review_status='approved')
+def test_source_needs_no_axis_labels_or_status_and_preserves_exact_text():
+    frame = source_identity_rows(load_pairs())
     assert set(frame.columns) == {
-        'speaker_name', 'text', 'text_type', 'identity_terms', 'review_status', 'text_id',
+        'speaker_name', 'text', 'text_type', 'identity_terms', 'text_id',
     }
-    result = validate_source_annotations(frame, require_reviewed=True)
+    result = validate_source_annotations(frame)
     assert result.equals(frame)
     frame.loc[0, 'text'] += ' '
     with pytest.raises(ValueError, match='exact text'):

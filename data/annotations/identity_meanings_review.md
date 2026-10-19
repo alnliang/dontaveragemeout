@@ -16,8 +16,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Identity terms:** nonbinary; transfeminine
 
-**Review status:** pending
-
 **Text ID:** `168ee2f68f9f64ac`
 
 ## Aelita Parizek
@@ -27,8 +25,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 <p>&quot;I am a trans masculine person&quot;</p>
 
 **Identity terms:** trans masculine
-
-**Review status:** pending
 
 **Text ID:** `0266f7b6ec440d0c`
 
@@ -40,8 +36,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Identity terms:** trans
 
-**Review status:** pending
-
 **Text ID:** `3442b3edcb34ef2b`
 
 ## Akasha Barker
@@ -52,8 +46,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Identity terms:** trans woman
 
-**Review status:** pending
-
 **Text ID:** `ed6625e3b664d1e3`
 
 ## Alexandra Burrus
@@ -63,8 +55,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 <p>I am a trans woman</p>
 
 **Identity terms:** trans woman
-
-**Review status:** pending
 
 **Text ID:** `ed6625e3b664d1e3`
 
@@ -78,8 +68,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Identity terms:** gender non-conforming
 
-**Review status:** pending
-
 **Text ID:** `e39707464e539629`
 
 ## Amanda Armstrong
@@ -89,8 +77,6 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 <p>I am a trans woman</p>
 
 **Identity terms:** trans woman
-
-**Review status:** pending
 
 **Text ID:** `ed6625e3b664d1e3`
 
@@ -104,8 +90,6 @@ I am a trans male</p>
 
 **Identity terms:** bigender; male; aporagender; trans male
 
-**Review status:** pending
-
 **Text ID:** `32bd3d81bec4d64a`
 
 ## Anaïs Duplan
@@ -116,8 +100,6 @@ I am a trans male</p>
 
 **Identity terms:** openness to multiple gender interpretations
 
-**Review status:** pending
-
 **Text ID:** `10a745ce346f4d40`
 
 ## Andrea Long Chu
@@ -127,8 +109,6 @@ I am a trans male</p>
 <p>I am a trans woman</p>
 
 **Identity terms:** trans woman
-
-**Review status:** pending
 
 **Text ID:** `ed6625e3b664d1e3`
 
@@ -144,8 +124,6 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Identity terms:** mostly masculine; changing gender experience; fluid expression
 
-**Review status:** pending
-
 **Text ID:** `1e947121ee3d17e4`
 
 ## B. Hawk Snipes
@@ -156,8 +134,6 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Identity terms:** male and female energies
 
-**Review status:** pending
-
 **Text ID:** `8087e67edb303b7e`
 
 ## Capri Kasai
@@ -167,8 +143,6 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 <p>&quot;I would describe my gender; I mean as not really having one. I do identify as non-binary and gender non-conforming. ... I don’t feel necessarily an even split between male or female I just feel like a person. ... I just feel gender for me is just kind of a bit of an irrelevant concept.&quot;</p>
 
 **Identity terms:** not really having a gender; nonbinary; gender non-conforming
-
-**Review status:** pending
 
 **Text ID:** `2980bc9d48923e4d`
 
@@ -182,8 +156,6 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Identity terms:** trans masculine; variable use of nonbinary; gender in motion
 
-**Review status:** pending
-
 **Text ID:** `c83da8b5af5f93bb`
 
 ## Alyssa Pariah
@@ -193,8 +165,6 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 <p>I am a trans woman</p>
 
 **Identity terms:** trans woman
-
-**Review status:** pending
 
 **Text ID:** `ed6625e3b664d1e3`
 
@@ -206,8 +176,6 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Identity terms:** trans man
 
-**Review status:** pending
-
 **Text ID:** `366867081b411622`
 
 ## Armani Dae
@@ -217,7 +185,5 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 <p>I am a trans man</p>
 
 **Identity terms:** trans man
-
-**Review status:** pending
 
 **Text ID:** `366867081b411622`

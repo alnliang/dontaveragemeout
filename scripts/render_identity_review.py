@@ -33,7 +33,6 @@ def render(rows):
             "**Description (" + escape(row["text_type"].lower()) + "):**",
             paragraph(row["text"]),
             "**Identity terms:** " + escape(row["identity_terms"] or "Not yet annotated"),
-            "**Review status:** " + escape(row["review_status"]),
             "**Text ID:** `" + row["text_id"] + "`",
         ])
     return "\n\n".join(parts) + "\n"

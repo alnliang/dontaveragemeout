@@ -26,7 +26,7 @@ AXIS_ANNOTATION_COLUMNS = (
 )
 SOURCE_ANNOTATION_COLUMNS = (
     "speaker_name", "text", "text_type", "identity_terms",
-    "review_status", "text_id",
+    "text_id",
 )
 RELATIONS_BY_TARGET = {
     "man_only": ("affirmed", "excluded"),
@@ -77,7 +77,7 @@ def source_identity_rows(pairs):
         record = dict.fromkeys(SOURCE_ANNOTATION_COLUMNS, "")
         record.update(
             speaker_name=speaker, text=first["reduced_text"],
-            text_type=first["identity_text_type"], review_status="pending",
+            text_type=first["identity_text_type"],
             text_id=text_id(first["reduced_text"]),
         )
         records.append(record)
@@ -92,8 +92,8 @@ def _check_review_status(frame, require_reviewed):
         raise PermissionError("Unreviewed annotations remain; review each active row before use")
 
 
-def validate_source_annotations(frame, require_reviewed=False):
-    """Validate speaker descriptions and review status without assigning axes.
+def validate_source_annotations(frame):
+    """Validate speaker descriptions without assigning axes or requiring status.
 
     One row is kept per speaker. Different speakers may share the same exact
     wording and text ID; the identity terms remain human-reviewable summaries.
@@ -106,7 +106,6 @@ def validate_source_annotations(frame, require_reviewed=False):
     if frame["speaker_name"].duplicated().any():
         raise ValueError("Only one annotation row per speaker_name is allowed")
     _check_exact_texts(frame, allow_shared=True)
-    _check_review_status(frame, require_reviewed)
     return frame.copy()
 
 
