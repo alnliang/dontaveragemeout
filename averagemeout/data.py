@@ -123,9 +123,9 @@ def build_calibration(cfg, allow_draft=False):
     if not allow_draft and file_sha256(CALIBRATION) != cfg["calibration"]["approved_sha256"]:
         raise PermissionError("data/calibration/calibration.csv does not match calibration.approved_sha256")
     cal = read_csv_exact(CALIBRATION)
-    rng = np.random.default_rng(cfg["calibration"]["seed"])
     rows = []
-    for split in ("train", "val", "test"):
+    for k, split in enumerate(("train", "val", "test")):
+        rng = np.random.default_rng([cfg["calibration"]["seed"], k])  # one stream per split: train edits can't move val/test
         part = cal[cal["split"] == split]
         fillers = part.loc[part["kind"] == "filler", "text"].tolist()
         pairs = list(itertools.permutations(fillers, 2))

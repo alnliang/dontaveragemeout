@@ -22,7 +22,7 @@ calibration:
   approved_on: "2026-10-17"
 
 probes:
-  C: [0.01, 0.1, 1.0]
+  C: [0.001, 0.01, 0.1, 1.0]
   top_k: 5
 
 # Fixed 2026-10-18 by Alan Liang, before any probe was trained. Rates are over test texts (base sentence x 12 shapes);
