@@ -1,8 +1,8 @@
 # Identity descriptions: readable review
 
-This view wraps the text and gives each speaker a separate section. The description and short identity terms are shown first; expand the two-axis coding only when reviewing that hypothesis.
+This view wraps the text and gives each speaker a separate section.
 
-The full wording is the primary record. Short terms are an index, and axis labels answer limited questions about the wording; neither is a complete account of a person's identity or a position on a gender spectrum.
+The full wording is the primary record. Short identity terms are an index, not a complete account of a person's identity or a position on a gender spectrum.
 
 Edit [the source CSV](identity_meanings_template.csv), then regenerate this view with `python scripts/render_identity_review.py`. This page is a reading view, not a second dataset. See the [column guide](README.md).
 
@@ -18,22 +18,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** unclear
-
-**Supporting words:**
-
-<p>non-binary transfeminine</p>
-
 **Text ID:** `168ee2f68f9f64ac`
-
-</details>
 
 ## Aelita Parizek
 
@@ -45,22 +30,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unclear
-
-**Supporting words:**
-
-<p>trans masculine</p>
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `0266f7b6ec440d0c`
-
-</details>
 
 ## Aiden Simon
 
@@ -72,20 +42,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `3442b3edcb34ef2b`
-
-</details>
 
 ## Akasha Barker
 
@@ -97,22 +54,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans woman</p>
-
 **Text ID:** `ed6625e3b664d1e3`
-
-</details>
 
 ## Alexandra Burrus
 
@@ -124,22 +66,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans woman</p>
-
 **Text ID:** `ed6625e3b664d1e3`
-
-</details>
 
 ## Allison Charde
 
@@ -153,20 +80,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `e39707464e539629`
-
-</details>
 
 ## Amanda Armstrong
 
@@ -178,22 +92,7 @@ Edit [the source CSV](identity_meanings_template.csv), then regenerate this view
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans woman</p>
-
 **Text ID:** `ed6625e3b664d1e3`
-
-</details>
 
 ## Amaree Jael
 
@@ -207,22 +106,7 @@ I am a trans male</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** affirmed
-
-**Supporting words:**
-
-<p>Male and aporagender</p>
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `32bd3d81bec4d64a`
-
-</details>
 
 ## Anaïs Duplan
 
@@ -234,20 +118,7 @@ I am a trans male</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `10a745ce346f4d40`
-
-</details>
 
 ## Andrea Long Chu
 
@@ -259,22 +130,7 @@ I am a trans male</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans woman</p>
-
 **Text ID:** `ed6625e3b664d1e3`
-
-</details>
 
 ## Ash
 
@@ -290,22 +146,7 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unclear
-
-**Supporting words:**
-
-<p>masculine person</p>
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `1e947121ee3d17e4`
-
-</details>
 
 ## B. Hawk Snipes
 
@@ -317,24 +158,7 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unclear
-
-**Supporting words:**
-
-<p>both male and female</p>
-
-**Womanhood relation:** unclear
-
-**Supporting words:**
-
-<p>both male and female</p>
-
 **Text ID:** `8087e67edb303b7e`
-
-</details>
 
 ## Capri Kasai
 
@@ -346,24 +170,7 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** excluded
-
-**Supporting words:**
-
-<p>as not really having one</p>
-
-**Womanhood relation:** excluded
-
-**Supporting words:**
-
-<p>as not really having one</p>
-
 **Text ID:** `2980bc9d48923e4d`
-
-</details>
 
 ## Ari Brostoff
 
@@ -377,22 +184,7 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unclear
-
-**Supporting words:**
-
-<p>trans masculine</p>
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `c83da8b5af5f93bb`
-
-</details>
 
 ## Alyssa Pariah
 
@@ -404,22 +196,7 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
-**Womanhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans woman</p>
-
 **Text ID:** `ed6625e3b664d1e3`
-
-</details>
 
 ## Angal Field
 
@@ -431,22 +208,7 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans man</p>
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `366867081b411622`
-
-</details>
 
 ## Armani Dae
 
@@ -458,19 +220,4 @@ I &quot;mostly identif[y] as a masculine person&quot;</p>
 
 **Review status:** pending
 
-<details>
-<summary>Two-axis hypothesis coding</summary>
-
-**Manhood relation:** affirmed
-
-**Supporting words:**
-
-<p>trans man</p>
-
-**Womanhood relation:** unspecified
-
-**Supporting words:** No evidence entered.
-
 **Text ID:** `366867081b411622`
-
-</details>

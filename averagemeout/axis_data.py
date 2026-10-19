@@ -20,14 +20,13 @@ AXIS_COLUMNS = (
     "womanhood_relation", "manhood_evidence", "womanhood_evidence",
     "review_status", "source",
 )
-ANNOTATION_COLUMNS = (
-    "identity_terms", "manhood_relation", "manhood_evidence",
+AXIS_ANNOTATION_COLUMNS = (
+    "manhood_relation", "manhood_evidence",
     "womanhood_relation", "womanhood_evidence",
 )
 SOURCE_ANNOTATION_COLUMNS = (
     "speaker_name", "text", "text_type", "identity_terms",
-    "manhood_relation", "manhood_evidence", "womanhood_relation",
-    "womanhood_evidence", "review_status", "text_id",
+    "review_status", "text_id",
 )
 RELATIONS_BY_TARGET = {
     "man_only": ("affirmed", "excluded"),
@@ -85,29 +84,48 @@ def source_identity_rows(pairs):
     return pd.DataFrame(records, columns=SOURCE_ANNOTATION_COLUMNS)
 
 
+def _check_review_status(frame, require_reviewed):
+    if not frame["review_status"].isin(("pending", "approved", "excluded")).all():
+        raise ValueError("review_status must be pending, approved, or excluded")
+    active = frame[frame["review_status"] != "excluded"]
+    if require_reviewed and not active["review_status"].eq("approved").all():
+        raise PermissionError("Unreviewed annotations remain; review each active row before use")
+
+
+def validate_source_annotations(frame, require_reviewed=False):
+    """Validate speaker descriptions and review status without assigning axes.
+
+    One row is kept per speaker. Different speakers may share the same exact
+    wording and text ID; the identity terms remain human-reviewable summaries.
+    """
+    missing = set(SOURCE_ANNOTATION_COLUMNS) - set(frame.columns)
+    if missing:
+        raise ValueError(f"Missing source annotation columns: {sorted(missing)}")
+    if not frame["speaker_name"].map(lambda x: isinstance(x, str) and bool(x.strip())).all():
+        raise ValueError("Every source annotation needs a speaker_name")
+    if frame["speaker_name"].duplicated().any():
+        raise ValueError("Only one annotation row per speaker_name is allowed")
+    _check_exact_texts(frame, allow_shared=True)
+    _check_review_status(frame, require_reviewed)
+    return frame.copy()
+
+
 def validate_axis_annotations(frame, require_reviewed=False):
-    """Validate text-meaning annotations; return a copy without inferring labels.
+    """Validate the separate axis instrument's labels and supporting evidence.
 
     Pending rows may have blank axis cells. An approved row requires both
     relations and literal supporting evidence for affirmed/excluded/unclear
     relations. Evidence for unspecified relations may be blank. Excluded rows are
-    retained here so the review record is not lost. Source review tables have one
-    row per speaker, so distinct speakers may share the same exact text/text ID.
-    Tables without speaker_name (including calibration) require unique texts.
+    retained here so the review record is not lost. Axis instrument examples
+    require unique texts. Source speaker reviews use validate_source_annotations
+    and do not need axis labels or evidence.
     """
-    required = {"text_id", "text", "review_status", *ANNOTATION_COLUMNS}
+    required = {"text_id", "text", "review_status", *AXIS_ANNOTATION_COLUMNS}
     missing = required - set(frame.columns)
     if missing:
         raise ValueError(f"Missing annotation columns: {sorted(missing)}")
-    speaker_rows = "speaker_name" in frame.columns
-    if speaker_rows:
-        if not frame["speaker_name"].map(lambda x: isinstance(x, str) and bool(x.strip())).all():
-            raise ValueError("Every source annotation needs a speaker_name")
-        if frame["speaker_name"].duplicated().any():
-            raise ValueError("Only one annotation row per speaker_name is allowed")
-    _check_exact_texts(frame, allow_shared=speaker_rows)
-    if not frame["review_status"].isin(("pending", "approved", "excluded")).all():
-        raise ValueError("review_status must be pending, approved, or excluded")
+    _check_exact_texts(frame)
+    _check_review_status(frame, require_reviewed=False)
     for axis in ("manhood", "womanhood"):
         relations = frame[f"{axis}_relation"]
         if not relations.isin((*AXIS_RELATIONS, "")).all():
@@ -121,9 +139,7 @@ def validate_axis_annotations(frame, require_reviewed=False):
                     raise ValueError("Approved annotations require both axis relations")
                 if row[f"{axis}_relation"] != "unspecified" and not evidence:
                     raise ValueError("Approved affirmed/excluded/unclear relations need supporting wording")
-    active = frame[frame["review_status"] != "excluded"]
-    if require_reviewed and not active["review_status"].eq("approved").all():
-        raise PermissionError("Unreviewed annotations remain; review each active row before use")
+    _check_review_status(frame, require_reviewed)
     return frame.copy()
 
 
@@ -152,8 +168,7 @@ def load_axis_calibration(path=AXIS_CALIBRATION, require_reviewed=True):
         if not frame[f"{axis}_relation"].isin(AXIS_RELATIONS).all():
             raise ValueError(f"Invalid {axis}_relation")
     # Reuse evidence/status checks without modifying or supplementing the text.
-    annotation = frame.assign(identity_terms="")
-    validate_axis_annotations(annotation, require_reviewed=require_reviewed)
+    validate_axis_annotations(frame, require_reviewed=require_reviewed)
     active = frame.loc[frame["review_status"] != "excluded"].copy()
     for row in active.to_dict("records"):
         actual = (row["manhood_relation"], row["womanhood_relation"])

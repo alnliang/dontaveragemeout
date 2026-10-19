@@ -23,8 +23,8 @@ def main():
     identities.to_csv(args.out / names[0], index=False)
     targets.to_csv(args.out / names[1], index=False)
     print(f"Wrote {len(identities)} speaker review rows and {len(targets)} calibration rows to {args.out}")
-    print("All new identity terms, axis relations, evidence, and targets are blank; review before use.")
-    print("Unspecified is different from explicitly excluded. Label the text, not the person.")
+    print("All new identity terms and calibration targets are blank; review before use.")
+    print("Speaker review rows preserve descriptions without assigning manhood/womanhood coordinates.")
 
 
 if __name__ == "__main__":

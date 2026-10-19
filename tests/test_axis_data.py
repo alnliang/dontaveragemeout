@@ -4,6 +4,7 @@ import pytest
 from averagemeout.axis_data import (
     AXIS_CALIBRATION, AXIS_RELATIONS, AXIS_TARGETS, SOURCE_ANNOTATION_COLUMNS,
     load_axis_calibration, source_identity_rows, validate_axis_annotations,
+    validate_source_annotations,
 )
 from averagemeout.data import ROOT, load_pairs, read_csv_exact, text_id
 
@@ -103,15 +104,13 @@ def test_annotation_proposals_preserve_text_and_do_not_invent_human_review():
     expected = source_identity_rows(load_pairs())
     for column in ('speaker_name', 'text', 'text_type', 'text_id'):
         assert frame[column].tolist() == expected[column].tolist()
-    for axis in ('manhood', 'womanhood'):
-        assert frame[f'{axis}_relation'].isin(AXIS_RELATIONS).all()
     # Ash's authorized exact Sheet1 addition belongs in the input itself.
     ash = frame.loc[frame.speaker_name.eq('Ash')].iloc[0]
     assert 'I "mostly identif[y] as a masculine person"' in ash.text
     assert ash.text_type == 'Mixed'
-    validate_axis_annotations(frame)
+    validate_source_annotations(frame)
     with pytest.raises(PermissionError):
-        validate_axis_annotations(frame, require_reviewed=True)
+        validate_source_annotations(frame, require_reviewed=True)
 
 
 def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
@@ -138,13 +137,24 @@ def test_shared_identity_text_allowed_only_for_distinct_speakers():
     frame = source_identity_rows(load_pairs())
     women = frame.loc[frame.text.eq('I am a trans woman')]
     assert len(women) == 5 and women.text_id.nunique() == 1
-    validate_axis_annotations(women)
+    validate_source_annotations(women)
     duplicate_speaker = pd.concat([women, women.iloc[[0]]], ignore_index=True)
     with pytest.raises(ValueError, match='one annotation row per speaker_name'):
-        validate_axis_annotations(duplicate_speaker)
-    # Removing speaker identifiers must not weaken generic calibration checks.
-    with pytest.raises(ValueError, match='Duplicate'):
-        validate_axis_annotations(women.drop(columns='speaker_name'))
+        validate_source_annotations(duplicate_speaker)
+    with pytest.raises(ValueError, match='Missing source annotation columns'):
+        validate_source_annotations(women.drop(columns='speaker_name'))
+
+
+def test_source_review_needs_no_axis_labels_and_preserves_exact_text():
+    frame = source_identity_rows(load_pairs()).assign(review_status='approved')
+    assert set(frame.columns) == {
+        'speaker_name', 'text', 'text_type', 'identity_terms', 'review_status', 'text_id',
+    }
+    result = validate_source_annotations(frame, require_reviewed=True)
+    assert result.equals(frame)
+    frame.loc[0, 'text'] += ' '
+    with pytest.raises(ValueError, match='exact text'):
+        validate_source_annotations(frame)
 
 
 def test_annotation_approval_requires_evidence_and_preserves_unknown():
@@ -153,7 +163,6 @@ def test_annotation_approval_requires_evidence_and_preserves_unknown():
         text_id=text_id(text), text=text, review_status='approved',
         manhood_relation='affirmed', womanhood_relation='unspecified',
         manhood_evidence='identify with manhood', womanhood_evidence='',
-        identity_terms='',
     )])
     result = validate_axis_annotations(frame, require_reviewed=True)
     assert result.equals(frame)

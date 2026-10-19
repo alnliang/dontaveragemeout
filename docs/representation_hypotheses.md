@@ -14,7 +14,7 @@ The proposed horizontal coordinate measures evidence for communicated identifica
 vertical coordinate measures evidence for communicated identification with **manhood**. The measuring tools
 are two separately trained linear probes of a frozen model activation.
 
-For each axis, review the text as one of:
+For each calibration axis, review the calibration text as one of:
 
 - **Affirmed:** the text communicates identification with that gender.
 - **Excluded:** the text explicitly rules that identification out.
@@ -30,7 +30,7 @@ This is a deliberately limited affirmation/exclusion hypothesis. These four anno
 describe degrees of identification or establish locations on a continuous gender spectrum. A positive
 result would validate these particular measurements on the tested wording, not a full spectrum model.
 The [per-speaker reading view](../data/annotations/identity_meanings_review.md) keeps complete descriptions
-prominent and places the optional axis coding in expandable sections.
+prominent; its source table has no axis-coding columns. The separate calibration retains axis labels.
 
 The plotted scores are affine probe logits. Positive and negative values reflect the learned discrimination
 between affirmation and exclusion. They do not measure how much of a gender someone has. Different probe
@@ -130,8 +130,8 @@ Keep the held-out speaker split, review the source meanings separately, and stat
 inventing data to fill the plot.
 
 Source annotations can remain pending while producing raw caches and exploratory scores. Concise
-`identity_terms` retain supported meanings beyond the axes; relation fields record the categorical reading
-and evidence fields contain its literal supporting words. Do not interpret a model score as an annotation or
+`identity_terms` retain supported meanings from the full descriptions. The source review table requires
+no manhood/womanhood coding. Do not interpret a model score as an annotation or
 a claim about the person's actual identity. See [data/README.md](../data/README.md) for source revisions.
 
 ## 5. How this connects to Experiments 2 and 3

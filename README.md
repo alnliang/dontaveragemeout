@@ -99,17 +99,11 @@ Calibration states go to `outputs/activations/calibration/` (about 0.9 GB per po
 ### 2. Review the new semantic-axis calibration and source meanings
 
 Open the [wrapping, per-speaker review](data/annotations/identity_meanings_review.md) to read the source
-descriptions without wide CSV cells. Axis coding is in expandable sections. Review these **17 speaker rows**
-separately from calibration examples. The relation
-labels and concise `identity_terms` are assistant proposals, all pending human review. Check them against
-the actual `text` and its literal supporting `evidence`. Relations can be affirmed, explicitly excluded,
-unspecified, or unclear; an unspecified relation must not become a negative training label. See the
-[column guide](data/annotations/README.md) and [hypothesis design](docs/representation_hypotheses.md).
-
-These annotations test a limited manhood/womanhood hypothesis; they do not locate people on a spectrum or
-replace their descriptions. Keep distinct meanings even where the two axis labels match. No reviewer name
-is required; `review_status` still records whether an annotation is ready to use. After CSV edits, regenerate
-the reading view with `python scripts/render_identity_review.py`.
+descriptions without wide CSV cells. These **17 speaker rows** contain the actual wording, text type,
+concise `identity_terms`, review status, and text ID. The terms are assistant proposals; check them against
+the full description. This table does not require manhood/womanhood relations or evidence fields.
+See the [column guide](data/annotations/README.md). After CSV edits, regenerate the reading view with
+`python scripts/render_identity_review.py`.
 
 `data/calibration/identity_axes_draft.csv` is a proposed measurement instrument, not participant data or approved
 ground truth. Review all examples, proposed meanings, and support for each axis; save a reviewed copy before

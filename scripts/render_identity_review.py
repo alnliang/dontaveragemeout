@@ -19,12 +19,10 @@ def paragraph(text):
 def render(rows):
     parts = [
         "# Identity descriptions: readable review",
-        "This view wraps the text and gives each speaker a separate section. "
-        "The description and short identity terms are shown first; expand the "
-        "two-axis coding only when reviewing that hypothesis.",
-        "The full wording is the primary record. Short terms are an index, and "
-        "axis labels answer limited questions about the wording; neither is a "
-        "complete account of a person's identity or a position on a gender spectrum.",
+        "This view wraps the text and gives each speaker a separate section.",
+        "The full wording is the primary record. Short identity terms are an "
+        "index, not a complete account of a person's identity or a position "
+        "on a gender spectrum.",
         "Edit [the source CSV](identity_meanings_template.csv), then regenerate "
         "this view with `python scripts/render_identity_review.py`. This page is "
         "a reading view, not a second dataset. See the [column guide](README.md).",
@@ -36,15 +34,8 @@ def render(rows):
             paragraph(row["text"]),
             "**Identity terms:** " + escape(row["identity_terms"] or "Not yet annotated"),
             "**Review status:** " + escape(row["review_status"]),
-            "<details>\n<summary>Two-axis hypothesis coding</summary>",
+            "**Text ID:** `" + row["text_id"] + "`",
         ])
-        for axis in ("manhood", "womanhood"):
-            relation = row[axis + "_relation"] or "Not yet annotated"
-            evidence = row[axis + "_evidence"]
-            parts.append("**" + axis.capitalize() + " relation:** " + escape(relation))
-            parts.append("**Supporting words:**\n\n" + paragraph(evidence) if evidence
-                         else "**Supporting words:** No evidence entered.")
-        parts.extend(["**Text ID:** `" + row["text_id"] + "`", "</details>"])
     return "\n\n".join(parts) + "\n"
 
 

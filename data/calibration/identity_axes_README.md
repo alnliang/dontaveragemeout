@@ -17,7 +17,7 @@ All rows start with `review_status=pending`. No reviewer-name column is required
 | `unspecified` | The text does not establish the relation. This is not a zero/negative example. |
 | `unclear` | Relevant wording is present but its meaning is unresolved; do not force a binary label. |
 
-The current calibration deliberately uses unambiguous statements; `unclear` is available for the separate participant-text annotations. Only affirmed/excluded rows can supervise an axis as a binary measurement. Unknown/unclear cases must be masked from that axis's binary loss, then retained as separate evaluation cases where appropriate. The CSV carries categorical relations, never assumed numeric strengths.
+The current calibration deliberately uses unambiguous statements. Only affirmed/excluded rows can supervise an axis as a binary measurement. Unknown/unclear cases must be masked from that axis's binary loss, then retained as separate evaluation cases where appropriate. The CSV carries categorical relations, never assumed numeric strengths.
 
 ## Meanings to preserve
 
@@ -43,6 +43,6 @@ Use train to fit, validation to choose settings, and test only after choices are
 
 All current axis-training examples explicitly establish both relations. Partially specified descriptions, such as "I am a trans woman" without a statement about manhood, are not yet a calibration family. They occur in the real source data and need a separate transfer check. The current strict seven-target schema would need an extension or separate diagnostic input to include these cases; do not squeeze them into `woman_only` or change their unspecified relation to excluded.
 
-The main experimental inputs continue to come from Miro/Sheet1. `data/annotations/identity_meanings_template.csv` has **one row per speaker**, with concise `identity_terms`, axis relations, and literal evidence. All entries are assistant proposals with review pending. Quotations and paraphrases retain their source metadata; labels do not replace reading the actual wording. Source revisions are documented in [../README.md](../README.md).
+The main experimental inputs continue to come from Miro/Sheet1. `data/annotations/identity_meanings_template.csv` has **one row per speaker**, with exact descriptions, text types, concise `identity_terms`, review status, and text IDs. The terms are assistant proposals with review pending. Axis relations and evidence remain in the separate calibration dataset, not the speaker table. Quotations and paraphrases retain their source metadata; labels do not replace reading the actual wording. Source revisions are documented in [../README.md](../README.md).
 
 Validation checks exact-text hashes, uniqueness, enum values, literal evidence, review status, within-family split separation, target/relation consistency, and post-exclusion split coverage. It cannot verify the semantics of an approval; that is the reviewer's job.
