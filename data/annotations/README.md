@@ -4,14 +4,38 @@ These tables are separate from the unchanged Miro exports. They are preparation
 artifacts, not new ground truth about a person's gender. All decisions start as
 `pending`; nobody's identity or intended meaning has been inferred from hobbies.
 
+## Review the proposed entries
+
+The committed `identity_meanings_template.csv` now contains **assistant proposals**
+for the 13 descriptions, so there is concrete wording and coding to review.
+`annotation_source=assistant_proposal` records their origin; every `review_status`
+remains `pending` and every human `reviewer` remains blank. These are hypotheses
+about what each text communicates, not approved labels or predictions from the
+experimental model.
+
+Read the source `text`, compare the two proposed relations and their literal
+evidence, and check the additional meaning and `annotation_notes`. Correct any
+entry you disagree with. Only after reviewing a row should you add your name to
+`reviewer` and change its status to `approved`; leave unresolved cases pending.
+`unclear` is a valid proposed interpretation, not a request to force a yes/no answer.
+
+Ash's exact additional Sheet1 note appears in `proposed_additional_text`. That
+column flags a proposed input revision. It is **not** appended to the current
+experimental input, used as axis evidence, or silently given the existing text ID.
+Incorporating it into the experiment will require updating the matched baseline
+and its dependent inputs together. The current text remains byte-for-byte intact.
+
+The template-generation script continues to produce blank fresh templates. It
+does not recreate or automatically approve these proposed annotations.
+
 - `identity_meanings_template.csv`: the 13 distinct exact reduced descriptions,
   with their speaker and quotation/paraphrase metadata. Use `communicated_meaning`
   to record what the wording supports, including distinctions that a broad
   nonbinary label would pool. A blank description of a feature means unknown, not
   absence. Multiple people with identical text share this text-level row.
   The new `manhood_relation` and `womanhood_relation` fields separately record
-  `affirmed`, `excluded`, `unspecified`, or `unclear`. Leave them blank until
-  review. Use `manhood_evidence` and `womanhood_evidence` for literal supporting
+  `affirmed`, `excluded`, `unspecified`, or `unclear`. Review the proposed values.
+  Use `manhood_evidence` and `womanhood_evidence` for literal supporting
   wording and `other_communicated_meaning` for distinctions such as genderless,
   fluid, or aporagender that those two relations do not exhaust. Record a reviewer
   and set `review_status=approved` only after checking the text. A description

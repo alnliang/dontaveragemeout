@@ -23,6 +23,8 @@ def main():
     identities["communicated_meaning"] = ""
     for column in ANNOTATION_COLUMNS:
         identities[column] = ""
+    for column in ("annotation_source", "annotation_notes", "proposed_additional_text"):
+        identities[column] = ""
     identities["review_status"] = "pending"
     calibration = build_calibration(load_config(args.config))
     targets = calibration[["text_id", "text", "class", "split", "kind", "family", "shape"]].copy()

@@ -90,12 +90,19 @@ def test_unspecified_cannot_be_relabelled_as_excluded(tmp_path):
         load_axis_calibration(write(tmp_path, frame))
 
 
-def test_annotations_are_exact_and_blank_not_automatic_classifications():
+def test_annotation_proposals_preserve_text_and_do_not_invent_human_review():
     frame = read_csv_exact(ROOT / 'data/annotations/identity_meanings_template.csv')
     assert len(frame) == 13
     assert frame.text_id.eq(frame.text.map(text_id)).all()
-    assert frame[list(ANNOTATION_COLUMNS)].eq('').all().all()
-    assert frame.communicated_meaning.eq('').all()
+    assert frame.annotation_source.eq('assistant_proposal').all()
+    assert frame.reviewer.eq('').all() and frame.review_status.eq('pending').all()
+    assert frame.communicated_meaning.ne('').all()
+    for axis in ('manhood', 'womanhood'):
+        assert frame[f'{axis}_relation'].isin(AXIS_RELATIONS).all()
+    # The flagged Sheet1 addition must not silently alter Ash's hashed baseline.
+    ash = frame.loc[frame.speakers.eq('Ash')].iloc[0]
+    assert ash.proposed_additional_text == 'I "mostly identif[y] as a masculine person"'
+    assert ash.proposed_additional_text not in ash.text
     validate_axis_annotations(frame)
     with pytest.raises(PermissionError):
         validate_axis_annotations(frame, require_reviewed=True)

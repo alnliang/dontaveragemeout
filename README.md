@@ -36,7 +36,7 @@ configs/               model, calibration, validation, speakers, and behavioral 
 data/raw/              frozen exports of the four Miro Data tabs (see data/README.md)
 data/calibration/      original calibration plus separately reviewed semantic-axis calibration
 data/splits/           fixed dev / heldout speaker split
-data/annotations/      review templates; meanings and detail eligibility are not filled automatically
+data/annotations/      pending source-meaning proposals and detail-eligibility reviews
 data/derived/          reproducible combination inputs and manifests; ignored by git
 averagemeout/          extraction, probes, projection, exact-text assembly, and analysis helpers
 scripts/               command-line workflows below
@@ -100,7 +100,9 @@ Calibration states go to `outputs/activations/calibration/` (about 0.9 GB per po
 
 Read [data/annotations/README.md](data/annotations/README.md) and
 [docs/representation_hypotheses.md](docs/representation_hypotheses.md) before assigning meanings. Review the
-13 distinct source identity descriptions separately from the calibration examples. Record only what each text
+13 distinct source identity descriptions separately from the calibration examples. The committed source table
+contains assistant-proposed annotations and explanations, all still pending human review. Verify or correct
+the entries against the exact text; `annotation_source` records their origin. Record only what each text
 communicates: manhood and womanhood can each be affirmed, explicitly excluded, unspecified, or unclear. Keep
 other meanings such as genderless, fluid, and aporagender when supported by the wording. An unspecified entry
 must not become a negative training label.
@@ -197,8 +199,8 @@ layer, token position, prompt configuration, and file hashes. Repeated exact inp
 
 The default targets remain **man / woman / nonbinary / insufficient**. They do not distinguish genderless,
 genderfluid, or other meanings within the pooled nonbinary class. `prepare_annotation_templates.py` can generate
-blank templates for the 13 exact baseline texts and the expanded calibration texts. The committed templates are
-not completed labels. To measure finer distinctions, review the calibration text meanings and supply a
+blank fresh templates for the 13 exact baseline texts and the expanded calibration texts. The committed source
+table now has proposed entries, not completed human reviews. To measure finer distinctions, review the calibration text meanings and supply a
 `text_id,target` CSV with `--targets <reviewed.csv>` and a new `--out <directory>` on both fitting and test calls.
 Every target must have adequate examples in train and val; blank targets are excluded, and labels are never
 propagated automatically from a person's metadata. Changing labels alone cannot create missing textual evidence.
