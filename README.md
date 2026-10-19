@@ -1,4 +1,4 @@
-# averagemeout: "Don't Average Me Out" (CSCI 618)
+# dontaveragemeout: "Don't Average Me Out" (CSCI 618)
 
 Alan Liang & Katherine Hancock. How does an LLM combine a person's communicated gender identity with other
 personal details, especially for nonbinary people?
