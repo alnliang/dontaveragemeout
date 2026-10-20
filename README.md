@@ -300,6 +300,38 @@ speakers, rather than being added to the primary experimental inputs.
 
 Commit small reports, manifests, code, and reviewed annotations in one place (CARC or the laptop). Keep large
 activation arrays out of git. Generated combination inputs can be reproduced from the source, reviews, and seed.
+## Workflow
+1. **Export (already done).** `data/raw/` is exported. Re-running `scripts/export_sheet.py <xlsx>` only verifies a
+   new export against `SHA256SUMS`.
+2. **Splits (already done).** `scripts/make_splits.py` produced `data/splits/speakers.csv`.
+3. **Alan & Katie, before training:**
+   - `data/calibration/calibration.csv` is approved. After any edit, re-approve it by hash (see its README).
+   - The `validation` thresholds are set (2026-10-18; rationale in `configs/default.yaml`).
+   - Fill `speakers.*.expected_reduced` in `configs/default.yaml`.
+4. **Model check (GPU).** `sbatch jobs/discovery.sbatch scripts/check_model.py` writes `outputs/check_model/`.
+5. **Activations (GPU).** `sbatch jobs/discovery.sbatch scripts/extract_activations.py` writes
+   `outputs/activations/calibration/` (about 0.9 GB per position, not committed).
+6. **Probes (CPU).** `python scripts/train_probes.py` picks the layer and C and reports every criterion on val
+   (`outputs/probes/val_report.json`); test stays untouched. If val calls for a calibration change, see
+   `data/calibration/README.md`. Then `python scripts/train_probes.py --score-test` scores test once and writes
+   `outputs/probes/site.json`. Run both on one machine and commit both before step 7.
+7. **Exp 1 run (GPU).** `sbatch jobs/discovery.sbatch scripts/run_exp1.py --split dev` writes `outputs/exp1/dev/`.
+8. **Exp 1 analysis.** `python scripts/analyze_exp1.py --split dev` writes
+   `outputs/exp1/dev/analysis/experimental/report.md` and its tables. Analysis also filters older mixed runs by
+   cluster, so background and identity-related pairs do not enter primary tables. The separate output directory
+   leaves older analysis files intact. Age, hometown, race, religion, and sexual-orientation notes remain available
+   for later exploratory comparisons across speakers; they are not added as experimental inputs in this run.
+
+Held-out speakers (`--split heldout`) are run once, at the end. Outputs made on CARC are copied back to the laptop and
+committed there; the CARC copy never commits.
+
+## Branches
+- `main` holds approved states only. It changes through reviewed pull requests.
+- Each person works on their own branch: Alan on `alan` (which Alan's CARC copy runs), Katie on her `codex/…`
+  branches. Open a pull request into `main` when work is ready; to pick up others' merged work, merge `main` into
+  your branch.
+- Tags mark fixed points: `calibration-v1` (the first approved calibration), `prereg-thresholds` (validation
+  thresholds fixed before any probe was trained) and `val-pass-1` (its report).
 
 ## Design notes
 - **Readout.** The output of decoder layer *i* (forward hook on `model.model.layers[i]`) at `prompt_end`. That is the
