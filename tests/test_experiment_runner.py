@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+import averagemeout
 from averagemeout import data as D, probes
 from averagemeout.activation_cache import load_activation_cache
 from averagemeout.composition import build_combinations, analyze_combinations
@@ -55,7 +56,10 @@ class RunnerTests(unittest.TestCase):
                 intercept=np.zeros(4), classes=np.array(D.CLASSES)))
             with patch.object(D, "OUTPUTS", root / "outputs"), patch.object(D, "load_config", return_value=cfg):
                 mod = load_script(D.ROOT / "scripts" / "extract_experiment_activations.py", "extract_fixture")
-            with patch.dict(sys.modules, {"averagemeout.model": fake}), contextlib.redirect_stdout(io.StringIO()):
+            # Patch the package attribute too: once another test imports the real module, `from averagemeout import
+            # model` returns that attribute and ignores sys.modules.
+            with patch.dict(sys.modules, {"averagemeout.model": fake}), \
+                    patch.object(averagemeout, "model", fake, create=True), contextlib.redirect_stdout(io.StringIO()):
                 args = mod.parser().parse_args(["--source", "pairs", "--limit", "2"])
                 mod.run(args)
                 index, states, manifest = load_activation_cache(root / "outputs" / "activations" / "experiments" / "dev")
