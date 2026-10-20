@@ -1,7 +1,7 @@
 # Calibration sentences
 
-**Revision pending approval (2026-10-18).** After the first val pass, train gained T5–T9 and 16 other-person and
-self+other sentences (see Splits). Nothing trains until the new file is re-approved by hash.
+**Calibration v2, approved 2026-10-20.** After the first val pass, train gained T5–T9 and 16 other-person and
+self+other sentences (see Splits). Calibration v1 is tagged `calibration-v1`.
 
 These sentences were written for this study to train and check the probes. They reuse no sheet text;
 `tests/test_calibration.py` checks for copied passages, 6-word overlaps and speaker names.
