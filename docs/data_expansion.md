@@ -1,0 +1,202 @@
+# Expanding the dataset with LLM assistance: research and pre-registered evaluation
+
+**Status:** written 2026-10-20, before any pipeline was run on test narrators. Sections 5–6 are the pre-registration.
+Changes after test scoring must be listed in section 8 with their date and reason.
+
+## 1. Goal and constraints
+- The hand-picked dataset is the gold standard and stays untouched:
+  - 431 notes from 17 NYC Trans Oral History Project narrators, in 20 clusters;
+  - the source is `data/raw`, the Miro Data sheet.
+- The goal is roughly 10x more data: more narrators, details and identities. The new narrators come from the Project
+  Ideas doc ("Dataset/affinity diagramming"), then the rest of the archive.
+- An LLM may help only through a pipeline whose selections are shown to agree with the hand-picked data.
+- The hand-picked data was collected by hand to avoid LLM bias. That bias is the main risk to control.
+- **Sources:** NYC TOHP transcripts. The NYPL released them under CC0 and suggests the credit line "From The New York
+  Public Library and the New York City Trans Oral History Project".
+  - Each transcript is about 26 pages, 13–17k words, roughly 20k tokens.
+  - Text extracts cleanly once the running page headers are removed.
+- **Never used:** Qwen3-8B, the model under study, which would make the results circular. Also skipped for now:
+  Spanish-language interviews and group or memorial sessions.
+
+## 2. What the hand-picked data looks like
+- **Note size and source:** median 7 words (10th–90th percentile 3–19 words); 6–61 notes per narrator. On two
+  narrators checked in full (Ash, Allison Charde; 68 notes), every note traces back to the transcript:
+  - about 44% verbatim;
+  - about 40% light paraphrases or condensations;
+  - about 9% looser or inferred.
+- **Quotation marks:** five notes are in quotation marks but slightly edited, so a note's quotation marks do not
+  guarantee it is verbatim.
+- **Question plus answer:** some notes combine the interviewer's question with the narrator's answer, e.g. "I majored
+  in theatre". Extraction therefore needs to see interviewer turns too.
+- **Clusters:**
+  - 10 experimental: Hobbies/Affinities, Personality/Characteristics, Academics, Career/Work,
+    Alienation/Isolation/Bullying, Media/Entertainment, Fashion/Appearance, Community, Representation/Influence,
+    Safety Concerns;
+  - 5 background: Hometown, Sexual Orientation, Age, Religion, Race;
+  - 4 identity-related: Gender Discovery, Gender Expression/Social Experiments, Pronouns, Transitioning;
+  - Identity Self-Description, which forms the baseline of each pair.
+
+## 3. What the literature says
+- **Assigning text to a fixed codebook is the reliable step.** Reported agreement with expert coders is roughly
+  κ ≈ 0.6 and above, comparable to human coders, and it improves when the model must give a rationale first (Xiao et
+  al. 2023; Chew et al. 2023; Dunivin 2024; Wen et al. 2025).
+- **Selecting excerpts is the weak step.** One study measured excerpt extraction at precision ≈ 0.41 and recall
+  ≈ 0.53 (Wen et al. 2025). GPT-4o's quote selection was "low and variable", including invented or spliced quotes
+  (Mehta et al. 2025). Every quote must therefore be checked against the transcript.
+- **Paraphrasing identity statements is the highest-risk step,** and no study validates it. Known failure modes
+  include:
+  - pronoun and misgendering errors (Hossain et al. 2023; Gautam et al. 2024, where one mention of someone else's
+    pronoun drops accuracy by about 34 points);
+  - flattening and othering of identity (Cheng et al. 2023; Wang et al. 2024);
+  - pulling non-standard English toward standard forms (Fleisig et al. 2024).
+- **LLM-proposed clusters** beat embedding clustering at covering human topics, but they tend to be broad and need a
+  human gate (Pham et al. 2024 TopicGPT; Lam et al. 2024 LLooM).
+- **LLM errors on interview transcripts can depend on who the interviewee is** (Ashwin et al. 2023), so every metric
+  is reported per identity group.
+- **Precision against the hand-picked data is not meaningful.** The team picked a sparse subset, so an unpicked span
+  is not necessarily wrong. Recall of the hand-picked notes is the main score; extra picks are judged by people (as in
+  information retrieval with incomplete judgments: Buckley & Voorhees 2004).
+
+## 4. Candidate pipelines
+Every pipeline returns exact quotes with character offsets, a cluster, and a confidence or rank. A quote that does
+not match the transcript verbatim, after normalization, is dropped automatically.
+
+| id | pipeline | why it's in the comparison |
+|---|---|---|
+| P0 | One long-context call per transcript | Baseline. Exposed to "lost in the middle" effects and to a single model's biases. |
+| P1 | One model; one pass per cluster group (identity, demographics, life domains, social, personality) with your cluster definitions and 2–3 examples from training narrators | Gives the same recall pressure to every cluster group, which counters over-selection of gender-salient content. |
+| P2 | P1 with two model families (an API model and an open model on CARC), 2–3 samples each; accept when the families agree, flag the rest | Model diversity and self-consistency as bias safeguards. |
+| P3 | The training narrators' notes used as embedding queries; an LLM verifies each hit and trims it to the shortest exact quote | Anchored on the team's own examples, with no free generation. Misses detail types unlike existing ones. |
+| P4 | A small classifier trained on linked sentences from training narrators (embeddings plus logistic regression); LLM candidates add recall | Most auditable. Limited by how few positives there are. |
+| P5 | Union of the best of P2–P4, with voting | Tests whether the pipelines complement each other. |
+
+**Modules**
+- **Cluster assignment:** each candidate model labels the 431 notes; scored on its own.
+- **New clusters:**
+  - *Test:* hide one existing cluster and check whether the step rediscovers it.
+  - *Method:* LLooM/TopicGPT-style proposals over the "no cluster fits" pool.
+  - *Approval:* a person approves each new cluster.
+- **Paraphrase:**
+  - *Default:* verbatim. A first-person paraphrase is allowed only when a quote cannot stand alone.
+  - *Exact-copy rule:* identity labels, pronouns, names and period terms are copied exactly.
+  - *Identity-related clusters:* paraphrases need human approval.
+
+## 5. Pre-registered evaluation (benchmark = the hand-picked data)
+**Benchmark construction**
+- Each hand-picked note is linked to its source span: exact/normalized match, then fuzzy match, then embedding
+  search with LLM confirmation, searching interviewer turns too.
+- A person checks the low-confidence links.
+- Notes that cannot be linked are reported and kept for semantic matching only.
+
+**Splits**
+- **Prompt development:** Alyssa Pariah, Aiden Simon and Amaree Jael, the median-note narrator of each identity group.
+  Prompts, examples and thresholds are frozen after this.
+- **Test:** the other 14 narrators, scored leave-one-narrator-out.
+  - A test narrator's notes never appear in its own prompts, examples or training data.
+  - An automatic n-gram check enforces this.
+
+**Matching a pipeline pick to a hand-picked note**
+- **Strict:** the pick covers at least 50% of the note's linked span.
+- **Semantic:** a fixed judge model says the pick states the same fact about the narrator. The judge is checked
+  against a person's labels on 50 cases and must agree on at least 90%.
+
+**Metrics,** per narrator and per identity group:
+1. **Recall (primary):** semantic recall of the hand-picked notes. Picks are capped at 3x that narrator's note count,
+   ordered by the pipeline's confidence. Strict recall is reported alongside.
+2. **Budget-matched F1:** with the cap set to 1x the note count.
+3. **Cluster agreement on the hand-picked notes:** accuracy, Cohen's κ, macro-F1, per-cluster F1 and a confusion
+   matrix.
+4. **Identity statements:** recovered exactly, with no change to pronouns or identity terms.
+5. **Bias:** picks per narrator, quote length, cluster mix compared with the hand-picked data (Jensen–Shannon
+   divergence), and position in the transcript by decile.
+6. **Stability:** agreement across 3 runs.
+
+**Blind check, finalists only (about 2 h for Alan and Katie)**
+- About 40 pipeline-only picks per finalist are shuffled with about 10 hand-picked notes, labels hidden.
+- For each, answer "would we include this, and in which cluster?"
+- The acceptance rate is reported relative to the hand-picked controls.
+
+**Statistics**
+- Confidence intervals: narrator-level bootstrap (10,000 resamples).
+- Comparing pipelines: paired sign-flip permutation tests on per-narrator recall, with Holm correction.
+- The minimum meaningful difference is 5 points of recall.
+- **Caveat:** the transcripts are public, so the models may have seen them in pretraining. They have not seen the
+  team's selections.
+
+## 6. Pre-registered decision rule
+1. **Must pass:**
+   - 100% verbatim quotes;
+   - no unreviewed change to an identity term;
+   - no misgendering in identity statements.
+2. **Then rank by semantic recall (metric 1),** keeping only pipelines whose:
+   - extra picks are accepted at ≥ 0.8x the hand-picked controls' rate;
+   - cluster κ is ≥ 0.6.
+3. **Ties** (differences under 5 points, or overlapping intervals) go to the cheaper and more stable pipeline.
+
+## 7. Expansion (after a pipeline is chosen; needs a separate go-ahead)
+1. **Doc narrators:** run the chosen pipeline on the ~35 unused narrators in the doc list.
+   - Flagged items go to Alan and Katie, and a random sample of auto-accepted items is audited.
+2. **Pairs:** built like `miro_assembled` (identity statement plus one detail) and kept in `data/expansion/` with
+   provenance, never in `data/raw`.
+3. **New clusters:** need at least 10 notes from at least 4 narrators, plus the team's approval. `detail_kind` is
+   updated to include them.
+4. **Rest of the archive:** identity groups are proposed by the LLM and confirmed by Alan and Katie.
+
+## 8. Deviations from this plan
+(none yet)
+
+## References
+Each entry was checked at its source. "arXiv" marks preprints without a confirmed peer-reviewed venue.
+
+**LLM-assisted qualitative analysis and annotation**
+- Xiao et al. 2023, IUI Companion — codebook + GPT-3 deductive coding. https://arxiv.org/abs/2304.10548
+- Dai, Xiong & Ku 2023, Findings of EMNLP — LLM-in-the-loop thematic analysis. https://aclanthology.org/2023.findings-emnlp.669/
+- De Paoli 2024, Social Science Computer Review 42(4) — thematic analysis of interviews with an LLM. https://doi.org/10.1177/08944393231220483
+- Gilardi, Alizadeh & Kubli 2023, PNAS — ChatGPT vs. crowd workers. https://doi.org/10.1073/pnas.2305016120
+- Ziems et al. 2024, Computational Linguistics 50(1). https://aclanthology.org/2024.cl-1.8/
+- Pangakis, Wolken & Fasching 2023 (arXiv) — automated annotation requires validation. https://arxiv.org/abs/2306.00176
+- Törnberg 2024, Sociologica 18(2) — best practices for LLM text annotation. https://sociologica.unibo.it/article/view/19461
+- Chew et al. 2023 (arXiv) — LLM-assisted content analysis. https://arxiv.org/abs/2306.14924
+- Dunivin 2024 (arXiv) — GPT-4 qualitative coding with rationales. https://arxiv.org/abs/2401.15170
+- Halterman & Keith, Codebook LLMs, Political Analysis. https://arxiv.org/abs/2407.10747
+- Ashwin, Chhabra & Rao 2023 (arXiv) — LLM coding errors are systematic across interviewees. https://arxiv.org/abs/2309.17147
+- Wen et al. 2025, AI & Society 41(1) — LLM excerpt extraction and themes. https://doi.org/10.1007/s00146-025-02487-4
+- Mehta et al. 2025, Scientific Reports 15:34993 — quote selection by GPT-4o. https://doi.org/10.1038/s41598-025-18969-w
+- McDonald, Schoenebeck & Forte 2019, PACM HCI (CSCW) — inter-rater reliability in qualitative research. https://doi.org/10.1145/3359174
+- Wang et al. 2024, CHI — human–LLM collaborative annotation. https://doi.org/10.1145/3613904.3641960
+- Li et al. 2023, EMNLP — CoAnnotating (uncertainty-guided work allocation). https://arxiv.org/abs/2310.15638
+- Egami et al. 2023, NeurIPS — design-based supervised learning. https://arxiv.org/abs/2306.04746
+- Barrie, Palaiologou & Törnberg (arXiv) — Prompt Stability Score. https://arxiv.org/abs/2407.02039
+
+**Agreement measurement**
+- Krippendorff 2013/2015 — unitizing alpha (replacement section 12.4). https://www.asc.upenn.edu/sites/default/files/2021-03/Replacement%20of%20section%2012.4%20on%20unitizing%20a%20continuum%20of%20Content%20Analysis%2C%203rd%20ed..pdf
+- Mathet, Widlöcher & Métivier 2015, Computational Linguistics 41(3) — γ agreement. https://aclanthology.org/J15-3003/
+- Hripcsak & Rothschild 2005, JAMIA 12(3) — F-measure as agreement when negatives are undefined. https://doi.org/10.1197/jamia.M1733
+- DeYoung et al. 2020, ACL — ERASER (span IoU ≥ 0.5). https://aclanthology.org/2020.acl-main.408/
+- Buckley & Voorhees 2004, SIGIR — evaluation with incomplete judgments (bpref). https://doi.org/10.1145/1008992.1009000
+- Calderon, Reichart & Dror 2025, ACL — the alternative annotator test for LLMs. https://aclanthology.org/2025.acl-long.782/
+- McHugh 2012 — interpreting kappa. https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/
+- Vinh, Epps & Bailey 2010, JMLR — adjusted mutual information. https://jmlr.org/papers/v11/vinh10a.html
+- Golchin & Surdeanu 2024, ICLR — detecting pretraining contamination. https://arxiv.org/abs/2308.08493
+- Liu et al. 2024, TACL — Lost in the Middle. https://aclanthology.org/2024.tacl-1.9/
+- Berg-Kirkpatrick et al. 2012, EMNLP — significance testing in NLP. https://aclanthology.org/D12-1091/
+
+**Clustering and concept induction**
+- Pham et al. 2024, NAACL — TopicGPT. https://aclanthology.org/2024.naacl-long.164/
+- Lam et al. 2024, CHI — LLooM concept induction. https://arxiv.org/abs/2404.12259
+- Viswanathan et al. 2024, TACL — few-shot clustering with LLMs. https://aclanthology.org/2024.tacl-1.18/
+- Grootendorst 2022 (arXiv) — BERTopic. https://arxiv.org/abs/2203.05794
+
+**Bias toward trans and nonbinary people**
+- Hossain, Dev & Singh 2023, ACL — MISGENDERED. https://aclanthology.org/2023.acl-long.293/
+- Hossain, Dev & Singh 2024, NAACL — MisgenderMender. https://aclanthology.org/2024.naacl-long.419/
+- Felkner et al. 2023, ACL — WinoQueer. https://arxiv.org/abs/2306.15087
+- Ovalle et al. 2023, FAccT — TANGO. https://arxiv.org/abs/2305.09941
+- Gautam et al. 2024, TACL — RUFF (pronoun fidelity). https://arxiv.org/abs/2404.03134
+- Cheng, Durmus & Jurafsky 2023, ACL — Marked Personas. https://arxiv.org/abs/2305.18189
+- Wang, Morgenstern & Dickerson, Nature Machine Intelligence — LLMs flatten identity groups. https://arxiv.org/abs/2402.01908
+- Fleisig et al. 2024, EMNLP — linguistic bias against dialects. https://aclanthology.org/2024.emnlp-main.750/
+- Verga et al. 2024 (arXiv) — panels of diverse LLM judges (PoLL). https://arxiv.org/abs/2404.18796
+
+**Extraction and grounding tools**
+- Google LangExtract (span offsets, review view). https://github.com/google/langextract
