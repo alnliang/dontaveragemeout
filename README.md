@@ -82,10 +82,10 @@ Held-out speakers (`--split heldout`) are run once, at the end. Outputs made on 
 committed there; the CARC copy never commits.
 
 ## Branches
-- `main` holds approved states only, and it is the only code the CARC copy runs. It changes through reviewed pull
-  requests; after one is merged, run `git pull` (fast-forward only) on the laptop, then sync to CARC.
-- Work that awaits review lives on a topic branch, e.g. `calibration-v2` (a calibration revision awaiting approval
-  by hash). Delete the branch once its pull request is merged.
+- `main` holds approved states only. It changes through reviewed pull requests.
+- Each person works on their own branch: Alan on `alan` (which Alan's CARC copy runs), Katie on her `codex/…`
+  branches. Open a pull request into `main` when work is ready; to pick up others' merged work, merge `main` into
+  your branch.
 - Tags mark fixed points: `calibration-v1` (the first approved calibration), `prereg-thresholds` (validation
   thresholds fixed before any probe was trained) and `val-pass-1` (its report).
 
