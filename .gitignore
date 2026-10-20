@@ -7,3 +7,4 @@ __pycache__/
 slurm-*.out
 *.xlsx
 .DS_Store
+data/transcripts/pdf/

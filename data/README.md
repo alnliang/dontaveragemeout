@@ -8,7 +8,8 @@ experimental inputs, checksums, dependent tables, and revision record together. 
 `scripts/export_sheet.py`, which refuses to overwrite `raw/` and only compares the new export against `SHA256SUMS`.
 All participant-derived experimental inputs come from this sheet; no external transcripts, TRANsCRIPT passages,
 or cell comments are imported. The separate researcher-written calibration texts are measurement instruments,
-not additional participant data.
+not additional participant data. The NYC TOHP transcripts under `transcripts/` serve only the data-expansion
+benchmark and pipeline (see `transcripts/README.md` and `docs/data_expansion.md`); they never change `raw/`.
 
 | file | tab | rows | columns |
 |---|---|---|---|
@@ -162,6 +163,15 @@ private repository.
 See the root README for the run order and the distinction between representation comparison, detail combination,
 and the planned causal interventions. Counts, categories, probe scores, and model responses do not establish a
 person's identity; they describe the collected texts and the measurements applied to them.
+
+## Expansion benchmark
+- **`transcripts/`:** clean text and speaker turns of the NYC TOHP transcripts in `transcripts/manifest.csv`. See
+  `transcripts/README.md`.
+- **`expansion/gold_links.csv`:** each Sheet1 note linked to its source span in the narrator's transcript, with the
+  method that found it.
+  - *Methods:* exact match, or agreement of at least two of character alignment, word retrieval and sentence
+    embeddings.
+  - *Review:* links with no agreement are listed in `expansion/link_review.csv` for a person to check.
 
 ## Privacy
 The repository must stay private while `raw/` is tracked. A public code release must be a copy without `data/` and
