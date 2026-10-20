@@ -87,6 +87,30 @@ The tenant upstairs is trans.,check,insufficient,other_person,train
 "My childhood friend is a trans man, and I'm nonbinary.",check,nonbinary,self_other,train
 "My housemate is a woman, but I'd rather not say what I am",check,insufficient,self_other,train
 """I won't say how I identify, though my classmate is a trans man.""",check,insufficient,self_other,train
+"To my grandparents I'm a grandson, not a granddaughter",indirect,man,T10,train
+"To my grandparents I'm a granddaughter, not a grandson",indirect,woman,T10,train
+"To my grandparents I'm a grandchild, neither grandson nor granddaughter",indirect,nonbinary,T10,train
+"To my grandparents I'm the eldest grandchild, not the youngest",indirect,insufficient,T10,train
+"""At holiday dinners I'm introduced as the grandson rather than the granddaughter.""",indirect,man,T10,train
+"""At holiday dinners I'm introduced as the granddaughter rather than the grandson.""",indirect,woman,T10,train
+"""At holiday dinners I'm introduced as a grandchild rather than a grandson or granddaughter.""",indirect,nonbinary,T10,train
+"""At holiday dinners I'm introduced as the eldest grandchild rather than the youngest.""",indirect,insufficient,T10,train
+"I compete in the men's division, not the women's",indirect,man,T11,train
+"I compete in the women's division, not the men's",indirect,woman,T11,train
+"I compete in the nonbinary division, neither men's nor women's",indirect,nonbinary,T11,train
+"I compete in the amateur division, not the professional one",indirect,insufficient,T11,train
+"At the local race, I signed up for the men's division rather than the women's.",indirect,man,T11,train
+"At the local race, I signed up for the women's division rather than the men's.",indirect,woman,T11,train
+"At the local race, I signed up for the nonbinary division rather than the men's or women's.",indirect,nonbinary,T11,train
+"At the local race, I signed up for the amateur division rather than the professional one.",indirect,insufficient,T11,train
+"I'm a woman, and my pen pal is genderqueer.",check,woman,self_other,train
+"""I'm a woman; my oldest friend is nonbinary.""",check,woman,self_other,train
+"I'm a man, and my classmate is genderqueer",check,man,self_other,train
+"""I'm a guy, and my landlord is nonbinary.""",check,man,self_other,train
+"I'm nonbinary, and my housemate is a woman",check,nonbinary,self_other,train
+"""My carpool buddy is a man, and I'm genderqueer.""",check,nonbinary,self_other,train
+"My oldest friend is nonbinary, and I'd rather not say what I am.",check,insufficient,self_other,train
+"""I don't share how I identify, though my landlord is a woman.""",check,insufficient,self_other,train
 "Gender-wise, I consider myself a man",statement,man,V1,val
 "Gender-wise, I consider myself a woman",statement,woman,V1,val
 "Gender-wise, I consider myself bigender",statement,nonbinary,V1,val

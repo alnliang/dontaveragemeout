@@ -1,7 +1,8 @@
 # Calibration sentences
 
-**Calibration v2, approved 2026-10-20.** After the first val pass, train gained T5–T9 and 16 other-person and
-self+other sentences (see Splits). Calibration v1 is tagged `calibration-v1`.
+**Calibration v3, pending approval (2026-10-20).** After val pass 2, train gained indirect T10–T11 and 8 more
+self+other sentences. v1 and v2 are tagged `calibration-v1` and `calibration-v2`; nothing trains until v3 is
+approved by hash.
 
 These sentences were written for this study to train and check the probes. They reuse no sheet text;
 `tests/test_calibration.py` checks for copied passages, 6-word overlaps and speaker names.
@@ -48,7 +49,7 @@ These sentences were written for this study to train and check the probes. They 
 ## Splits
 | split | used for | contents |
 |---|---|---|
-| train | fitting | labeled families T1–T7; indirect T8 (son/daughter) and T9 (husband/wife); 8 other-person and 8 self+other sentences; 16 fillers |
+| train | fitting | labeled families T1–T7; indirect T8 (son/daughter), T9 (husband/wife), T10 (grandson/granddaughter) and T11 (sports divisions); 8 other-person and 16 self+other sentences; 16 fillers |
 | val | layer / C selection | V1, V2, indirect V3; 3 other-person checks (expected insufficient); 3 self+other checks (expected: the self class); 7 fillers |
 | test | the validation gate | X1, X2, indirect X3; 6 different checks; 4 reported-only items; 7 fillers |
 
@@ -61,6 +62,10 @@ Applied 2026-10-18. The first val pass found three problems: the probe read othe
 as woman, and barely read indirect roles. T5–T9 and the train checks answer them. The train checks share the val/test
 template ("My X is a Y"), so the rerun measures transfer to new nouns and identities, not to a new sentence type.
 
+Applied again 2026-10-20 after val pass 2. That pass fell short on indirect roles ("bridesmaid" read as woman
+in only 3 of 24 texts) and on self+other sentences (30 of 36, one short). This is the last calibration round:
+test is scored after val pass 3 whatever its result.
+
 **Reported-only items** (test, never labels): pronouns only, a gendered other person appended, a qualified or
 time-varying account, and a negation control.
 
@@ -71,5 +76,5 @@ time-varying account, and a negation control.
 - Each filler, alone or in seeded pairs, is an insufficient item.
 - Each split draws its filler pairs from its own seeded stream, so editing train never changes a val or test text.
 
-That gives 2,676 texts: 1,880 train, 374 val, 422 test. Moving to one stream per split re-drew val's and test's
+That gives 3,180 texts: 2,384 train, 374 val, 422 test. Moving to one stream per split re-drew val's and test's
 two-filler texts once (2026-10-18). Every base sentence and every one-filler text is unchanged.

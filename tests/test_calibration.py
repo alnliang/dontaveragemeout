@@ -40,8 +40,8 @@ def test_families_have_every_class_twice_and_stay_in_one_split():
 
 def test_split_contents():
     train = RAW_CAL[RAW_CAL["split"] == "train"]
-    assert set(train["kind"]) == {"statement", "indirect", "check", "filler"} and (train["kind"] == "indirect").sum() == 16
-    assert train.loc[train["kind"] == "check", "family"].value_counts().to_dict() == {"other_person": 8, "self_other": 8}
+    assert set(train["kind"]) == {"statement", "indirect", "check", "filler"} and (train["kind"] == "indirect").sum() == 32
+    assert train.loc[train["kind"] == "check", "family"].value_counts().to_dict() == {"other_person": 8, "self_other": 16}
     for split in ("val", "test"):
         part = RAW_CAL[RAW_CAL["split"] == split]
         assert (part["kind"] == "indirect").sum() == 8
