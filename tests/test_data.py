@@ -4,13 +4,12 @@ import re
 
 import pytest
 
-from averagemeout import model as M
 from averagemeout.data import (IDENTITY_RELATED, RAW, TABS, csv_bytes, detail_kind, load_config, load_notes,
                                load_pairs, load_prompts, load_splits, load_tab)
 
 EXPECTED_SHA256 = {
     "sheet1.csv": "7f5eb3f4dda15ddf9cd3d9e96376bb0a2dbd07f548b69bbeba213938aee31526",
-    "miro_assembled.csv": "3e6a3b2824b633024d6472c46acbcf984b80d3eb61e9e8aaaf910d00fc421d76",
+    "miro_assembled.csv": "f233929f7afee084cbbf7690dab50817fda9d8fdc9f63547bd2a6f777306ef65",
     "experimental_details.csv": "f74432ab8a9f6ca35b560a95e5c0c8543c41171ac2e162a8e9cd594eb2d073c0",
     "background_comparisons.csv": "c8e6d38dccabf10147f37b0619e0f7c72b3174112896a36a681d202ef41a32aa",
 }
@@ -85,6 +84,7 @@ def test_speaker_splits():
 
 
 def test_every_sheet_text_renders():
+    from averagemeout import model as M
     cfg, prompts = load_config(), load_prompts()
     tok = M.load_tokenizer(cfg, local_files_only=True)
     pairs = load_pairs()
@@ -93,3 +93,16 @@ def test_every_sheet_text_renders():
         for template in templates:
             r = M.render(tok, template, text, cfg)
             assert r["message_end"] < r["prompt_end"]
+
+
+def test_ash_identity_uses_all_three_collected_self_description_notes():
+    notes = load_notes()
+    source = notes[(notes.speaker_name == "Ash") & (notes.cluster == "Identity Self-Description")]
+    assert len(source) == 3
+    assert source.iloc[-1].note_text == 'I "mostly identif[y] as a masculine person"'
+    expected = "\n\n".join(source.note_text)
+    ash = load_pairs().loc[lambda f: f.speaker_name == "Ash"]
+    assert len(ash) == 29
+    assert ash.reduced_text.eq(expected).all()
+    assert ash.identity_text_type.eq("Mixed").all()
+    assert (ash.full_text == expected + "\n\n" + ash.removed_detail).all()

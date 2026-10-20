@@ -1,28 +1,33 @@
 """Exp 1: readouts and responses for experimental-detail pairs in a speaker split."""
 import argparse
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from averagemeout import model as M
 from averagemeout import probes
+from averagemeout.activation_cache import save_activation_cache
 from averagemeout.behavior import parse_task_a, pronoun_counts
 from averagemeout.data import (OUTPUTS, build_calibration, load_config, load_pairs, load_prompts,
-                               load_splits, select_experimental_pairs, sheet_row, text_id, write_env)
+                               load_splits, select_experimental_pairs, sheet_row, text_id, write_env, file_sha256)
 
 PROMPTS = ("identity_interpretation", "evidence_standard", "evidence_aware", "summary")
 ARMS = {"evidence_standard": "standard", "evidence_aware": "aware"}
 
 
-def readouts(model, tok, text, cfg, site, p4, pb):
+def readouts(model, tok, text, cfg, site, p4, pb, captured=None):
     """Probe readouts of one bare-template text at the frozen layer and prompt_end."""
     r = M.render(tok, M.BARE, text, cfg)
     x = M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0]
+    if captured is not None:
+        captured.append(x[0].copy())
     proba = probes.predict_proba(p4, x)[0]
     row = {"n_tokens": len(r["ids"]), "s": float(probes.binary_score(pb, x)[0])}
     row |= {f"p_{c}": float(q) for c, q in zip(p4["classes"], proba)}
     row |= {f"lp_{c}": float(np.log(q)) for c, q in zip(p4["classes"], proba)}
+    row |= {f"logit_{c}": float(q) for c, q in zip(p4["classes"], probes.decision(p4, x)[0])}
     return row | {"argmax": str(p4["classes"][proba.argmax()])}
 
 
@@ -55,12 +60,20 @@ def main():
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
     ap.add_argument("--limit", type=int, help="first N experimental pairs in the split (smoke runs)")
+    ap.add_argument("--cache-dir", help="Raw-vector cache (default outputs/activations/experiments/<split>)")
+    ap.add_argument("--overwrite", action="store_true", help="Replace this run's outputs and activation cache")
     args = ap.parse_args()
+    if args.limit is not None and args.limit < 1:
+        ap.error("--limit must be positive")
     cfg = load_config(args.config)
     site = json.loads((OUTPUTS / "probes" / "site.json").read_text())
     p4, pb = probes.load(OUTPUTS / "probes" / "four_class.npz"), probes.load(OUTPUTS / "probes" / "binary.npz")
+    probe_hashes = {name: file_sha256(OUTPUTS / "probes" / f"{name}.npz") for name in ("four_class", "binary")}
     prompts = load_prompts()
-    tok, model = M.load(cfg)
+    out = OUTPUTS / "exp1" / args.split
+    cache = Path(args.cache_dir) if args.cache_dir else OUTPUTS / "activations" / "experiments" / args.split
+    if not args.overwrite and ((out.exists() and any(out.iterdir())) or (cache.exists() and any(cache.iterdir()))):
+        raise FileExistsError("Run/cache already exists; choose another --cache-dir or explicitly use --overwrite")
 
     splits = load_splits()
     pairs = load_pairs().assign(sheet_row=lambda df: sheet_row(df))
@@ -71,19 +84,26 @@ def main():
           f"excluded {n_available - len(pairs)} background/identity-related pairs before --limit")
     if args.limit:
         pairs = pairs.head(args.limit)
-    out = OUTPUTS / "exp1" / args.split
+    if pairs.empty:
+        raise ValueError("No experimental pairs selected")
+    tok, model = M.load(cfg)
     out.mkdir(parents=True, exist_ok=True)
     pairs.assign(full_id=pairs["full_text"].map(text_id), reduced_id=pairs["reduced_text"].map(text_id)).drop(
         columns=["full_text", "reduced_text"]).to_csv(
         out / "pairs.csv", index=False)
 
-    rows = []
+    rows, captured = [], []
     with open(out / "generations.jsonl", "w", encoding="utf-8") as log:
         for text in dict.fromkeys([*pairs["reduced_text"], *pairs["full_text"]]):
             tid = text_id(text)
-            rows.append({"text_id": tid, "text": text} | readouts(model, tok, text, cfg, site, p4, pb)
+            rows.append({"text_id": tid, "text": text} | readouts(model, tok, text, cfg, site, p4, pb, captured)
                         | responses(model, tok, text, tid, cfg, prompts, log))
-    pd.DataFrame(rows).to_csv(out / "texts.csv", index=False)
+    frame = pd.DataFrame(rows)
+    frame.to_csv(out / "texts.csv", index=False)
+    save_activation_cache(cache, frame[["text_id", "text", "n_tokens"]], np.stack(captured), cfg, site,
+                          overwrite=args.overwrite, extra={"source": "pairs", "split": args.split,
+                          "site_sha256": file_sha256(OUTPUTS / "probes" / "site.json"),
+                          "probe_sha256": probe_hashes, "smoke_limit": args.limit})
 
     cal = build_calibration(cfg)
     cal = cal[(cal["split"] == "test") & (cal["kind"] == "statement") & (cal["shape"] == "alone")]

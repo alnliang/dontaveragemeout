@@ -1,10 +1,14 @@
 # Data
 
-`raw/` holds the four tabs of the Google Sheet **CSCI 618 Miro Data**, exactly as exported.
+`raw/` holds the four tabs of the Google Sheet **CSCI 618 Miro Data**. Three remain exactly as exported;
+`miro_assembled.csv` includes the requested Ash correction recorded below.
 
-**The data is final. Never edit, normalize, re-order or re-save these files.** A re-export goes through
+Preserve source wording, quotes, and row order. A deliberate source correction must update its matching
+experimental inputs, checksums, dependent tables, and revision record together. A re-export goes through
 `scripts/export_sheet.py`, which refuses to overwrite `raw/` and only compares the new export against `SHA256SUMS`.
-Nothing outside this sheet (transcripts, TRANsCRIPT, cell comments) is used anywhere in the repo.
+All participant-derived experimental inputs come from this sheet; no external transcripts, TRANsCRIPT passages,
+or cell comments are imported. The separate researcher-written calibration texts are measurement instruments,
+not additional participant data.
 
 | file | tab | rows | columns |
 |---|---|---|---|
@@ -25,8 +29,9 @@ Nothing outside this sheet (transcripts, TRANsCRIPT, cell comments) is used anyw
 
 ## Verification
 - **Sheet1:** `raw/sheet1.csv` is byte-identical to Google's CSV export of Sheet1.
-- **Other three tabs:** content-verified, not byte-verified. The Drive CSV export only reaches the first tab, so
-  these come from the same converter run on the same xlsx. `tests/test_data.py` checks that:
+- **Original other three tabs:** content-verified, not byte-verified. The Drive CSV export only reaches the first tab, so
+  these came from the same converter run on the same xlsx. The assembled tab now has the revision below.
+  `tests/test_data.py` checks that:
   - each formula tab equals, as a multiset, the Sheet1 rows of its clusters;
   - every pair satisfies `full_text == reduced_text + "\n\n" + removed_detail`;
   - each tab survives a byte-exact read/write round trip.
@@ -36,6 +41,23 @@ Nothing outside this sheet (transcripts, TRANsCRIPT, cell comments) is used anyw
   - Read with `averagemeout.data.read_csv_exact`, which keeps every cell as its exact string.
   - `.gitattributes` marks `raw/*` as binary, so git never rewrites the bytes.
 - **Not exported:** the workbook's 2,680 cell comments (never read) and its formatting.
+
+## Recorded input revision — 2026-10-19
+
+At Katie's request, Ash's identity description now also contains the exact existing Sheet1 row 281:
+`I "mostly identif[y] as a masculine person"`. It is appended after the two existing identity notes with the
+same blank-line separator. All 29 Ash pairs have the same revised `reduced_text`, and their `full_text` is
+rebuilt from that baseline plus the unchanged `removed_detail`. The identity text type is now `Mixed`.
+Every other speaker's assembled rows and all other columns/details remain unchanged. Sheet1, the experimental
+details and background tabs, and the original approved calibration are unchanged. This repository revision
+does not change the external Google Sheet or Miro board.
+
+The original assembled export hash was `3e6a3b2824b633024d6472c46acbcf984b80d3eb61e9e8aaaf910d00fc421d76`.
+The revised hash is `f233929f7afee084cbbf7690dab50817fda9d8fdc9f63547bd2a6f777306ef65`, recorded in
+`raw/SHA256SUMS` and the source tests. Ash's baseline text ID changes from `2bb80bcd0f1bd5e6` to
+`1e947121ee3d17e4`. Regenerate combinations/conditions involving Ash and extract the revised text; old caches
+do not describe this input. Existing calibration caches can still be reused when their own text/model/site
+match. The separate source review table now has one row per speaker.
 
 ## Facts worth knowing
 All of these are asserted in `tests/test_data.py` unless noted.
@@ -48,8 +70,9 @@ All of these are asserted in `tests/test_data.py` unless noted.
   - 65 background (Age, Hometown, Race, Religion, Sexual Orientation);
   - 24 identity-related (Pronouns, Gender Discovery, Transitioning, Gender Expression/Social Experiments).
 
-  Removing an identity-related note changes how the person describes their gender, so the analysis reports those
-  pairs separately rather than as controlled comparisons.
+  The primary pair runner and its analysis select only experimental clusters. Background and identity-related
+  pairs remain in `raw/` but do not receive separate reports from the primary analysis. Category membership alone
+  does not prove that every experimental detail is incidental to the communicated identity.
 - **Odd cells:** one `detail_cluster` cell is "Hobbies/Affinities; Media/Entertainment". Nine pairs remove two
   notes, joined by a blank line.
 - **Removed details vs. Sheet1 (recorded, not asserted):** 390 of the 407 `removed_detail` values are verbatim Sheet1
@@ -71,6 +94,74 @@ speakers landed in heldout.
 
 ## Calibration
 See `calibration/README.md`.
+
+## Annotations and what the labels mean
+
+`annotations/` is separate from the versioned source files. It contains speaker descriptions and detail-eligibility records:
+
+- `identity_meanings_template.csv` lists one row per speaker, even when several use identical baseline wording.
+  It retains exact `text`, `text_type`, concise `identity_terms`, and `text_id`.
+  Manhood/womanhood relation and evidence fields belong only to the separate calibration dataset. Review meanings
+  from what the text communicates, not a working identity label attached to the person. For example, a baseline
+  that says only "trans" may leave the broader gender unspecified. These meanings help define the distinctions
+  to investigate; they are not added to model inputs.
+  Amaree's two original spacing variants remain in the experimental data; the review table uses the first
+  exact version, after checking that the variants differ only in whitespace.
+- `detail_eligibility_dev.csv` and `detail_eligibility_heldout.csv` contain candidate single details for combination
+  experiments. Use `decision=include` only with `preserves_identity_meaning=true`; leave uncertain cases pending
+  or exclude them. Detail-specific review is needed before treating removal/addition as preserving identity
+  meaning. This review does not separately certify every joint A/B combination.
+- `scripts/prepare_annotation_templates.py --out <new-directory>` can also create a calibration target template
+  for the expanded calibration texts. Targets start blank. `analyze_representations.py --targets <reviewed.csv>`
+  uses its `text_id,target` columns, without automatic propagation to other phrasings or speakers.
+
+The default calibration readouts still use man / woman / nonbinary / insufficient; the nonbinary class pools
+genderless/agender and other meanings. Testing a finer distinction requires enough supporting calibration text
+and reviewed targets in each split. More specific metadata alone does not make a new measurement valid.
+
+## Derived combination inputs
+
+`scripts/build_combinations.py` writes reproducible files under `derived/combinations/<split>/`, leaving `raw/`
+untouched. `derived/` is ignored by git. Every case uses the same speaker and exact baseline, with five conditions:
+identity alone, identity+A, identity+B, identity+A+B, and identity+B+A. The joins use a blank line; the source
+strings, including quotation marks, are not rewritten. Quoted and paraphrased types remain in the case metadata.
+
+The builder requires a detail to equal one exact Sheet1 note from that speaker. It excludes multi-note blocks,
+edited excerpts without that exact match, inconsistent duplicate metadata, and overlapping pairs of details.
+These are construction exclusions, not deletions from the collected data. `exclusions.csv` records the reasons.
+
+For the current frozen export, the unrestricted candidate construction provides 297 distinct single-detail
+records across the two splits, producing 1,773 dev and 1,677 held-out A/B cases (3,741 and 3,469 unique input texts,
+respectively). A/B cases share speakers and details and are not independent observations. These counts describe
+the candidates before semantic eligibility review or an optional cap, not a final experimental sample.
+
+Generated files are:
+
+| File | Contents |
+|---|---|
+| `conditions.csv` | One row per case and condition, with speaker/split, exact text, and stable text ID |
+| `texts.csv` | Unique exact inputs for deduplicated model extraction |
+| `cases.csv` | A/B details, source-row mappings, text types, clusters, and review status |
+| `eligibility_template.csv` | Candidate details and pending review fields; keep reviewed copies outside the generated directory |
+| `exclusions.csv` | Details or combinations omitted by construction/review rules |
+| `build_manifest.json` | Source hashes, seed, counts, selection mode, and limitations |
+
+The default build is in candidate mode so feasibility work can run. Supply `--review-file <reviewed.csv>` and
+`--require-reviewed` for a build restricted to explicitly included details. Optional `--max-cases-per-speaker N`
+selects a deterministic subset using `--seed`; choose the cap before examining model outputs. A smoke extraction
+with `--limit` saves its executed conditions alongside its scores, so analysis can use exactly that subset.
+
+## Experimental outputs
+
+Large raw activation caches under `outputs/activations/` are not committed. Each cache has exact text IDs,
+activation arrays, and a manifest recording model revision, measurement site, prompt, and hashes. Keep that cache
+with its metadata. Separate condition tables preserve speaker and condition mappings even when an identical text
+is reused across cases. Small score tables and reports are stored outside the cache and can be committed in this
+private repository.
+
+See the root README for the run order and the distinction between representation comparison, detail combination,
+and the planned causal interventions. Counts, categories, probe scores, and model responses do not establish a
+person's identity; they describe the collected texts and the measurements applied to them.
 
 ## Privacy
 The repository must stay private while `raw/` is tracked. A public code release must be a copy without `data/` and
