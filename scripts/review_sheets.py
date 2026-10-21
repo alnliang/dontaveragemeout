@@ -90,7 +90,7 @@ def answers(path):
         elif label in ANSWER:
             current[ANSWER[label]] = rest[0] if rest else ""
         elif label == "ID":
-            out[rest[0]] = current
+            out[rest[0]], current = current, {}
     return out
 
 
