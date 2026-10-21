@@ -352,6 +352,8 @@ see `docs/data_expansion.md`. Models are listed in `configs/expansion.yaml` and 
    - Review the 60 rows of `data/expansion/link_review.csv`.
    - Label the 50 blind pairs in `data/expansion/judge_check.csv`, then run `judge_collection.py agree`; the judge
      must agree at least 90% of the time.
+   - Both reviews can be done in Google Sheets. `scripts/review_sheets.py build` writes readable card-layout CSVs to
+     upload; `review_sheets.py apply link|judge <download.csv>` copies the answers back.
    - Approve the cluster definitions.
    - Set `frozen_prompts_sha256`.
 

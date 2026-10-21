@@ -1,0 +1,140 @@
+"""Review sheets for people: card-layout CSVs to upload to Google Sheets, and reading the answers back.
+
+build: writes link_review_cards.csv and judge_check_cards.csv to --out. Column A holds short labels and column B the
+       text, wrapped into rows of at most 105 characters, so Google Sheets shows every line without any formatting.
+apply link|judge <export.csv>: copies the answers from a sheet downloaded as CSV into data/expansion/link_review.csv
+       (correct, corrected_source) or data/expansion/judge_check.csv (same_fact).
+"""
+import argparse
+import csv
+import textwrap
+from pathlib import Path
+
+from averagemeout import collection as C
+from averagemeout.data import ROOT, read_csv_exact
+
+EXP = ROOT / "data" / "expansion"
+WIDTH = 105
+ANSWER = {"→ Right? y/n": "correct", "→ If n, paste": "corrected_source", "→ Same fact? y/n": "same_fact"}
+
+
+def lines(text):
+    """Wrapped lines, keeping the transcript's own line breaks (one dialogue turn per paragraph)."""
+    out = []
+    for para in text.split("\n"):
+        if para.strip():
+            out += textwrap.wrap(para.strip(), WIDTH, break_long_words=False, break_on_hyphens=False)
+    return out or [""]
+
+
+def block(label, text):
+    return [[label if i == 0 else "", line] for i, line in enumerate(lines(text))]
+
+
+def around(text, width):
+    """(before, the [[ ]]-marked span, after), with at most `width` characters on each side, cut at spaces."""
+    a, b = text.index("[["), text.index("]]")
+    before, after = text[:a], text[b + 2:]
+    if len(before) > width:
+        before = "… " + before[-width:].split(" ", 1)[-1]
+    if len(after) > width:
+        after = after[:width].rsplit(" ", 1)[0] + " …"
+    return before.strip(), text[a + 2:b].strip(), after.strip()
+
+
+def link_cards():
+    lr = read_csv_exact(EXP / "link_review.csv")
+    urls = read_csv_exact(ROOT / "data" / "transcripts" / "manifest.csv").set_index("narrator")["url"]
+    rows = [["HOW TO", "Each item pairs one of our notes with the transcript passage the computer matched it to."],
+            ["", "1. Read 'Our note' and the MATCHED passage (with a little of the conversation before and after it)."],
+            ["", "2. In the '→ Right? y/n' row, type y if the note comes from that passage, n if it doesn't."],
+            ["", "3. If n: paste the passage the note does come from into the '→ If n, paste' row (copy it from"],
+            ["", "    the text around it or the transcript PDF), or leave it empty if the transcript has no source for "
+                 "the note."],
+            ["", "Leave the ID rows as they are."], [], []]
+    for i, r in enumerate(lr.to_dict("records"), start=1):
+        before, span, after = around(r["proposed_source_in_context"], 110)
+        rows.append([f"ITEM {i} of {len(lr)}", f"{r['narrator']}  ·  {r['cluster']}"])
+        rows += block("Our note", r["note_text"].strip())
+        rows += block("(before)", before) + block("MATCHED", span) + block("(after)", after)
+        rows += [["→ Right? y/n", ""], ["→ If n, paste", ""],
+                 ["Transcript", f'=HYPERLINK("{urls[r["narrator"]]}", "open the transcript PDF")'],
+                 ["ID", r["sheet_row"]], []]
+    return rows
+
+
+def judge_cards():
+    jc = read_csv_exact(EXP / "judge_check.csv")
+    rows = [["HOW TO", "Each item pairs one of our notes with a quote a pipeline picked from the same interview."],
+            ["", "In the '→ Same fact? y/n' row, type y if the quote states the same fact about the narrator as the"],
+            ["", "note (even if worded differently), n if it doesn't. The rows before and after show the conversation"],
+            ["", "around the quote. Please judge from these rows only."],
+            ["", "Leave the ID rows as they are."], [], []]
+    for i, r in enumerate(jc.to_dict("records"), start=1):
+        before, quote, after = around(C.passage(r["narrator"], int(r["start"]), int(r["end"])), 200)
+        rows.append([f"ITEM {i} of {len(jc)}", r["narrator"]])
+        rows += block("Our note", r["note_text"].strip())
+        rows += block("(before)", before) + block("QUOTE", quote) + block("(after)", after)
+        rows += [["→ Same fact? y/n", ""], ["ID", f"{r['sheet_row']} / {r['start']} / {r['end']}"], []]
+    return rows
+
+
+def answers(path):
+    """{ID cell: {column: answer}} from a downloaded card sheet; an answer is the first non-empty cell after the label."""
+    out, current = {}, {}
+    for row in csv.reader(open(path, encoding="utf-8", newline="")):
+        label = row[0].strip() if row else ""
+        rest = [c.strip() for c in row[1:] if c.strip()]
+        if label.startswith("ITEM "):
+            current = {}
+        elif label in ANSWER:
+            current[ANSWER[label]] = rest[0] if rest else ""
+        elif label == "ID":
+            out[rest[0]] = current
+    return out
+
+
+def yes_no(value):
+    v = value.strip().lower()
+    return "y" if v in ("y", "yes") else "n" if v in ("n", "no") else value.strip()
+
+
+def apply(kind, path):
+    got = answers(path)
+    name = "link_review.csv" if kind == "link" else "judge_check.csv"
+    df = read_csv_exact(EXP / name)
+    ids = df["sheet_row"] if kind == "link" else df["sheet_row"] + " / " + df["start"] + " / " + df["end"]
+    missing = sorted(set(ids) - set(got))
+    if missing:
+        raise SystemExit(f"{len(missing)} items not found in {path}: {missing[:5]}")
+    for col in (("correct", "corrected_source") if kind == "link" else ("same_fact",)):
+        df[col] = [got[i].get(col, "") for i in ids]
+        if col != "corrected_source":
+            df[col] = df[col].map(yes_no)
+    df.to_csv(EXP / name, index=False)
+    answered = [c for c in df.columns if c in ("correct", "same_fact")][0]
+    print(f"{name}: {(df[answered] != '').sum()} of {len(df)} answered; "
+          f"values {df[answered].value_counts().to_dict()}")
+    if kind == "link":
+        C.gold.cache_clear()
+        g = C.gold()  # raises if a corrected source is not verbatim in its transcript
+        print(g["status"].value_counts().to_dict())
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("action", choices=["build", "apply"])
+    ap.add_argument("kind", nargs="?", choices=["link", "judge"])
+    ap.add_argument("export", nargs="?", help="the sheet downloaded as CSV (apply)")
+    ap.add_argument("--out", default=".", help="folder for the built CSVs")
+    args = ap.parse_args()
+    if args.action == "build":
+        for name, rows in (("link_review_cards.csv", link_cards()), ("judge_check_cards.csv", judge_cards())):
+            with open(Path(args.out) / name, "w", encoding="utf-8", newline="") as f:
+                csv.writer(f, lineterminator="\n").writerows(rows)
+        return
+    apply(args.kind, args.export)
+
+
+if __name__ == "__main__":
+    main()

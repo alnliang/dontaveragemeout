@@ -151,3 +151,20 @@ def test_vllm_records_match_the_api_format():
     assert row["parsed"] == {"details": []} and row["usage"] == dict(input_tokens=3, output_tokens=2)
     out.outputs[0].finish_reason = "length"
     assert run_vllm.record("abc", out, "org/model")["parsed"] is None
+
+
+def test_review_cards_round_trip(tmp_path):
+    import csv
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("review_sheets", C.ROOT / "scripts" / "review_sheets.py")
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    rows = R.judge_cards()
+    assert all(len(r[1]) <= R.WIDTH for r in rows if len(r) > 1 and not r[1].startswith("="))
+    for r in rows:
+        if r and r[0] == "→ Same fact? y/n":
+            r[1:] = ["Yes"]
+    path = tmp_path / "filled.csv"
+    csv.writer(open(path, "w", encoding="utf-8", newline=""), lineterminator="\n").writerows(rows)
+    got = R.answers(path)
+    assert len(got) == 50 and {R.yes_no(a["same_fact"]) for a in got.values()} == {"y"}
