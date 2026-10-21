@@ -31,7 +31,7 @@ models:
     id: google/gemma-4-31B-it
     revision: 842da3794eaa0b77d5f08bae87a17459d91ff475
     gpus: 2                     # 2x A40, BF16
-    max_model_len: 65536
+    max_model_len: 49152        # 2x A40 holds a 49k KV cache; the longest gold transcript is about 30k tokens
     max_tokens: 16384
     sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}   # the model's generation_config.json
     chat_template_kwargs: {enable_thinking: false}
