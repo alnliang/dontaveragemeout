@@ -114,23 +114,31 @@ def p4_classifier(narrator):
     return LogisticRegression(C=1.0, class_weight="balanced", max_iter=5000).fit(np.vstack(X), y)
 
 
-def p4_picks(narrator, model_picks, keep=80):
-    """The classifier's top `keep` sentences plus the model's picks for recall, all ranked by classifier probability.
+def p4_picks(narrator, model_picks, keep=80, scores=None):
+    """The classifier's top `keep` sentences plus the model's picks for recall, all ranked by the classifier.
 
+    scores: the fine-tuned selector's per-sentence probabilities (start, end, prob), where a model pick scores as the
+    best sentence it overlaps; without them, logistic regression on embeddings scores sentences and picks alike.
     cluster: the model's for its picks; for classifier sentences, the cluster of the most similar training note.
     """
-    clf, text = p4_classifier(narrator), C.transcript(narrator)[0]
-    s = sentences(narrator).assign(score=clf.predict_proba(vectors(narrator))[:, 1])
+    text, s = C.transcript(narrator)[0], sentences(narrator)
+    mine = model_picks[model_picks["narrator"] == narrator]
+    if scores is None:
+        clf = p4_classifier(narrator)
+        s = s.assign(score=clf.predict_proba(vectors(narrator))[:, 1])
+        pick_scores = clf.predict_proba(encode(mine["quote"]))[:, 1] if len(mine) else []
+    else:
+        s = s.merge(scores[["start", "end", "prob"]], on=["start", "end"], how="left").rename(columns={"prob": "score"})
+        spans = list(zip(s["start"], s["end"], s["score"]))
+        pick_scores = [max((p for a2, e2, p in spans if C.overlap((a, e), (a2, e2)) > 0), default=0.0)
+                       for a, e in zip(mine["start"], mine["end"])]
     top = s.sort_values("score", ascending=False).head(keep)
     notes = training_notes(narrator)
     nearest = (vectors(narrator)[top.index] @ encode(notes["note_text"]).T).argmax(axis=1)
     rows = [dict(start=int(a), end=int(e), score=float(p), cluster=notes["cluster"].iat[j], quote=text[a:e])
             for a, e, p, j in zip(top["start"], top["end"], top["score"], nearest)]
-    mine = model_picks[model_picks["narrator"] == narrator]
-    if len(mine):
-        probs = clf.predict_proba(encode(mine["quote"]))[:, 1]
-        rows += [dict(start=int(a), end=int(e), score=float(p), cluster=c, quote=q)
-                 for a, e, p, c, q in zip(mine["start"], mine["end"], probs, mine["cluster"], mine["quote"])]
+    rows += [dict(start=int(a), end=int(e), score=float(p), cluster=c, quote=q)
+             for a, e, p, c, q in zip(mine["start"], mine["end"], pick_scores, mine["cluster"], mine["quote"])]
     out = pd.DataFrame(rows).assign(narrator=narrator, model=model_picks["model"].iat[0] if len(mine) else "",
                                     sample=0, pipeline="P4", group="all")
     return C.dedupe(out)

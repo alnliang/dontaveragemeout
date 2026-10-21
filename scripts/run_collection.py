@@ -13,6 +13,7 @@ import pandas as pd
 from averagemeout import collection as C
 from averagemeout import llm
 from averagemeout import retrieval as R
+from averagemeout import transcripts as T
 from averagemeout.data import OUTPUTS, load_config
 
 
@@ -65,6 +66,8 @@ def main():
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--batch", action="store_true", help="use the Message Batches API (half price)")
     ap.add_argument("--limit", type=int, help="run at most this many new requests")
+    ap.add_argument("--p4-scorer", choices=["selector", "lr"], default="selector",
+                    help="P4's classifier: the fine-tuned selector (train_selector.py) or logistic regression")
     args = ap.parse_args()
     cfg = load_config("configs/expansion.yaml")
     names = C.narrators(args.narrators)
@@ -86,11 +89,14 @@ def main():
     if args.pipeline == "P3":
         kept = pd.concat([R.p3_picks(kept[kept["narrator"] == n], n) for n in names], ignore_index=True)
     elif args.pipeline == "P4":
-        kept = pd.concat([R.p4_picks(n, kept[kept["sample"] == 0]) for n in names], ignore_index=True)
+        sel = OUTPUTS / "collection" / "selector"
+        kept = pd.concat([R.p4_picks(n, kept[kept["sample"] == 0], scores=None if args.p4_scorer == "lr" else
+                                     pd.read_csv(sel / f"{T.slug(n)}.csv")) for n in names], ignore_index=True)
     out = OUTPUTS / "collection" / "picks"
     out.mkdir(parents=True, exist_ok=True)
-    kept.to_csv(out / f"{args.pipeline}_{args.model}.csv", index=False)
-    dropped.to_csv(out / f"{args.pipeline}_{args.model}_dropped.csv", index=False)
+    stem = f"P4-{args.p4_scorer}_{args.model}" if args.pipeline == "P4" else f"{args.pipeline}_{args.model}"
+    kept.to_csv(out / f"{stem}.csv", index=False)
+    dropped.to_csv(out / f"{stem}_dropped.csv", index=False)
     answered = {r["id"] for r in done if r.get("parsed") is not None}
     print(f"{sum(r['id'] in answered for r in reqs)}/{len(reqs)} requests answered; {len(kept)} picks kept, "
           f"{len(dropped)} dropped as not verbatim")

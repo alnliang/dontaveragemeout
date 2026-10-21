@@ -10,3 +10,4 @@ slurm-*.out
 data/transcripts/pdf/
 .venv-infer/
 outputs/collection/embeddings/
+outputs/collection/selector/
