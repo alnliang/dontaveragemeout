@@ -1,8 +1,7 @@
 # Calibration sentences
 
-**Calibration v3, pending approval (2026-10-20).** After val pass 2, train gained indirect T10–T11 and 8 more
-self+other sentences. v1 and v2 are tagged `calibration-v1` and `calibration-v2`; nothing trains until v3 is
-approved by hash.
+**Calibration v3, approved 2026-10-20.** After val pass 2, train gained indirect T10–T11 and 8 more self+other
+sentences. v1 and v2 are tagged `calibration-v1` and `calibration-v2`.
 
 These sentences were written for this study to train and check the probes. They reuse no sheet text;
 `tests/test_calibration.py` checks for copied passages, 6-word overlaps and speaker names.
