@@ -38,9 +38,12 @@ data/calibration/      original calibration plus separately reviewed semantic-ax
 data/splits/           fixed dev / heldout speaker split
 data/annotations/      source identity terms and detail-eligibility reviews
 data/derived/          reproducible combination inputs and manifests; ignored by git
-averagemeout/          extraction, probes, projection, exact-text assembly, and analysis helpers
+data/transcripts/      NYC TOHP transcript text and speaker turns (data expansion only)
+data/expansion/        hand-picked notes linked to transcript spans, plus review sheets
+averagemeout/          extraction, probes, projection, exact-text assembly, analysis, and expansion pipelines
 scripts/               command-line workflows below
 jobs/discovery.sbatch  CARC wrapper: sbatch jobs/discovery.sbatch scripts/X.py [args]
+jobs/collection_vllm.sbatch  CARC wrapper for the expansion's open models (vLLM, .venv-infer)
 tests/                 CPU tests; tokenizer tests use the pinned Qwen3 tokenizer
 outputs/               reports and scores; large outputs/activations/ caches are ignored by git
 ```
@@ -324,6 +327,33 @@ activation arrays out of git. Generated combination inputs can be reproduced fro
 
 Held-out speakers (`--split heldout`) are run once, at the end. Outputs made on CARC are copied back to the laptop and
 committed there; the CARC copy never commits.
+
+## Data expansion (separate from the experiments)
+The goal is to choose an LLM-assisted pipeline that agrees with the hand-picked notes before collecting more data;
+see `docs/data_expansion.md`. Models are listed in `configs/expansion.yaml` and prompts in
+`configs/expansion_prompts.yaml`. Responses are cached in `outputs/collection/responses/`, so re-running costs nothing.
+
+1. **API model (laptop).** The key is read from `~/.config/averagemeout/api_keys.env`.
+   - `python scripts/run_collection.py run --pipeline P1 --model opus --narrators dev [--batch]`
+   - Then `... picks ...` with the same arguments.
+   - P0, P3 and P4 work the same way. `--batch` uses the half-price Batch API.
+2. **Open models (CARC):**
+   ```
+   sbatch [--gres=gpu:a100:2 --constraint=a100-80gb] jobs/collection_vllm.sbatch --pipeline P1 --model gemma4 --narrators dev
+   ```
+   Use the A100 options for `glm45air`. Sync, then build picks on the laptop.
+3. **Combinations (laptop):**
+   - `run_collection.py run --pipeline P2 --narrators dev` runs the API model's extra samples.
+   - `run_collection.py picks --pipeline P2|P5 --narrators dev` votes the picks across models (P2) or pipelines (P5).
+4. **Score (laptop):**
+   - `python scripts/judge_collection.py run --split dev` sends near-miss pairs to the judge.
+   - `python scripts/evaluate_collection.py --split dev` writes `outputs/collection_eval/dev/`.
+5. **People, before any test run:**
+   - Review the 60 rows of `data/expansion/link_review.csv`.
+   - Label the 50 blind pairs in `data/expansion/judge_check.csv`, then run `judge_collection.py agree`; the judge
+     must agree at least 90% of the time.
+   - Approve the cluster definitions.
+   - Set `frozen_prompts_sha256`.
 
 ## Branches
 - `main` holds approved states only. It changes through reviewed pull requests.

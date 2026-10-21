@@ -1,0 +1,61 @@
+"""Run a pipeline's requests for an open model with vLLM, on a CARC GPU node (jobs/collection_vllm.sbatch).
+
+Responses append to outputs/collection/responses/<model>.jsonl, the cache the API runner uses; after a sync, the
+laptop builds picks with run_collection.py picks and scores them with evaluate_collection.py.
+"""
+import argparse
+import json
+
+from averagemeout import collection as C
+from averagemeout import llm
+from averagemeout.data import load_config
+
+
+def record(req_id, out, model_id):
+    """A response row in the API runner's format; output that stops early (finish_reason 'length') is not parsed."""
+    gen = out.outputs[0]
+    stop = "end_turn" if gen.finish_reason == "stop" else gen.finish_reason
+    try:
+        parsed = json.loads(gen.text) if stop == "end_turn" else None
+    except json.JSONDecodeError:
+        parsed = None
+    usage = dict(input_tokens=len(out.prompt_token_ids), output_tokens=len(gen.token_ids))
+    return dict(id=req_id, model=model_id, stop_reason=stop, usage=usage, text=gen.text, parsed=parsed, batch=None)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pipeline", choices=["P0", "P1"], required=True)
+    ap.add_argument("--model", required=True, help="a vllm entry of models in configs/expansion.yaml")
+    ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, or narrator names")
+    ap.add_argument("--samples", type=int, default=1)
+    args = ap.parse_args()
+    cfg = load_config("configs/expansion.yaml")
+    m = cfg["models"][args.model]
+    if m["provider"] != "vllm":
+        raise SystemExit("API models run on the laptop: scripts/run_collection.py")
+    reqs = C.pipeline_requests(cfg, args.pipeline, args.model, C.narrators(args.narrators), args.samples)
+    todo = llm.pending(reqs, args.model)
+    print(f"{len(reqs)} requests, {len(todo)} to run")
+    if not todo:
+        return
+    from vllm import LLM, SamplingParams
+    from vllm.sampling_params import StructuredOutputsParams
+    engine = LLM(model=m["id"], revision=m["revision"], tensor_parallel_size=m["gpus"],
+                 max_model_len=m["max_model_len"], **m.get("engine", {}))
+    chats = [[{"role": "system", "content": r["system"]}, {"role": "user", "content": f"{r['transcript']}\n\n{r['task']}"}]
+             for r in todo]  # the system prompt and transcript lead, so vLLM's prefix cache serves a narrator's groups
+    params = [SamplingParams(max_tokens=m["max_tokens"], seed=r["sample"], **m["sampling"],
+                             structured_outputs=StructuredOutputsParams(json=r["schema"])) for r in todo]
+    outs = engine.chat(chats, params, chat_template_kwargs=m.get("chat_template_kwargs"))
+    llm.RESPONSES.mkdir(parents=True, exist_ok=True)
+    with (llm.RESPONSES / f"{args.model}.jsonl").open("a", encoding="utf-8") as f:
+        for r, out in zip(todo, outs):
+            row = record(r["id"], out, m["id"])
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            print(f"  {r['id']} {r['narrator']} {r['group']} {row['stop_reason']} out={row['usage']['output_tokens']}"
+                  f" parsed={row['parsed'] is not None}")
+
+
+if __name__ == "__main__":
+    main()

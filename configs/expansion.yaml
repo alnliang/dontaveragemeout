@@ -1,0 +1,46 @@
+# Data-expansion pipelines (docs/data_expansion.md); prompts live in configs/expansion_prompts.yaml.
+# After the dev runs, Alan or Katie set frozen_prompts_sha256 to `shasum -a 256 configs/expansion_prompts.yaml`;
+# test narrators run only with that exact prompt file.
+frozen_prompts_sha256: null
+
+# P2: each model's P1 samples, voted across model families; a span is accepted when at least min_models agree.
+p2: {models: [opus, gemma4, glm45air], samples: 3, min_models: 2}
+# P5: union of the best of P2-P4 (files in outputs/collection/picks), chosen on dev before any test scoring.
+p5: {runs: [P2, P3_opus, P4_opus]}
+
+# The fixed semantic judge (docs/data_expansion.md, section 5).
+judge: opus_judge
+
+# Each model's entry is part of every request id, so changing any field re-runs instead of reusing cached responses.
+models:
+  opus:
+    provider: anthropic
+    id: claude-opus-5-5
+    effort: high
+    max_tokens: 64000
+    usd_per_mtok: {input: 4.0, output: 20.0, cache_write: 5.0, cache_read: 0.2}
+  opus_judge:
+    provider: anthropic
+    id: claude-opus-5-5
+    effort: low
+    max_tokens: 4000
+    usd_per_mtok: {input: 4.0, output: 20.0, cache_write: 5.0, cache_read: 0.2}
+  # Open models run on CARC with vLLM (scripts/run_vllm.py); thinking is off so the output is the JSON alone.
+  gemma4:
+    provider: vllm
+    id: google/gemma-4-31B-it
+    revision: 842da3794eaa0b77d5f08bae87a17459d91ff475
+    gpus: 2                     # 2x A40, BF16
+    max_model_len: 65536
+    max_tokens: 16384
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}   # the model's generation_config.json
+    chat_template_kwargs: {enable_thinking: false}
+  glm45air:
+    provider: vllm
+    id: zai-org/GLM-4.5-Air-FP8
+    revision: f9a9c5acf5e543cd24d659a056c5dbcda78ffcfc
+    gpus: 2                     # 2x A100 80GB; FP8 weights run through Marlin kernels on Ampere
+    max_model_len: 65536
+    max_tokens: 16384
+    sampling: {temperature: 0.6, top_p: 0.95}
+    chat_template_kwargs: {enable_thinking: false}

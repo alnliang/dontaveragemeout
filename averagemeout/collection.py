@@ -1,0 +1,266 @@
+"""Data-expansion pipelines: model requests, the verbatim-quote gate, leakage and freeze checks, and voting."""
+import functools
+import hashlib
+import json
+import re
+
+import pandas as pd
+import yaml
+
+from averagemeout import transcripts as T
+from averagemeout.data import ROOT, file_sha256, load_notes, read_csv_exact
+
+TDIR, EXP = ROOT / "data" / "transcripts", ROOT / "data" / "expansion"
+PROMPTS = ROOT / "configs" / "expansion_prompts.yaml"
+DEV = ("Alyssa Pariah", "Aiden Simon", "Amaree Jael")  # prompt development; the other 14 gold narrators are test
+GROUPS = {
+    "identity": ("Identity Self-Description", "Gender Discovery", "Gender Expression/Social Experiments", "Pronouns",
+                 "Transitioning"),
+    "demographics": ("Age", "Hometown", "Race", "Religion", "Sexual Orientation"),
+    "life": ("Academics", "Career/Work", "Hobbies/Affinities", "Media/Entertainment", "Fashion/Appearance"),
+    "social": ("Community", "Representation/Influence", "Alienation/Isolation/Bullying", "Safety Concerns"),
+    "personality": ("Personality/Characteristics",),
+}
+CLUSTERS = tuple(c for group in GROUPS.values() for c in group)
+
+
+@functools.cache
+def transcript(narrator):
+    """(text, folded, index) of a narrator's transcript; see transcripts.fold_with_map."""
+    text = (TDIR / "text" / f"{T.slug(narrator)}.txt").read_text(encoding="utf-8")
+    return (text, *T.fold_with_map(text))
+
+
+def locate(quote, narrator):
+    """(start, end) in the transcript of the first verbatim occurrence of `quote` after folding; None if absent."""
+    _, folded, index = transcript(narrator)
+    q = T.fold_with_map(quote)[0].strip(' "')
+    i = folded.find(q) if len(q.split()) >= 2 else -1
+    return None if i < 0 else (index[i], index[i + len(q) - 1] + 1)
+
+
+def overlap(a, b):
+    """Characters shared by two (start, end) spans."""
+    return max(0, min(a[1], b[1]) - max(a[0], b[0]))
+
+
+@functools.cache
+def gold(exp=EXP):
+    """Hand-picked notes with source spans; decisions in link_review.csv override the automatic links.
+
+    status: linked (automatic), confirmed or corrected (reviewed), unlinked (reviewed, no source span; start = end = -1)
+    or provisional (flagged for review and not yet reviewed).
+    """
+    links = read_csv_exact(exp / "gold_links.csv")
+    review = read_csv_exact(exp / "link_review.csv").set_index("sheet_row")
+    rows = []
+    for r in links.to_dict("records"):
+        span, status = (int(r["start"]), int(r["end"])), "provisional" if r["needs_review"] == "True" else "linked"
+        if r["sheet_row"] in review.index:
+            v = review.loc[r["sheet_row"]]
+            answer, fix = v["correct"].strip().lower(), v["corrected_source"].strip()
+            if answer in ("y", "yes"):
+                status = "confirmed"
+            elif answer in ("n", "no") and fix:
+                span, status = locate(fix, r["narrator"]), "corrected"
+                if span is None:
+                    raise ValueError(f"link_review row {r['sheet_row']}: corrected_source is not verbatim in the transcript")
+            elif answer in ("n", "no"):
+                span, status = (-1, -1), "unlinked"
+        rows.append(dict(sheet_row=int(r["sheet_row"]), narrator=r["narrator"], cluster=r["cluster"],
+                         note_text=r["note_text"], method=r["method"], start=span[0], end=span[1], status=status))
+    return pd.DataFrame(rows)
+
+
+def words(text):
+    return re.findall(r"[a-z0-9']+", T.fold_with_map(text)[0])
+
+
+@functools.cache
+def _note_grams(narrator, n):
+    notes = load_notes()
+    grams = set()
+    for note in notes.loc[notes["speaker_name"] == narrator, "note_text"]:
+        w = words(note)
+        grams |= {tuple(w)} if len(w) < n else {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+    return frozenset(g for g in grams if g)
+
+
+def leak(text, narrator, n=6):
+    """The first run of words from `narrator`'s own notes found in `text` (n words, or a whole shorter note), else None."""
+    hay = f" {' '.join(words(text))} "
+    return next((" ".join(g) for g in _note_grams(narrator, n) if f" {' '.join(g)} " in hay), None)
+
+
+def check_leakage(req):
+    hit = leak(req["system"] + "\n" + req["task"], req["narrator"])
+    if hit:
+        raise ValueError(f"{req['narrator']}'s own note appears in the prompt: {hit!r}")
+
+
+def check_frozen(narrators, frozen_sha256):
+    """Test narrators run only once the prompt file matches the hash frozen in configs/expansion.yaml."""
+    test = sorted(set(narrators) - set(DEV))
+    if test and file_sha256(PROMPTS) != frozen_sha256:
+        raise PermissionError(f"configs/expansion_prompts.yaml is not frozen; refusing test narrators {test}")
+
+
+@functools.cache
+def prompts():
+    return yaml.safe_load(PROMPTS.read_text(encoding="utf-8"))
+
+
+def examples(narrator):
+    """Example notes per cluster from the dev narrators other than `narrator`, skipping any that repeat its own notes.
+
+    Verbatim-linked notes without editorial brackets come first.
+    """
+    g = gold()
+    pool = g[g["narrator"].isin(DEV) & (g["narrator"] != narrator)].copy()
+    pool["text"] = pool["note_text"].str.strip().str.strip('"').str.strip()
+    pool = pool[[leak(t, narrator) is None for t in pool["text"]]]
+    pool["order"] = list(zip(pool["text"].str.contains(r"\[", regex=True), pool["method"] != "exact", pool["sheet_row"]))
+    pool = pool.sort_values("order")
+    k = prompts()["examples_per_cluster"]
+    return {c: part["text"].head(k).tolist() for c, part in pool.groupby("cluster")}
+
+
+def cluster_block(clusters, narrator):
+    defs, ex = prompts()["clusters"], examples(narrator)
+    lines = []
+    for c in clusters:
+        lines.append(f"- {c}: {defs[c]}")
+        lines += [f'    Noted from another interview: "{e}"' for e in ex.get(c, [])]
+    return "\n".join(lines)
+
+
+def schema(clusters):
+    item = {"type": "object", "additionalProperties": False, "required": ["quote", "cluster"],
+            "properties": {"quote": {"type": "string"}, "cluster": {"type": "string", "enum": list(clusters)}}}
+    return {"type": "object", "additionalProperties": False, "required": ["details"],
+            "properties": {"details": {"type": "array", "items": item}}}
+
+
+def request_id(req):
+    """Stable id of everything that determines a response: model, prompts, schema and sample index."""
+    blob = json.dumps({k: req[k] for k in ("model", "system", "transcript", "task", "schema", "sample")},
+                      sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def extraction_requests(pipeline, narrator, model, sample=0):
+    """P0: one request covering every cluster. P1, and each model's runs in P2: one request per cluster group.
+
+    Every request uses the all-cluster schema: the schema precedes the transcript in the prompt, so one schema lets a
+    narrator's requests share the cached transcript. `model` is the config entry (alias, provider, id, settings), so a
+    changed model never reuses cached responses.
+    """
+    p = prompts()
+    groups = {"all": CLUSTERS} if pipeline == "P0" else GROUPS
+    reqs = []
+    for group, clusters in groups.items():
+        req = dict(pipeline=pipeline, narrator=narrator, group=group, clusters=list(clusters), sample=sample,
+                   model=model, system=p["system"], transcript=f"<transcript>\n{transcript(narrator)[0]}</transcript>",
+                   task=p["task"].format(clusters=cluster_block(clusters, narrator)), schema=schema(CLUSTERS))
+        check_leakage(req)
+        reqs.append(dict(req, id=request_id(req)))
+    return reqs
+
+
+def narrators(names):
+    """'dev', 'test' (the other gold narrators) or explicit narrator names."""
+    if names == ["dev"]:
+        return list(DEV)
+    if names == ["test"]:
+        return [n for n in sorted(gold()["narrator"].unique()) if n not in DEV]
+    return names
+
+
+def pipeline_requests(cfg, pipeline, alias, names, samples):
+    """All requests of a pipeline run for one model (a key of configs/expansion.yaml models), after the freeze check."""
+    check_frozen(names, cfg["frozen_prompts_sha256"])
+    model = dict(cfg["models"][alias], alias=alias)
+    return [r for n in names for s in range(samples) for r in extraction_requests(pipeline, n, model, sample=s)]
+
+
+def picks(requests, responses):
+    """Verbatim-gated picks from parsed responses, as (kept, dropped) DataFrames.
+
+    score = 1 - rank / n within each response, so each cluster group's list starts at 1 (P1's equal recall pressure).
+    """
+    by_id = {r["id"]: r for r in responses}
+    kept, dropped = [], []
+    for req in requests:
+        details = ((by_id.get(req["id"]) or {}).get("parsed") or {}).get("details", [])
+        for rank, d in enumerate(details):
+            span = locate(d["quote"], req["narrator"])
+            row = dict(pipeline=req["pipeline"], model=req["model"]["alias"], sample=req["sample"],
+                       narrator=req["narrator"], group=req["group"], cluster=d["cluster"], quote=d["quote"],
+                       score=1 - rank / len(details), start=span[0] if span else -1, end=span[1] if span else -1,
+                       request=req["id"])
+            (kept if span else dropped).append(row)
+    cols = ["pipeline", "model", "sample", "narrator", "group", "cluster", "quote", "score", "start", "end", "request"]
+    return dedupe(pd.DataFrame(kept, columns=cols)), pd.DataFrame(dropped, columns=cols)
+
+
+def same_span(a, b, frac=0.5):
+    """Spans overlapping by at least `frac` of the shorter one."""
+    return overlap(a, b) >= frac * min(a[1] - a[0], b[1] - b[0])
+
+
+def dedupe(df):
+    """Within each run (model, sample, narrator), keep the higher-scored of two picks of the same span."""
+    keep = []
+    for _, run in df.sort_values("score", ascending=False, kind="stable").groupby(["model", "sample", "narrator"]):
+        spans = []
+        for i, r in run.iterrows():
+            if not any(same_span((r["start"], r["end"]), s) for s in spans):
+                spans.append((r["start"], r["end"]))
+                keep.append(i)
+    return df.loc[sorted(keep)].reset_index(drop=True)
+
+
+def vote(df, min_models=None):
+    """Merge overlapping picks across models and samples, one row per narrator span.
+
+    support = share of the (model, sample) runs that picked the span; accepted = at least `min_models` models picked
+    it (default: every model, P2's agreement rule; 1 for unions). cluster = the most common supporting cluster.
+    """
+    runs = len(df[["model", "sample"]].drop_duplicates())  # every run covers every narrator, even with no picks
+    models = df["model"].nunique()
+    out = []
+    for narrator, part in df.sort_values("score", ascending=False, kind="stable").groupby("narrator"):
+        groups = []
+        for _, r in part.iterrows():
+            g = next((g for g in groups if same_span((r["start"], r["end"]), g["span"])), None)
+            if g is None:
+                groups.append(g := dict(span=(r["start"], r["end"]), quote=r["quote"], rows=[]))
+            g["rows"].append(r)
+        need = models if min_models is None else min_models
+        for g in groups:
+            hits = pd.DataFrame(g["rows"])
+            support = len(hits[["model", "sample"]].drop_duplicates()) / runs
+            out.append(dict(narrator=narrator, start=g["span"][0], end=g["span"][1], quote=g["quote"],
+                            cluster=hits["cluster"].mode().iat[0], score=support, sample=0,
+                            models=",".join(sorted(set(hits["model"]))), accepted=hits["model"].nunique() >= need))
+    return pd.DataFrame(out)
+
+
+JUDGE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["same_fact"],
+                "properties": {"same_fact": {"type": "boolean"}}}
+
+
+def passage(narrator, start, end, width=300):
+    """The quote marked with [[ ]] inside up to `width` characters of transcript on each side."""
+    text = transcript(narrator)[0]
+    return f"{text[max(0, start - width):start]}[[{text[start:end]}]]{text[end:end + width]}"
+
+
+def judge_request(narrator, start, end, sheet_row, note, model):
+    """One semantic-match question: does the quote at (start, end) state the same fact as the note?"""
+    p = prompts()["judge"]
+    start, end, sheet_row = int(start), int(end), int(sheet_row)
+    req = dict(pipeline="judge", narrator=narrator, start=start, end=end, sheet_row=sheet_row, sample=0, model=model,
+               system=p["system"], transcript="", schema=JUDGE_SCHEMA,
+               task=p["task"].format(note=note, passage=passage(narrator, start, end)))
+    return dict(req, id=request_id(req))

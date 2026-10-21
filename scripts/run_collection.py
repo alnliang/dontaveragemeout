@@ -1,0 +1,102 @@
+"""Run a data-expansion pipeline's model requests and write its verbatim-gated picks.
+
+P0 and P1 ask the model directly; P3 asks it to verify retrieved passages; P4 re-ranks P1's picks with a sentence
+classifier (so `run` for P4 runs P1's requests). P2 votes each configured model's P1 samples across model families;
+P5 votes the picks of the pipelines listed in configs/expansion.yaml. Responses are cached by request id in
+outputs/collection/responses/<model>.jsonl, so identical requests (P1 and each model's runs in P2) are paid for once.
+API models run here, on the laptop; open models run on CARC (run_vllm.py).
+"""
+import argparse
+
+import pandas as pd
+
+from averagemeout import collection as C
+from averagemeout import llm
+from averagemeout import retrieval as R
+from averagemeout.data import OUTPUTS, load_config
+
+
+def build(cfg, pipeline, alias, names, samples):
+    if pipeline != "P3":
+        return C.pipeline_requests(cfg, "P1" if pipeline == "P4" else pipeline, alias, names, samples)
+    C.check_frozen(names, cfg["frozen_prompts_sha256"])
+    model = dict(cfg["models"][alias], alias=alias)
+    return [R.p3_request(n, model, s) for n in names for s in range(samples)]
+
+
+def combined(cfg, args, names):
+    """P2: P1 samples of each model, voted across model families; accepted spans are the scored picks and the rest are
+    flagged for people. P5: a union of other pipelines' picks, ranked by how many pipelines found the span."""
+    out = OUTPUTS / "collection" / "picks"
+    if args.pipeline == "P2":
+        p2 = cfg["p2"]
+        frames = []
+        for alias in p2["models"]:
+            reqs = C.pipeline_requests(cfg, "P1", alias, names, p2["samples"])
+            if args.action == "run":
+                if cfg["models"][alias]["provider"] != "anthropic":
+                    print(f"{alias}: run on CARC with --pipeline P1 --samples {p2['samples']}")
+                    continue
+                todo = llm.pending(reqs, alias)
+                print(f"{alias}: {len(reqs)} requests, {len(todo)} to run")
+                new = llm.run_api(todo, alias, args.batch)
+                print(f"  estimated cost: ${llm.cost(new, cfg['models'][alias]['usd_per_mtok']):.2f}")
+            else:
+                frames.append(C.picks(reqs, llm.load_responses(alias))[0])
+        if args.action == "run":
+            return
+        votes = C.vote(pd.concat(frames), min_models=p2["min_models"])
+        votes.to_csv(out / "P2_votes.csv", index=False)
+        kept = votes[votes["accepted"]]
+    else:
+        frames = [pd.read_csv(out / f"{run}.csv").assign(model=run, sample=0) for run in cfg["p5"]["runs"]]
+        kept = C.vote(pd.concat(frames).query("narrator in @names"), min_models=1)
+    kept.assign(pipeline=args.pipeline).to_csv(out / f"{args.pipeline}.csv", index=False)
+    print(f"{args.pipeline}: {len(kept)} picks")
+    print(kept.groupby("narrator").size().to_string())
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("action", choices=["run", "picks"])
+    ap.add_argument("--pipeline", choices=["P0", "P1", "P2", "P3", "P4", "P5"], required=True)
+    ap.add_argument("--model", help="a key of models in configs/expansion.yaml (not used by P2 and P5)")
+    ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, or narrator names")
+    ap.add_argument("--samples", type=int, default=1)
+    ap.add_argument("--batch", action="store_true", help="use the Message Batches API (half price)")
+    ap.add_argument("--limit", type=int, help="run at most this many new requests")
+    args = ap.parse_args()
+    cfg = load_config("configs/expansion.yaml")
+    names = C.narrators(args.narrators)
+    if args.pipeline in ("P2", "P5"):
+        return combined(cfg, args, names)
+    reqs = build(cfg, args.pipeline, args.model, names, args.samples)
+    if args.action == "run":
+        if cfg["models"][args.model]["provider"] != "anthropic":
+            raise SystemExit("open models run on CARC: scripts/run_vllm.py")
+        todo = llm.pending(reqs, args.model)[:args.limit]
+        print(f"{len(reqs)} requests, {len(todo)} to run")
+        new = llm.run_api(todo, args.model, args.batch)
+        for row in new:
+            print(f"  {row['id']} {row['stop_reason']} out={row['usage']['output_tokens']}")
+        print(f"estimated cost of this run: ${llm.cost(new, cfg['models'][args.model]['usd_per_mtok']):.2f}")
+        return
+    done = llm.load_responses(args.model)
+    kept, dropped = C.picks(reqs, done)
+    if args.pipeline == "P3":
+        kept = pd.concat([R.p3_picks(kept[kept["narrator"] == n], n) for n in names], ignore_index=True)
+    elif args.pipeline == "P4":
+        kept = pd.concat([R.p4_picks(n, kept[kept["sample"] == 0]) for n in names], ignore_index=True)
+    out = OUTPUTS / "collection" / "picks"
+    out.mkdir(parents=True, exist_ok=True)
+    kept.to_csv(out / f"{args.pipeline}_{args.model}.csv", index=False)
+    dropped.to_csv(out / f"{args.pipeline}_{args.model}_dropped.csv", index=False)
+    answered = {r["id"] for r in done if r.get("parsed") is not None}
+    print(f"{sum(r['id'] in answered for r in reqs)}/{len(reqs)} requests answered; {len(kept)} picks kept, "
+          f"{len(dropped)} dropped as not verbatim")
+    print(kept.groupby("narrator").size().to_string() if len(kept) else "no picks")
+    print(dropped["quote"].head(10).to_string() if len(dropped) else "")
+
+
+if __name__ == "__main__":
+    main()

@@ -143,7 +143,39 @@ not match the transcript verbatim, after normalization, is dropped automatically
 4. **Rest of the archive:** identity groups are proposed by the LLM and confirmed by Alan and Katie.
 
 ## 8. Deviations from this plan
-(none yet)
+**Settled before any test scoring (2026-10-20).** These fill in or replace details above; no test narrator had run.
+1. **Models** (`configs/expansion.yaml`):
+   - *API:* `claude-opus-5-5`, effort high, JSON-schema output.
+   - *Open, on CARC with vLLM 0.32.0, thinking off:* `google/gemma-4-31B-it` (revision 842da37) and
+     `zai-org/GLM-4.5-Air-FP8` (revision f9a9c5a).
+   - *Not used:* no OpenAI model (no credits), and no Qwen-family model, since Qwen3-8B is the model under study.
+2. **P2** votes three model families instead of two: 3 samples of P1 from each model. A span is accepted when at least
+   2 of the 3 models picked it, and the rest are flagged for people.
+3. **P5** is the union of P2, P3 and P4 (the variants chosen on dev). Spans are ranked by how many of those pipelines
+   found them.
+4. **Semantic matching:**
+   - A strict match also counts as semantic.
+   - For each note with no strict match, the 3 capped picks most similar to it (all-mpnet-base-v2) go to the judge:
+     `claude-opus-5-5` at effort low.
+   - The person-labeled check uses 50 blind pairs, 25 of each judge answer, in `data/expansion/judge_check.csv`.
+5. **Prompts** (`configs/expansion_prompts.yaml`):
+   - The cluster definitions were drafted from the cluster names and the dev narrators' notes only, and await the
+     team's review.
+   - Examples: at most 2 per cluster, from the other dev narrators. An example is skipped when it repeats the target
+     narrator's notes (6 words in a row, or a whole shorter note).
+   - Test narrators run only when the file's sha256 equals `frozen_prompts_sha256`. The scripts enforce this.
+6. **Leakage check:** the same 6-word rule, applied to every prompt's instructions and examples (not to transcript
+   text).
+7. **P1 ranking:** each cluster group's list is ranked on its own (score = 1 − rank/length), so the cap draws evenly
+   from the groups.
+8. **P3:** candidate sentences come from within speaker turns. Each training note contributes its 3 nearest
+   sentences; the best 80 are kept, and the model verifies and trims them.
+9. **P4:** logistic regression on sentence embeddings.
+   - *Positives:* sentences sharing at least half of the shorter span with a linked note. Provisional links are
+     left out.
+   - *Picks:* the top 80 sentences plus the model's P1 picks, ranked by the classifier's probability.
+
+**After test scoring:** none yet.
 
 ## References
 Each entry was checked at its source. "arXiv" marks preprints without a confirmed peer-reviewed venue.
