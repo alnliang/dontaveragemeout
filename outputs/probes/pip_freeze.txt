@@ -1,7 +1,7 @@
 accelerate==1.15.0
 annotated-doc==0.0.5
 anyio==4.15.1
--e git+ssh://git@github.com/alnliang/dontaveragemeout.git@77037dd43a50a6c3ceec0a965777fba4691d0aef#egg=averagemeout
+-e git+ssh://git@github.com/alnliang/dontaveragemeout.git@20ba5109ef8b1da305c7d69aa28d72605c05cf5b#egg=averagemeout
 click==8.5.0
 cloudpickle==3.1.2
 filelock==3.32.3

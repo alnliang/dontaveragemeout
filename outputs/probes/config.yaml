@@ -13,7 +13,7 @@ generation:
 calibration:
   seed: 618
   filler_pairs: 4
-  approved_sha256: 458012779a8b5e1a4d4033088667bca77ab752d2b50ef1385ce42ddc4a9636dd
+  approved_sha256: 535c225f0962d622007d96cc78dcc8db99a30e3ba12517fbb0aec7afb80230f7
   approved_by: Alan Liang
   approved_on: '2026-10-20'
 probes:
