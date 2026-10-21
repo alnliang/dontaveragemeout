@@ -63,8 +63,12 @@ def link_cards():
     return rows
 
 
-def judge_cards():
-    jc = read_csv_exact(EXP / "judge_check.csv")
+def judge_file(round_):
+    return EXP / ("judge_check.csv" if round_ == 1 else f"judge_check_{round_}.csv")
+
+
+def judge_cards(round_=1):
+    jc = read_csv_exact(judge_file(round_))
     rows = [["HOW TO", "Each item pairs one of our notes with a quote a pipeline picked from the same interview."],
             ["", "In the '→ Same fact? y/n' row, type y if the quote states the same fact about the narrator as the"],
             ["", "note (even if worded differently), n if it doesn't. The rows before and after show the conversation"],
@@ -99,9 +103,9 @@ def yes_no(value):
     return "y" if v in ("y", "yes") else "n" if v in ("n", "no") else value.strip()
 
 
-def apply(kind, path):
+def apply(kind, path, round_=1):
     got = answers(path)
-    name = "link_review.csv" if kind == "link" else "judge_check.csv"
+    name = "link_review.csv" if kind == "link" else judge_file(round_).name
     df = read_csv_exact(EXP / name)
     ids = df["sheet_row"] if kind == "link" else df["sheet_row"] + " / " + df["start"] + " / " + df["end"]
     missing = sorted(set(ids) - set(got))
@@ -127,13 +131,15 @@ def main():
     ap.add_argument("kind", nargs="?", choices=["link", "judge"])
     ap.add_argument("export", nargs="?", help="the sheet downloaded as CSV (apply)")
     ap.add_argument("--out", default=".", help="folder for the built CSVs")
+    ap.add_argument("--round", type=int, default=1, help="which judge check (1 = judge_check.csv)")
     args = ap.parse_args()
     if args.action == "build":
-        for name, rows in (("link_review_cards.csv", link_cards()), ("judge_check_cards.csv", judge_cards())):
+        judge_name = "judge_check_cards.csv" if args.round == 1 else f"judge_check_{args.round}_cards.csv"
+        for name, rows in (("link_review_cards.csv", link_cards()), (judge_name, judge_cards(args.round))):
             with open(Path(args.out) / name, "w", encoding="utf-8", newline="") as f:
                 csv.writer(f, lineterminator="\n").writerows(rows)
         return
-    apply(args.kind, args.export)
+    apply(args.kind, args.export, args.round)
 
 
 if __name__ == "__main__":

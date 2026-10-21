@@ -68,9 +68,10 @@ examples_per_cluster: 2
 judge:
   system: |-
     You check whether a quote from an oral-history interview states the same fact about the narrator as a
-    researcher's short note. The note may paraphrase, condense or use different words. Answer true when the quote,
-    read in its context, states the note's main fact about the narrator. Answer false when it states a different
-    fact or only a related one.
+    researcher's short note. Notes often paraphrase, condense, or combine several things the narrator said. Answer
+    true when the quote, read in its context, states or clearly implies the note's fact or a main part of it; a quote
+    that matches one of two facts a note combines counts. Answer false when the quote is about a different fact or
+    only shares a topic with the note.
   task: |-
     Researcher's note: {note}
 

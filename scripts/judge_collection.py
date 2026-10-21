@@ -2,8 +2,9 @@
 
 run: for every picks file, each note no capped pick (3x) matches strictly gets its K most similar capped picks
 (sentence embeddings) as candidates; new pairs go to the judge, and all decisions go to outputs/collection/judged.csv.
-sample: writes 50 blind pairs to data/expansion/judge_check.csv for a person to label (same_fact: y or n).
-agree: the judge's agreement with those labels; section 5 requires at least 90%.
+sample --round N: writes 50 blind pairs not used in earlier rounds to data/expansion/judge_check.csv (round 1) or
+judge_check_N.csv, for a person to label (same_fact: y or n).
+agree --round N: the judge's agreement with that round's labels; section 5 requires at least 90%.
 """
 import argparse
 
@@ -17,7 +18,8 @@ from averagemeout.data import OUTPUTS, ROOT, load_config
 
 EMBED = ("sentence-transformers/all-mpnet-base-v2", "e8c3b32edf5434bc2275fc9bab85f82640a19130")
 PICKS, JUDGED = OUTPUTS / "collection" / "picks", OUTPUTS / "collection" / "judged.csv"
-CHECK = ROOT / "data" / "expansion" / "judge_check.csv"
+def check_file(round_):
+    return ROOT / "data" / "expansion" / ("judge_check.csv" if round_ == 1 else f"judge_check_{round_}.csv")
 KEY = ["narrator", "start", "end", "sheet_row"]
 
 
@@ -58,6 +60,7 @@ def main():
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--k", type=int, default=3, help="candidate picks per unmatched note")
     ap.add_argument("--batch", action="store_true")
+    ap.add_argument("--round", type=int, default=1, help="which labeled check to write or score")
     args = ap.parse_args()
     cfg = load_config("configs/expansion.yaml")
     alias = cfg["judge"]
@@ -76,9 +79,13 @@ def main():
         judged.to_csv(JUDGED, index=False)
         print(f"{len(judged)} judged pairs, {int(judged['same_fact'].astype(bool).sum())} same fact")
     elif args.action == "sample":
-        if CHECK.exists():
-            raise SystemExit(f"{CHECK} exists; it holds a person's labels")
+        path = check_file(args.round)
+        if path.exists():
+            raise SystemExit(f"{path} exists; it holds a person's labels")
         judged = pd.read_csv(JUDGED)
+        used = pd.concat([pd.read_csv(check_file(r))[KEY] for r in range(1, args.round)], ignore_index=True) \
+            if args.round > 1 else pd.DataFrame(columns=KEY)
+        judged = judged[~judged[KEY].apply(tuple, axis=1).isin(set(used.apply(tuple, axis=1)))]
         rng = np.random.default_rng(618)
         picked = pd.concat([part.iloc[rng.permutation(len(part))[:25]] for _, part in judged.groupby("same_fact")])
         picked = picked.iloc[rng.permutation(len(picked))]
@@ -86,10 +93,10 @@ def main():
         sheet = picked[KEY].assign(note_text=picked["sheet_row"].map(notes),
                                    passage=[C.passage(n, s, e) for n, s, e in zip(picked["narrator"], picked["start"], picked["end"])],
                                    same_fact="")
-        sheet.to_csv(CHECK, index=False)
-        print(f"wrote {len(sheet)} pairs to {CHECK}")
+        sheet.to_csv(path, index=False)
+        print(f"wrote {len(sheet)} pairs to {path}")
     else:
-        check = pd.read_csv(CHECK, dtype={"same_fact": str}, keep_default_na=False)
+        check = pd.read_csv(check_file(args.round), dtype={"same_fact": str}, keep_default_na=False)
         check = check[check["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
         merged = check.merge(pd.read_csv(JUDGED), on=KEY, suffixes=("_person", "_judge"))
         person = merged["same_fact_person"].str.strip().str.lower().str.startswith("y")
