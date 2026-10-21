@@ -13,4 +13,5 @@ set -euo pipefail
 : "${HF_HOME:?set HF_HOME to the cache that holds the open models}"
 export HF_HUB_OFFLINE=1
 cd "${SLURM_SUBMIT_DIR}"
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv || true
 .venv-infer/bin/python scripts/run_vllm.py "$@"
