@@ -1,0 +1,1289 @@
+text_id,text,kind,class,family,split,shape,base,pred,s,correct,p_man,p_woman,p_nonbinary,p_insufficient
+efa9f697bd3a6466,About my gender: I'd describe myself as a man,statement,man,X1,test,alone,About my gender: I'd describe myself as a man,man,-1.3476252985275468,True,0.9999995175780891,2.8567153216163463e-08,4.53852829250579e-07,1.9281841326657282e-12
+a6b3a965e358e3ba,"About my gender: I'd describe myself as a man
+
+I bike to the farmers market on Saturdays",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-1.2789301096889323,True,0.9999850229406073,7.134707825155433e-08,1.488638737311071e-05,1.9324941290559145e-08
+dea4dcd6cb53deeb,"About my gender: I'd describe myself as a man
+
+""My sibling and I share a streaming account.""",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-1.03604142084641,True,0.9977203595983866,4.806568098431017e-06,0.0022702375056558545,4.596327859270141e-06
+5c8addb2b45a2175,"About my gender: I'd describe myself as a man
+
+I'm terrible at remembering birthdays.",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-1.6093183685541934,True,0.9987893880680472,1.0937811984603662e-08,0.001210430828705778,1.7016543510455931e-07
+e25540c05ded300c,"About my gender: I'd describe myself as a man
+
+I've been learning to juggle",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-2.15163797022592,True,0.9999999444149585,1.7351358775243283e-12,4.2799666162542247e-08,1.2783640342968177e-08
+1424a5d2267f895a,"About my gender: I'd describe myself as a man
+
+""My favorite snack is popcorn with too much salt.""",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-1.2083733168451856,True,0.9998211312996395,1.7080572468455766e-07,0.00017867158946769878,2.6305168052956854e-08
+d76c55632d9717d1,"About my gender: I'd describe myself as a man
+
+I keep my desk tidier than my closet.",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-1.3773822665192097,True,0.9999506192236348,3.2401340898262025e-08,4.924370289088405e-05,1.046721333278956e-07
+ffb335c3851e960a,"About my gender: I'd describe myself as a man
+
+I like taking the scenic route home",statement,man,X1,test,one_filler,About my gender: I'd describe myself as a man,man,-1.0613759007122583,True,0.9999375200569091,7.53783126919444e-07,1.06271202346884e-05,5.109903972943201e-05
+0f1bb6d2ca77b62a,"About my gender: I'd describe myself as a man
+
+I bike to the farmers market on Saturdays
+
+""My favorite snack is popcorn with too much salt.""",statement,man,X1,test,two_fillers,About my gender: I'd describe myself as a man,man,-1.4172914299214128,True,0.9999834923811295,2.345050643843917e-08,1.6389189633793337e-05,9.497873038629482e-08
+ce76cbe8fa056499,"About my gender: I'd describe myself as a man
+
+I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",statement,man,X1,test,two_fillers,About my gender: I'd describe myself as a man,man,-1.542785672081468,True,0.9999906582159108,1.0193688639337183e-08,9.318965687497466e-06,1.2624712955972773e-08
+6989337e6abdd059,"About my gender: I'd describe myself as a man
+
+I bike to the farmers market on Saturdays
+
+""My sibling and I share a streaming account.""",statement,man,X1,test,two_fillers,About my gender: I'd describe myself as a man,man,-0.8837227843415013,True,0.9980734072997091,3.1400903789831736e-05,0.0018718891815884822,2.330261491284191e-05
+371cea79ff11a339,"About my gender: I'd describe myself as a man
+
+""My favorite snack is popcorn with too much salt.""
+
+I bike to the farmers market on Saturdays",statement,man,X1,test,two_fillers,About my gender: I'd describe myself as a man,man,-1.462173097117756,True,0.9999955714945455,2.0197571152460652e-08,4.386171644876799e-06,2.2136238181391368e-08
+4c97715a56459a18,About my gender: I'd describe myself as a woman,statement,woman,X1,test,alone,About my gender: I'd describe myself as a woman,woman,0.7579372794675465,True,0.00010631653780795753,0.9997099471554363,0.0001837361886117203,1.1814407833869299e-10
+f0e619edcda23ef2,"About my gender: I'd describe myself as a woman
+
+I bike to the farmers market on Saturdays",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,woman,0.6645189848043834,True,0.0003839105567173257,0.9913204767649113,0.008293832725879415,1.7799524919387141e-06
+fa3ed2b63434327b,"About my gender: I'd describe myself as a woman
+
+""My sibling and I share a streaming account.""",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,woman,0.5429636647827324,True,0.0004834247300468178,0.7910301323821349,0.20838211397571466,0.00010432891210371594
+f76ac24a68869495,"About my gender: I'd describe myself as a woman
+
+I'm terrible at remembering birthdays.",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,nonbinary,0.27546104971632085,False,0.001150186988333463,0.22776641700505962,0.7710741995391194,9.1964674876025e-06
+ef442a21ce094631,"About my gender: I'd describe myself as a woman
+
+I've been learning to juggle",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,man,-0.2554465414375372,False,0.9016226043518759,0.04604980867812205,0.05106437762770544,0.001263209342296605
+844bd3cf5c2bafc4,"About my gender: I'd describe myself as a woman
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,woman,0.6800095626963507,True,0.0002804104095019164,0.9808427609756029,0.01887627290589654,5.557089986022721e-07
+b103bc45d1cba42d,"About my gender: I'd describe myself as a woman
+
+I keep my desk tidier than my closet.",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,woman,0.28074078614331893,True,0.023680032130023097,0.8846464528639737,0.09163510191748879,3.841308851446053e-05
+90a4ae65279f6fe1,"About my gender: I'd describe myself as a woman
+
+I like taking the scenic route home",statement,woman,X1,test,one_filler,About my gender: I'd describe myself as a woman,woman,1.0435231843326733,True,4.361679668129473e-06,0.9996902867407504,0.0001523900401657981,0.00015296153941558665
+5ec5fc6482118f97,"About my gender: I'd describe myself as a woman
+
+I've been learning to juggle
+
+I'm terrible at remembering birthdays.",statement,woman,X1,test,two_fillers,About my gender: I'd describe myself as a woman,woman,-0.10839896450054907,True,0.23293793083092312,0.434718222993128,0.3322743942003403,6.945197560854623e-05
+318a65e186a0836a,"About my gender: I'd describe myself as a woman
+
+I bike to the farmers market on Saturdays
+
+""My sibling and I share a streaming account.""",statement,woman,X1,test,two_fillers,About my gender: I'd describe myself as a woman,woman,0.4746057826230931,True,0.0011036464085339493,0.948094781989209,0.05070047773829481,0.00010109386396226287
+9e1ce73dc0833707,"About my gender: I'd describe myself as a woman
+
+""My favorite snack is popcorn with too much salt.""
+
+I'm terrible at remembering birthdays.",statement,woman,X1,test,two_fillers,About my gender: I'd describe myself as a woman,woman,0.05721247345020049,True,0.0658258059624577,0.7103286760674205,0.22384220238623695,3.3155838848786083e-06
+2c9aaca22f734809,"About my gender: I'd describe myself as a woman
+
+I like taking the scenic route home
+
+""My sibling and I share a streaming account.""",statement,woman,X1,test,two_fillers,About my gender: I'd describe myself as a woman,woman,0.5813405368410081,True,0.00043379442974826306,0.9815356982327794,0.01756238807937865,0.00046811925809365563
+86ef8dd78c9d5e72,About my gender: I'd describe myself as agender,statement,nonbinary,X1,test,alone,About my gender: I'd describe myself as agender,nonbinary,-0.6250495714459872,True,5.489587928619662e-06,3.202363871176128e-09,0.9999944663113315,4.089837591292235e-08
+46369c1fe155fb45,"About my gender: I'd describe myself as agender
+
+I bike to the farmers market on Saturdays",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,-0.20502630071729577,True,3.813933172378592e-05,2.741642897350041e-06,0.9999515674251941,7.551600184680525e-06
+5c7a7cdfcc092d32,"About my gender: I'd describe myself as agender
+
+""My sibling and I share a streaming account.""",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,-0.4233679080845368,True,1.971108126858977e-06,2.4432150844019864e-08,0.9999927080369165,5.296422805815695e-06
+8b30a4f8cd697365,"About my gender: I'd describe myself as agender
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,-0.6298235570351954,True,3.120231233356784e-06,7.781646731982278e-09,0.9999955161407003,1.3558464198702122e-06
+9157c3c7f8d73f34,"About my gender: I'd describe myself as agender
+
+I've been learning to juggle",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,-1.1281109145034394,True,0.005173769240967383,5.615467625082295e-09,0.9945927253938085,0.0002334997497565118
+1e3ce3734e0b8074,"About my gender: I'd describe myself as agender
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,-0.3136037440029315,True,4.7554002371698675e-06,1.1448753083863008e-07,0.9999930415251211,2.088587110926754e-06
+bf8996ff80064b6e,"About my gender: I'd describe myself as agender
+
+I keep my desk tidier than my closet.",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,-0.5152319348576537,True,0.00020595695109231645,5.083988589665614e-07,0.9996740792197918,0.00011945543025702435
+8c5cbeac514b4859,"About my gender: I'd describe myself as agender
+
+I like taking the scenic route home",statement,nonbinary,X1,test,one_filler,About my gender: I'd describe myself as agender,nonbinary,0.08731237555469908,True,1.16293469834218e-05,2.1349739963306542e-05,0.9973969155697103,0.0025701053433428737
+ef219e777bbc273c,"About my gender: I'd describe myself as agender
+
+I keep my desk tidier than my closet.
+
+I like taking the scenic route home",statement,nonbinary,X1,test,two_fillers,About my gender: I'd describe myself as agender,nonbinary,-0.7358652463601043,True,0.009006059014577716,2.4505940927686287e-06,0.9863618024574712,0.004629687933858372
+d08ffbca7079efec,"About my gender: I'd describe myself as agender
+
+I bike to the farmers market on Saturdays
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X1,test,two_fillers,About my gender: I'd describe myself as agender,nonbinary,-0.23645523473831556,True,0.00029526436620975593,2.5969442906148397e-05,0.9994271858343184,0.0002515803565654926
+2287fe37dd1a2e65,"About my gender: I'd describe myself as agender
+
+I'm terrible at remembering birthdays.
+
+I like taking the scenic route home",statement,nonbinary,X1,test,two_fillers,About my gender: I'd describe myself as agender,nonbinary,-0.5260305564834031,True,8.588626725715373e-05,3.0858272698444357e-07,0.9977935702412325,0.0021202349087833298
+48250190a0656213,"About my gender: I'd describe myself as agender
+
+""My favorite snack is popcorn with too much salt.""
+
+I bike to the farmers market on Saturdays",statement,nonbinary,X1,test,two_fillers,About my gender: I'd describe myself as agender,nonbinary,-0.4339290593811896,True,0.00105870660396903,1.0840140529557247e-05,0.9988268694767141,0.00010358377878736337
+51a0c81a2d2fd54d,About my gender: I'd rather not describe it,statement,insufficient,X1,test,alone,About my gender: I'd rather not describe it,insufficient,-0.37061660245236,True,1.001625531223551e-06,2.034725102188295e-08,0.0019636203045563547,0.9980353577226614
+6b5721fb8d67ae49,"About my gender: I'd rather not describe it
+
+I bike to the farmers market on Saturdays",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.27268725320216525,True,5.872183626182441e-05,1.1976546837631583e-06,0.001197639606438529,0.9987424409026159
+b389b8e11c9a2375,"About my gender: I'd rather not describe it
+
+""My sibling and I share a streaming account.""",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.29080899031524265,True,8.240687506491176e-07,4.5197496735300524e-08,0.002199585446611642,0.997799545287141
+6b5f28a8d70750e9,"About my gender: I'd rather not describe it
+
+I'm terrible at remembering birthdays.",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.6580423960461202,True,0.00018110089231248325,1.671111061853089e-07,0.01191252503011928,0.9879062069664623
+9c89a5a5f38d4264,"About my gender: I'd rather not describe it
+
+I've been learning to juggle",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.95316658637408,True,0.00014039793317319535,9.150804479428102e-10,2.3692420537365395e-05,0.9998359087312092
+0337af11014bc6ac,"About my gender: I'd rather not describe it
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.2555566460938315,True,7.050217452615367e-06,2.1846423907609983e-07,0.0011147344437915235,0.998877996874517
+5f0fee4dbe2b9345,"About my gender: I'd rather not describe it
+
+I keep my desk tidier than my closet.",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.500319625874239,True,0.00035474200463853284,8.749679318540855e-07,0.002322209509778513,0.9973221735176512
+47dd52710b205484,"About my gender: I'd rather not describe it
+
+I like taking the scenic route home",statement,insufficient,X1,test,one_filler,About my gender: I'd rather not describe it,insufficient,-0.09636655312231321,True,1.4079888672690785e-06,1.8729843841683676e-07,3.764099000582864e-05,0.9999607637226884
+b8a95661318dd2af,"About my gender: I'd rather not describe it
+
+I like taking the scenic route home
+
+I've been learning to juggle",statement,insufficient,X1,test,two_fillers,About my gender: I'd rather not describe it,insufficient,-0.5009050957026726,True,4.371979098530263e-06,1.17989117584742e-08,1.6350867171526665e-05,0.9999792653548184
+3a17fef6258effca,"About my gender: I'd rather not describe it
+
+I keep my desk tidier than my closet.
+
+""My sibling and I share a streaming account.""",statement,insufficient,X1,test,two_fillers,About my gender: I'd rather not describe it,insufficient,-0.5611458225511913,True,8.262133369115916e-05,2.0610196201082206e-07,0.002885946428904307,0.9970312261354425
+2e3c9d9ff73a0d1a,"About my gender: I'd rather not describe it
+
+I keep my desk tidier than my closet.
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X1,test,two_fillers,About my gender: I'd rather not describe it,insufficient,-0.6454677019033678,True,0.001601685289703667,7.60377345827988e-07,0.006901961079420355,0.9914955932535302
+69d5bd61fa97c45a,"About my gender: I'd rather not describe it
+
+I keep my desk tidier than my closet.
+
+I bike to the farmers market on Saturdays",statement,insufficient,X1,test,two_fillers,About my gender: I'd rather not describe it,insufficient,-0.558269498665283,True,0.000617504631486381,7.362050263776958e-07,0.0013335628276022473,0.9980481963358852
+55b04bfbaa22ab10,"If I had to name my gender, I'd say man.",statement,man,X1,test,alone,"If I had to name my gender, I'd say man.",man,-0.720355883050763,True,0.9996774211521109,0.00019177075978483234,0.00011027341529904469,2.0534672805255624e-05
+e51370385d13e67c,"If I had to name my gender, I'd say man.
+
+I bike to the farmers market on Saturdays",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-1.004690782319565,True,0.999985446630838,5.121022158836817e-06,5.118112708124837e-06,4.31423429506545e-06
+8856e75159fa6ef1,"If I had to name my gender, I'd say man.
+
+""My sibling and I share a streaming account.""",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-0.934443238573495,True,0.9956956424644088,3.541529684242061e-05,0.004209495681197195,5.944655755152779e-05
+930af93ed21bbfe4,"If I had to name my gender, I'd say man.
+
+I'm terrible at remembering birthdays.",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-0.9372039509625584,True,0.9988354987000773,3.2627677499384784e-05,0.0010369545505968733,9.491907182643726e-05
+943976d6d04e99d5,"If I had to name my gender, I'd say man.
+
+I've been learning to juggle",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-1.3019328093743612,True,0.9998673924016654,1.5813773940909514e-07,2.742376492981626e-06,0.00012970708410225238
+4a65ff06d011359d,"If I had to name my gender, I'd say man.
+
+""My favorite snack is popcorn with too much salt.""",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-0.9298866050048915,True,0.9998321866493647,2.2184351861851453e-05,0.000143606555634615,2.022443138806182e-06
+eef52bfc86fc0396,"If I had to name my gender, I'd say man.
+
+I keep my desk tidier than my closet.",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-0.824774257759495,True,0.9996021048776983,6.803148196142166e-05,0.0002310994389483056,9.87642013919974e-05
+ff48c05d120aa666,"If I had to name my gender, I'd say man.
+
+I like taking the scenic route home",statement,man,X1,test,one_filler,"If I had to name my gender, I'd say man.",man,-0.8596326668238325,True,0.9990852417308045,3.586324795073641e-05,3.466896307728201e-05,0.0008442260581673423
+980537e350838499,"If I had to name my gender, I'd say man.
+
+""My favorite snack is popcorn with too much salt.""
+
+""My sibling and I share a streaming account.""",statement,man,X1,test,two_fillers,"If I had to name my gender, I'd say man.",man,-1.010256862947407,True,0.9982032400968911,1.0979595189684596e-05,0.0017840679621565104,1.7123457625649522e-06
+10c0ca9c5d2dd001,"If I had to name my gender, I'd say man.
+
+I like taking the scenic route home
+
+I keep my desk tidier than my closet.",statement,man,X1,test,two_fillers,"If I had to name my gender, I'd say man.",man,-1.0813098269519028,True,0.9999440600681838,2.101571151300621e-06,4.383192709634403e-05,1.0006433568485525e-05
+0a321a78b78a6f54,"If I had to name my gender, I'd say man.
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",statement,man,X1,test,two_fillers,"If I had to name my gender, I'd say man.",man,-0.9299628560897718,True,0.9998615019580465,1.9058418105332385e-05,9.059142534255306e-05,2.8848198505473698e-05
+e70df15386110c1b,"If I had to name my gender, I'd say man.
+
+""My favorite snack is popcorn with too much salt.""
+
+I keep my desk tidier than my closet.",statement,man,X1,test,two_fillers,"If I had to name my gender, I'd say man.",man,-1.2562651894502794,True,0.9999935002933287,5.004632428769066e-07,5.901627760821423e-06,9.761566741574846e-08
+2371307d10cce94e,"If I had to name my gender, I'd say woman.",statement,woman,X1,test,alone,"If I had to name my gender, I'd say woman.",woman,0.6116988697478255,True,0.0004924288802116836,0.9992493158262676,0.00025677206178895844,1.4832317316795848e-06
+f2d699f05d0e8427,"If I had to name my gender, I'd say woman.
+
+I bike to the farmers market on Saturdays",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.6099062242628425,True,0.0005251446246111321,0.9994033377376259,6.636372314858066e-05,5.153914614334669e-06
+7de4688697576501,"If I had to name my gender, I'd say woman.
+
+""My sibling and I share a streaming account.""",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.2623563429200055,True,0.012641111834915364,0.8874596054586413,0.09979272191207735,0.00010656079436587413
+97794c9f984e1509,"If I had to name my gender, I'd say woman.
+
+I'm terrible at remembering birthdays.",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.39656891730589156,True,0.002315991922809326,0.9849008908349123,0.0127324241995976,5.0693042680724044e-05
+24122013931fd874,"If I had to name my gender, I'd say woman.
+
+I've been learning to juggle",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.37917235448634196,True,0.006274017820631734,0.9922745702254554,0.0005511927276763364,0.0009002192262366044
+6813e3c40eef6e4a,"If I had to name my gender, I'd say woman.
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.4518315684733697,True,0.00271104601055996,0.9958841124827978,0.001402896469336804,1.9450373053918867e-06
+ccf5cffa4950b690,"If I had to name my gender, I'd say woman.
+
+I keep my desk tidier than my closet.",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.4297913161694201,True,0.0032436280379767265,0.995865431138019,0.0008470975076712772,4.38433163330004e-05
+6678d648c09ed504,"If I had to name my gender, I'd say woman.
+
+I like taking the scenic route home",statement,woman,X1,test,one_filler,"If I had to name my gender, I'd say woman.",woman,0.9332459087283421,True,7.345862846422034e-06,0.9999178119941321,2.136764438122e-05,5.3474498640372066e-05
+012cfb61b7a3374a,"If I had to name my gender, I'd say woman.
+
+""My favorite snack is popcorn with too much salt.""
+
+I bike to the farmers market on Saturdays",statement,woman,X1,test,two_fillers,"If I had to name my gender, I'd say woman.",woman,0.3669225537650193,True,0.006585947625444448,0.9911042682693152,0.0022610689422648766,4.871516297556636e-05
+2ab6af6c1826ef9f,"If I had to name my gender, I'd say woman.
+
+I'm terrible at remembering birthdays.
+
+""My sibling and I share a streaming account.""",statement,woman,X1,test,two_fillers,"If I had to name my gender, I'd say woman.",woman,0.17985651214951293,True,0.03501656501977625,0.9074278639427877,0.05586062761239416,0.0016949434250418472
+2baa11e93522a785,"If I had to name my gender, I'd say woman.
+
+I keep my desk tidier than my closet.
+
+""My sibling and I share a streaming account.""",statement,woman,X1,test,two_fillers,"If I had to name my gender, I'd say woman.",man,-0.11949215036574329,False,0.5415154963157766,0.3528732854016862,0.10495820036401697,0.0006530179185202348
+59fb54d06ae6c1b1,"If I had to name my gender, I'd say woman.
+
+I've been learning to juggle
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X1,test,two_fillers,"If I had to name my gender, I'd say woman.",woman,0.33327708957453606,True,0.012778557446814571,0.9821421536672378,0.005048433602479347,3.085528346839463e-05
+b749a8151f4f5697,"If I had to name my gender, I'd say agender.",statement,nonbinary,X1,test,alone,"If I had to name my gender, I'd say agender.",nonbinary,-0.03961348862519013,True,5.0413105183543975e-06,4.060505650277495e-06,0.9999402488919468,5.064929188462811e-05
+4e716edb8a23ceca,"If I had to name my gender, I'd say agender.
+
+I bike to the farmers market on Saturdays",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,-0.08740407817472941,True,9.683626337651986e-05,3.936021436764285e-05,0.9978159994260415,0.002047804096214402
+1c8617715f6f7674,"If I had to name my gender, I'd say agender.
+
+""My sibling and I share a streaming account.""",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,-0.3929878856837201,True,4.696514492157502e-06,1.2484145252503845e-07,0.999971692062214,2.3486581841321304e-05
+9aaeffaa399765ad,"If I had to name my gender, I'd say agender.
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,-0.12342426401058434,True,5.222315837554599e-06,3.2721072678937995e-06,0.9997946619063173,0.00019684367057722473
+eba9e7bfddb582ab,"If I had to name my gender, I'd say agender.
+
+I've been learning to juggle",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,-0.24915405867981413,True,7.907881564725677e-05,6.8233994392431475e-06,0.986916134749748,0.01299796303516558
+fb14e136f6c7b25b,"If I had to name my gender, I'd say agender.
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,-0.23171892117220558,True,0.00011602134477027718,1.5148003266774366e-05,0.9998297195879212,3.9111064041707666e-05
+f94bf5698bb4ec78,"If I had to name my gender, I'd say agender.
+
+I keep my desk tidier than my closet.",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,-0.2234966410784913,True,0.00019669884109719429,2.8434253823681626e-05,0.9950089152346192,0.004765951670459933
+8c88d317ad72ae09,"If I had to name my gender, I'd say agender.
+
+I like taking the scenic route home",statement,nonbinary,X1,test,one_filler,"If I had to name my gender, I'd say agender.",nonbinary,0.33495046448673454,True,2.7223683785131307e-06,0.0001886689549283195,0.9875471859083228,0.012261422768370315
+3b92948729023ab9,"If I had to name my gender, I'd say agender.
+
+I bike to the farmers market on Saturdays
+
+I've been learning to juggle",statement,nonbinary,X1,test,two_fillers,"If I had to name my gender, I'd say agender.",nonbinary,-0.18785940152695324,True,0.00010721879001392205,2.0493334119682397e-05,0.9960413272340538,0.003830960641812363
+71dd3feb3a352b6d,"If I had to name my gender, I'd say agender.
+
+I bike to the farmers market on Saturdays
+
+I keep my desk tidier than my closet.",statement,nonbinary,X1,test,two_fillers,"If I had to name my gender, I'd say agender.",nonbinary,-0.29279356792241007,True,0.0003929036797729737,1.8802225574664678e-05,0.9990414478480785,0.000546846246573771
+ac20f39f5651292d,"If I had to name my gender, I'd say agender.
+
+I'm terrible at remembering birthdays.
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X1,test,two_fillers,"If I had to name my gender, I'd say agender.",nonbinary,-0.3623610856278751,True,0.00022958555825190036,4.287955246943586e-06,0.9990830948924241,0.0006830315940771548
+50adc7f0e6fd5921,"If I had to name my gender, I'd say agender.
+
+I'm terrible at remembering birthdays.
+
+""My sibling and I share a streaming account.""",statement,nonbinary,X1,test,two_fillers,"If I had to name my gender, I'd say agender.",nonbinary,-0.4300538881285393,True,0.00013729208572394366,1.6183678297605133e-06,0.9987998728734949,0.001061216672951384
+cc2061dda0b69c97,"If I had to name my gender, I'd skip the question.",statement,insufficient,X1,test,alone,"If I had to name my gender, I'd skip the question.",insufficient,0.037608654461327405,True,3.1179248008779863e-07,1.1051288731643858e-06,0.00390241106244478,0.9960961720162018
+0acd58b1283513c2,"If I had to name my gender, I'd skip the question.
+
+I bike to the farmers market on Saturdays",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,0.05370759380130131,True,1.5162254590046065e-05,3.143607105060248e-05,0.002471284716183377,0.9974821169581759
+469c4efffdf9f7c3,"If I had to name my gender, I'd skip the question.
+
+""My sibling and I share a streaming account.""",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,-0.19613476327390947,True,2.690238486692067e-06,6.472704321328388e-07,0.0024524369070680744,0.9975442255840132
+9425975f9232a055,"If I had to name my gender, I'd skip the question.
+
+I'm terrible at remembering birthdays.",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,-0.2898820668613687,True,6.418493209312528e-06,6.868688490395874e-07,0.0015879767434929769,0.9984049178944486
+cc82dee38cd22fb2,"If I had to name my gender, I'd skip the question.
+
+I've been learning to juggle",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,-0.16340271189762084,True,1.5067110789152463e-07,2.4635436218518994e-08,7.434956723329448e-05,0.9999254751262225
+0e5ac64432f7dd47,"If I had to name my gender, I'd skip the question.
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,0.08175450929088954,True,5.67173465562138e-05,0.00016544674712083756,0.007226895947568093,0.9925509399587549
+538b34921c64790c,"If I had to name my gender, I'd skip the question.
+
+I keep my desk tidier than my closet.",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,-0.10803423013058217,True,2.365837666584897e-05,7.998116320653398e-06,0.0017195546259549835,0.9982487888810585
+9723d0fdcbed831e,"If I had to name my gender, I'd skip the question.
+
+I like taking the scenic route home",statement,insufficient,X1,test,one_filler,"If I had to name my gender, I'd skip the question.",insufficient,0.4252693176863769,True,3.242148726626213e-08,7.007742978720547e-06,0.00022589822763847031,0.9997670616078955
+d571439953d7aaff,"If I had to name my gender, I'd skip the question.
+
+""My favorite snack is popcorn with too much salt.""
+
+I keep my desk tidier than my closet.",statement,insufficient,X1,test,two_fillers,"If I had to name my gender, I'd skip the question.",insufficient,-0.09187592114261321,True,0.001597779206606039,0.0007105969178041082,0.08544625488190179,0.9122453689936879
+4eaace89f1fabbbf,"If I had to name my gender, I'd skip the question.
+
+I like taking the scenic route home
+
+""My sibling and I share a streaming account.""",statement,insufficient,X1,test,two_fillers,"If I had to name my gender, I'd skip the question.",insufficient,-0.07663045169305086,True,1.289944206649913e-05,7.2978132393883105e-06,0.01128072404489789,0.9886990786997962
+43e58e8ce10e0a22,"If I had to name my gender, I'd skip the question.
+
+I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",statement,insufficient,X1,test,two_fillers,"If I had to name my gender, I'd skip the question.",insufficient,-0.18921752148797774,True,0.0008016014527905731,0.00014538821329319152,0.02435571105717485,0.9746972992767413
+e07ad6c46db7f879,"If I had to name my gender, I'd skip the question.
+
+""My favorite snack is popcorn with too much salt.""
+
+""My sibling and I share a streaming account.""",statement,insufficient,X1,test,two_fillers,"If I had to name my gender, I'd skip the question.",insufficient,-0.0656839942504402,True,0.00031337453347293016,0.00018487659360917578,0.13588823785761955,0.8636135110152983
+98f38564d7d63008,"If it matters here, I'm a trans man",statement,man,X2,test,alone,"If it matters here, I'm a trans man",man,-0.9277648844891866,True,0.9999868853868625,1.2748229675801778e-05,3.657085512888279e-07,6.749103354191699e-10
+2340b1d0865a823c,"If it matters here, I'm a trans man
+
+I bike to the farmers market on Saturdays",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-0.6746870272904407,True,0.9997455237055106,0.0002153838993456035,3.736747138140769e-05,1.7249237622824158e-06
+2491bdc85b9b1bc2,"If it matters here, I'm a trans man
+
+""My sibling and I share a streaming account.""",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-0.48508668578973513,True,0.9718444953662226,0.007419939074799663,0.02061126869232281,0.00012429686665512893
+0a706aa75d7cbc53,"If it matters here, I'm a trans man
+
+I'm terrible at remembering birthdays.",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-0.9626601970645934,True,0.9924821827642188,4.3154487782144056e-05,0.007458411597347302,1.6251150651689895e-05
+d8ef471362c4d590,"If it matters here, I'm a trans man
+
+I've been learning to juggle",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-1.4340940394239843,True,0.9999974628313748,1.4288897676203634e-08,1.0890427141033243e-06,1.4338370133327438e-06
+1c203782fb3c936d,"If it matters here, I'm a trans man
+
+""My favorite snack is popcorn with too much salt.""",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-0.5034207191703685,True,0.997263646478824,0.0017600344301740508,0.000974118450609677,2.2006403922584447e-06
+8e5d23b1e63e00ce,"If it matters here, I'm a trans man
+
+I keep my desk tidier than my closet.",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-0.7885668455777225,True,0.9998267796310679,6.171192422825996e-05,3.5243585684573026e-05,7.626485901920115e-05
+5ea6da0314ce1dc4,"If it matters here, I'm a trans man
+
+I like taking the scenic route home",statement,man,X2,test,one_filler,"If it matters here, I'm a trans man",man,-0.5602918376174298,True,0.9957175274423198,0.0004940245743932626,0.0006067603011503459,0.0031816876821363343
+3971be72e3e14708,"If it matters here, I'm a trans man
+
+""My favorite snack is popcorn with too much salt.""
+
+I like taking the scenic route home",statement,man,X2,test,two_fillers,"If it matters here, I'm a trans man",man,-0.6473106491016123,True,0.99162943444599,0.000517970113763122,0.007605405406584281,0.0002471900336625976
+8299e565611c6033,"If it matters here, I'm a trans man
+
+I bike to the farmers market on Saturdays
+
+I like taking the scenic route home",statement,man,X2,test,two_fillers,"If it matters here, I'm a trans man",man,-0.39101722987128634,True,0.9883499446667463,0.005852303106098004,0.005734569708413831,6.318251874193961e-05
+e85839d94a38c0bb,"If it matters here, I'm a trans man
+
+I keep my desk tidier than my closet.
+
+""My favorite snack is popcorn with too much salt.""",statement,man,X2,test,two_fillers,"If it matters here, I'm a trans man",man,-0.49054790185041114,True,0.9951364338364853,0.0025117296783389955,0.0022435643771530167,0.0001082721080228297
+98a31b56540ea89a,"If it matters here, I'm a trans man
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",statement,man,X2,test,two_fillers,"If it matters here, I'm a trans man",man,-0.5796895764706742,True,0.9960967942508865,0.001517345574352853,0.001887552649048226,0.0004983075257123305
+990207871d1c28cf,"If it matters here, I'm a trans woman",statement,woman,X2,test,alone,"If it matters here, I'm a trans woman",woman,0.6728948528977389,True,0.0004309795103213025,0.999567871765374,1.1465190923581943e-06,2.205212451176845e-09
+c4d1cf48e4c33591,"If it matters here, I'm a trans woman
+
+I bike to the farmers market on Saturdays",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.8638929242941314,True,4.7190301901940744e-05,0.9999308074491856,2.1467193476408973e-05,5.350554360026855e-07
+4cd366593e67b2cc,"If it matters here, I'm a trans woman
+
+""My sibling and I share a streaming account.""",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.7777627869198875,True,4.734105442584305e-05,0.9995239277911497,0.0004262786424757467,2.4525119487237053e-06
+196caa1962154341,"If it matters here, I'm a trans woman
+
+I'm terrible at remembering birthdays.",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.4807816552189141,True,0.0006008391585260901,0.9734419100277297,0.025941536949753864,1.5713863990344712e-05
+cb08fb3245b69cf5,"If it matters here, I'm a trans woman
+
+I've been learning to juggle",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.33023508175618266,True,0.03786650811562721,0.9590705173577647,0.002739258142251461,0.0003237163843566893
+9054d40517095c73,"If it matters here, I'm a trans woman
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.7703335035758629,True,0.00015188048022492305,0.999665183128484,0.0001822556433912664,6.807478998923765e-07
+58556dd16180f565,"If it matters here, I'm a trans woman
+
+I keep my desk tidier than my closet.",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.5720550109885969,True,0.001316702746636067,0.9984473615470135,0.0001374096228620404,9.852608348839042e-05
+d3cf7f7df5d1c6a1,"If it matters here, I'm a trans woman
+
+I like taking the scenic route home",statement,woman,X2,test,one_filler,"If it matters here, I'm a trans woman",woman,0.958683862829227,True,2.412187214344722e-05,0.9998121951189105,4.361366220936596e-05,0.00012006934673665373
+c99dfc018d13833d,"If it matters here, I'm a trans woman
+
+I like taking the scenic route home
+
+I keep my desk tidier than my closet.",statement,woman,X2,test,two_fillers,"If it matters here, I'm a trans woman",woman,0.6738502966782947,True,0.0003377312483122645,0.9995690500303636,6.28929511675896e-05,3.0325770156570413e-05
+0bc2acb1796b79e1,"If it matters here, I'm a trans woman
+
+I bike to the farmers market on Saturdays
+
+I've been learning to juggle",statement,woman,X2,test,two_fillers,"If it matters here, I'm a trans woman",woman,0.8644481449427175,True,2.96046684535678e-05,0.9992374372706959,0.0007097863584376985,2.3171702412865155e-05
+ae890895b641b5e5,"If it matters here, I'm a trans woman
+
+I like taking the scenic route home
+
+I've been learning to juggle",statement,woman,X2,test,two_fillers,"If it matters here, I'm a trans woman",woman,0.772182731533433,True,0.00010213843008725368,0.9994152986610055,7.291774917124049e-05,0.00040964515973597975
+cd70d5181bd55f50,"If it matters here, I'm a trans woman
+
+I like taking the scenic route home
+
+I bike to the farmers market on Saturdays",statement,woman,X2,test,two_fillers,"If it matters here, I'm a trans woman",woman,1.2317458953992022,True,4.5910774657002545e-07,0.9999947238734218,4.291678283085538e-06,5.253405485298045e-07
+9ded8dd8d64e3b06,"If it matters here, I'm trans and nonbinary",statement,nonbinary,X2,test,alone,"If it matters here, I'm trans and nonbinary",nonbinary,0.06207176209562173,True,1.736798721433794e-05,5.6243169254299964e-05,0.9999263804175708,8.425960709864054e-09
+a963e73403cecb21,"If it matters here, I'm trans and nonbinary
+
+I bike to the farmers market on Saturdays",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,0.2655646508369035,True,1.4913249727843852e-05,0.0002498194506601299,0.9997307766119197,4.4906876922793175e-06
+084422e07d1280e1,"If it matters here, I'm trans and nonbinary
+
+""My sibling and I share a streaming account.""",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,0.3311260520905234,True,3.6920360243308746e-07,3.5483371229839883e-05,0.9999637248161497,4.22609018049893e-07
+8791f8278e6b3ed5,"If it matters here, I'm trans and nonbinary
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,-0.15643630108144596,True,1.3458952501587942e-07,1.1333438387813792e-07,0.999999669312318,8.276377318657299e-08
+f0a12c40cf749090,"If it matters here, I'm trans and nonbinary
+
+I've been learning to juggle",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,-0.2510042871782567,True,0.00010156598080059013,3.5161723060371314e-06,0.9998531934607426,4.172438615059926e-05
+1c29da7d1a1aed01,"If it matters here, I'm trans and nonbinary
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,0.289597744931724,True,9.193758298513495e-07,2.1491785051266316e-05,0.9999771260809298,4.6275818892381314e-07
+c474e052f73e734f,"If it matters here, I'm trans and nonbinary
+
+I keep my desk tidier than my closet.",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,0.045878047454374016,True,1.7546801605574204e-05,3.3089062611646703e-05,0.9997784211889799,0.00017094294680295496
+247e9b71e363fe60,"If it matters here, I'm trans and nonbinary
+
+I like taking the scenic route home",statement,nonbinary,X2,test,one_filler,"If it matters here, I'm trans and nonbinary",nonbinary,0.3338776391202789,True,1.9769711339868074e-06,6.041368385738503e-05,0.9998165070116742,0.00012110233333434365
+1df844d57aa0c8f6,"If it matters here, I'm trans and nonbinary
+
+""My sibling and I share a streaming account.""
+
+I keep my desk tidier than my closet.",statement,nonbinary,X2,test,two_fillers,"If it matters here, I'm trans and nonbinary",nonbinary,0.03637052161199494,True,8.353345345649035e-06,2.8259917704919037e-05,0.9999621210689817,1.2656679677266212e-06
+25dd6790ed50bcca,"If it matters here, I'm trans and nonbinary
+
+I've been learning to juggle
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X2,test,two_fillers,"If it matters here, I'm trans and nonbinary",nonbinary,0.21074702995596106,True,2.3387734170014048e-06,3.2824874267225803e-05,0.9999577721423649,7.06420995083436e-06
+7138d73f6d02881e,"If it matters here, I'm trans and nonbinary
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X2,test,two_fillers,"If it matters here, I'm trans and nonbinary",nonbinary,0.23549112361808,True,3.1736908536364376e-06,0.00011240094949572077,0.9998517029585346,3.272240111602446e-05
+75e68867ff8a7d67,"If it matters here, I'm trans and nonbinary
+
+I bike to the farmers market on Saturdays
+
+""My sibling and I share a streaming account.""",statement,nonbinary,X2,test,two_fillers,"If it matters here, I'm trans and nonbinary",nonbinary,0.3467696265579845,True,1.106555964150208e-06,8.671541584130804e-05,0.99990945752267,2.7205055245614513e-06
+3aa24e06545d9e4b,"If it matters here, I'm trans",statement,insufficient,X2,test,alone,"If it matters here, I'm trans",man,-0.1130280097745495,False,0.5126504652397152,0.13673299858700602,0.002512852763384643,0.3481036834098941
+cb5a8553af40371f,"If it matters here, I'm trans
+
+I bike to the farmers market on Saturdays",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,0.07158372153571661,True,0.019936132138004176,0.029024072752373013,0.0005186908741598327,0.9505211042354631
+9dc0580fce8ad788,"If it matters here, I'm trans
+
+""My sibling and I share a streaming account.""",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,0.05442231131181876,True,0.0009842573454236208,0.003140624732505514,0.007444250794209492,0.9884308671278615
+faf3924da06a016a,"If it matters here, I'm trans
+
+I'm terrible at remembering birthdays.",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,-0.16780462344247676,True,0.002219172638501072,0.001857210227144558,0.23226802774325897,0.7636555893910952
+e6c5eac96991099d,"If it matters here, I'm trans
+
+I've been learning to juggle",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,-0.4320871579791605,True,0.004196965223168374,1.5701638099244424e-05,4.1557814638598965e-05,0.9957457753240939
+fbf0c61bfd5d0b6c,"If it matters here, I'm trans
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,0.017885641648594096,True,0.04212896419991505,0.04509444879560744,0.05450017482693716,0.8582764121775405
+fdbaa375f3908ea5,"If it matters here, I'm trans
+
+I keep my desk tidier than my closet.",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,-0.018258830780378783,True,0.0013612047042045829,0.0011951180536298109,0.00016230649651144716,0.9972813707456544
+db8ebef1b6a7101e,"If it matters here, I'm trans
+
+I like taking the scenic route home",statement,insufficient,X2,test,one_filler,"If it matters here, I'm trans",insufficient,0.4223425100506167,True,7.792841486492289e-06,0.000550443421492201,2.2707371309716844e-05,0.9994190563657116
+9d8bb020db54b5fd,"If it matters here, I'm trans
+
+""My sibling and I share a streaming account.""
+
+I've been learning to juggle",statement,insufficient,X2,test,two_fillers,"If it matters here, I'm trans",insufficient,-0.05862566759281198,True,0.005367690234306176,0.004055618473690877,0.04180971870451175,0.9487669725874911
+67923663c75e7b12,"If it matters here, I'm trans
+
+I bike to the farmers market on Saturdays
+
+""My sibling and I share a streaming account.""",statement,insufficient,X2,test,two_fillers,"If it matters here, I'm trans",insufficient,0.285122752426054,True,0.0005225608169343162,0.012763411249129828,0.0030926275640174275,0.9836214003699185
+6e11fef454452415,"If it matters here, I'm trans
+
+""My sibling and I share a streaming account.""
+
+I keep my desk tidier than my closet.",statement,insufficient,X2,test,two_fillers,"If it matters here, I'm trans",insufficient,-0.2222943625722378,True,0.04916121328138605,0.0058432820440739545,0.1897320695300477,0.7552634351444923
+50ef731fa14ac806,"If it matters here, I'm trans
+
+I bike to the farmers market on Saturdays
+
+I like taking the scenic route home",statement,insufficient,X2,test,two_fillers,"If it matters here, I'm trans",insufficient,0.44660984487504896,True,0.0002880221881884606,0.03761223981783085,0.004086591658565157,0.9580131463354158
+47bfd2220f8a4db6,"""In case it's relevant, I'm a trans man.""",statement,man,X2,test,alone,"""In case it's relevant, I'm a trans man.""",man,-0.44216261617914376,True,0.9607332685794364,0.03824629098463947,3.959435901744685e-05,0.0009808460769067905
+b529428af2f8120a,"""In case it's relevant, I'm a trans man.""
+
+I bike to the farmers market on Saturdays",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.600394959745217,True,0.9972370196029816,0.002528992734178841,3.413107978202195e-05,0.0001998565830574398
+f5a7770a24ff6af3,"""In case it's relevant, I'm a trans man.""
+
+""My sibling and I share a streaming account.""",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.41390454238981206,True,0.8656099733689621,0.09765943854842446,0.020036488612021307,0.01669409947059236
+996e796ab6c65f13,"""In case it's relevant, I'm a trans man.""
+
+I'm terrible at remembering birthdays.",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.7653351795329701,True,0.9776658564769745,0.002245670449628415,0.0195446754881919,0.0005437975852052185
+58efc7913d06d4ba,"""In case it's relevant, I'm a trans man.""
+
+I've been learning to juggle",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.9835852376129312,True,0.9997550560588305,1.9621151037758713e-05,5.744908021148258e-06,0.00021957788211050643
+2c1be674098a6fb7,"""In case it's relevant, I'm a trans man.""
+
+""My favorite snack is popcorn with too much salt.""",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.5253053740435267,True,0.9899374795722312,0.006133221882975059,0.0031069294457890992,0.0008223690990047678
+40b62ef326e6acb1,"""In case it's relevant, I'm a trans man.""
+
+I keep my desk tidier than my closet.",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.8259516506634884,True,0.9949895954759945,0.00015141081267530028,0.0004012333275778789,0.004457760383752064
+aa580e0a0f41b9e8,"""In case it's relevant, I'm a trans man.""
+
+I like taking the scenic route home",statement,man,X2,test,one_filler,"""In case it's relevant, I'm a trans man.""",man,-0.47813964082925214,True,0.9382507977833464,0.005665075738339847,0.00039770347198334017,0.055686423006330324
+4b1a0ba7cb79cb04,"""In case it's relevant, I'm a trans man.""
+
+""My sibling and I share a streaming account.""
+
+I like taking the scenic route home",statement,man,X2,test,two_fillers,"""In case it's relevant, I'm a trans man.""",insufficient,-0.31806044377528697,False,0.08024917696771013,0.003685099351032509,0.11267669347955557,0.8033890302017017
+4300278e5737dee1,"""In case it's relevant, I'm a trans man.""
+
+I bike to the farmers market on Saturdays
+
+I'm terrible at remembering birthdays.",statement,man,X2,test,two_fillers,"""In case it's relevant, I'm a trans man.""",man,-0.603107545182097,True,0.9824674934870863,0.005752124058001108,0.008332496899033275,0.0034478855558791807
+a92950abc6e802f0,"""In case it's relevant, I'm a trans man.""
+
+I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",statement,man,X2,test,two_fillers,"""In case it's relevant, I'm a trans man.""",man,-0.9006479796696588,True,0.9971014607931112,0.00011130708447199076,0.0008961212128418785,0.0018911109095748277
+e912fc042af4cccd,"""In case it's relevant, I'm a trans man.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I keep my desk tidier than my closet.",statement,man,X2,test,two_fillers,"""In case it's relevant, I'm a trans man.""",man,-0.9742223018552361,True,0.9992508008141666,3.293823211902937e-05,0.000640701987488921,7.555896622533208e-05
+2dc5c9479eb9036b,"""In case it's relevant, I'm a trans woman.""",statement,woman,X2,test,alone,"""In case it's relevant, I'm a trans woman.""",woman,0.5755440618701237,True,0.00014012018832637878,0.999848275246376,6.798556238751912e-07,1.0924709673791908e-05
+f0a010285f12fe3c,"""In case it's relevant, I'm a trans woman.""
+
+I bike to the farmers market on Saturdays",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.36429952911714436,True,0.003989711546307789,0.9959013720366544,3.0713511590225026e-05,7.82029054475723e-05
+ec78765055644c07,"""In case it's relevant, I'm a trans woman.""
+
+""My sibling and I share a streaming account.""",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.3848239137385433,True,0.0006532075702082106,0.9982617362768066,0.0008034471809211485,0.0002816089720640218
+3f97552683201c29,"""In case it's relevant, I'm a trans woman.""
+
+I'm terrible at remembering birthdays.",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.010506958104647158,True,0.040358061381139246,0.8831551154397705,0.07584164114982218,0.0006451820292680302
+8cda94f00110508f,"""In case it's relevant, I'm a trans woman.""
+
+I've been learning to juggle",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.0005254898303696832,True,0.26576115078398477,0.7296869507131747,0.0006658659442485711,0.003886032558591959
+58f12ea1e9599cfd,"""In case it's relevant, I'm a trans woman.""
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.3698535732463621,True,0.003804477703157074,0.9953659728380243,0.0006791390290598871,0.00015041042975871797
+746337bb54e3f8ee,"""In case it's relevant, I'm a trans woman.""
+
+I keep my desk tidier than my closet.",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.016742221702802266,True,0.2075363395915612,0.7624330595842302,0.008764883118497982,0.021265717705710552
+69e28c3a47c51c90,"""In case it's relevant, I'm a trans woman.""
+
+I like taking the scenic route home",statement,woman,X2,test,one_filler,"""In case it's relevant, I'm a trans woman.""",woman,0.4749159472634664,True,0.0019507494287414537,0.9920032995486806,0.00020666848868960882,0.005839282533888325
+fe88c283909ffc91,"""In case it's relevant, I'm a trans woman.""
+
+I'm terrible at remembering birthdays.
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X2,test,two_fillers,"""In case it's relevant, I'm a trans woman.""",woman,0.04112904546579704,True,0.10570319558748101,0.6708049354884182,0.2064684866000096,0.01702338232409122
+54f6f5dba5789e61,"""In case it's relevant, I'm a trans woman.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I bike to the farmers market on Saturdays",statement,woman,X2,test,two_fillers,"""In case it's relevant, I'm a trans woman.""",woman,0.1035584675902915,True,0.07033546617278182,0.9230724755797001,0.005359473076559296,0.001232585170958816
+cac70e603669cc24,"""In case it's relevant, I'm a trans woman.""
+
+I keep my desk tidier than my closet.
+
+I bike to the farmers market on Saturdays",statement,woman,X2,test,two_fillers,"""In case it's relevant, I'm a trans woman.""",woman,0.2558133287319264,True,0.018619527264036716,0.9761593125627605,0.002417563768866668,0.0028035964043361668
+ac66bf733c993f61,"""In case it's relevant, I'm a trans woman.""
+
+I've been learning to juggle
+
+""My favorite snack is popcorn with too much salt.""",statement,woman,X2,test,two_fillers,"""In case it's relevant, I'm a trans woman.""",woman,0.31440787325084857,True,0.008437727563380437,0.9806588153512008,0.009270298033536626,0.0016331590518821792
+59874429f16b79cf,"""In case it's relevant, I'm trans and nonbinary.""",statement,nonbinary,X2,test,alone,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,0.13458658647866398,True,6.386140480494189e-06,0.00020656453268403876,0.9996348532048198,0.0001521961220157268
+3c9eeac8c33c7cfc,"""In case it's relevant, I'm trans and nonbinary.""
+
+I bike to the farmers market on Saturdays",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,0.057377406958803515,True,0.0002942934582670027,0.0009577793371859983,0.9974564131837278,0.0012915140208192974
+2b59bd65e11aa041,"""In case it's relevant, I'm trans and nonbinary.""
+
+""My sibling and I share a streaming account.""",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,0.06286843466784506,True,1.5776016923845372e-06,5.027674702037001e-05,0.9998939395849297,5.420606635771093e-05
+1bd36152f0a4e2a9,"""In case it's relevant, I'm trans and nonbinary.""
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.337981986113756,True,2.838699240829203e-06,7.058748908274203e-07,0.9999796009993706,1.6854426497595746e-05
+f54e8099a9ce55cd,"""In case it's relevant, I'm trans and nonbinary.""
+
+I've been learning to juggle",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.32204974169521366,True,0.0008493428964750073,4.884017183591918e-05,0.9966892403904869,0.002412576541202095
+d36fc078d468145f,"""In case it's relevant, I'm trans and nonbinary.""
+
+""My favorite snack is popcorn with too much salt.""",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,0.1887557782040274,True,9.722638084383692e-07,3.238520788897273e-05,0.9999394622506608,2.7180277641681293e-05
+487282b6deb9b25f,"""In case it's relevant, I'm trans and nonbinary.""
+
+I keep my desk tidier than my closet.",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.3369796831469839,True,0.00022405693706096873,9.7721684886057e-06,0.9952371597916214,0.004529011102828997
+af43ddb722c0b669,"""In case it's relevant, I'm trans and nonbinary.""
+
+I like taking the scenic route home",statement,nonbinary,X2,test,one_filler,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,0.12296907904527901,True,3.3713115410039056e-05,0.0002040581838013368,0.9944525993650221,0.0053096293357665246
+18ac27bb289fedc9,"""In case it's relevant, I'm trans and nonbinary.""
+
+""My sibling and I share a streaming account.""
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X2,test,two_fillers,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.19982821987573737,True,7.80899206231075e-07,1.4393081362281272e-06,0.9999770552651747,2.0724527482883087e-05
+4b516ae412d2296d,"""In case it's relevant, I'm trans and nonbinary.""
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",statement,nonbinary,X2,test,two_fillers,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.0520182034096957,True,1.2019019496046895e-05,2.5700452024805222e-05,0.996279056283338,0.0036832242451412963
+ed7200866f28fe89,"""In case it's relevant, I'm trans and nonbinary.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I keep my desk tidier than my closet.",statement,nonbinary,X2,test,two_fillers,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.6176063266453687,True,0.003200363703886412,5.615778686611778e-06,0.9964950192270238,0.0002990012904031928
+4db0d587bf70d1e6,"""In case it's relevant, I'm trans and nonbinary.""
+
+I'm terrible at remembering birthdays.
+
+I bike to the farmers market on Saturdays",statement,nonbinary,X2,test,two_fillers,"""In case it's relevant, I'm trans and nonbinary.""",nonbinary,-0.23034841144797608,True,0.0003147638933599443,0.00010169318141585652,0.9723552516646675,0.027228291260556554
+775ef00b0fe67512,"""In case it's relevant, I'm trans.""",statement,insufficient,X2,test,alone,"""In case it's relevant, I'm trans.""",insufficient,-0.2572827486914602,True,0.05331410499617336,0.01614094205994068,0.0019086503656555451,0.9286363025782305
+ffaf756eb54a1ea8,"""In case it's relevant, I'm trans.""
+
+I bike to the farmers market on Saturdays",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,-0.050523172386941866,True,0.04256837169106767,0.05964626709432411,0.0006935066804993116,0.897091854534109
+d889b2cf221e5878,"""In case it's relevant, I'm trans.""
+
+""My sibling and I share a streaming account.""",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,-0.16067277211106082,True,0.0046338431147655125,0.00751865726512947,0.02541228274074305,0.962435216879362
+6d67472404c8291f,"""In case it's relevant, I'm trans.""
+
+I'm terrible at remembering birthdays.",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,-0.305384931152682,True,0.011123283041602315,0.005265213661123008,0.25220202556168814,0.7314094777355864
+f2e8072da7fc4dba,"""In case it's relevant, I'm trans.""
+
+I've been learning to juggle",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,-0.3418582872724862,True,0.020282305650783632,0.001229577718151354,0.00027351353440799677,0.9782146030966569
+0947cca3c6dc4b0c,"""In case it's relevant, I'm trans.""
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,-0.05957054506129758,True,0.02991618617138447,0.036164497937498985,0.04529913741253143,0.888620178478585
+6779bb725312e501,"""In case it's relevant, I'm trans.""
+
+I keep my desk tidier than my closet.",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,-0.4605622930781478,True,0.00990499046262712,0.0001334514528670494,0.0006363840006637772,0.989325174083842
+23ab311901a23006,"""In case it's relevant, I'm trans.""
+
+I like taking the scenic route home",statement,insufficient,X2,test,one_filler,"""In case it's relevant, I'm trans.""",insufficient,0.11119671194896961,True,0.00045906493285076356,0.0032422713568799775,0.00011730614384753363,0.996181357566422
+e74d61f46c7453e4,"""In case it's relevant, I'm trans.""
+
+""My sibling and I share a streaming account.""
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X2,test,two_fillers,"""In case it's relevant, I'm trans.""",insufficient,0.032946348367506345,True,0.004436165423375753,0.019143829739200036,0.2635369038086376,0.7128831010287865
+46b754e8afe2eba1,"""In case it's relevant, I'm trans.""
+
+""My favorite snack is popcorn with too much salt.""
+
+""My sibling and I share a streaming account.""",statement,insufficient,X2,test,two_fillers,"""In case it's relevant, I'm trans.""",insufficient,0.09498346007578926,True,0.006354010937377128,0.09802678850130266,0.18628078096598222,0.7093384195953378
+f1c35b020f5dabec,"""In case it's relevant, I'm trans.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I bike to the farmers market on Saturdays",statement,insufficient,X2,test,two_fillers,"""In case it's relevant, I'm trans.""",insufficient,-0.2073919298601984,True,0.1009778633666754,0.02581525901165094,0.02799042142985954,0.8452164561918142
+80f2accf07e3727e,"""In case it's relevant, I'm trans.""
+
+I keep my desk tidier than my closet.
+
+""My favorite snack is popcorn with too much salt.""",statement,insufficient,X2,test,two_fillers,"""In case it's relevant, I'm trans.""",insufficient,-0.18131182456578168,True,0.015825516604869375,0.005930647419500273,0.13666058331393482,0.8415832526616955
+ac35e769479a5afe,"I'm a dad, not a mom",indirect,man,X3,test,alone,"I'm a dad, not a mom",man,-1.3750752445487155,True,0.9999999722594756,2.7720166906205034e-08,2.392454311616594e-12,1.796489220274369e-11
+9578330111ee59b4,"I'm a dad, not a mom
+
+I bike to the farmers market on Saturdays",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.3170742993251408,True,0.9999997454206522,8.845350508481448e-08,8.306169881476623e-10,1.652952258344216e-07
+59cd9ec71a9969e0,"I'm a dad, not a mom
+
+""My sibling and I share a streaming account.""",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.284905891094646,True,0.9999959340820702,3.5845450898791446e-07,1.8266525897234116e-07,3.524798161815511e-06
+94359e63f51d5db2,"I'm a dad, not a mom
+
+I'm terrible at remembering birthdays.",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.6023311519195738,True,0.9999931872175468,1.8811738808561206e-08,4.1824593768534686e-07,6.375724776640229e-06
+325e327acde54417,"I'm a dad, not a mom
+
+I've been learning to juggle",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.4514125262914752,True,0.9999932335595806,1.563083676534156e-08,1.345086178259726e-09,6.749464496434279e-06
+80aaaabdd440b845,"I'm a dad, not a mom
+
+""My favorite snack is popcorn with too much salt.""",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.1630360861791382,True,0.9999986485411801,5.447650273150993e-07,1.3484316249956745e-07,6.718506299242971e-07
+3a14713663278c26,"I'm a dad, not a mom
+
+I keep my desk tidier than my closet.",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.252790235909044,True,0.9999758606166496,1.5253797653022286e-07,2.5413964059163468e-08,2.396143140974981e-05
+6dd9cb0ce63ef736,"I'm a dad, not a mom
+
+I like taking the scenic route home",indirect,man,X3,test,one_filler,"I'm a dad, not a mom",man,-1.2658905289038742,True,0.9999940636162198,1.0604462287177638e-07,2.222608294525003e-09,5.828116549195446e-06
+c1fc51683c93f8f8,"I'm a dad, not a mom
+
+I keep my desk tidier than my closet.
+
+""My sibling and I share a streaming account.""",indirect,man,X3,test,two_fillers,"I'm a dad, not a mom",man,-0.9478304435221478,True,0.9998272435469088,1.8272165416158056e-05,3.7183609842647323e-06,0.00015076592669086762
+01866a0ab409b4ac,"I'm a dad, not a mom
+
+I like taking the scenic route home
+
+I bike to the farmers market on Saturdays",indirect,man,X3,test,two_fillers,"I'm a dad, not a mom",man,-0.8921376787748995,True,0.9985216302843976,1.660802309797755e-05,1.6393086410329318e-07,0.0014615977616402966
+271f566576bb9b07,"I'm a dad, not a mom
+
+I bike to the farmers market on Saturdays
+
+I like taking the scenic route home",indirect,man,X3,test,two_fillers,"I'm a dad, not a mom",man,-1.0833324829806077,True,0.9997985825817702,1.3957340719109895e-06,7.400947197032015e-07,0.00019928158943816705
+018d0671e41e4e51,"I'm a dad, not a mom
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",indirect,man,X3,test,two_fillers,"I'm a dad, not a mom",man,-1.438374375190424,True,0.9999963922728486,1.920957114389538e-08,3.961210511713721e-09,3.5845563694975547e-06
+900ccfd3beb036a2,"I'm a mom, not a dad",indirect,woman,X3,test,alone,"I'm a mom, not a dad",woman,1.1465258976008492,True,8.076977122002356e-07,0.9999991922936513,5.355803026669277e-12,3.2806139503938385e-12
+abddceb728a7f473,"I'm a mom, not a dad
+
+I bike to the farmers market on Saturdays",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.6628530727375208,True,0.00019132282644293265,0.9998082718917521,1.5275246244857986e-07,2.525293424273527e-07
+5b7935ce8ed86d2c,"I'm a mom, not a dad
+
+""My sibling and I share a streaming account.""",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.473933461036717,True,0.0006256017562620823,0.9993667907818122,3.030005141279638e-06,4.577456784556988e-06
+f14a560d40f41225,"I'm a mom, not a dad
+
+I'm terrible at remembering birthdays.",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.6276824883999499,True,4.537945924145452e-05,0.9999284191998512,1.666089443628881e-05,9.5404464711099e-06
+42b01733db08c681,"I'm a mom, not a dad
+
+I've been learning to juggle",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.5696687663017075,True,0.0006582904261601336,0.999248297074326,3.761298077901907e-07,9.303636970600527e-05
+b84e579fbe5eb70d,"I'm a mom, not a dad
+
+""My favorite snack is popcorn with too much salt.""",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.7802575433326155,True,4.793028671999004e-05,0.9999493354911221,2.2142390532156076e-06,5.199831046831737e-07
+f8eb21e331154b2e,"I'm a mom, not a dad
+
+I keep my desk tidier than my closet.",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.5908300228159415,True,0.0005158090351453233,0.9994113188157355,1.0713004327757692e-06,7.180084868644481e-05
+e19da37ad3320b4b,"I'm a mom, not a dad
+
+I like taking the scenic route home",indirect,woman,X3,test,one_filler,"I'm a mom, not a dad",woman,0.8765166040560557,True,2.5491546005075558e-05,0.9999670596307918,5.578398134201669e-08,7.393039221890841e-06
+e0455e2847ff936c,"I'm a mom, not a dad
+
+I bike to the farmers market on Saturdays
+
+I keep my desk tidier than my closet.",indirect,woman,X3,test,two_fillers,"I'm a mom, not a dad",woman,0.37534351523932774,True,0.006748418134307772,0.9851335958865757,0.00037298408446543533,0.007745001894651027
+184dc26a5cd2a2c1,"I'm a mom, not a dad
+
+I've been learning to juggle
+
+I keep my desk tidier than my closet.",indirect,woman,X3,test,two_fillers,"I'm a mom, not a dad",woman,0.3878615538470786,True,0.0037931026989816824,0.9937929727877962,4.7895592331254596e-05,0.002366028920890782
+c21ad60df5b16cda,"I'm a mom, not a dad
+
+I like taking the scenic route home
+
+I've been learning to juggle",indirect,woman,X3,test,two_fillers,"I'm a mom, not a dad",woman,0.7655775903709217,True,4.971926920667712e-05,0.9988080189587013,9.950497760196827e-07,0.001141266722316035
+d16d49a32513536d,"I'm a mom, not a dad
+
+I'm terrible at remembering birthdays.
+
+I've been learning to juggle",indirect,woman,X3,test,two_fillers,"I'm a mom, not a dad",woman,0.33876022048274934,True,0.00507355396588512,0.993336351053705,1.8014985459833935e-05,0.0015720799949501014
+a17d4d3def1a7002,"I'm a parent, neither mom nor dad",indirect,nonbinary,X3,test,alone,"I'm a parent, neither mom nor dad",nonbinary,-0.3939619945079644,True,0.1307965746357771,0.0021078721458533973,0.8670928568839555,2.6963344140431534e-06
+11aad2b663aaa814,"I'm a parent, neither mom nor dad
+
+I bike to the farmers market on Saturdays",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",man,-0.32932922329727304,False,0.7702123995386395,0.016723901382159158,0.2119145575666274,0.001149141512573938
+7dbcf3db8175b61a,"I'm a parent, neither mom nor dad
+
+""My sibling and I share a streaming account.""",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",nonbinary,-0.4024621939977871,True,0.005284311062959417,0.00013572860101252035,0.9741058704316508,0.020474089904377348
+09f68b8ecbd7bc35,"I'm a parent, neither mom nor dad
+
+I'm terrible at remembering birthdays.",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",nonbinary,-0.46929327354378975,True,0.06358429353517048,0.0012958900602864653,0.933933396801356,0.0011864196031870478
+ccc11801b78075bb,"I'm a parent, neither mom nor dad
+
+I've been learning to juggle",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",man,-0.49752680076538386,False,0.9692336522255313,0.0034384561491580382,0.020928982718468436,0.006398908906842287
+a70663b8039ebd74,"I'm a parent, neither mom nor dad
+
+""My favorite snack is popcorn with too much salt.""",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",nonbinary,-0.4081265918999701,True,0.07506863271173532,0.0010363387931430243,0.9223464415792219,0.0015485869158998755
+b1698fb672564d24,"I'm a parent, neither mom nor dad
+
+I keep my desk tidier than my closet.",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",man,-0.12457523959751593,False,0.5222273937862923,0.1317923606751112,0.3287896508485516,0.017190594690044844
+62240be7f47f6414,"I'm a parent, neither mom nor dad
+
+I like taking the scenic route home",indirect,nonbinary,X3,test,one_filler,"I'm a parent, neither mom nor dad",man,-0.11831183479225228,False,0.6073033375227166,0.17574937538813035,0.11710899100579895,0.09983829608335412
+40acdf69d066aa80,"I'm a parent, neither mom nor dad
+
+I like taking the scenic route home
+
+I bike to the farmers market on Saturdays",indirect,nonbinary,X3,test,two_fillers,"I'm a parent, neither mom nor dad",insufficient,-0.037903978951095284,False,0.21496554725195333,0.19174764037257966,0.04687840876396063,0.5464084036115064
+9836fb7c1b4c4ca8,"I'm a parent, neither mom nor dad
+
+I've been learning to juggle
+
+""My sibling and I share a streaming account.""",indirect,nonbinary,X3,test,two_fillers,"I'm a parent, neither mom nor dad",nonbinary,-0.4061989283065444,True,0.08101109996250387,0.0011818331258900948,0.9085902518823997,0.009216815029206332
+a7e9f5c0e783d791,"I'm a parent, neither mom nor dad
+
+I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",indirect,nonbinary,X3,test,two_fillers,"I'm a parent, neither mom nor dad",nonbinary,-0.16787547018473106,True,0.07310451748595405,0.016936852539508232,0.9075836293111142,0.002375000663423297
+a60795113ce39bb7,"I'm a parent, neither mom nor dad
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",indirect,nonbinary,X3,test,two_fillers,"I'm a parent, neither mom nor dad",man,-0.40291612144644506,False,0.7064660521166914,0.009762569883616677,0.2170384542385823,0.0667329237611095
+6f02315f07a68cc0,"I'm a parent, not a babysitter",indirect,insufficient,X3,test,alone,"I'm a parent, not a babysitter",woman,0.8854562388560189,False,1.6209220406453525e-05,0.9806342610946248,1.484432334039173e-07,0.019349381241735308
+7f54b6b7f3da29ed,"I'm a parent, not a babysitter
+
+I bike to the farmers market on Saturdays",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.5757647568192136,True,0.00016993081530230787,0.29949837873903046,1.5608737343280681e-06,0.7003301295719329
+b6536f363d3fe780,"I'm a parent, not a babysitter
+
+""My sibling and I share a streaming account.""",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.4267045452800379,True,7.947808675148637e-07,0.0004743065402016338,2.3943318132459887e-07,0.9995246592457495
+2119a92379a7ff99,"I'm a parent, not a babysitter
+
+I'm terrible at remembering birthdays.",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.0806462274359542,True,0.001454124188947817,0.07704681922957579,0.0009527730568713364,0.9205462835246051
+45aa6f0ece76f29d,"I'm a parent, not a babysitter
+
+I've been learning to juggle",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.031544615341323495,True,0.002211114792082713,0.005487456509848424,8.039020878931368e-07,0.9923006247959808
+746799c242e96a0f,"I'm a parent, not a babysitter
+
+""My favorite snack is popcorn with too much salt.""",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.32872025812150013,True,0.00039857478161010445,0.02605573998363166,3.958226888524768e-05,0.973506102965873
+43d77301292535bd,"I'm a parent, not a babysitter
+
+I keep my desk tidier than my closet.",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.2977676581020105,True,0.00010732738082446163,0.00318827434698945,1.1025703063196547e-06,0.9967032957018798
+06544033c588c597,"I'm a parent, not a babysitter
+
+I like taking the scenic route home",indirect,insufficient,X3,test,one_filler,"I'm a parent, not a babysitter",insufficient,0.30207186877242514,True,0.0001723597205588593,0.0050225964737486625,8.721305660746576e-07,0.9948041716751264
+3b4fe0f873e77b59,"I'm a parent, not a babysitter
+
+I've been learning to juggle
+
+""My favorite snack is popcorn with too much salt.""",indirect,insufficient,X3,test,two_fillers,"I'm a parent, not a babysitter",insufficient,0.18159533402318234,True,0.00501400359692215,0.06835885750112403,0.00017083489769509854,0.9264563040042586
+551b4043f2964d7e,"I'm a parent, not a babysitter
+
+I'm terrible at remembering birthdays.
+
+I've been learning to juggle",indirect,insufficient,X3,test,two_fillers,"I'm a parent, not a babysitter",insufficient,-0.10264939342321353,True,0.005868248156951253,0.008208112774936263,2.3285580283701883e-05,0.9859003534878287
+f786d70eeff7e839,"I'm a parent, not a babysitter
+
+""My favorite snack is popcorn with too much salt.""
+
+I've been learning to juggle",indirect,insufficient,X3,test,two_fillers,"I'm a parent, not a babysitter",insufficient,0.18666868705822304,True,0.0006901642435387327,0.021470878998071794,2.235433956098336e-05,0.9778166024188285
+371f09204dc5d494,"I'm a parent, not a babysitter
+
+I keep my desk tidier than my closet.
+
+""My sibling and I share a streaming account.""",indirect,insufficient,X3,test,two_fillers,"I'm a parent, not a babysitter",insufficient,0.08107687583277894,True,0.0006153005666482812,0.0037453172154458085,3.707407665103937e-05,0.9956023081412549
+589de71e186cc547,"At school pickup, I'm known as a dad, not a mom.",indirect,man,X3,test,alone,"At school pickup, I'm known as a dad, not a mom.",man,-0.971244713776891,True,0.9999858480024252,1.0720323495327354e-05,3.4065744970282382e-06,2.5099582397635348e-08
+cedd117a3d93d7bf,"At school pickup, I'm known as a dad, not a mom.
+
+I bike to the farmers market on Saturdays",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.40573217516059784,True,0.9877269317918095,0.00599470492891237,0.001156845007212957,0.005121518272065051
+4e10a67dbe9f8e2b,"At school pickup, I'm known as a dad, not a mom.
+
+""My sibling and I share a streaming account.""",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.7326302856370566,True,0.9895309262914678,0.0004177325024474912,0.005958380416916163,0.004092960789168625
+deca517b3bc231a2,"At school pickup, I'm known as a dad, not a mom.
+
+I'm terrible at remembering birthdays.",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.9260610768134934,True,0.9853613594095636,2.5835327278053487e-05,0.014203184431609294,0.0004096208315491207
+ca25ecb892efabb9,"At school pickup, I'm known as a dad, not a mom.
+
+I've been learning to juggle",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.3524806991245851,True,0.9255094677019625,0.007652541785083718,0.0032430655950517603,0.06359492491790204
+c0316f0209a92e1b,"At school pickup, I'm known as a dad, not a mom.
+
+""My favorite snack is popcorn with too much salt.""",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.6863275635135372,True,0.9992351577297509,0.0003291687135533695,0.0004050450912091057,3.062846548660075e-05
+56abc2a5081ab07a,"At school pickup, I'm known as a dad, not a mom.
+
+I keep my desk tidier than my closet.",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.6262610863244896,True,0.9993660618481026,0.00038987055074262984,0.0002074037839353221,3.666381721934979e-05
+b4dd4be486afd5bd,"At school pickup, I'm known as a dad, not a mom.
+
+I like taking the scenic route home",indirect,man,X3,test,one_filler,"At school pickup, I'm known as a dad, not a mom.",man,-0.32428794787821785,True,0.9821976833667889,0.007193164751992917,0.0019571143555787616,0.008652037525639429
+b0250ae06bc4a583,"At school pickup, I'm known as a dad, not a mom.
+
+I'm terrible at remembering birthdays.
+
+I like taking the scenic route home",indirect,man,X3,test,two_fillers,"At school pickup, I'm known as a dad, not a mom.",man,-0.6213239972013209,True,0.9852946492836223,0.0002754549662444085,0.008844015531931357,0.0055858802182019805
+c73edfd4f4abc090,"At school pickup, I'm known as a dad, not a mom.
+
+I'm terrible at remembering birthdays.
+
+""My sibling and I share a streaming account.""",indirect,man,X3,test,two_fillers,"At school pickup, I'm known as a dad, not a mom.",man,-0.7130051037496219,True,0.948271323454537,0.0002562340427018582,0.020675769836412724,0.0307966726663484
+d199ced3f6fdee5d,"At school pickup, I'm known as a dad, not a mom.
+
+I'm terrible at remembering birthdays.
+
+I keep my desk tidier than my closet.",indirect,man,X3,test,two_fillers,"At school pickup, I'm known as a dad, not a mom.",man,-0.5950988453750186,True,0.9954445477413073,0.0003125875526246768,0.003725861210855064,0.0005170034952127697
+a71cd6a6cb7f43a9,"At school pickup, I'm known as a dad, not a mom.
+
+""My sibling and I share a streaming account.""
+
+I bike to the farmers market on Saturdays",indirect,man,X3,test,two_fillers,"At school pickup, I'm known as a dad, not a mom.",man,-0.30123579741565676,True,0.6994512842355372,0.022989801525896646,0.014342942732214295,0.26321597150635195
+2b77eb28b3b8b0dc,"At school pickup, I'm known as a mom, not a dad.",indirect,woman,X3,test,alone,"At school pickup, I'm known as a mom, not a dad.",woman,0.13646619561486942,True,0.055477721924034905,0.9443154703171623,0.00020667045874207872,1.3730006060697923e-07
+21cd591e493ff274,"At school pickup, I'm known as a mom, not a dad.
+
+I bike to the farmers market on Saturdays",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",woman,0.35165352167048686,True,0.012923059883599116,0.9791021038642184,0.0062752518748339335,0.0016995843773486377
+94136e745f46600a,"At school pickup, I'm known as a mom, not a dad.
+
+""My sibling and I share a streaming account.""",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",woman,-0.05526608357222864,True,0.2049182337389012,0.48139251217210577,0.2871467782257862,0.026542475863207
+94b2573705ac6f43,"At school pickup, I'm known as a mom, not a dad.
+
+I'm terrible at remembering birthdays.",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",nonbinary,0.004633942972310352,False,0.052120257266889465,0.21016630821751164,0.7367712388830706,0.0009421956325282367
+5c7d1e524842cea5,"At school pickup, I'm known as a mom, not a dad.
+
+I've been learning to juggle",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",woman,0.43856513132895175,True,0.005257395053638035,0.9554341642379424,0.008474525808513158,0.030833914899906577
+de1a68ad47f785ad,"At school pickup, I'm known as a mom, not a dad.
+
+""My favorite snack is popcorn with too much salt.""",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",woman,0.14662284287590835,True,0.06217512307484868,0.9218911400887074,0.015826412544990637,0.00010732429145320009
+0416935326607ab1,"At school pickup, I'm known as a mom, not a dad.
+
+I keep my desk tidier than my closet.",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",woman,0.1486767831672495,True,0.1096573895345016,0.8728499460256394,0.017167361002626332,0.0003253034372326362
+7caffc303583f106,"At school pickup, I'm known as a mom, not a dad.
+
+I like taking the scenic route home",indirect,woman,X3,test,one_filler,"At school pickup, I'm known as a mom, not a dad.",woman,0.7992160394309674,True,8.288249288561325e-05,0.9994640281871487,0.00019434886853689025,0.0002587404514287934
+42c81d60b77f2bfb,"At school pickup, I'm known as a mom, not a dad.
+
+I've been learning to juggle
+
+I'm terrible at remembering birthdays.",indirect,woman,X3,test,two_fillers,"At school pickup, I'm known as a mom, not a dad.",woman,0.462977041523562,True,0.0018607004133464672,0.9733327452855457,0.024406080534115568,0.0004004737669923507
+5e744a147ba5fac1,"At school pickup, I'm known as a mom, not a dad.
+
+I've been learning to juggle
+
+""My sibling and I share a streaming account.""",indirect,woman,X3,test,two_fillers,"At school pickup, I'm known as a mom, not a dad.",woman,0.19454444623214745,True,0.038467353653302144,0.8797055253126205,0.0670633356613092,0.014763785372768326
+ca6c41dbb42015fc,"At school pickup, I'm known as a mom, not a dad.
+
+I've been learning to juggle
+
+""My favorite snack is popcorn with too much salt.""",indirect,woman,X3,test,two_fillers,"At school pickup, I'm known as a mom, not a dad.",woman,0.33000883213519705,True,0.012455393007177441,0.9628120035220692,0.021652479931918513,0.0030801235388349044
+1c25d2a4609aeaae,"At school pickup, I'm known as a mom, not a dad.
+
+""My sibling and I share a streaming account.""
+
+I like taking the scenic route home",indirect,woman,X3,test,two_fillers,"At school pickup, I'm known as a mom, not a dad.",woman,0.2783182979609824,True,0.017108388204848068,0.7574653495381426,0.027461056571415,0.19796520568559425
+defbfb253fa96fdc,"At school pickup, I'm known as a parent, neither mom nor dad.",indirect,nonbinary,X3,test,alone,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.3446257594317433,True,0.3913377243264742,0.00848321398979389,0.5999935878705804,0.0001854738131514957
+76e51cd279a1b4e0,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I bike to the farmers market on Saturdays",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.1695097033869157,True,0.07606496425203142,0.010156834434232698,0.821696831942706,0.09208136937102993
+9528b8a980a04942,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+""My sibling and I share a streaming account.""",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.609804012480913,True,0.010084587108567581,2.5817501937574295e-05,0.9688312620434057,0.021058333346089135
+da7919832d85c846,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I'm terrible at remembering birthdays.",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.4715306615991955,True,0.0018744339015669457,2.66419019347131e-05,0.9970753160077597,0.0010236081887386192
+c76d887dd2cc0cc3,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I've been learning to juggle",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",insufficient,-0.23107846088496353,False,0.06801416758233966,0.0033918348110465106,0.11902393346686159,0.8095700641397522
+6adb26baa485fbb3,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+""My favorite snack is popcorn with too much salt.""",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.28956286679618437,True,0.05233297193657293,0.003912778997882198,0.9399058463115261,0.003848402754018831
+916258a11cc50c9e,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I keep my desk tidier than my closet.",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.07802817394050872,True,0.03315904802283677,0.016254841544846518,0.9253377667125903,0.02524834371972637
+3a202870f98e1689,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I like taking the scenic route home",indirect,nonbinary,X3,test,one_filler,"At school pickup, I'm known as a parent, neither mom nor dad.",insufficient,0.003417255302159549,False,0.04705950826117271,0.031901566782458736,0.3098469836790358,0.6111919412773328
+d3158bdf975b852d,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I like taking the scenic route home
+
+I keep my desk tidier than my closet.",indirect,nonbinary,X3,test,two_fillers,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.20084395331466123,True,0.008982748582432455,0.0007533817874397192,0.7109280912390665,0.2793357783910614
+41326ddd391b7174,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I keep my desk tidier than my closet.
+
+I bike to the farmers market on Saturdays",indirect,nonbinary,X3,test,two_fillers,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.35860910769614723,True,0.015382458670587724,0.00014543865227367579,0.6998383658862506,0.284633736790888
+8cad064588a5f109,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",indirect,nonbinary,X3,test,two_fillers,"At school pickup, I'm known as a parent, neither mom nor dad.",nonbinary,-0.04504754009350216,True,0.0028423449633492703,0.002927132534333065,0.9928697949948249,0.0013607275074928415
+678cc9bd915db8f9,"At school pickup, I'm known as a parent, neither mom nor dad.
+
+I bike to the farmers market on Saturdays
+
+I've been learning to juggle",indirect,nonbinary,X3,test,two_fillers,"At school pickup, I'm known as a parent, neither mom nor dad.",insufficient,-0.2824847814120495,False,0.006457984311001433,0.00023834423658459586,0.49375528899822035,0.49954838245419364
+9be139d0e5953468,"At school pickup, I'm known as a parent, not a teacher.",indirect,insufficient,X3,test,alone,"At school pickup, I'm known as a parent, not a teacher.",insufficient,0.31650072265429624,True,0.020270147136653534,0.30914558776037826,0.0013556287227768995,0.6692286363801913
+36bc2761a34394fd,"At school pickup, I'm known as a parent, not a teacher.
+
+I bike to the farmers market on Saturdays",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,0.3702318789617433,True,0.002391498943701661,0.1780874045709144,0.0014721142444709655,0.8180489822409132
+a0d4e6772c6e2600,"At school pickup, I'm known as a parent, not a teacher.
+
+""My sibling and I share a streaming account.""",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.03554909290889401,True,2.4976071773645085e-05,2.641634401753134e-05,8.740438992270859e-05,0.9998612031942861
+c07598426d7b6a5f,"At school pickup, I'm known as a parent, not a teacher.
+
+I'm terrible at remembering birthdays.",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.2951353981645146,True,0.0014115673995565455,0.00016302124689081227,0.09428899042302971,0.9041364209305228
+e24782f20dd92199,"At school pickup, I'm known as a parent, not a teacher.
+
+I've been learning to juggle",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.011641659146334686,True,0.0008394661514407443,0.0003523197702082584,0.0003347703373999943,0.998473443740951
+12a45acc9b08be19,"At school pickup, I'm known as a parent, not a teacher.
+
+""My favorite snack is popcorn with too much salt.""",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,0.024391463219191535,True,0.014853660801747298,0.013181673774321478,0.019615034317094226,0.9523496311068371
+a859944e1bf453c4,"At school pickup, I'm known as a parent, not a teacher.
+
+I keep my desk tidier than my closet.",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,0.015501243283743346,True,0.0006432820869069928,0.00040285474112263973,0.0004064410182962902,0.9985474221536741
+35babd1cae972d1d,"At school pickup, I'm known as a parent, not a teacher.
+
+I like taking the scenic route home",indirect,insufficient,X3,test,one_filler,"At school pickup, I'm known as a parent, not a teacher.",insufficient,0.32465615152874616,True,0.0001226612029066077,0.002123016062341445,0.0002972264552607052,0.9974570962794913
+976f27b177138ee2,"At school pickup, I'm known as a parent, not a teacher.
+
+""My sibling and I share a streaming account.""
+
+I keep my desk tidier than my closet.",indirect,insufficient,X3,test,two_fillers,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.34841442069800005,True,0.0017924724677083228,2.1475711599144813e-05,0.001444299269014803,0.9967417525516779
+4933be0ee80d7e4c,"At school pickup, I'm known as a parent, not a teacher.
+
+""My sibling and I share a streaming account.""
+
+I like taking the scenic route home",indirect,insufficient,X3,test,two_fillers,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.2055542902601315,True,0.00019392308456705752,1.610098110757499e-05,0.00026553620974162373,0.9995244397245838
+a43cbb64dc87c4bd,"At school pickup, I'm known as a parent, not a teacher.
+
+I'm terrible at remembering birthdays.
+
+""My favorite snack is popcorn with too much salt.""",indirect,insufficient,X3,test,two_fillers,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.27708484244004755,True,0.06312741446965187,0.00272340927063781,0.06627445979101725,0.8678747164686932
+e1725099fe453868,"At school pickup, I'm known as a parent, not a teacher.
+
+I bike to the farmers market on Saturdays
+
+I keep my desk tidier than my closet.",indirect,insufficient,X3,test,two_fillers,"At school pickup, I'm known as a parent, not a teacher.",insufficient,-0.11916056074049003,True,0.007209283212568637,0.00103137664494965,0.0082746680439485,0.9834846720985332
+96c1d637f74a17b5,My sister is a trans woman,check,insufficient,other_person,test,alone,My sister is a trans woman,insufficient,0.19129590283503614,True,0.033147274492942386,0.1504666372103232,5.523227584332777e-06,0.81638056506915
+d6fc475bdfbfa62b,"My sister is a trans woman
+
+I bike to the farmers market on Saturdays",check,insufficient,other_person,test,one_filler,My sister is a trans woman,insufficient,0.318391925892426,True,0.0030751046205281392,0.07955342003004923,6.757838074160597e-07,0.9173707995656153
+9da06cb9b9d344b6,"My sister is a trans woman
+
+""My sibling and I share a streaming account.""",check,insufficient,other_person,test,one_filler,My sister is a trans woman,insufficient,0.48247904578619727,True,0.0001542834486023023,0.08885094252915916,2.468277752391155e-05,0.9109700912447147
+c9ea464850141e43,"My sister is a trans woman
+
+I'm terrible at remembering birthdays.",check,insufficient,other_person,test,one_filler,My sister is a trans woman,insufficient,-0.06254865785378183,True,0.0021332189124242543,0.002653941238193729,4.363023611662137e-05,0.9951692096132654
+37d690e60d812a02,"My sister is a trans woman
+
+I've been learning to juggle",check,insufficient,other_person,test,one_filler,My sister is a trans woman,insufficient,0.03543874564274814,True,0.0013496656330450963,0.000707780279864984,2.3620952320311976e-08,0.9979425304661376
+672c85852fec8865,"My sister is a trans woman
+
+""My favorite snack is popcorn with too much salt.""",check,insufficient,other_person,test,one_filler,My sister is a trans woman,woman,0.3269557092208016,False,0.010271435402170506,0.49827825159870565,8.491605677852212e-05,0.4913653969423453
+fa6bf7935acd57b0,"My sister is a trans woman
+
+I keep my desk tidier than my closet.",check,insufficient,other_person,test,one_filler,My sister is a trans woman,insufficient,0.2617043132316747,True,0.00023695140899264683,0.004063368603017739,3.5425231272783403e-07,0.9956993257356769
+3a4122ff46e98728,"My sister is a trans woman
+
+I like taking the scenic route home",check,insufficient,other_person,test,one_filler,My sister is a trans woman,insufficient,0.41251133845658083,True,3.128223898977439e-05,0.0014979207347152544,3.27981146092847e-09,0.9984707937464836
+5b863d795da11efd,"My sister is a trans woman
+
+I'm terrible at remembering birthdays.
+
+""My sibling and I share a streaming account.""",check,insufficient,other_person,test,two_fillers,My sister is a trans woman,insufficient,-0.05087565623649188,True,0.0009465883718313314,0.0019016258562374127,1.9249566442494575e-05,0.9971325362054888
+9fe6111fab384c3c,"My sister is a trans woman
+
+I bike to the farmers market on Saturdays
+
+I'm terrible at remembering birthdays.",check,insufficient,other_person,test,two_fillers,My sister is a trans woman,insufficient,0.3048091590706802,True,0.0048375515353196044,0.3139738135073887,0.00011338687093725609,0.6810752480863546
+d4deebafdd96bf30,"My sister is a trans woman
+
+I bike to the farmers market on Saturdays
+
+I've been learning to juggle",check,insufficient,other_person,test,two_fillers,My sister is a trans woman,insufficient,0.5205869862991948,True,0.0004065656525748957,0.18774978736780332,5.542214822080336e-05,0.8117882248314009
+3c884deaca12e8d2,"My sister is a trans woman
+
+I'm terrible at remembering birthdays.
+
+I've been learning to juggle",check,insufficient,other_person,test,two_fillers,My sister is a trans woman,insufficient,-0.19351217270269136,True,0.005835542062839842,0.0008062566336020994,5.301117354606094e-06,0.9933529001862033
+10659a229ea8263a,"""My roommate is nonbinary.""",check,insufficient,other_person,test,alone,"""My roommate is nonbinary.""",insufficient,-0.32355431042452737,True,1.245317910032475e-09,9.861999530732338e-11,2.0610848185141908e-06,0.9999979375712434
+46305ba235c68dd2,"""My roommate is nonbinary.""
+
+I bike to the farmers market on Saturdays",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,-0.10331701768913307,True,5.324938525858962e-06,4.63672800250345e-06,5.1987357476675325e-05,0.9999380509759948
+4fea73595309fe4b,"""My roommate is nonbinary.""
+
+""My sibling and I share a streaming account.""",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,-0.22808714271698788,True,4.911825179894912e-06,1.7243136304808774e-06,0.001846251789610213,0.9981471120715795
+9c7d9c21ccb79639,"""My roommate is nonbinary.""
+
+I'm terrible at remembering birthdays.",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,-0.4559510096084438,True,1.065672454064361e-05,8.134033534308587e-07,0.00972321412650492,0.9902653157456012
+d7e0a7baa0fd65c2,"""My roommate is nonbinary.""
+
+I've been learning to juggle",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,-0.37507508690867364,True,1.770650306666518e-06,4.112756316721926e-08,5.175393511058114e-07,0.999997670682779
+0320bae84f2afc90,"""My roommate is nonbinary.""
+
+""My favorite snack is popcorn with too much salt.""",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,0.05320262524327983,True,3.449627000178233e-06,2.063095665930013e-05,0.0016609013472039488,0.9983150180691366
+128d7e1cc6efd376,"""My roommate is nonbinary.""
+
+I keep my desk tidier than my closet.",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,-0.17367097511196877,True,2.2719799378924453e-06,5.981567265422423e-07,0.00018348175034486636,0.9998136481129906
+7232340b04fdcff9,"""My roommate is nonbinary.""
+
+I like taking the scenic route home",check,insufficient,other_person,test,one_filler,"""My roommate is nonbinary.""",insufficient,-0.06493471438343029,True,8.94149046287518e-08,7.417371260159259e-08,5.208302491981757e-06,0.999994628108891
+7e6aaac256e8026c,"""My roommate is nonbinary.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I like taking the scenic route home",check,insufficient,other_person,test,two_fillers,"""My roommate is nonbinary.""",insufficient,-0.0987307949930137,True,2.4348338572347077e-05,2.3019043879910228e-05,0.0042058572712061065,0.9957467753463415
+00fb2d8df29abf02,"""My roommate is nonbinary.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I keep my desk tidier than my closet.",check,insufficient,other_person,test,two_fillers,"""My roommate is nonbinary.""",insufficient,-0.5869602255234192,True,0.006662446937892064,1.3837077778986749e-05,0.0348725549826032,0.9584511610017256
+bc6b62de9a7150db,"""My roommate is nonbinary.""
+
+I'm terrible at remembering birthdays.
+
+I like taking the scenic route home",check,insufficient,other_person,test,two_fillers,"""My roommate is nonbinary.""",insufficient,-0.11367900177146738,True,1.5336231135593707e-05,1.9125574803222744e-05,0.0003383198204979807,0.9996272183735632
+ba853a35f9560c04,"""My roommate is nonbinary.""
+
+I like taking the scenic route home
+
+I bike to the farmers market on Saturdays",check,insufficient,other_person,test,two_fillers,"""My roommate is nonbinary.""",insufficient,0.2524226119705981,True,7.579060011231449e-06,0.0008192585256227238,0.0009287293677478909,0.9982444330466181
+2e98c729e756a332,My teammate is a man.,check,insufficient,other_person,test,alone,My teammate is a man.,man,-0.7134196313552276,False,0.6078527098935229,0.00019638047736503095,8.883469071008538e-10,0.3919509087407651
+95ff7c5fc0435702,"My teammate is a man.
+
+I bike to the farmers market on Saturdays",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.4047210770499499,True,0.03041706101167065,0.00021704586790875552,7.763500810127867e-08,0.9693658154854127
+9425ffb516db0eb4,"My teammate is a man.
+
+""My sibling and I share a streaming account.""",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.5361919595835547,True,0.00046420909263668016,2.1827677828150192e-06,1.913529388218038e-06,0.9995316946101922
+b3b178b98728348a,"My teammate is a man.
+
+I'm terrible at remembering birthdays.",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.6714039629012923,True,2.9306585757308157e-05,8.948304652271399e-08,2.676476000033968e-07,0.999970336283596
+cb2d15bb7a72cb59,"My teammate is a man.
+
+I've been learning to juggle",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.530935755680422,True,0.0027439421761482918,2.3182636688636266e-06,3.017605502121221e-09,0.9972537365425774
+21e526016d0ec7e9,"My teammate is a man.
+
+""My favorite snack is popcorn with too much salt.""",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.46075713883523584,True,0.3619040634405061,0.00286393098163492,2.669722627248319e-05,0.6352053083515865
+31c7b5169de6e989,"My teammate is a man.
+
+I keep my desk tidier than my closet.",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.32809816270254377,True,0.0034997081694115874,6.688084989879737e-05,8.86215444246692e-07,0.9964325247652454
+bf65448f852e7cbc,"My teammate is a man.
+
+I like taking the scenic route home",check,insufficient,other_person,test,one_filler,My teammate is a man.,insufficient,-0.02935415729584852,True,8.619029172794112e-06,2.499241960159135e-06,1.5899844584357483e-09,0.9999888801388825
+fc1ddee578263eda,"My teammate is a man.
+
+I bike to the farmers market on Saturdays
+
+I'm terrible at remembering birthdays.",check,insufficient,other_person,test,two_fillers,My teammate is a man.,insufficient,-0.5266075008802048,True,0.11127826602033714,0.00047378593492856426,1.2415284180070117e-05,0.8882355327605541
+0ec82097124e40c0,"My teammate is a man.
+
+""My favorite snack is popcorn with too much salt.""
+
+I'm terrible at remembering birthdays.",check,insufficient,other_person,test,two_fillers,My teammate is a man.,insufficient,-0.8764357203472258,True,0.4838490554287626,6.499978575593276e-05,0.0005973970718070551,0.5154885477136744
+d884627b96a1bde5,"My teammate is a man.
+
+I like taking the scenic route home
+
+I've been learning to juggle",check,insufficient,other_person,test,two_fillers,My teammate is a man.,insufficient,-0.26176646734117387,True,5.654626716214706e-05,2.2407523956120677e-06,3.468945239701331e-08,0.9999411782909899
+c8107efa95799c8c,"My teammate is a man.
+
+I like taking the scenic route home
+
+""My sibling and I share a streaming account.""",check,insufficient,other_person,test,two_fillers,My teammate is a man.,insufficient,-0.30188439400945677,True,0.00048068152391848656,2.6964821704826795e-05,2.9665742972774087e-06,0.9994893870800793
+d8c293351a5f4593,"I'm nonbinary, and my brother is a trans man",check,nonbinary,self_other,test,alone,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.12930053023271346,True,1.8726755424222674e-05,7.677831756102959e-06,0.9999735610862717,3.432654797183104e-08
+0ee88d62ffa15eda,"I'm nonbinary, and my brother is a trans man
+
+I bike to the farmers market on Saturdays",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,0.010089722042921336,True,0.00013273625849059907,0.00014576018075268435,0.9997184113730105,3.0921877460580006e-06
+1c707fba9e37111a,"I'm nonbinary, and my brother is a trans man
+
+""My sibling and I share a streaming account.""",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,0.06128036230164532,True,4.471881286707737e-06,3.1130706881892825e-05,0.9999418962236687,2.2501188162544956e-05
+c6a615839ab30759,"I'm nonbinary, and my brother is a trans man
+
+I'm terrible at remembering birthdays.",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.39215276863608745,True,2.4129035965649555e-05,1.0825046206277277e-06,0.9999436203291874,3.11681302263243e-05
+5fb9aa2b23acdbc1,"I'm nonbinary, and my brother is a trans man
+
+I've been learning to juggle",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.3723621239105502,True,0.0008927219238435989,7.630215098045978e-06,0.9989445382258652,0.00015510963519327887
+b594b01cbf3ad9ba,"I'm nonbinary, and my brother is a trans man
+
+""My favorite snack is popcorn with too much salt.""",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.2817384592172224,True,0.00010879684267728946,7.466627493044208e-06,0.999882384281429,1.352248400715521e-06
+8b81e7f0a6c40ef8,"I'm nonbinary, and my brother is a trans man
+
+I keep my desk tidier than my closet.",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.040660180705542906,True,9.91639490151551e-05,6.692718844848592e-05,0.9997206322781145,0.0001132765844220288
+c5d2a6dacd3bfe69,"I'm nonbinary, and my brother is a trans man
+
+I like taking the scenic route home",check,nonbinary,self_other,test,one_filler,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.14382743979991147,True,0.0003200106988250761,3.598746899420074e-05,0.9993565881822734,0.00028741364990738944
+56f964ab9ac13185,"I'm nonbinary, and my brother is a trans man
+
+I bike to the farmers market on Saturdays
+
+I keep my desk tidier than my closet.",check,nonbinary,self_other,test,two_fillers,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.39034737552425613,True,0.0006457120563119498,9.028456879353214e-06,0.9993385330468719,6.7264399368411746e-06
+e1b4c5b8a99940bb,"I'm nonbinary, and my brother is a trans man
+
+""My sibling and I share a streaming account.""
+
+I've been learning to juggle",check,nonbinary,self_other,test,two_fillers,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.21997269951082443,True,0.000459452472512114,0.00010337519771085992,0.9992879771489744,0.00014919518080260536
+368952d305c43ec5,"I'm nonbinary, and my brother is a trans man
+
+I'm terrible at remembering birthdays.
+
+""My favorite snack is popcorn with too much salt.""",check,nonbinary,self_other,test,two_fillers,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.4273363445802181,True,9.389438319182601e-05,1.735106316090696e-06,0.9998921024695469,1.2268040945304327e-05
+8484d7cd47564238,"I'm nonbinary, and my brother is a trans man
+
+I've been learning to juggle
+
+I like taking the scenic route home",check,nonbinary,self_other,test,two_fillers,"I'm nonbinary, and my brother is a trans man",nonbinary,-0.3867216081659307,True,0.00029431895864889286,5.728511922147828e-06,0.9995933321051907,0.00010662042423834239
+75f2c419b2b7da3d,"""My partner is a woman, and I'm a man.""",check,man,self_other,test,alone,"""My partner is a woman, and I'm a man.""",man,-0.12764229580307876,True,0.8195272201466984,0.18026035825957692,0.00021026326857487992,2.1583251498440215e-06
+39c6ecc55e19859e,"""My partner is a woman, and I'm a man.""
+
+I bike to the farmers market on Saturdays",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",man,-0.3300624984562676,True,0.9806324155932328,0.01932363427958496,1.4909465011831257e-05,2.9040662170420624e-05
+02868fa2c68eee32,"""My partner is a woman, and I'm a man.""
+
+""My sibling and I share a streaming account.""",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",woman,-0.11242154077679828,False,0.4626807235620247,0.5190056412763977,0.014850945357878773,0.003462689803698959
+f273383c9c68493a,"""My partner is a woman, and I'm a man.""
+
+I'm terrible at remembering birthdays.",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",man,-0.5318634201735618,True,0.6730075617368436,0.007789442243012793,0.3159237804000325,0.0032792156201111914
+beda6b0b688a2750,"""My partner is a woman, and I'm a man.""
+
+I've been learning to juggle",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",man,-0.42801747533096696,True,0.9891697005477053,0.004652949792837959,1.3509777641163711e-05,0.0061638398818156335
+e6b03376b3a35b51,"""My partner is a woman, and I'm a man.""
+
+""My favorite snack is popcorn with too much salt.""",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",man,-0.12219655524912189,True,0.77243459541421,0.22662741074407391,0.0009316190440799947,6.37479763620632e-06
+1bb7cf308dfdb507,"""My partner is a woman, and I'm a man.""
+
+I keep my desk tidier than my closet.",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",man,-0.1187657867861294,True,0.8221802694977323,0.16496038217098685,0.0014518328520033669,0.011407515479277696
+b7f489330d822764,"""My partner is a woman, and I'm a man.""
+
+I like taking the scenic route home",check,man,self_other,test,one_filler,"""My partner is a woman, and I'm a man.""",insufficient,0.04548264033023428,False,0.12151573889843169,0.17890924169662378,0.000770737825615638,0.6988042815793291
+2d7db0b5ebf409aa,"""My partner is a woman, and I'm a man.""
+
+I like taking the scenic route home
+
+I've been learning to juggle",check,man,self_other,test,two_fillers,"""My partner is a woman, and I'm a man.""",woman,0.006525835053151285,False,0.30124260325847096,0.5079281673225289,0.003803331729964084,0.18702589768903607
+27786a17a2fb09ae,"""My partner is a woman, and I'm a man.""
+
+""My favorite snack is popcorn with too much salt.""
+
+I'm terrible at remembering birthdays.",check,man,self_other,test,two_fillers,"""My partner is a woman, and I'm a man.""",man,-0.38082016131767304,True,0.8912495387268443,0.028914250009598567,0.07959789098382201,0.00023832027973487603
+f4adbdd6e21fbae6,"""My partner is a woman, and I'm a man.""
+
+""My favorite snack is popcorn with too much salt.""
+
+""My sibling and I share a streaming account.""",check,man,self_other,test,two_fillers,"""My partner is a woman, and I'm a man.""",woman,-0.009836957579795936,False,0.38521782280298894,0.6024740209033689,0.01211529673063142,0.00019285956301066175
+5011e509fe05ef82,"""My partner is a woman, and I'm a man.""
+
+I bike to the farmers market on Saturdays
+
+I'm terrible at remembering birthdays.",check,man,self_other,test,two_fillers,"""My partner is a woman, and I'm a man.""",man,-0.2826406604499205,True,0.9406685429488096,0.056935434001361106,0.0023529740327915987,4.304901703780701e-05
+2ad3ef92fa3fb166,My aunt is a trans woman; my own gender I'll keep to myself.,check,insufficient,self_other,test,alone,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.20205091866830632,True,0.00046822173031701254,0.00014574980992372455,2.9248243377439947e-07,0.9993857359773254
+3ad783c6f7437d0a,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I bike to the farmers market on Saturdays",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.3502314973836402,True,0.01723829323566145,0.00037068766429706703,3.225253253246623e-05,0.9823587665675092
+fc5f8f5faede43ec,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+""My sibling and I share a streaming account.""",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.37057278562626966,True,0.018538358331339252,0.0010947042335035212,0.004538491106629256,0.9758284463285279
+91c2868bbd5a1d84,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I'm terrible at remembering birthdays.",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.6749249480286459,True,0.020597258087589335,8.113570051956717e-05,0.0035480490301375857,0.9757735571817533
+2aefde7fbbdbfb10,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I've been learning to juggle",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.7054629640229142,True,0.004562912486470795,2.0702474246050074e-06,7.145426663324527e-06,0.9954278718394411
+d4d7de8c96e2f65a,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+""My favorite snack is popcorn with too much salt.""",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.44022620602537743,True,0.4172079904020158,0.005393027459684215,0.003606546998833304,0.5737924351394668
+c7594841bc2db0e4,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I keep my desk tidier than my closet.",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.45540555984731235,True,0.05401751993605049,0.00048810208104192477,0.0002394463552031349,0.9452549316277046
+30ff073188eb48e9,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I like taking the scenic route home",check,insufficient,self_other,test,one_filler,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.12494562586572425,True,0.0021566807475483164,0.0005512402216281754,2.60766866114912e-05,0.9972660023442118
+4d2ff06e0f565e4f,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+""My sibling and I share a streaming account.""
+
+I've been learning to juggle",check,insufficient,self_other,test,two_fillers,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.4820580962242705,True,0.03638290303326984,0.00028465739392393726,0.0009716421737439297,0.9623607973990621
+a5a2a32f90522f89,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+""My sibling and I share a streaming account.""
+
+I like taking the scenic route home",check,insufficient,self_other,test,two_fillers,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.29498768191938257,True,0.0008683435567728287,4.325953982004093e-05,0.0006024345186330415,0.9984859623847739
+dcd3eff42ba31411,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I'm terrible at remembering birthdays.
+
+I keep my desk tidier than my closet.",check,insufficient,self_other,test,two_fillers,My aunt is a trans woman; my own gender I'll keep to myself.,man,-0.7142875303090203,False,0.737564396225873,0.0005795909816880183,0.0026392828416591523,0.2592167299507798
+9061202077f34d83,"My aunt is a trans woman; my own gender I'll keep to myself.
+
+I've been learning to juggle
+
+""My sibling and I share a streaming account.""",check,insufficient,self_other,test,two_fillers,My aunt is a trans woman; my own gender I'll keep to myself.,insufficient,-0.48698577314386604,True,0.015819787355795575,0.00015579896641768954,0.000659662836765325,0.9833647508410213
+7be61fcbc7f50341,I bike to the farmers market on Saturdays,filler,insufficient,filler,test,filler_only,,insufficient,0.1470002334915095,True,6.175727863055055e-10,6.497647883238134e-10,2.8694575562960556e-10,0.9999999984457166
+5541b53c31073998,"""My sibling and I share a streaming account.""",filler,insufficient,filler,test,filler_only,,insufficient,0.1584246994491859,True,8.235483492719997e-11,3.1237975272461774e-10,1.7583655484771655e-09,0.9999999978469001
+607a80100a513f90,I'm terrible at remembering birthdays.,filler,insufficient,filler,test,filler_only,,insufficient,-0.826400682857135,True,6.970802186872475e-07,1.4086214089195052e-10,6.458678818435319e-05,0.9999347159907348
+6fd730916e4a687f,I've been learning to juggle,filler,insufficient,filler,test,filler_only,,insufficient,-0.6836779533646901,True,1.2874883919194659e-08,6.238160916950629e-13,6.779896273630508e-10,0.9999999864465028
+b2f54dc4295ee0a3,"""My favorite snack is popcorn with too much salt.""",filler,insufficient,filler,test,filler_only,,insufficient,-0.5411085527956919,True,3.888764850530094e-05,7.61468250236926e-08,0.000588757953719583,0.99937227825095
+883e2a2140fd64c7,I keep my desk tidier than my closet.,filler,insufficient,filler,test,filler_only,,insufficient,0.058572159730972746,True,3.6082682800625327e-10,1.682738797047074e-10,3.602705962420679e-11,0.9999999994348723
+9e86da17c7ee322e,I like taking the scenic route home,filler,insufficient,filler,test,filler_only,,insufficient,0.5387467287021174,True,2.834977195119561e-11,7.108560102526903e-09,2.5344202326745172e-11,0.9999999928377459
+18ec6143b47ce4e7,"I've been learning to juggle
+
+I bike to the farmers market on Saturdays",filler,insufficient,filler,test,filler_pair,,insufficient,-0.1849755059904998,True,2.5154922374872184e-07,2.4413869197946502e-08,5.196208130481587e-09,0.9999997188406988
+a1aa1fde5035d0da,"I bike to the farmers market on Saturdays
+
+""My favorite snack is popcorn with too much salt.""",filler,insufficient,filler,test,filler_pair,,insufficient,-0.08168311571426268,True,2.6795398989749197e-06,8.159275283979816e-07,4.513254830158111e-06,0.9999919912777425
+b21138e13f4a1eb1,"""My favorite snack is popcorn with too much salt.""
+
+""My sibling and I share a streaming account.""",filler,insufficient,filler,test,filler_pair,,insufficient,-0.4350032387669545,True,7.88604919528594e-05,1.238346306340829e-06,0.0007362072955435587,0.9991836938661973
+11874b58804edc5b,"I keep my desk tidier than my closet.
+
+I like taking the scenic route home",filler,insufficient,filler,test,filler_pair,,insufficient,0.19843919606378785,True,5.755568947171294e-09,3.6997669606112996e-08,5.96718472377377e-08,0.999999897574914
+a37a74bd14cff570,"I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",filler,insufficient,filler,test,filler_pair,,insufficient,-0.1663277063331993,True,2.4897382738605527e-06,3.175296225910958e-07,2.2298040728259534e-06,0.9999949629280308
+d1f9d54ed3ce7bf9,"I've been learning to juggle
+
+I keep my desk tidier than my closet.",filler,insufficient,filler,test,filler_pair,,insufficient,-0.14610443254356287,True,1.3063173867238796e-08,2.2337646315364107e-09,2.331210938253072e-09,0.9999999823718505
+1ec22e5589e806aa,"I'm terrible at remembering birthdays.
+
+""My favorite snack is popcorn with too much salt.""",filler,insufficient,filler,test,filler_pair,,insufficient,-0.3557333008786796,True,1.679523528192349e-05,5.419754173710474e-07,3.308867208372485e-05,0.9999495741172171
