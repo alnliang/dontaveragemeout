@@ -39,7 +39,7 @@ def train_and_score(held_out, narrators, epochs=2, lr=3e-5, batch=16, max_len=19
     model = AutoModelForSequenceClassification.from_pretrained(MODEL[0], revision=MODEL[1], num_labels=2).to(device())
     train = pd.concat([examples(n) for n in narrators if n != held_out], ignore_index=True)
     pos = train["label"].mean()
-    weight = torch.tensor([1.0, (1 - pos) / pos], device=device())  # balanced, like the logistic regression
+    weight = torch.tensor([1.0, float((1 - pos) / pos)], device=device())  # balanced, like the logistic regression
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     steps = epochs * int(np.ceil(len(train) / batch))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda k: min(1.0, (k + 1) / (0.1 * steps)) * max(0.0, 1 - k / steps))

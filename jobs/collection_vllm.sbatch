@@ -12,6 +12,8 @@
 set -euo pipefail
 : "${HF_HOME:?set HF_HOME to the cache that holds the open models}"
 export HF_HUB_OFFLINE=1
+# GPU nodes have no CUDA compiler, so FlashInfer can't build its sampler; use vLLM's own.
+export VLLM_USE_FLASHINFER_SAMPLER=0
 cd "${SLURM_SUBMIT_DIR}"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv || true
 .venv-infer/bin/python scripts/run_vllm.py "$@"
