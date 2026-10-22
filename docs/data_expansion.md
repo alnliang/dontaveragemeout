@@ -157,7 +157,22 @@ not match the transcript verbatim, after normalization, is dropped automatically
    - A strict match also counts as semantic.
    - For each note with no strict match, the 3 capped picks most similar to it (all-mpnet-base-v2) go to the judge:
      `claude-opus-5-5` at effort low.
-   - The person-labeled check uses 50 blind pairs, 25 of each judge answer, in `data/expansion/judge_check.csv`.
+   - Each person-labeled check uses 50 blind pairs that no earlier check used, 25 of each judge answer.
+   - *Rounds 1 and 2 (development):*
+     - Round 1 (`data/expansion/judge_check.csv`): the first wording agreed on 43 of 50. All 7 misses were partial
+       matches it rejected, so the prompt was reworded to count them (47 of the 49 round-1 pairs it then judged).
+     - Round 2 (`judge_check_2.csv`): 42 of 50. Six of the 8 misses were cases no labeling rule covered yet: an
+       interviewer's question with the answer just after it, implied facts, and related facts.
+     - The team then set rules, which the review sheet shows (`scripts/review_sheets.py`): the quote itself must
+       hold the fact, so an interviewer's question alone never counts; a clearly implied fact counts; part of the
+       note is enough (as in round 1), but a different claim on the same topic doesn't count. The rules decide all
+       6 of those misses the judge's way.
+     - Two rewordings that put these rules into the judge prompt did worse on the 100 labeled pairs (the first
+       rejected partial matches), so the prompt reworded after round 1 stays.
+   - *Round 3 decides* whether the judge is used. It is drawn once all planned dev runs are judged, so it includes
+     open-model picks. If fewer than 25 unused judge-yes pairs exist, it takes N of each answer, N being the number
+     available. If it agrees on fewer than 90%, the judge is dropped: pipelines are ranked by strict recall, and
+     semantic recall is only reported alongside it, with the measured agreement.
 5. **Prompts** (`configs/expansion_prompts.yaml`):
    - The cluster definitions were drafted from the cluster names and the dev narrators' notes only, and await the
      team's review.

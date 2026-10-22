@@ -16,6 +16,19 @@ from averagemeout.data import ROOT, read_csv_exact
 EXP = ROOT / "data" / "expansion"
 WIDTH = 105
 ANSWER = {"→ Right? y/n": "correct", "→ If n, paste": "corrected_source", "→ Same fact? y/n": "same_fact"}
+# What counts as the same fact, set by the team after judge checks 1 and 2 (shown on the judge-check sheet).
+RULES = [
+    "1. The quote itself must hold the fact. The conversation around it can show what the quote refers to, but it "
+    "can't supply the fact. A quote that is only the interviewer's question (e.g. \"What pronouns do you use?\") "
+    "doesn't count, even when the narrator's answer comes right after it.",
+    "2. A fact the quote clearly implies counts, if a careful reader would draw it from the quote without guessing: "
+    "\"I was too white for the black kids and too black for the white kids\" implies \"I am black\".",
+    "3. Part of the note is enough: a quote that states the note's main fact, one instance of it, or one of the facts "
+    "it combines counts, even without the note's other details. \"I'm very much a Tumblr person\" counts for \"I'm "
+    "very much a Tumblr person, though I use little social media because I feel much of it can be somewhat fake\". "
+    "But a different claim on the same topic doesn't count: \"I was a lot more intellectual than the kids I went to "
+    "school with\" doesn't state \"I was always ahead of the other kids in reading tests\".",
+]
 
 
 def lines(text):
@@ -69,13 +82,14 @@ def judge_file(round_):
 
 def judge_cards(round_=1):
     jc = read_csv_exact(judge_file(round_))
-    rows = [["HOW TO", "Each item pairs one of our notes with a quote a pipeline picked from the same interview."],
-            ["", "In the '→ Same fact? y/n' row, type y if the quote states the same fact about the narrator as the"],
-            ["", "note (even if worded differently), n if it doesn't. The rows before and after show the conversation"],
-            ["", "around the quote. Please judge from these rows only."],
-            ["", "Leave the ID rows as they are."], [], []]
+    how = ["Each item pairs one of our notes with a quote a pipeline picked from the same interview. The rows before "
+           "and after show the conversation around the quote. Please judge from these rows only.",
+           "In the '→ Same fact? y/n' row, type y if the quote states or clearly implies the note's fact under these "
+           "rules (the wording can differ), n if it doesn't:", *RULES, "Leave the ID rows as they are."]
+    rows = [row for i, t in enumerate(how) for row in block("" if i else "HOW TO", t)] + [[], []]
     for i, r in enumerate(jc.to_dict("records"), start=1):
-        before, quote, after = around(C.passage(r["narrator"], int(r["start"]), int(r["end"])), 200)
+        # the same 300 characters of context on each side that the judge sees
+        before, quote, after = around(C.passage(r["narrator"], int(r["start"]), int(r["end"])), 300)
         rows.append([f"ITEM {i} of {len(jc)}", r["narrator"]])
         rows += block("Our note", r["note_text"].strip())
         rows += block("(before)", before) + block("QUOTE", quote) + block("(after)", after)

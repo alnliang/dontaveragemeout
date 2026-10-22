@@ -2,8 +2,9 @@
 
 run: for every picks file, each note no capped pick (3x) matches strictly gets its K most similar capped picks
 (sentence embeddings) as candidates; new pairs go to the judge, and all decisions go to outputs/collection/judged.csv.
-sample --round N: writes 50 blind pairs not used in earlier rounds to data/expansion/judge_check.csv (round 1) or
-judge_check_N.csv, for a person to label (same_fact: y or n).
+sample --round N: writes 50 blind pairs not used in earlier rounds, 25 of each judge answer (fewer of each if either
+answer has fewer than 25 unused pairs), to data/expansion/judge_check.csv (round 1) or judge_check_N.csv, for a person
+to label (same_fact: y or n).
 agree --round N: the judge's agreement with that round's labels; section 5 requires at least 90%.
 """
 import argparse
@@ -86,8 +87,9 @@ def main():
         used = pd.concat([pd.read_csv(check_file(r))[KEY] for r in range(1, args.round)], ignore_index=True) \
             if args.round > 1 else pd.DataFrame(columns=KEY)
         judged = judged[~judged[KEY].apply(tuple, axis=1).isin(set(used.apply(tuple, axis=1)))]
+        n = min(25, judged["same_fact"].value_counts().min())  # the same number of each judge answer
         rng = np.random.default_rng(618)
-        picked = pd.concat([part.iloc[rng.permutation(len(part))[:25]] for _, part in judged.groupby("same_fact")])
+        picked = pd.concat([part.iloc[rng.permutation(len(part))[:n]] for _, part in judged.groupby("same_fact")])
         picked = picked.iloc[rng.permutation(len(picked))]
         notes = C.gold().set_index("sheet_row")["note_text"]
         sheet = picked[KEY].assign(note_text=picked["sheet_row"].map(notes),
