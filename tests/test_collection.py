@@ -172,3 +172,16 @@ def test_review_cards_round_trip(tmp_path):
     csv.writer(open(path, "w", encoding="utf-8", newline=""), lineterminator="\n").writerows(rows)
     got = R.answers(path)
     assert len(got) == 50 and {R.yes_no(a["same_fact"]) for a in got.values()} == {"y"}
+
+
+def test_semantic_matches_count_only_a_runs_own_candidates(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("evaluate_collection", C.ROOT / "scripts" / "evaluate_collection.py")
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    pd.DataFrame(dict(narrator=["N", "N"], start=[0, 50], end=[10, 60], sheet_row=[1, 1], same_fact=[True, True])
+                 ).to_csv(tmp_path / "judged.csv", index=False)
+    pd.DataFrame(dict(run=["A", "B"], sample=[0, 0], narrator=["N", "N"], start=[0, 50], end=[10, 60], sheet_row=[1, 1])
+                 ).to_csv(tmp_path / "judge_candidates.csv", index=False)
+    pairs = ev.judged(tmp_path)  # B's yes pair (50, 60) must not count for A, even if A also picked that span
+    assert pairs[("A", 0)] == {("N", 0, 10, 1)} and pairs[("B", 0)] == {("N", 50, 60, 1)}

@@ -147,7 +147,8 @@ not match the transcript verbatim, after normalization, is dropped automatically
 1. **Models** (`configs/expansion.yaml`):
    - *API:* `claude-opus-5-5`, effort high, JSON-schema output.
    - *Open, on CARC with vLLM 0.32.0, thinking off:* `google/gemma-4-31B-it` (revision 842da37) and
-     `zai-org/GLM-4.5-Air-FP8` (revision f9a9c5a).
+     `zai-org/GLM-4.5-Air-FP8` (revision f9a9c5a). Gemma runs with a 49,152-token context, the most 2×A40 holds;
+     the longest gold transcript is about 30k tokens.
    - *Not used:* no OpenAI model (no credits), and no Qwen-family model, since Qwen3-8B is the model under study.
 2. **P2** votes three model families instead of two: 3 samples of P1 from each model. A span is accepted when at least
    2 of the 3 models picked it, and the rest are flagged for people.
@@ -157,6 +158,9 @@ not match the transcript verbatim, after normalization, is dropped automatically
    - A strict match also counts as semantic.
    - For each note with no strict match, the 3 capped picks most similar to it (all-mpnet-base-v2) go to the judge:
      `claude-opus-5-5` at effort low.
+   - A run's semantic matches count only its own candidates, so its score doesn't depend on which other runs were
+     judged. Until 2026-10-23 the scoring pooled every run's judged pairs, which raised Opus P1's dev recall by about
+     4 points.
    - Each person-labeled check uses 50 blind pairs that no earlier check used, 25 of each judge answer.
    - *Rounds 1 and 2 (development):*
      - Round 1 (`data/expansion/judge_check.csv`): the first wording agreed on 43 of 50. All 7 misses were partial
@@ -169,13 +173,17 @@ not match the transcript verbatim, after normalization, is dropped automatically
        6 of those misses the judge's way.
      - Two rewordings that put these rules into the judge prompt did worse on the 100 labeled pairs (the first
        rejected partial matches), so the prompt reworded after round 1 stays.
-   - *Round 3 decides* whether the judge is used. It is drawn once all planned dev runs are judged, so it includes
-     open-model picks. If fewer than 25 unused judge-yes pairs exist, it takes N of each answer, N being the number
-     available. If it agrees on fewer than 90%, the judge is dropped: pipelines are ranked by strict recall, and
-     semantic recall is only reported alongside it, with the measured agreement.
+   - *Round 3 decides* whether the judge is trusted, and it is the last check. It is drawn once all planned dev runs
+     are judged, so it includes open-model picks. If fewer than 25 unused judge-yes pairs exist, it takes N of each
+     answer, N being the number available.
+   - *If round 3 agrees on fewer than 90%,* semantic recall stays the score, but for the top pipeline and any within
+     5 points of it, a person checks every pair the judge said yes to on the test narrators, and those pipelines are
+     scored from the checked labels. Strict recall was rejected as the fallback because it rewards picking the team's
+     exact sentence: on dev it puts logistic-regression P4 level with P0 and P1, although P4 trails them by 16 to 26
+     points on semantic recall.
 5. **Prompts** (`configs/expansion_prompts.yaml`):
-   - The cluster definitions were drafted from the cluster names and the dev narrators' notes only, and await the
-     team's review.
+   - The cluster definitions were drafted from the cluster names and the dev narrators' notes only. Alan approved
+     them on 2026-10-23; Katie's review is pending.
    - Examples: at most 2 per cluster, from the other dev narrators. An example is skipped when it repeats the target
      narrator's notes (6 words in a row, or a whole shorter note).
    - Test narrators run only when the file's sha256 equals `frozen_prompts_sha256`. The scripts enforce this.
@@ -185,7 +193,9 @@ not match the transcript verbatim, after normalization, is dropped automatically
    from the groups.
 8. **P3:** candidate sentences come from within speaker turns. Each training note contributes its 3 nearest
    sentences; the best 80 are kept, and the model verifies and trims them.
-9. **P4:** logistic regression on sentence embeddings.
+9. **P4:** a sentence classifier. Two were compared on dev: logistic regression on sentence embeddings, and
+   ModernBERT-base (revision 8949b90) fine-tuned leave-one-narrator-out (`averagemeout/selector.py`). The fine-tuned
+   one is used: semantic recall 0.78 against 0.55, and strict recall 0.60 against 0.41.
    - *Positives:* sentences sharing at least half of the shorter span with a linked note. Provisional links are
      left out.
    - *Picks:* the top 80 sentences plus the model's P1 picks, ranked by the classifier's probability.

@@ -6,7 +6,7 @@ frozen_prompts_sha256: null
 # P2: each model's P1 samples, voted across model families; a span is accepted when at least min_models agree.
 p2: {models: [opus, gemma4, glm45air], samples: 3, min_models: 2}
 # P5: union of the best of P2-P4 (files in outputs/collection/picks), chosen on dev before any test scoring.
-p5: {runs: [P2, P3_opus, P4_opus]}
+p5: {runs: [P2, P3_opus, P4-selector_opus]}
 
 # The fixed semantic judge (docs/data_expansion.md, section 5).
 judge: opus_judge

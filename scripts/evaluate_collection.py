@@ -1,7 +1,8 @@
 """Score pipelines' picks against the hand-picked notes (docs/data_expansion.md, section 5) for dev or test narrators.
 
 Reads outputs/collection/picks/<pipeline>_<model>.csv and, when present, judge decisions in
-outputs/collection/judged.csv (narrator, start, end, sheet_row, same_fact). Writes outputs/collection_eval/<split>/.
+outputs/collection/judged.csv with each run's candidate pairs in judge_candidates.csv (judge_collection.py run).
+Writes outputs/collection_eval/<split>/.
 """
 import argparse
 import json
@@ -16,13 +17,17 @@ from averagemeout.data import OUTPUTS
 PICKS, OUT = OUTPUTS / "collection" / "picks", OUTPUTS / "collection_eval"
 
 
-def judged():
-    path = OUTPUTS / "collection" / "judged.csv"
-    if not path.exists():
-        return frozenset()
-    j = pd.read_csv(path)
+def judged(folder=OUTPUTS / "collection"):
+    """{(run, sample): the judge's yes pairs among that run's own candidates}, so a run's semantic score never depends on
+    which other runs were judged."""
+    if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
+        return {}
+    j = pd.read_csv(folder / "judged.csv")
     j = j[j["same_fact"].astype(str).str.lower().isin(["true", "yes", "1"])]
-    return frozenset(zip(j["narrator"], j["start"], j["end"], j["sheet_row"]))
+    yes = set(zip(j["narrator"], j["start"], j["end"], j["sheet_row"]))
+    c = pd.read_csv(folder / "judge_candidates.csv")
+    return {(run, int(sample)): frozenset(t for t in zip(part["narrator"], part["start"], part["end"], part["sheet_row"])
+                                          if t in yes) for (run, sample), part in c.groupby(["run", "sample"])}
 
 
 def bias(picks, gold):
@@ -58,7 +63,8 @@ def main():
                    provisional_links=int((g["status"] == "provisional").sum()), samples=picks["sample"].nunique())
         for sample, part in picks.groupby("sample"):
             for mult in (3, 1):
-                s = E.scores(part, g, mult, pairs).assign(run=path.stem, sample=sample, cap=mult)
+                s = E.scores(part, g, mult, pairs.get((path.stem, int(sample)), frozenset())).assign(
+                    run=path.stem, sample=sample, cap=mult)
                 per_narrator.append(s)
                 if sample == picks["sample"].min():
                     for kind in ("strict", "semantic"):
@@ -67,7 +73,9 @@ def main():
                         row[f"{col}_cap{mult}"] = f"{mean:.3f} [{lo:.3f}, {hi:.3f}]"
         ident = g[g["cluster"] == "Identity Self-Description"]
         if len(ident):
-            s = E.scores(picks[picks["sample"] == picks["sample"].min()], ident, 3 * len(g) / len(ident), pairs)
+            first = picks["sample"].min()
+            s = E.scores(picks[picks["sample"] == first], ident, 3 * len(g) / len(ident),
+                         pairs.get((path.stem, int(first)), frozenset()))
             row["identity_strict_recall"] = round(float((s["strict_recall"] * s["notes"]).sum() / s["notes"].sum()), 3)
         if picks["sample"].nunique() > 1:
             row["stability"] = round(float(np.mean([E.stability([list(zip(r["start"], r["end"])) for _, r in part.groupby("sample")])
@@ -79,7 +87,7 @@ def main():
     pd.DataFrame(rows).to_csv(out / "summary.csv", index=False)
     if per_narrator:
         pd.concat(per_narrator).to_csv(out / "per_narrator.csv", index=False)
-    (out / "judged_pairs.json").write_text(json.dumps(dict(count=len(pairs))))
+    (out / "judged_pairs.json").write_text(json.dumps(dict(count=len(frozenset().union(*pairs.values())))))
     print(pd.DataFrame(rows).T.to_string())
 
 

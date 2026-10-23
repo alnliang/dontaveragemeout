@@ -1,7 +1,8 @@
 """Semantic matching for evaluate_collection.py: a fixed judge decides whether picks state the same fact as notes.
 
-run: for every picks file, each note no capped pick (3x) matches strictly gets its K most similar capped picks
-(sentence embeddings) as candidates; new pairs go to the judge, and all decisions go to outputs/collection/judged.csv.
+run: for every picks file and sample, each note no capped pick (3x) matches strictly gets its K most similar capped
+picks (sentence embeddings) as candidates; new pairs go to the judge, all decisions go to outputs/collection/judged.csv,
+and each run's candidates to judge_candidates.csv (a run's semantic matches count only its own candidates).
 sample --round N: writes 50 blind pairs not used in earlier rounds, 25 of each judge answer (fewer of each if either
 answer has fewer than 25 unused pairs), to data/expansion/judge_check.csv (round 1) or judge_check_N.csv, for a person
 to label (same_fact: y or n).
@@ -19,6 +20,7 @@ from averagemeout.data import OUTPUTS, ROOT, load_config
 
 EMBED = ("sentence-transformers/all-mpnet-base-v2", "e8c3b32edf5434bc2275fc9bab85f82640a19130")
 PICKS, JUDGED = OUTPUTS / "collection" / "picks", OUTPUTS / "collection" / "judged.csv"
+CANDIDATES = OUTPUTS / "collection" / "judge_candidates.csv"
 def check_file(round_):
     return ROOT / "data" / "expansion" / ("judge_check.csv" if round_ == 1 else f"judge_check_{round_}.csv")
 KEY = ["narrator", "start", "end", "sheet_row"]
@@ -31,8 +33,8 @@ def candidates(gold, k):
     for path in sorted(p for p in PICKS.glob("*.csv") if not p.stem.endswith(("_dropped", "_votes"))):
         picks = pd.read_csv(path)
         picks = picks[picks["narrator"].isin(gold["narrator"])]
-        for _, run in picks.groupby("sample"):
-            top = E.capped(run, gold, 3)
+        for sample, part in picks.groupby("sample"):
+            top = E.capped(part, gold, 3)
             strict = {row for _, row in E.matches(top, gold)["strict"]}
             for narrator, notes in gold[~gold["sheet_row"].isin(strict)].groupby("narrator"):
                 mine = top[top["narrator"] == narrator]
@@ -43,9 +45,9 @@ def candidates(gold, k):
                 for (_, note), row in zip(notes.iterrows(), sims):
                     for j in np.argsort(-row)[:k]:
                         p = mine.iloc[j]
-                        pairs.append(dict(narrator=narrator, start=int(p["start"]), end=int(p["end"]),
-                                          sheet_row=int(note["sheet_row"]), note_text=note["note_text"]))
-    return pd.DataFrame(pairs, columns=KEY + ["note_text"]).drop_duplicates(KEY)
+                        pairs.append(dict(run=path.stem, sample=int(sample), narrator=narrator, start=int(p["start"]),
+                                          end=int(p["end"]), sheet_row=int(note["sheet_row"]), note_text=note["note_text"]))
+    return pd.DataFrame(pairs, columns=["run", "sample"] + KEY + ["note_text"])
 
 
 def decisions(reqs, alias):
@@ -69,8 +71,11 @@ def main():
         gold = C.gold()
         gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
         model = dict(cfg["models"][alias], alias=alias)
+        cands = candidates(gold, args.k)
+        old = pd.read_csv(CANDIDATES) if CANDIDATES.exists() else cands.iloc[:0]
+        pd.concat([old[~old["narrator"].isin(gold["narrator"])], cands])[["run", "sample"] + KEY].to_csv(CANDIDATES, index=False)
         reqs = [C.judge_request(p["narrator"], p["start"], p["end"], p["sheet_row"], p["note_text"], model)
-                for _, p in candidates(gold, args.k).iterrows()]
+                for _, p in cands.drop_duplicates(KEY).iterrows()]
         todo = llm.pending(reqs, alias)
         print(f"{len(reqs)} candidate pairs, {len(todo)} to judge")
         new = llm.run_api(todo, alias, args.batch)

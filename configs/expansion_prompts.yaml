@@ -1,7 +1,7 @@
 # Prompts for the data-expansion pipelines (docs/data_expansion.md).
-# DRAFT, pending Alan & Katie's review: the cluster definitions below were drafted from the cluster names and the
-# three dev narrators' notes only, never from test narrators. Once dev runs are done, record this file's sha256 as
-# frozen_prompts_sha256 in configs/expansion.yaml; test narrators run only with the frozen file.
+# The cluster definitions below were drafted from the cluster names and the three dev narrators' notes only, never
+# from test narrators. Alan approved them on 2026-10-23; Katie's review is pending. Once dev runs are done, record this
+# file's sha256 as frozen_prompts_sha256 in configs/expansion.yaml; test narrators run only with the frozen file.
 
 system: |-
   You help researchers collect short personal details from oral-history interviews (NYC Trans Oral History

@@ -354,7 +354,7 @@ see `docs/data_expansion.md`. Models are listed in `configs/expansion.yaml` and 
      must agree at least 90% of the time.
    - Both reviews can be done in Google Sheets. `scripts/review_sheets.py build` writes readable card-layout CSVs to
      upload; `review_sheets.py apply link|judge <download.csv>` copies the answers back.
-   - Approve the cluster definitions.
+   - Katie: review the cluster definitions (Alan approved them on 2026-10-23).
    - Set `frozen_prompts_sha256`.
 
 ## Branches
