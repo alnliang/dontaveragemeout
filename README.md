@@ -339,9 +339,9 @@ see `docs/data_expansion.md`. Models are listed in `configs/expansion.yaml` and 
    - P0, P3 and P4 work the same way. `--batch` uses the half-price Batch API.
 2. **Open models (CARC):**
    ```
-   sbatch [--gres=gpu:a100:2 --constraint=a100-80gb] jobs/collection_vllm.sbatch --pipeline P1 --model gemma4 --narrators dev
+   sbatch jobs/collection_vllm.sbatch --pipeline P1 --model gemma4 --narrators dev
    ```
-   Use the A100 options for `glm45air`. Sync, then build picks on the laptop.
+   Sync, then build picks on the laptop.
 3. **Combinations (laptop):**
    - `run_collection.py run --pipeline P2 --narrators dev` runs the API model's extra samples.
    - `run_collection.py picks --pipeline P2|P5 --narrators dev` votes the picks across models (P2) or pipelines (P5).

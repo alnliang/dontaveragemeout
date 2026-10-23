@@ -146,12 +146,15 @@ not match the transcript verbatim, after normalization, is dropped automatically
 **Settled before any test scoring (2026-10-20).** These fill in or replace details above; no test narrator had run.
 1. **Models** (`configs/expansion.yaml`):
    - *API:* `claude-opus-5-5`, effort high, JSON-schema output.
-   - *Open, on CARC with vLLM 0.32.0, thinking off:* `google/gemma-4-31B-it` (revision 842da37) and
-     `zai-org/GLM-4.5-Air-FP8` (revision f9a9c5a). Gemma runs with a 49,152-token context, the most 2×A40 holds;
-     the longest gold transcript is about 30k tokens.
+   - *Open, on CARC with vLLM 0.32.0, thinking off:* `google/gemma-4-31B-it` (revision 842da37). It runs with a
+     49,152-token context, the most 2×A40 holds; the longest gold transcript is about 30k tokens. Its JSON output
+     allows no blank space between tokens, since one dev answer padded itself with spaces until it hit the token
+     limit.
+   - *Dropped:* `zai-org/GLM-4.5-Air-FP8` (revision f9a9c5a), on 2026-10-23, before it produced any output. It needs
+     two 80 GB A100s, which stayed queued for about two days, and the test runs would have needed them again.
    - *Not used:* no OpenAI model (no credits), and no Qwen-family model, since Qwen3-8B is the model under study.
-2. **P2** votes three model families instead of two: 3 samples of P1 from each model. A span is accepted when at least
-   2 of the 3 models picked it, and the rest are flagged for people.
+2. **P2** uses Opus and Gemma, 3 samples of P1 from each. A span is accepted when both models picked it in at least
+   one sample, and the rest are flagged for people.
 3. **P5** is the union of P2, P3 and P4 (the variants chosen on dev). Spans are ranked by how many of those pipelines
    found them.
 4. **Semantic matching:**

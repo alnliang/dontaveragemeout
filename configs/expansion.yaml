@@ -4,7 +4,7 @@
 frozen_prompts_sha256: null
 
 # P2: each model's P1 samples, voted across model families; a span is accepted when at least min_models agree.
-p2: {models: [opus, gemma4, glm45air], samples: 3, min_models: 2}
+p2: {models: [opus, gemma4], samples: 3, min_models: 2}
 # P5: union of the best of P2-P4 (files in outputs/collection/picks), chosen on dev before any test scoring.
 p5: {runs: [P2, P3_opus, P4-selector_opus]}
 
@@ -35,12 +35,5 @@ models:
     max_tokens: 16384
     sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}   # the model's generation_config.json
     chat_template_kwargs: {enable_thinking: false}
-  glm45air:
-    provider: vllm
-    id: zai-org/GLM-4.5-Air-FP8
-    revision: f9a9c5acf5e543cd24d659a056c5dbcda78ffcfc
-    gpus: 2                     # 2x A100 80GB; FP8 weights run through Marlin kernels on Ampere
-    max_model_len: 65536
-    max_tokens: 16384
-    sampling: {temperature: 0.6, top_p: 0.95}
-    chat_template_kwargs: {enable_thinking: false}
+    # No blank space between JSON tokens: one dev answer padded with spaces until it hit max_tokens.
+    engine: {structured_outputs_config: {backend: xgrammar, disable_any_whitespace: true}}
