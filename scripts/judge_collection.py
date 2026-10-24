@@ -3,9 +3,9 @@
 run: for every picks file and sample, each note no capped pick (3x) matches strictly gets its K most similar capped
 picks (sentence embeddings) as candidates; new pairs go to the judge, all decisions go to outputs/collection/judged.csv,
 and each run's candidates to judge_candidates.csv (a run's semantic matches count only its own candidates).
-sample --round N: writes 50 blind pairs not used in earlier rounds, 25 of each judge answer (fewer of each if either
-answer has fewer than 25 unused pairs), to data/expansion/judge_check.csv (round 1) or judge_check_N.csv, for a person
-to label (same_fact: y or n).
+sample --round N: writes 50 blind pairs from the current runs' candidates, not used in earlier rounds, 25 of each
+judge answer (fewer of each if either answer has fewer than 25 unused pairs), to data/expansion/judge_check.csv
+(round 1) or judge_check_N.csv, for a person to label (same_fact: y or n).
 agree --round N: the judge's agreement with that round's labels; section 5 requires at least 90%.
 """
 import argparse
@@ -88,7 +88,7 @@ def main():
         path = check_file(args.round)
         if path.exists():
             raise SystemExit(f"{path} exists; it holds a person's labels")
-        judged = pd.read_csv(JUDGED)
+        judged = pd.read_csv(JUDGED).merge(pd.read_csv(CANDIDATES)[KEY].drop_duplicates(), on=KEY)  # current runs only
         used = pd.concat([pd.read_csv(check_file(r))[KEY] for r in range(1, args.round)], ignore_index=True) \
             if args.round > 1 else pd.DataFrame(columns=KEY)
         judged = judged[~judged[KEY].apply(tuple, axis=1).isin(set(used.apply(tuple, axis=1)))]
