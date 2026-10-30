@@ -184,6 +184,9 @@ not match the transcript verbatim, after normalization, is dropped automatically
      scored from the checked labels. Strict recall was rejected as the fallback because it rewards picking the team's
      exact sentence: on dev it puts logistic-regression P4 level with P0 and P1, although P4 trails them by 16 to 26
      points on semantic recall.
+   - *Round 3 result* (`judge_check_3.csv`, labeled 2026-10-30): the judge agrees on 41 of 50 (82%), under 90%. All
+     9 disagreements are pairs the judge accepted and the person rejected; the judge missed no match the person saw.
+     The fallback above applies.
 5. **Prompts** (`configs/expansion_prompts.yaml`):
    - The cluster definitions were drafted from the cluster names and the dev narrators' notes only. Alan approved
      them on 2026-10-23; Katie's review is pending.
