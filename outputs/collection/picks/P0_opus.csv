@@ -1,0 +1,146 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P0,opus,0,Alyssa Pariah,all,Identity Self-Description,"I’m Alyssa, fuck you.",1.0,31227,31248,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Age,So I’m 31 its been 13 years since,0.9807692307692307,18654,18687,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"Freehold, NJ",0.9615384615384616,556,568,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"I live in Jersey City, in the hood",0.9423076923076923,38348,38382,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"I was in Tampa, Florida",0.9230769230769231,52399,52422,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"That would end up taking me to Portland, Oregon of all places",0.9038461538461539,53417,53478,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"I’ve had an aversion to Jersey forever, I don’t want to live there.",0.8846153846153846,82271,82338,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"I just went to my girlfriend’s house in Brooklyn, in Bushwick",0.8653846153846154,86116,86177,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hometown,"mostly back and Puerto Rican, and some…uh white Italians that’s mostly it.",0.8461538461538461,5483,5557,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Race,my mom’s Puerto Rican,0.8269230769230769,5619,5640,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Sexual Orientation,"I didn’t have the experience of flirting, dating, talking about boys",0.8076923076923077,25291,25359,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Transitioning,my face is flawless now thank you very much estrogen,0.7884615384615384,20080,20132,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Transitioning,until I was able to get all my work done and obviously be on ‘mones and change my name and have an apartment,0.7692307692307692,31051,31159,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Transitioning,"Pumped with silicon injections, yes very dangerous. Wouldn’t recommend. Would do again, if I’m honest.",0.75,29063,29165,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Transitioning,"I tried to get my next round of surgery money, so I did a lot of dirt to make it.",0.7307692307692308,53335,53416,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Gender Expression/Social Experiments,I am not spending my own money on boy clothes,0.7115384615384616,19156,19201,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Gender Expression/Social Experiments,the single stall bathroom that the cafeteria staff would let me use,0.6923076923076923,16015,16082,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Fashion/Appearance,My curls were poppin,0.6730769230769231,18851,18871,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Fashion/Appearance,I had on my tight jeans and my tight shirt and my colorful colors,0.6538461538461539,18958,19023,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Fashion/Appearance,I remember using the whipped foundation from Maybelline,0.6346153846153846,19761,19816,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Representation/Influence,I would see transsexuals some of them were really beautiful but none of them were respected,0.6153846153846154,12211,12302,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Academics,my junior year of high school I had 46 absences and my senior year I had 61 absences,0.5961538461538461,13139,13223,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Academics,Harvey Milk High School which I wanted to go to so bad,0.5769230769230769,21707,21761,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Academics,I was the valedictorian for lack of a better word of the first ever Trans Justice Community School at the Audrey Lord Project,0.5576923076923077,37761,37886,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Career/Work,I was being an assistant to a producer who had a production company called Complete World Domination,0.5384615384615384,39242,39342,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Career/Work,I would go into the leadership of 15 Now,0.5192307692307692,75351,75391,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Career/Work,I was a full-timer with the Ginger Jentzen campaign,0.5,84716,84767,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Career/Work,"I still see some men that I know and do like, webcam stuff.",0.4807692307692307,92325,92384,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Career/Work,"I’m not too proud to go back to sex work, I just really don’t want to.",0.46153846153846156,91922,91992,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Career/Work,try to find sugar daddies to take care of me,0.4423076923076923,24754,24798,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Community,I used to go to the LGBT center on 13th street for the Yes program,0.42307692307692313,21131,21197,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Community,"I have a mother, Nicoletta Extravaganza",0.40384615384615385,30679,30718,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Community,after that I joined Socialist Alternative,0.3846153846153846,80882,80923,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hobbies/Affinities,I had a lot of girlfriends who I knew from dance and choir and drama,0.3653846153846154,10570,10638,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Hobbies/Affinities,protests are better than any therapy session ever,0.34615384615384615,61537,61586,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Media/Entertainment,I watched The Daily Show every night,0.32692307692307687,45286,45322,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Media/Entertainment,I despise Madonna.,0.3076923076923077,33566,33584,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Media/Entertainment,Jon Stewart is so bad.,0.28846153846153844,45202,45224,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Media/Entertainment,"I have a video about this, go to Youtube.com/AlyssaPariah and find it.",0.2692307692307693,72277,72347,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,"Harassment, abuse, humiliation, feeling trapped, um, scared then bitter, it was just all bad.",0.25,5703,5796,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,immediately mocked me and called me a fag for the way that I was talking,0.23076923076923073,7717,7789,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,cause I was a Pariah back then,0.21153846153846156,4387,4417,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Safety Concerns,"it occurred to me that these kids could all jump me, they could push me down the stairs",0.1923076923076923,8455,8542,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Safety Concerns,And I know that because I was always really afraid that he would.,0.17307692307692313,4120,4185,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Safety Concerns,a lot of them loved how young I was which is gross as fuck.,0.15384615384615385,25884,25943,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Safety Concerns,I know that most people think trans people are disgusting and revolting and don’t want us around,0.13461538461538458,59925,60021,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Personality/Characteristics,"I knew too much, oh god!",0.11538461538461542,4276,4300,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Personality/Characteristics,"So, I struggle with closeness.",0.09615384615384615,11250,11280,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Personality/Characteristics,"I’m still very, very bitter and not ready to let it go.",0.07692307692307687,18689,18744,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Personality/Characteristics,I’ll be an agitator forever.,0.05769230769230771,44526,44554,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Personality/Characteristics,"I am a socialist revolutionary, capitalism MUST fall.",0.038461538461538436,55513,55566,6360df06a31bd04f
+P0,opus,0,Alyssa Pariah,all,Personality/Characteristics,I do very well when I’m in a new place where no one knows me,0.019230769230769273,84079,84139,6360df06a31bd04f
+P0,opus,0,Aiden Simon,all,Identity Self-Description,"I most frequently like, outwardly identify myself as like, queer and trans",1.0,44147,44221,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Identity Self-Description,"identifying sort of as like, a man, but also like, very much not",0.98,44993,45057,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Pronouns,I go by he or they.,0.96,511,530,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Age,I am 28,0.94,498,505,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Religion,culturally Jewish,0.92,44236,44253,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Transitioning,I started taking hormones when I was a freshman,0.9,13790,13837,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Transitioning,"that was like, actually the—the moment that I like, publicly started transitioning",0.88,11679,11761,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Gender Discovery,"she was abroad when I was seriously thinking about transitioning, which was when I was like, sixteen, seventeen.",0.86,8873,8985,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Transitioning,it pretty much just stuck until I changed my name.,0.84,10727,10777,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Transitioning,"literally this like, trans support group is like, about like, how to convince him to give you hormones.",0.8200000000000001,14119,14222,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Gender Discovery,"I think that was the first time that I had this kind of like, conception of like, recreating yourself.",0.8,5783,5885,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Gender Expression/Social Experiments,"I was like, very, very normatively “boy” for a long time.",0.78,14779,14836,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Gender Expression/Social Experiments,"I needed to do that, also, just to like, prove to other people that I was like, actually a boy.",0.76,14859,14954,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Gender Expression/Social Experiments,"I had like, a fairly gender-neutral nickname growing up",0.74,10634,10689,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Fashion/Appearance,I’ve always been pretty femme,0.72,9085,9114,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Fashion/Appearance,primarily wearing women’s clothes,0.7,45069,45102,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hometown,I grew up primarily in Stanford,0.6799999999999999,1718,1749,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hometown,"we used to move around, um, kind of in between California and Connecticut a lot.",0.6599999999999999,1813,1893,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hometown,I grew up in a pretty liberal area,0.64,4111,4145,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hometown,"I moved into an apartment in Bushwick, in the McKibbin Lofts",0.62,21279,21339,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Sexual Orientation,I ended up meeting my first girlfriend.,0.6,7401,7440,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Sexual Orientation,"I would like, kiss my girlfriend in school and like, it wasn’t a problem.",0.5800000000000001,8521,8594,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Sexual Orientation,"I’ve had like, multiple partners",0.56,3725,3757,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Academics,"I went to art school at MICA [Maryland Institute College of Art], which is in Baltimore.",0.54,11582,11670,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Academics,I was studying photography.,0.52,17591,17618,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Academics,"I went to grad school, um, in Chicago, at SAIC [School of the Art Institute of Chicago] to do photography",0.5,17790,17895,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Career/Work,I started doing an internship with a gallery called Michael Foley,0.48,20598,20663,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Career/Work,"they, um, decided to bring me on as their registrar",0.45999999999999996,21219,21270,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Career/Work,I work with this artist now whose name is Mika Rottenberg,0.43999999999999995,19614,19671,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Career/Work,"I decided to come back, like, specifically for this gallery",0.42000000000000004,23202,23261,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hobbies/Affinities,"I ended up, um, really changing to drawing and sculpture",0.4,17691,17747,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hobbies/Affinities,really falling in love with cameras and photography,0.38,18791,18842,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hobbies/Affinities,I started making a series of self-portraits when I was in high school,0.36,18850,18919,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hobbies/Affinities,I’ve been working on this piece for many years that’s called My Little Pony.,0.33999999999999997,32392,32468,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hobbies/Affinities,I really loved moving when I was a kid,0.31999999999999995,4821,4859,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Hobbies/Affinities,"I’m like, not someone who like, exercises.",0.30000000000000004,7349,7391,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Media/Entertainment,"She’s like, on my mind a lot these days.",0.28,20364,20404,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Media/Entertainment,"probably my most, like, precious object is a—this like, satin—pink satin blanket that my mom’s mom made for me when I was really little.",0.26,29798,29934,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Media/Entertainment,What I had given to her was an Ani DiFranco CD,0.24,47417,47463,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Community,"There was this, um, trans support group that I started going to at this center that was like, a walking distance from campus",0.21999999999999997,12871,12995,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Community,trans guys who met for dinner at Panera Bread,0.19999999999999996,15645,15690,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Community,I spent a lot of time at Metro in those years.,0.18000000000000005,43384,43430,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Representation/Influence,"I met this older trans woman who grew up, like, in Baltimore County",0.16000000000000003,13001,13068,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Representation/Influence,"which I think had a big, like, influence on my practice",0.14,18618,18673,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Representation/Influence,"I had so much access to, um, stories about other trans people and queer people",0.12,49889,49967,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Alienation/Isolation/Bullying,"there definitely wasn’t like, a—a trans community on campus, just because it was so small.",0.09999999999999998,12546,12636,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Alienation/Isolation/Bullying,I was bumping heads also with my department,0.07999999999999996,33005,33048,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Personality/Characteristics,I’ve become a much less social New Yorker,0.06000000000000005,31631,31672,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Personality/Characteristics,"when I was really little, I didn’t think of myself as a creative.",0.040000000000000036,19391,19456,97354b5d758cdb39
+P0,opus,0,Aiden Simon,all,Personality/Characteristics,"I was really attached to like, silky objects.",0.020000000000000018,30095,30140,97354b5d758cdb39
+P0,opus,0,Amaree Jael,all,Identity Self-Description,trans male from the Bronx,1.0,374,399,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Identity Self-Description,I identify as bigender.,0.9767441860465116,493,516,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Identity Self-Description,"Male and aporagender, which means that, basically, you have a gender but it's non-specified.",0.9534883720930233,517,609,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Pronouns,I use He or They pronouns.,0.9302325581395349,654,680,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Age,"my name is Amaree, umm, 19",0.9069767441860466,346,372,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Hometown,"I was born and raised on, um, 125th, near, between Lenox and 5th.",0.8837209302325582,871,936,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Hometown,I live in the Bronx.,0.8604651162790697,1056,1076,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Hometown,It was about a step up from the projects.,0.8372093023255813,1343,1384,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Race,"Uh, black.",0.813953488372093,1586,1596,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Race,"I find out I am nothing but black going back to my great, great, great, great Grandfather",0.7906976744186046,13760,13849,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Gender Discovery,I knew I identified more with the boys than the girls.,0.7674418604651163,23138,23192,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Gender Discovery,"from a very young age I always knew that I wasn't straight, or sort of cis",0.7441860465116279,23062,23136,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Sexual Orientation,I knew I liked girls but I wasn't sure what it was,0.7209302325581395,23193,23243,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Sexual Orientation,I remember my first crush on my second grade teacher.,0.6976744186046512,26350,26403,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Academics,I started a PWI in about the 6th great.,0.6744186046511628,8707,8746,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Academics,my elementary school was a lot of black and latinx kids and I didn't really fit in.,0.6511627906976745,7736,7819,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Academics,"whenever we would have reading tests I was always like, ways ahead of the other kids",0.627906976744186,8212,8296,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Academics,"I'm doing physics in the ninth grade, I don't know what the hell I'm doing.",0.6046511627906976,23936,24011,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Hobbies/Affinities,I liked to stay inside and read books in the AC.,0.5813953488372092,8056,8104,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Hobbies/Affinities,I loved to read,0.5581395348837209,7985,8000,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Media/Entertainment,I'm very much a Tumblr person.,0.5348837209302326,35567,35597,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,"Uh, I got bullied a lot.",0.5116279069767442,8917,8941,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,"there was a girl who, like bullied me relentlessly for 2, 3 years.",0.4883720930232558,11395,11461,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,I was too white for the black kids and too black for the white kids,0.4651162790697675,13029,13096,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,"everyone started making fun of me, the girls didn't want to talk to me",0.4418604651162791,27214,27284,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,I didn't really get along with the kids on my block.,0.41860465116279066,7294,7346,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,like I was just a burden to everyone,0.39534883720930236,6955,6991,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,I was more alone than I actually thought I was,0.37209302325581395,25839,25885,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Safety Concerns,I was just really scared of the cops and I didn't want them asking questions,0.34883720930232553,2742,2818,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Safety Concerns,the white male cops who always felt the need to have a stare-down with me,0.32558139534883723,4255,4328,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Community,"Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general",0.3023255813953488,33289,33403,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Community,the transmasculine community at the Callen-Lorde Center,0.2790697674418605,33843,33898,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Community,a bunch of my friends we have this group chat going on,0.2558139534883721,33626,33680,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Representation/Influence,"he took photos of me and, for his trans instagram blog",0.2325581395348837,29966,30020,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Representation/Influence,"Laverne Cox is a great example of someone who is in, you know, the celebrity spotlight",0.2093023255813954,39218,39304,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Gender Expression/Social Experiments,being very open about my transness and my queerness,0.18604651162790697,30516,30567,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Fashion/Appearance,I had weight problems when I was younger,0.16279069767441856,22557,22597,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Personality/Characteristics,I was a pretty chill kid,0.13953488372093026,7236,7260,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Personality/Characteristics,"I tend to stare, just because that's my way of, like, seeing things.",0.11627906976744184,4041,4109,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Personality/Characteristics,I was an observant kid.,0.09302325581395354,18951,18974,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Personality/Characteristics,I'm into like a lot of weird stuff,0.06976744186046513,3476,3510,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Personality/Characteristics,the various mental illnesses that I have,0.046511627906976716,32228,32268,e0bc87621a77b30a
+P0,opus,0,Amaree Jael,all,Personality/Characteristics,I'm proud of myself and who I am,0.023255813953488413,34954,34986,e0bc87621a77b30a

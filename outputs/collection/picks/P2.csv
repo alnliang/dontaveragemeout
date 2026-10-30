@@ -1,0 +1,116 @@
+narrator,start,end,quote,cluster,score,sample,models,accepted,pipeline
+Aiden Simon,511,529,I go by he or they,Pronouns,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,498,505,I am 28,Age,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,11582,11670,"I went to art school at MICA [Maryland Institute College of Art], which is in Baltimore.",Academics,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,12871,12995,"There was this, um, trans support group that I started going to at this center that was like, a walking distance from campus",Community,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,7349,7390,"I’m like, not someone who like, exercises",Personality/Characteristics,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,14779,14836,"I was like, very, very normatively “boy” for a long time.",Fashion/Appearance,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,17591,17618,I was studying photography.,Academics,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,15499,15585,there was this other support group that I don’t know how I ended up becoming a part of,Community,0.6666666666666666,0,"gemma4,opus",True,P2
+Aiden Simon,44147,44221,"I most frequently like, outwardly identify myself as like, queer and trans",Identity Self-Description,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,1718,1749,I grew up primarily in Stanford,Hometown,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,9085,9114,I’ve always been pretty femme,Gender Expression/Social Experiments,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,17790,17895,"I went to grad school, um, in Chicago, at SAIC [School of the Art Institute of Chicago] to do photography",Academics,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,44905,45102,"I’m happy that I like, feel really comfortable and really like, supported in, um, like, identifying sort of as like, a man, but also like, very much not, and like, primarily wearing women’s clothes",Identity Self-Description,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,20598,20696,"I started doing an internship with a gallery called Michael Foley, that at the time was in Chelsea",Career/Work,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,1813,1893,"we used to move around, um, kind of in between California and Connecticut a lot.",Hometown,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,21219,21270,"they, um, decided to bring me on as their registrar",Career/Work,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,32392,32468,I’ve been working on this piece for many years that’s called My Little Pony.,Career/Work,0.6666666666666666,0,"gemma4,opus",True,P2
+Aiden Simon,22447,22522,"I worked at this gallery for about nine months, and then I moved to Chicago",Career/Work,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,13790,13837,I started taking hormones when I was a freshman,Transitioning,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,1937,2012,"outside LA when I was really little, and then Palo Alto for a little while.",Hometown,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,12546,12636,"there definitely wasn’t like, a—a trans community on campus, just because it was so small.",Community,0.6666666666666666,0,"gemma4,opus",True,P2
+Aiden Simon,8873,8985,"she was abroad when I was seriously thinking about transitioning, which was when I was like, sixteen, seventeen.",Gender Discovery,0.6666666666666666,0,"gemma4,opus",True,P2
+Aiden Simon,23202,23261,"I decided to come back, like, specifically for this gallery",Career/Work,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,37335,37383,"I also have like, a—a drawing practice, as well.",Hobbies/Affinities,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,43384,43430,I spent a lot of time at Metro in those years.,Community,0.6666666666666666,0,"gemma4,opus",True,P2
+Aiden Simon,19614,19671,I work with this artist now whose name is Mika Rottenberg,Media/Entertainment,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,11679,11761,"that was like, actually the—the moment that I like, publicly started transitioning",Transitioning,0.6666666666666666,0,"gemma4,opus",True,P2
+Aiden Simon,18850,18919,I started making a series of self-portraits when I was in high school,Hobbies/Affinities,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,8428,8508,"we technically had a gay-straight alliance, but nobody felt like they needed it.",Community,0.5,0,"gemma4,opus",True,P2
+Aiden Simon,4821,4859,I really loved moving when I was a kid,Hobbies/Affinities,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,17691,17747,"I ended up, um, really changing to drawing and sculpture",Hobbies/Affinities,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,18474,18559,"she had this, like, philosophy that there’s like, no way to like, ruin a piece of art",Representation/Influence,0.3333333333333333,0,"gemma4,opus",True,P2
+Aiden Simon,10634,10689,"I had like, a fairly gender-neutral nickname growing up",Gender Expression/Social Experiments,0.8333333333333334,0,"gemma4,opus",True,P2
+Aiden Simon,5621,5736,"I can like, decide what nickname I want to go by and like, how I want to sort of like, front myself to these people",Gender Expression/Social Experiments,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,29798,29934,"probably my most, like, precious object is a—this like, satin—pink satin blanket that my mom’s mom made for me when I was really little.",Media/Entertainment,1.0,0,"gemma4,opus",True,P2
+Aiden Simon,44236,44253,culturally Jewish,Religion,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,18654,18687,So I’m 31 its been 13 years since,Age,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,18851,18952,"My curls were poppin, um I used to use Ampro protein gel and my curls were crispy but defined as fuck",Fashion/Appearance,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,7664,7790,"a group of boys heard me, registered what I said and immediately mocked me and called me a fag for the way that I was talking.",Alienation/Isolation/Bullying,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,4276,4320,"I knew too much, oh god! I knew way too much",Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,31051,31159,until I was able to get all my work done and obviously be on ‘mones and change my name and have an apartment,Transitioning,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,556,568,"Freehold, NJ",Hometown,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,21131,21224,"I used to go to the LGBT center on 13th street for the Yes program, Youth Enrichment Services",Community,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,31227,31287,"I’m Alyssa, fuck you. I’m beautiful, I know it, you know it.",Fashion/Appearance,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,4393,4417,I was a Pariah back then,Alienation/Isolation/Bullying,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,5703,5796,"Harassment, abuse, humiliation, feeling trapped, um, scared then bitter, it was just all bad.",Alienation/Isolation/Bullying,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,18958,19023,I had on my tight jeans and my tight shirt and my colorful colors,Fashion/Appearance,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,37761,37886,I was the valedictorian for lack of a better word of the first ever Trans Justice Community School at the Audrey Lord Project,Academics,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,19365,19639,I remember having a head band that I would make out a t-shirt just by cutting the bottom of t-shirt so it’d kind of roll quickly and tie it around my head and make it really tight at the back and then taking very meticulous care to how my baby hears looked fucking beautiful,Fashion/Appearance,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,9199,9278,"I knew full well, always that my personality was off-putting to a lot of people",Alienation/Isolation/Bullying,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,20080,20132,my face is flawless now thank you very much estrogen,Fashion/Appearance,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,19761,19816,I remember using the whipped foundation from Maybelline,Fashion/Appearance,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,11250,11280,"So, I struggle with closeness.",Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,5611,5640,"Uh huh, my mom’s Puerto Rican",Race,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,80893,80923,I joined Socialist Alternative,Community,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,12531,12649,the best thing I could hope for was to be beautiful and hopefully undetectable in order to have a shot at a good life.,Representation/Influence,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,53335,53416,"I tried to get my next round of surgery money, so I did a lot of dirt to make it.",Transitioning,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,20949,21030,"I went from being sad, ashamed, and fearful to being bitter, angry and rebellious",Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,29063,29165,"Pumped with silicon injections, yes very dangerous. Wouldn’t recommend. Would do again, if I’m honest.",Transitioning,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,91922,91992,"I’m not too proud to go back to sex work, I just really don’t want to.",Career/Work,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,38344,38438,"Ok, I live in Jersey City, in the hood, my lifestyle was not great but that’s ok, it was mine.",Hometown,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,4120,4185,And I know that because I was always really afraid that he would.,Safety Concerns,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,18689,18744,"I’m still very, very bitter and not ready to let it go.",Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,13139,13223,my junior year of high school I had 46 absences and my senior year I had 61 absences,Academics,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,10382,10496,"the constant threat of violence, like all these kids wanted to jump me and no one around will do anything about it",Safety Concerns,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,25884,25943,a lot of them loved how young I was which is gross as fuck.,Safety Concerns,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,13319,13423,"my grades were fine, the school expected very little academically so it was not difficult for me to pass",Academics,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,52399,52462,"I was in Tampa, Florida, and there was an Occupy there as well.",Hometown,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,12141,12368,"I remember watching Richard Bay, Jerry Springer, Ricky Lake on TV and I would see transsexuals some of them were really beautiful but none of them were respected, none of them were being affirmed, they were all being humiliated",Representation/Influence,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,53417,53478,"That would end up taking me to Portland, Oregon of all places",Hometown,0.8333333333333334,0,"gemma4,opus",True,P2
+Alyssa Pariah,28335,28486,"go and play with the big girls, who post on craigslist, who go on tour, go get pumped, go to Mexico and get surg and now I’m playing with the big girls",Transitioning,0.5,0,"gemma4,opus",True,P2
+Alyssa Pariah,21317,21386,"I was happy to be in the program of a bunch of queer, trans teenagers",Community,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,39242,39342,I was being an assistant to a producer who had a production company called Complete World Domination,Career/Work,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,92325,92384,"I still see some men that I know and do like, webcam stuff.",Career/Work,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,92385,92507,"I get paid for the, on again off again, not very regular gate to do some kind of public speaking, or inclusivity training.",Career/Work,1.0,0,"gemma4,opus",True,P2
+Alyssa Pariah,44526,44554,I’ll be an agitator forever.,Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,45256,45322,I thought he was so smart and I watched The Daily Show every night,Media/Entertainment,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,30679,30743,"I have a mother, Nicoletta Extravaganza, darling, I love Nicola.",Community,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,86116,86197,"I just went to my girlfriend’s house in Brooklyn, in Bushwick and stayed with her",Hometown,0.6666666666666666,0,"gemma4,opus",True,P2
+Alyssa Pariah,33566,33584,I despise Madonna.,Media/Entertainment,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,374,399,trans male from the Bronx,Age,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,8917,8941,"Uh, I got bullied a lot.",Alienation/Isolation/Bullying,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,3996,4109,"I'm, I'm the type of person where, you know, I tend to stare, just because that's my way of, like, seeing things.",Personality/Characteristics,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,8707,8746,I started a PWI in about the 6th great.,Academics,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,33289,33408,"Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general, um.",Community,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,7985,8055,"I loved to read, and I didn't really like to go outside during recess.",Hobbies/Affinities,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,493,537,I identify as bigender. Male and aporagender,Identity Self-Description,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,7236,7260,I was a pretty chill kid,Personality/Characteristics,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,11395,11461,"there was a girl who, like bullied me relentlessly for 2, 3 years.",Alienation/Isolation/Bullying,0.6666666666666666,0,"gemma4,opus",True,P2
+Amaree Jael,33533,33591,Callen-Lorde has sort of created our own sort of community,Community,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,13029,13128,"I was too white for the black kids and too black for the white kids, so where the hell do I fit in?",Alienation/Isolation/Bullying,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,871,936,"I was born and raised on, um, 125th, near, between Lenox and 5th.",Hometown,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,8056,8104,I liked to stay inside and read books in the AC.,Hobbies/Affinities,0.8333333333333334,0,"gemma4,opus",True,P2
+Amaree Jael,18951,18974,I was an observant kid.,Personality/Characteristics,0.8333333333333334,0,"gemma4,opus",True,P2
+Amaree Jael,654,680,I use He or They pronouns.,Pronouns,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,33843,33981,"the transmasculine community at the Callen-Lorde Center would also be, you know, somewhat different because we talk about different things",Community,0.6666666666666666,0,"gemma4,opus",True,P2
+Amaree Jael,7820,7908,"Like they always told me, you act too white or you speak too white or, things like that.",Alienation/Isolation/Bullying,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,7736,7819,my elementary school was a lot of black and latinx kids and I didn't really fit in.,Academics,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,1056,1076,I live in the Bronx.,Hometown,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,7351,7467,I think it was because I realized from a young age I was a lot more intellectual than the kids I went to school with,Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Amaree Jael,615,653,"I was born here, born and raised here.",Hometown,0.6666666666666666,0,"gemma4,opus",True,P2
+Amaree Jael,8212,8296,"whenever we would have reading tests I was always like, ways ahead of the other kids",Academics,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,35453,35597,"it's been making me so happy to see that trans visibility that has sort of increase, especially on Tumblr because I'm very much a Tumblr person.",Community,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,8172,8196,I liked doing extra work,Hobbies/Affinities,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,6882,6991,"I just kinda felt like I was a person who was literally taking up space, like I was just a burden to everyone",Alienation/Isolation/Bullying,0.8333333333333334,0,"gemma4,opus",True,P2
+Amaree Jael,23298,23326,I just knew I was different.,Gender Discovery,0.5,0,"gemma4,opus",True,P2
+Amaree Jael,784,797,In Manhattan.,Hometown,0.5,0,"gemma4,opus",True,P2
+Amaree Jael,23062,23192,"from a very young age I always knew that I wasn't straight, or sort of cis, I knew I identified more with the boys than the girls.",Gender Discovery,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,2742,2818,I was just really scared of the cops and I didn't want them asking questions,Safety Concerns,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,23936,24011,"I'm doing physics in the ninth grade, I don't know what the hell I'm doing.",Academics,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,24200,24254,all internally I learned to just keep things to myself,Personality/Characteristics,0.6666666666666666,0,"gemma4,opus",True,P2
+Amaree Jael,1586,1596,"Uh, black.",Race,1.0,0,"gemma4,opus",True,P2
+Amaree Jael,4114,4219,the cops would always just stare me down and always made me extremely uncomfortable and I never knew why.,Safety Concerns,0.6666666666666666,0,"gemma4,opus",True,P2
+Amaree Jael,4224,4328,"it was usually the white cops, the white male cops who always felt the need to have a stare-down with me",Safety Concerns,0.5,0,"gemma4,opus",True,P2
+Amaree Jael,26266,26340,I was very proud of myself when it came to that. I was very open about it.,Personality/Characteristics,0.5,0,"gemma4,opus",True,P2
