@@ -2,8 +2,12 @@
 
 build: writes link_review_cards.csv and judge_check_cards.csv to --out. Column A holds short labels and column B the
        text, wrapped into rows of at most 105 characters, so Google Sheets shows every line without any formatting.
-apply link|judge <export.csv>: copies the answers from a sheet downloaded as CSV into data/expansion/link_review.csv
-       (correct, corrected_source) or data/expansion/judge_check.csv (same_fact).
+build fallback --part N: writes only fallback_check_N_cards.csv, the person check of the judge's answers.
+build judge --round N --labeler NAME: a second person's blind copy of round N. Creates judge_check_N_NAME.csv (the same
+       pairs, shuffled, no answers) if it doesn't exist and writes only its cards; apply with the same --labeler.
+apply link|judge|fallback <export.csv>: copies the answers from a sheet downloaded as CSV into
+       data/expansion/link_review.csv (correct, corrected_source), judge_check.csv or fallback_check_N.csv (same_fact).
+       An answer may sit in the next cell or be typed into the label cell itself ("→ Same fact? y").
 """
 import argparse
 import csv
@@ -76,12 +80,25 @@ def link_cards():
     return rows
 
 
-def judge_file(round_):
-    return EXP / ("judge_check.csv" if round_ == 1 else f"judge_check_{round_}.csv")
+def judge_file(round_, labeler=""):
+    return EXP / (("judge_check" if round_ == 1 else f"judge_check_{round_}") + (f"_{labeler}" if labeler else "") + ".csv")
 
 
-def judge_cards(round_=1):
-    jc = read_csv_exact(judge_file(round_))
+def second_labeler_file(round_, labeler, seed=618):
+    """A second person's copy of a judge check: the same pairs in a new random order, with no answers."""
+    path = judge_file(round_, labeler)
+    if not path.exists():
+        df = read_csv_exact(judge_file(round_)).assign(same_fact="")
+        df.sample(frac=1, random_state=seed).to_csv(path, index=False)
+    return path
+
+
+def fallback_file(part):
+    return EXP / f"fallback_check_{part}.csv"
+
+
+def judge_cards(round_=1, path=None):
+    jc = read_csv_exact(path or judge_file(round_))
     how = ["Each item pairs one of our notes with a quote a pipeline picked from the same interview. The rows before "
            "and after show the conversation around the quote. Please judge from these rows only.",
            "In the '→ Same fact? y/n' row, type y if the quote states or clearly implies the note's fact under these "
@@ -103,10 +120,13 @@ def answers(path):
     for row in csv.reader(open(path, encoding="utf-8", newline="")):
         label = row[0].strip() if row else ""
         rest = [c.strip() for c in row[1:] if c.strip()]
+        typed = next((k for k in ANSWER if "?" in k and label.startswith(k.split("?")[0] + "?") and label != k), None)
         if label.startswith("ITEM "):
             current = {}
         elif label in ANSWER:
             current[ANSWER[label]] = rest[0] if rest else ""
+        elif typed:  # the answer was typed into the label cell, e.g. "→ Same fact? y"
+            current[ANSWER[typed]] = rest[0] if rest else label.split("?", 1)[1].strip()
         elif label == "ID":
             out[rest[0]], current = current, {}
     return out
@@ -117,9 +137,9 @@ def yes_no(value):
     return "y" if v in ("y", "yes") else "n" if v in ("n", "no") else value.strip()
 
 
-def apply(kind, path, round_=1):
+def apply(kind, path, round_=1, part=1, labeler=""):
     got = answers(path)
-    name = "link_review.csv" if kind == "link" else judge_file(round_).name
+    name = {"link": "link_review.csv", "judge": judge_file(round_, labeler).name, "fallback": fallback_file(part).name}[kind]
     df = read_csv_exact(EXP / name)
     ids = df["sheet_row"] if kind == "link" else df["sheet_row"] + " / " + df["start"] + " / " + df["end"]
     missing = sorted(set(ids) - set(got))
@@ -142,18 +162,29 @@ def apply(kind, path, round_=1):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["build", "apply"])
-    ap.add_argument("kind", nargs="?", choices=["link", "judge"])
+    ap.add_argument("kind", nargs="?", choices=["link", "judge", "fallback"])
     ap.add_argument("export", nargs="?", help="the sheet downloaded as CSV (apply)")
     ap.add_argument("--out", default=".", help="folder for the built CSVs")
     ap.add_argument("--round", type=int, default=1, help="which judge check (1 = judge_check.csv)")
+    ap.add_argument("--part", type=int, default=1, help="which fallback check (fallback_check_N.csv)")
+    ap.add_argument("--labeler", default="", help="a second person's blind copy of a judge check (judge_check_N_NAME.csv)")
     args = ap.parse_args()
+    if args.action == "build" and args.kind == "judge" and args.labeler:
+        path = second_labeler_file(args.round, args.labeler)
+        with open(Path(args.out) / f"{path.stem}_cards.csv", "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(judge_cards(path=path))
+        return
+    if args.action == "build" and args.kind == "fallback":
+        with open(Path(args.out) / f"fallback_check_{args.part}_cards.csv", "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(judge_cards(path=fallback_file(args.part)))
+        return
     if args.action == "build":
         judge_name = "judge_check_cards.csv" if args.round == 1 else f"judge_check_{args.round}_cards.csv"
         for name, rows in (("link_review_cards.csv", link_cards()), (judge_name, judge_cards(args.round))):
             with open(Path(args.out) / name, "w", encoding="utf-8", newline="") as f:
                 csv.writer(f, lineterminator="\n").writerows(rows)
         return
-    apply(args.kind, args.export, args.round)
+    apply(args.kind, args.export, args.round, args.part, args.labeler)
 
 
 if __name__ == "__main__":

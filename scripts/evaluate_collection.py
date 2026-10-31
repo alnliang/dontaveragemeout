@@ -2,7 +2,8 @@
 
 Reads outputs/collection/picks/<pipeline>_<model>.csv and, when present, judge decisions in
 outputs/collection/judged.csv with each run's candidate pairs in judge_candidates.csv (judge_collection.py run).
-Writes outputs/collection_eval/<split>/.
+A person's label in data/expansion/fallback_check_N.csv (judge_collection.py fallback) replaces the judge's answer
+for that pair. Writes outputs/collection_eval/<split>/.
 """
 import argparse
 import json
@@ -12,22 +13,64 @@ import pandas as pd
 
 from averagemeout import collection as C
 from averagemeout import collection_eval as E
-from averagemeout.data import OUTPUTS
+from averagemeout.data import OUTPUTS, ROOT
 
 PICKS, OUT = OUTPUTS / "collection" / "picks", OUTPUTS / "collection_eval"
+CHECKS = ROOT / "data" / "expansion"
 
 
-def judged(folder=OUTPUTS / "collection"):
-    """{(run, sample): the judge's yes pairs among that run's own candidates}, so a run's semantic score never depends on
-    which other runs were judged."""
+def judge_answers(folder=OUTPUTS / "collection"):
+    """{(narrator, start, end, sheet_row): the judge's same-fact answer}."""
+    j = pd.read_csv(folder / "judged.csv")
+    return {t: str(f).lower() in ("true", "yes", "1")
+            for t, f in zip(zip(j["narrator"], j["start"], j["end"], j["sheet_row"]), j["same_fact"])}
+
+
+def person_labels(checks=CHECKS):
+    """{pair: same fact?} from the labeled rows of every person check of the judge (fallback_check_N.csv)."""
+    out = {}
+    for path in sorted(checks.glob("fallback_check_*.csv")):
+        df = pd.read_csv(path, dtype={"same_fact": str}, keep_default_na=False)
+        df = df[df["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
+        out |= {(n, int(s), int(e), int(r)): f.strip().lower().startswith("y")
+                for n, s, e, r, f in zip(df["narrator"], df["start"], df["end"], df["sheet_row"], df["same_fact"])}
+    return out
+
+
+def judged(folder=OUTPUTS / "collection", checks=CHECKS):
+    """{(run, sample): the same-fact pairs among that run's own candidates}, so a run's semantic score never depends on
+    which other runs were judged. A person's label replaces the judge's answer wherever there is one."""
     if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
         return {}
-    j = pd.read_csv(folder / "judged.csv")
-    j = j[j["same_fact"].astype(str).str.lower().isin(["true", "yes", "1"])]
-    yes = set(zip(j["narrator"], j["start"], j["end"], j["sheet_row"]))
+    answer = judge_answers(folder) | person_labels(checks)
     c = pd.read_csv(folder / "judge_candidates.csv")
     return {(run, int(sample)): frozenset(t for t in zip(part["narrator"], part["start"], part["end"], part["sheet_row"])
-                                          if t in yes) for (run, sample), part in c.groupby(["run", "sample"])}
+                                          if answer.get(t)) for (run, sample), part in c.groupby(["run", "sample"])}
+
+
+def person_checked(folder=OUTPUTS / "collection", checks=CHECKS):
+    """{(run, sample): (pairs the judge accepted among the run's own candidates, how many of them a person labeled)}.
+    A run whose two counts are equal is scored entirely from people's labels for its semantic matches."""
+    if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
+        return {}
+    judge, person = judge_answers(folder), person_labels(checks)
+    c = pd.read_csv(folder / "judge_candidates.csv")
+    out = {}
+    for (run, sample), part in c.groupby(["run", "sample"]):
+        accepted = {t for t in zip(part["narrator"], part["start"], part["end"], part["sheet_row"]) if judge.get(t)}
+        out[(run, int(sample))] = (len(accepted), sum(t in person for t in accepted))
+    return out
+
+
+def judge_vs_person(folder=OUTPUTS / "collection", checks=CHECKS):
+    """How the judge's answers compare with people's labels on the pairs a person checked."""
+    if not (folder / "judged.csv").exists():
+        return {}
+    judge, person = judge_answers(folder), person_labels(checks)
+    acc = [same for t, same in person.items() if judge.get(t) is True]
+    rej = [same for t, same in person.items() if judge.get(t) is False]
+    return dict(accepted_checked=len(acc), accepted_confirmed=int(sum(acc)),
+                rejected_checked=len(rej), rejected_but_same_fact=int(sum(rej)))
 
 
 def bias(picks, gold):
@@ -49,7 +92,7 @@ def main():
     args = ap.parse_args()
     gold = C.gold()
     gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
-    pairs = judged()
+    pairs, checked = judged(), person_checked()
     rows, per_narrator = [], []
     for path in sorted(PICKS.glob("*.csv")):
         if path.stem.endswith(("_dropped", "_votes")):
@@ -77,6 +120,7 @@ def main():
             s = E.scores(picks[picks["sample"] == first], ident, 3 * len(g) / len(ident),
                          pairs.get((path.stem, int(first)), frozenset()))
             row["identity_strict_recall"] = round(float((s["strict_recall"] * s["notes"]).sum() / s["notes"].sum()), 3)
+        row["judge_accepted"], row["person_checked"] = checked.get((path.stem, int(picks["sample"].min())), (0, 0))
         if picks["sample"].nunique() > 1:
             row["stability"] = round(float(np.mean([E.stability([list(zip(r["start"], r["end"])) for _, r in part.groupby("sample")])
                                                     for _, part in picks.groupby("narrator")])), 3)
@@ -88,6 +132,12 @@ def main():
     if per_narrator:
         pd.concat(per_narrator).to_csv(out / "per_narrator.csv", index=False)
     (out / "judged_pairs.json").write_text(json.dumps(dict(count=len(frozenset().union(*pairs.values())))))
+    versus = judge_vs_person()
+    if versus.get("accepted_checked") or versus.get("rejected_checked"):
+        (out / "judge_vs_person.json").write_text(json.dumps(versus))
+        print(f"person checks: {versus['accepted_confirmed']} of {versus['accepted_checked']} judge-accepted pairs "
+              f"confirmed; {versus['rejected_but_same_fact']} of {versus['rejected_checked']} judge-rejected pairs "
+              f"were the same fact after all")
     print(pd.DataFrame(rows).T.to_string())
 
 

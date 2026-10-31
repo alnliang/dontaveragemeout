@@ -6,7 +6,13 @@ and each run's candidates to judge_candidates.csv (a run's semantic matches coun
 sample --round N: writes 50 blind pairs from the current runs' candidates, not used in earlier rounds, 25 of each
 judge answer (fewer of each if either answer has fewer than 25 unused pairs), to data/expansion/judge_check.csv
 (round 1) or judge_check_N.csv, for a person to label (same_fact: y or n).
-agree --round N: the judge's agreement with that round's labels; section 5 requires at least 90%.
+agree --round N [--labeler NAME]: the judge's agreement with that round's labels (or a second person's copy of them,
+judge_check_N_NAME.csv); section 5 requires at least 90%.
+people --round N --labeler NAME: how often two people agree on the same round: the round's labels against NAME's.
+fallback --runs R ... [--part N] [--decoys 50]: the person check that replaces the judge when it misses 90% (section 8).
+Writes data/expansion/fallback_check_N.csv: every pair the judge accepted among the runs' own candidates (first sample),
+plus --decoys random pairs it rejected, minus pairs earlier parts already hold, shuffled. The judge's answers and the
+run names are left out so labelers see neither. evaluate_collection.py then uses the labels in place of the judge's.
 """
 import argparse
 
@@ -21,8 +27,11 @@ from averagemeout.data import OUTPUTS, ROOT, load_config
 EMBED = ("sentence-transformers/all-mpnet-base-v2", "e8c3b32edf5434bc2275fc9bab85f82640a19130")
 PICKS, JUDGED = OUTPUTS / "collection" / "picks", OUTPUTS / "collection" / "judged.csv"
 CANDIDATES = OUTPUTS / "collection" / "judge_candidates.csv"
-def check_file(round_):
-    return ROOT / "data" / "expansion" / ("judge_check.csv" if round_ == 1 else f"judge_check_{round_}.csv")
+def check_file(round_, labeler=""):
+    name = ("judge_check" if round_ == 1 else f"judge_check_{round_}") + (f"_{labeler}" if labeler else "")
+    return ROOT / "data" / "expansion" / f"{name}.csv"
+def fallback_file(part):
+    return ROOT / "data" / "expansion" / f"fallback_check_{part}.csv"
 KEY = ["narrator", "start", "end", "sheet_row"]
 
 
@@ -50,6 +59,34 @@ def candidates(gold, k):
     return pd.DataFrame(pairs, columns=["run", "sample"] + KEY + ["note_text"])
 
 
+def fallback_pairs(judged, cands, runs, narrators, decoys, exclude, seed):
+    """(pairs, accepted, rejected): the judge's accepted pairs among `runs`' own first-sample candidates for
+    `narrators`, plus up to `decoys` random rejected ones, without the pairs in `exclude`, in shuffled order."""
+    c = cands[cands["run"].isin(runs) & (cands["sample"] == 0) & cands["narrator"].isin(narrators)][KEY]
+    c = c.drop_duplicates().merge(judged[KEY + ["same_fact"]], on=KEY)
+    c = c[[t not in exclude for t in c[KEY].itertuples(index=False, name=None)]]
+    yes, no = c[c["same_fact"].astype(bool)], c[~c["same_fact"].astype(bool)]
+    rng = np.random.default_rng(seed)
+    picked = pd.concat([yes, no.iloc[rng.permutation(len(no))[:decoys]]])
+    return picked.iloc[rng.permutation(len(picked))][KEY].reset_index(drop=True), len(yes), min(decoys, len(no))
+
+
+def labels(path):
+    """{pair: same fact?} for a check file's rows answered y or n."""
+    df = pd.read_csv(path, dtype={"same_fact": str}, keep_default_na=False)
+    df = df[df["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
+    return {(n, int(s), int(e), int(r)): f.strip().lower().startswith("y")
+            for n, s, e, r, f in zip(df["narrator"], df["start"], df["end"], df["sheet_row"], df["same_fact"])}
+
+
+def kappa(a, b):
+    """(share of agreement, Cohen's kappa) for two equal-length lists of yes/no answers."""
+    a, b = np.asarray(a, bool), np.asarray(b, bool)
+    po = float((a == b).mean())
+    pe = float(a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean()))
+    return po, (po - pe) / (1 - pe) if pe < 1 else 1.0
+
+
 def decisions(reqs, alias):
     by_id = {r["id"]: r for r in llm.load_responses(alias)}
     rows = [dict({k: r[k] for k in KEY}, same_fact=by_id[r["id"]]["parsed"]["same_fact"])
@@ -59,11 +96,15 @@ def decisions(reqs, alias):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("action", choices=["run", "sample", "agree"])
+    ap.add_argument("action", choices=["run", "sample", "agree", "fallback", "people"])
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--k", type=int, default=3, help="candidate picks per unmatched note")
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--round", type=int, default=1, help="which labeled check to write or score")
+    ap.add_argument("--runs", nargs="+", help="fallback: the runs to check, e.g. P5 P0_opus (picks file names)")
+    ap.add_argument("--part", type=int, default=1, help="fallback: which part to write (later parts add runs)")
+    ap.add_argument("--decoys", type=int, default=50, help="fallback: rejected pairs mixed in")
+    ap.add_argument("--labeler", default="", help="agree/people: a second person's copy (judge_check_N_NAME.csv)")
     args = ap.parse_args()
     cfg = load_config("configs/expansion.yaml")
     alias = cfg["judge"]
@@ -102,8 +143,38 @@ def main():
                                    same_fact="")
         sheet.to_csv(path, index=False)
         print(f"wrote {len(sheet)} pairs to {path}")
+    elif args.action == "fallback":
+        path = fallback_file(args.part)
+        if path.exists():
+            raise SystemExit(f"{path} exists; it holds a person's labels")
+        if not args.runs:
+            raise SystemExit("name the runs to check with --runs: the top pipeline and any within 5 points of it")
+        gold = C.gold()
+        gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
+        cands = pd.read_csv(CANDIDATES)
+        missing = [r for r in args.runs if not ((cands["run"] == r) & cands["narrator"].isin(gold["narrator"])).any()]
+        if missing:
+            raise SystemExit(f"no {args.split} candidates for {missing}; run judge_collection.py run --split {args.split}")
+        exclude = {t for p in range(1, args.part) for t in pd.read_csv(fallback_file(p))[KEY].itertuples(index=False, name=None)}
+        pairs, accepted, rejected = fallback_pairs(pd.read_csv(JUDGED), cands, args.runs, set(gold["narrator"]),
+                                                   args.decoys, exclude, seed=618 + args.part)
+        notes = gold.set_index("sheet_row")["note_text"]
+        sheet = pairs.assign(note_text=pairs["sheet_row"].map(notes),
+                             passage=[C.passage(n, s, e) for n, s, e in zip(pairs["narrator"], pairs["start"], pairs["end"])],
+                             same_fact="")
+        sheet.to_csv(path, index=False)
+        print(f"wrote {len(sheet)} pairs to {path}: {accepted} the judge accepted and {rejected} it rejected, shuffled "
+              f"(about {round(len(sheet) * 36 / 60)} minutes to label at round 3's pace)")
+    elif args.action == "people":
+        if not args.labeler:
+            raise SystemExit("name the second person's copy with --labeler")
+        first, second = labels(check_file(args.round)), labels(check_file(args.round, args.labeler))
+        both = sorted(set(first) & set(second))
+        po, k = kappa([first[t] for t in both], [second[t] for t in both])
+        print(f"round {args.round}: the two people agree on {po:.1%} of {len(both)} pairs both labeled (Cohen's kappa {k:.2f}); "
+              f"{sum(first[t] and not second[t] for t in both)} yes/no and {sum(second[t] and not first[t] for t in both)} no/yes")
     else:
-        check = pd.read_csv(check_file(args.round), dtype={"same_fact": str}, keep_default_na=False)
+        check = pd.read_csv(check_file(args.round, args.labeler), dtype={"same_fact": str}, keep_default_na=False)
         check = check[check["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
         merged = check.merge(pd.read_csv(JUDGED), on=KEY, suffixes=("_person", "_judge"))
         person = merged["same_fact_person"].str.strip().str.lower().str.startswith("y")
