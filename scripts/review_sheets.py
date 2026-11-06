@@ -3,10 +3,14 @@
 build: writes link_review_cards.csv and judge_check_cards.csv to --out. Column A holds short labels and column B the
        text, wrapped into rows of at most 105 characters, so Google Sheets shows every line without any formatting.
 build fallback --part N: writes only fallback_check_N_cards.csv, the person check of the judge's answers.
+build fallback --part N --labeler NAME: a second person's blind copy of 50 random pairs of part N (the overlap both
+       people label). Creates fallback_check_N_NAME.csv if it doesn't exist; apply with the same --labeler, then
+       judge_collection.py people --part N --labeler NAME. Only fallback_check_N.csv counts in scoring.
 build judge --round N --labeler NAME: a second person's blind copy of round N. Creates judge_check_N_NAME.csv (the same
        pairs, shuffled, no answers) if it doesn't exist and writes only its cards; apply with the same --labeler.
-apply link|judge|fallback <export.csv>: copies the answers from a sheet downloaded as CSV into
-       data/expansion/link_review.csv (correct, corrected_source), judge_check.csv or fallback_check_N.csv (same_fact).
+build blind: writes only blind_check_cards.csv, the finalists' blind check (blind_check.py build makes the pairs).
+apply link|judge|fallback|blind <export.csv>: copies the answers from a sheet downloaded as CSV into
+       data/expansion/link_review.csv (correct, corrected_source), judge_check.csv or fallback_check_N.csv (same_fact), or blind_check.csv (include, cluster).
        An answer may sit in the next cell or be typed into the label cell itself ("→ Same fact? y").
 """
 import argparse
@@ -20,7 +24,8 @@ from averagemeout.data import ROOT, read_csv_exact
 
 EXP = ROOT / "data" / "expansion"
 WIDTH = 105
-ANSWER = {"→ Right? y/n": "correct", "→ If n, paste": "corrected_source", "→ Same fact? y/n": "same_fact"}
+ANSWER = {"→ Right? y/n": "correct", "→ If n, paste": "corrected_source", "→ Same fact? y/n": "same_fact",
+          "→ Include? y/n": "include", "→ Which cluster?": "cluster"}
 # What counts as the same fact, set by the team after judge checks 1 and 2 (shown on the judge-check sheet).
 RULES = [
     "1. The quote itself must hold the fact. The conversation around it can show what the quote refers to, but it "
@@ -94,8 +99,17 @@ def second_labeler_file(round_, labeler, seed=618):
     return path
 
 
-def fallback_file(part):
-    return EXP / f"fallback_check_{part}.csv"
+def fallback_file(part, labeler=""):
+    return EXP / (f"fallback_check_{part}" + (f"_{labeler}" if labeler else "") + ".csv")
+
+
+def fallback_overlap_file(part, labeler, n=50, seed=618):
+    """A second person's copy of n random pairs from a fallback check, with no answers."""
+    path = fallback_file(part, labeler)
+    if not path.exists():
+        df = read_csv_exact(fallback_file(part)).assign(same_fact="")
+        df.sample(n=min(n, len(df)), random_state=seed).to_csv(path, index=False)
+    return path
 
 
 def judge_cards(round_=1, path=None):
@@ -115,6 +129,32 @@ def judge_cards(round_=1, path=None):
     return rows
 
 
+def blind_cards(path=None):
+    """The finalists' blind check: pipeline-only picks mixed with hand-picked notes, sources hidden (section 5)."""
+    bc = read_csv_exact(path or EXP / "blind_check.csv")
+    how = ["Each item is a quote from an interview: either one our team picked or one a pipeline picked. Which it is "
+           "stays hidden. The rows before and after show the conversation around the quote.",
+           "In the '→ Include? y/n' row, type y if you would add this quote to the dataset as a note about the narrator, "
+           "n if you wouldn't.",
+           "If y, type the cluster it belongs to in the '→ Which cluster?' row, by number or name:",
+           *(f"{i}. {c}" for i, c in enumerate(C.CLUSTERS, start=1)), "Leave the ID rows as they are."]
+    rows = [row for i, t in enumerate(how) for row in block("" if i else "HOW TO", t)] + [[], []]
+    for r in bc.to_dict("records"):
+        before, quote, after = around(C.passage(r["narrator"], int(r["start"]), int(r["end"])), 300)
+        rows.append([f"ITEM {r['item']} of {len(bc)}", r["narrator"]])
+        rows += block("(before)", before) + block("QUOTE", quote) + block("(after)", after)
+        rows += [["→ Include? y/n", ""], ["→ Which cluster?", ""], ["ID", r["item"]], []]
+    return rows
+
+
+def cluster_name(value):
+    """A cluster typed by number or name (any case), or the value unchanged if it is neither."""
+    v = value.strip()
+    if v.isdigit() and 1 <= int(v) <= len(C.CLUSTERS):
+        return C.CLUSTERS[int(v) - 1]
+    return next((c for c in C.CLUSTERS if c.lower() == v.lower()), v)
+
+
 def answers(path):
     """{ID cell: {column: answer}} from a downloaded card sheet; an answer is the first non-empty cell after the label."""
     out, current = {}, {}
@@ -126,6 +166,8 @@ def answers(path):
             current = {}
         elif label in ANSWER:
             current[ANSWER[label]] = rest[0] if rest else ""
+        elif typed and ANSWER[typed] == "cluster":
+            current["cluster"] = rest[0] if rest else label.split("?", 1)[1].strip()
         elif typed:  # the answer was typed into the label cell, e.g. "→ Same fact? y" or "→ Same fact? y/n n"
             words = [w for w in re.split(r"[^a-z/]+", label.split("?", 1)[1].lower()) if w and w != "y/n"]
             inline = next((w for w in words if w in ("y", "n", "yes", "no")), " ".join(words))
@@ -141,24 +183,34 @@ def yes_no(value):
 
 
 def apply(kind, path, round_=1, part=1, labeler=""):
-    if labeler and kind != "judge":
-        raise SystemExit("--labeler is only for a second person's copy of a judge check")
+    if labeler and kind == "link":
+        raise SystemExit("--labeler is only for a second person's copy of a judge check or a fallback check")
     got = answers(path)
-    name = {"link": "link_review.csv", "judge": judge_file(round_, labeler).name, "fallback": fallback_file(part).name}[kind]
+    if labeler and kind == "blind":
+        raise SystemExit("--labeler is only for a second person's copy of a judge check or a fallback check")
+    name = {"link": "link_review.csv", "judge": judge_file(round_, labeler).name,
+            "fallback": fallback_file(part, labeler).name, "blind": "blind_check.csv"}[kind]
     df = read_csv_exact(EXP / name)
-    ids = df["sheet_row"] if kind == "link" else df["sheet_row"] + " / " + df["start"] + " / " + df["end"]
+    ids = df["sheet_row"] if kind == "link" else df["item"] if kind == "blind" else \
+        df["sheet_row"] + " / " + df["start"] + " / " + df["end"]
     missing = sorted(set(ids) - set(got))
     if missing:
         raise SystemExit(f"{len(missing)} items not found in {path}: {missing[:5]}")
-    for col in (("correct", "corrected_source") if kind == "link" else ("same_fact",)):
+    cols = {"link": ("correct", "corrected_source"), "blind": ("include", "cluster")}.get(kind, ("same_fact",))
+    for col in cols:
         df[col] = [got[i].get(col, "") for i in ids]
-        if col != "corrected_source":
+        if col == "cluster":
+            df[col] = df[col].map(cluster_name)
+            bad = sorted(set(df[col]) - set(C.CLUSTERS) - {""})
+            if bad:
+                raise SystemExit(f"clusters that aren't on the list in {path}: {bad[:5]}; fix them in the sheet and download again")
+        elif col != "corrected_source":
             df[col] = df[col].map(yes_no)
             bad = sorted(set(df[col]) - {"y", "n", ""})
             if bad:
                 raise SystemExit(f"answers that aren't y or n in {path}: {bad[:5]}; fix them in the sheet and download again")
     df.to_csv(EXP / name, index=False)
-    answered = [c for c in df.columns if c in ("correct", "same_fact")][0]
+    answered = [c for c in df.columns if c in ("correct", "same_fact", "include")][0]
     print(f"{name}: {(df[answered] != '').sum()} of {len(df)} answered; "
           f"values {df[answered].value_counts().to_dict()}")
     if kind == "link":
@@ -170,12 +222,12 @@ def apply(kind, path, round_=1, part=1, labeler=""):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["build", "apply"])
-    ap.add_argument("kind", nargs="?", choices=["link", "judge", "fallback"])
+    ap.add_argument("kind", nargs="?", choices=["link", "judge", "fallback", "blind"])
     ap.add_argument("export", nargs="?", help="the sheet downloaded as CSV (apply)")
     ap.add_argument("--out", default=".", help="folder for the built CSVs")
     ap.add_argument("--round", type=int, default=1, help="which judge check (1 = judge_check.csv)")
     ap.add_argument("--part", type=int, default=1, help="which fallback check (fallback_check_N.csv)")
-    ap.add_argument("--labeler", default="", help="a second person's blind copy of a judge check (judge_check_N_NAME.csv)")
+    ap.add_argument("--labeler", default="", help="a second person's blind copy of a judge check or fallback part (..._NAME.csv)")
     args = ap.parse_args()
     if args.action == "build" and args.kind == "judge" and args.labeler:
         path = second_labeler_file(args.round, args.labeler)
@@ -183,8 +235,13 @@ def main():
             csv.writer(f, lineterminator="\n").writerows(judge_cards(path=path))
         return
     if args.action == "build" and args.kind == "fallback":
-        with open(Path(args.out) / f"fallback_check_{args.part}_cards.csv", "w", encoding="utf-8", newline="") as f:
-            csv.writer(f, lineterminator="\n").writerows(judge_cards(path=fallback_file(args.part)))
+        path = fallback_overlap_file(args.part, args.labeler) if args.labeler else fallback_file(args.part)
+        with open(Path(args.out) / f"{path.stem}_cards.csv", "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(judge_cards(path=path))
+        return
+    if args.action == "build" and args.kind == "blind":
+        with open(Path(args.out) / "blind_check_cards.csv", "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(blind_cards())
         return
     if args.action == "build":
         judge_name = "judge_check_cards.csv" if args.round == 1 else f"judge_check_{args.round}_cards.csv"

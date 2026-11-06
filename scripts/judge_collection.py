@@ -9,6 +9,8 @@ judge answer (fewer of each if either answer has fewer than 25 unused pairs), to
 agree --round N [--labeler NAME]: the judge's agreement with that round's labels (or a second person's copy of them,
 judge_check_N_NAME.csv); section 5 requires at least 90%.
 people --round N --labeler NAME: how often two people agree on the same round: the round's labels against NAME's.
+people --part N --labeler NAME: the same for fallback part N against NAME's blind overlap copy
+       (review_sheets.py build fallback --part N --labeler NAME).
 fallback --runs R ... [--part N] [--decoys 50] [--split test]: the person check that replaces the judge when it misses
 90% (section 8); test narrators unless --split dev. For part 2 and later, list every run checked so far plus the new
 ones, so the decoys come from all of them and the sheet doesn't reveal which pipeline triggered the part.
@@ -32,8 +34,8 @@ CANDIDATES = OUTPUTS / "collection" / "judge_candidates.csv"
 def check_file(round_, labeler=""):
     name = ("judge_check" if round_ == 1 else f"judge_check_{round_}") + (f"_{labeler}" if labeler else "")
     return ROOT / "data" / "expansion" / f"{name}.csv"
-def fallback_file(part):
-    return ROOT / "data" / "expansion" / f"fallback_check_{part}.csv"
+def fallback_file(part, labeler=""):
+    return ROOT / "data" / "expansion" / (f"fallback_check_{part}" + (f"_{labeler}" if labeler else "") + ".csv")
 KEY = ["narrator", "start", "end", "sheet_row"]
 
 
@@ -104,7 +106,8 @@ def main():
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--round", type=int, default=1, help="which labeled check to write or score")
     ap.add_argument("--runs", nargs="+", help="fallback: the runs to check, e.g. P5 P0_opus (picks file names)")
-    ap.add_argument("--part", type=int, default=1, help="fallback: which part to write (later parts add runs)")
+    ap.add_argument("--part", type=int, help="fallback: which part to write, 1 by default (later parts add runs); "
+                    "people: score fallback part N instead of a judge-check round")
     ap.add_argument("--decoys", type=int, default=50, help="fallback: rejected pairs mixed in")
     ap.add_argument("--labeler", default="", help="agree/people: a second person's copy (judge_check_N_NAME.csv)")
     args = ap.parse_args()
@@ -148,6 +151,7 @@ def main():
         sheet.to_csv(path, index=False)
         print(f"wrote {len(sheet)} pairs to {path}")
     elif args.action == "fallback":
+        args.part = args.part or 1
         split = args.split or "test"  # the fallback is for the test narrators; dev only when asked for
         path = fallback_file(args.part)
         if path.exists():
@@ -170,8 +174,8 @@ def main():
             raise SystemExit(f"{len(undecided)} candidate pairs have no judge decision yet; rerun "
                              f"judge_collection.py run --split {split} until every pair is judged")
         notes = gold.set_index("sheet_row")
-        stale = {t for t in mine[KEY].itertuples(index=False, name=None)
-                 if t[3] not in notes.index or notes.loc[t[3], "narrator"] != t[0]}
+        stale = {tuple(t) for *t, text in mine[KEY + ["note_text"]].itertuples(index=False, name=None)
+                 if t[3] not in notes.index or notes.loc[t[3], "narrator"] != t[0] or notes.loc[t[3], "note_text"] != text}
         if stale:
             raise SystemExit(f"{len(stale)} candidate pairs point to notes that are no longer in the gold data; "
                              f"rebuild picks and rerun judge_collection.py run --split {split}")
@@ -187,10 +191,12 @@ def main():
     elif args.action == "people":
         if not args.labeler:
             raise SystemExit("name the second person's copy with --labeler")
-        first, second = labels(check_file(args.round)), labels(check_file(args.round, args.labeler))
+        files = (fallback_file(args.part), fallback_file(args.part, args.labeler)) if args.part else \
+            (check_file(args.round), check_file(args.round, args.labeler))
+        first, second = labels(files[0]), labels(files[1])
         both = sorted(set(first) & set(second))
         po, k = kappa([first[t] for t in both], [second[t] for t in both])
-        print(f"round {args.round}: the two people agree on {po:.1%} of {len(both)} pairs both labeled (Cohen's kappa {k:.2f}); "
+        print(f"{f'part {args.part}' if args.part else f'round {args.round}'}: the two people agree on {po:.1%} of {len(both)} pairs both labeled (Cohen's kappa {k:.2f}); "
               f"{sum(first[t] and not second[t] for t in both)} yes/no and {sum(second[t] and not first[t] for t in both)} no/yes")
     else:
         check = pd.read_csv(check_file(args.round, args.labeler), dtype={"same_fact": str}, keep_default_na=False)

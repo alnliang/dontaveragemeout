@@ -105,4 +105,19 @@ def test_typed_answers_with_the_placeholder_or_a_comment_are_read_and_odd_answer
     with pytest.raises(SystemExit, match="aren't y or n"):
         rs.apply("fallback", path, part=1)
     with pytest.raises(SystemExit, match="only for"):
-        rs.apply("fallback", path, part=1, labeler="katie")
+        rs.apply("link", path, labeler="katie")
+
+
+def test_a_fallback_overlap_copy_is_a_blank_sample_and_its_answers_stay_out_of_scoring(tmp_path, monkeypatch):
+    rs, ev = script("review_sheets"), script("evaluate_collection")
+    monkeypatch.setattr(rs, "EXP", tmp_path)
+    base = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), note_text="x",
+                              passage="a [[b]] c", same_fact="y") for i in range(80)])
+    base.to_csv(tmp_path / "fallback_check_1.csv", index=False)
+    path = rs.fallback_overlap_file(1, "alan")
+    copy = pd.read_csv(path, dtype=str, keep_default_na=False)
+    assert path.name == "fallback_check_1_alan.csv" and len(copy) == 50 and set(copy["same_fact"]) == {""}
+    assert set(copy["sheet_row"]) <= set(base["sheet_row"])
+    copy.assign(same_fact="n").to_csv(path, index=False)
+    labels = ev.person_labels(tmp_path)
+    assert len(labels) == 80 and set(labels.values()) == {True}

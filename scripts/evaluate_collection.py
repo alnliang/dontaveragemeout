@@ -3,7 +3,9 @@
 Reads outputs/collection/picks/<pipeline>_<model>.csv and, when present, judge decisions in
 outputs/collection/judged.csv with each run's candidate pairs in judge_candidates.csv (judge_collection.py run).
 For runs a person fully checked (data/expansion/fallback_check_N.csv, judge_collection.py fallback), the person's
-labels replace the judge's answers on the pairs it accepted. Writes outputs/collection_eval/<split>/.
+labels replace the judge's answers on the pairs it accepted. Writes outputs/collection_eval/<split>/:
+summary.csv (one row per run, with cluster agreement), per_narrator.csv, by_group.csv (recall per identity group),
+comparisons.csv (the top run against each other run: paired sign-flip tests, Holm-corrected) and clusters/<run>.json.
 """
 import argparse
 import json
@@ -14,7 +16,7 @@ import pandas as pd
 
 from averagemeout import collection as C
 from averagemeout import collection_eval as E
-from averagemeout.data import OUTPUTS, ROOT
+from averagemeout.data import OUTPUTS, ROOT, read_csv_exact
 
 PICKS, OUT = OUTPUTS / "collection" / "picks", OUTPUTS / "collection_eval"
 CHECKS = ROOT / "data" / "expansion"
@@ -87,6 +89,48 @@ def judge_vs_person(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None
                 rejected_checked=len(rej), rejected_but_same_fact=int(sum(rej)))
 
 
+def clusters(picks, gold, judged=frozenset()):
+    """Cluster agreement (metric 3) on the hand-picked notes a run found: each matched note's team cluster against the
+    cluster of the highest-scored capped pick that matched it. Notes the run missed are not counted."""
+    top = E.capped(picks, gold, 3)
+    best = {}
+    for i, row in E.matches(top, gold, judged)["semantic"]:
+        if row not in best or top.at[i, "score"] > top.at[best[row], "score"]:
+            best[row] = i
+    if not best:
+        return None
+    true = gold.set_index("sheet_row").loc[list(best), "cluster"].tolist()
+    return dict(matched_notes=len(best),
+                **E.cluster_agreement(true, top.loc[list(best.values()), "cluster"].tolist(), list(C.CLUSTERS)))
+
+
+def by_group(first):
+    """Mean per-narrator recall of each run's first sample (cap 3x) within each identity group of the manifest."""
+    groups = read_csv_exact(ROOT / "data" / "transcripts" / "manifest.csv").set_index("narrator")["group"]
+    df = first.assign(group=first["narrator"].map(groups))
+    return (df.groupby(["run", "group"]).agg(narrators=("narrator", "size"), notes=("notes", "sum"),
+                                              semantic_recall=("semantic_recall", "mean"),
+                                              strict_recall=("strict_recall", "mean")).round(3).reset_index())
+
+
+def comparisons(first):
+    """The run with the highest mean semantic recall against every other run, on the narrators both scored: mean
+    difference, paired sign-flip p-value and Holm-adjusted p-value (section 5); 5 points is the smallest meaningful gap."""
+    wide = first.pivot(index="narrator", columns="run", values="semantic_recall")
+    top = wide.mean().idxmax()
+    rows = []
+    for run in wide.columns.drop(top):
+        both = wide[[top, run]].dropna()
+        rows.append(dict(top=top, run=run, narrators=len(both), difference=float((both[top] - both[run]).mean()),
+                         p=E.sign_flip(both[top].to_numpy(), both[run].to_numpy())))
+    out = pd.DataFrame(rows, columns=["top", "run", "narrators", "difference", "p"])
+    if len(out):
+        adjusted = E.holm(dict(zip(out["run"], out["p"])))
+        out["p_holm"] = out["run"].map(adjusted)
+        out["within_5_points"] = out["difference"] < 0.05
+    return out.round(4)
+
+
 def bias(picks, gold):
     """Picks per note, quote length, cluster mix (JSD vs. the team's) and transcript position, pooled over narrators."""
     lengths = {n: len(C.transcript(n)[0]) for n in gold["narrator"].unique()}
@@ -108,7 +152,7 @@ def main():
     gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
     names = set(gold["narrator"])
     pairs, checked = judged(narrators=names), person_checked(narrators=names)
-    rows, per_narrator = [], []
+    rows, per_narrator, agreement = [], [], {}
     for path in sorted(PICKS.glob("*.csv")):
         if path.stem.endswith(("_dropped", "_votes")):
             continue
@@ -124,6 +168,8 @@ def main():
                 s = E.scores(part, g, mult, pairs.get((path.stem, int(sample)), frozenset())).assign(
                     run=path.stem, sample=sample, cap=mult)
                 per_narrator.append(s)
+                if sample == picks["sample"].min() and mult == 3:
+                    agreement[path.stem] = clusters(part, g, pairs.get((path.stem, int(sample)), frozenset()))
                 if sample == picks["sample"].min():
                     for kind in ("strict", "semantic"):
                         col = f"{kind}_recall" if mult == 3 else f"{kind}_f1"
@@ -135,6 +181,10 @@ def main():
             s = E.scores(picks[picks["sample"] == first], ident, 3 * len(g) / len(ident),
                          pairs.get((path.stem, int(first)), frozenset()))
             row["identity_strict_recall"] = round(float((s["strict_recall"] * s["notes"]).sum() / s["notes"].sum()), 3)
+        if agreement.get(path.stem):
+            a = agreement[path.stem]
+            row |= dict(cluster_notes=a["matched_notes"], cluster_accuracy=round(a["accuracy"], 3),
+                        cluster_kappa=round(a["kappa"], 3), cluster_macro_f1=round(a["macro_f1"], 3))
         row["judge_accepted"], row["person_checked"] = checked.get((path.stem, int(picks["sample"].min())), (0, 0))
         if picks["sample"].nunique() > 1:
             row["stability"] = round(float(np.mean([E.stability([list(zip(r["start"], r["end"])) for _, r in part.groupby("sample")])
@@ -145,7 +195,18 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(out / "summary.csv", index=False)
     if per_narrator:
-        pd.concat(per_narrator).to_csv(out / "per_narrator.csv", index=False)
+        everything = pd.concat(per_narrator)
+        everything.to_csv(out / "per_narrator.csv", index=False)
+        first = everything[(everything["cap"] == 3) &
+                           (everything["sample"] == everything.groupby("run")["sample"].transform("min"))]
+        by_group(first).to_csv(out / "by_group.csv", index=False)
+        comparisons(first).to_csv(out / "comparisons.csv", index=False)
+    (out / "clusters").mkdir(exist_ok=True)
+    for run, a in agreement.items():
+        if a:
+            (out / "clusters" / f"{run}.json").write_text(json.dumps(dict(
+                matched_notes=a["matched_notes"], per_cluster_f1=a["per_cluster_f1"],
+                confusion=a["confusion"].to_dict(orient="index")), indent=1))
     (out / "judged_pairs.json").write_text(json.dumps(dict(count=len(frozenset().union(*pairs.values())))))
     versus = judge_vs_person(narrators=names)
     if versus.get("accepted_checked") or versus.get("rejected_checked"):
