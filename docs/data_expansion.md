@@ -186,10 +186,25 @@ not match the transcript verbatim, after normalization, is dropped automatically
      points on semantic recall.
    - *Round 3 result* (`judge_check_3.csv`, labeled 2026-10-30): the judge agrees on 41 of 50 (82%), under 90%. All
      9 disagreements are pairs the judge accepted and the person rejected; the judge missed no match the person saw.
-     The fallback above applies.
+     The fallback above applies. Those labels are Katie's.
+   - *Two people on round 3* (`judge_check_3_alan.csv`, Alan's blind copy): Alan and Katie agree on 41 of 50 (82%,
+     κ 0.64), and the judge agrees with Alan on 46 of 50 (92%). All 9 disagreements are Alan yes, Katie no; Alan had
+     seen those 9 pairs before. On the other 41 they agree on 39. The team settled all 9 Katie's way (2026-11-05), so
+     `judge_check_3.csv` is unchanged.
+   - *How the person check runs* (set 2026-11-05, before any test run; `judge_collection.py fallback`,
+     `review_sheets.py`):
+     1. The sheet mixes every judge-accepted pair with about 50 judge-rejected decoys, shuffled, so labelers can't
+        tell which answer the judge gave.
+     2. A second person labels a blind copy of 50 random pairs from each part; agreement is reported with
+        `judge_collection.py people --part N`. Only the first labeler's file counts in scoring.
+     3. Every pipeline within 5 points of the top one is checked too, in a later part if needed. A later part lists
+        every run checked so far, so the sheet doesn't reveal which pipeline triggered it.
+     4. The sheet never shows which pipeline a pair came from.
+   - *Scoring with person labels:* a run's judge-accepted pairs are replaced by the person's labels only when every
+     one of them is labeled. Decoy labels never change a score.
 5. **Prompts** (`configs/expansion_prompts.yaml`):
    - The cluster definitions were drafted from the cluster names and the dev narrators' notes only. Alan approved
-     them on 2026-10-23; Katie's review is pending.
+     them on 2026-10-23 and confirmed on 2026-11-05 that they stand, with no further review.
    - Examples: at most 2 per cluster, from the other dev narrators. An example is skipped when it repeats the target
      narrator's notes (6 words in a row, or a whole shorter note).
    - Test narrators run only when the file's sha256 equals `frozen_prompts_sha256`. The scripts enforce this.
@@ -205,6 +220,12 @@ not match the transcript verbatim, after normalization, is dropped automatically
    - *Positives:* sentences sharing at least half of the shorter span with a linked note. Provisional links are
      left out.
    - *Picks:* the top 80 sentences plus the model's P1 picks, ranked by the classifier's probability.
+10. **Cluster agreement (metric 3)** is scored per pipeline (2026-11-05): for each hand-picked note a run found, the
+    note's cluster against the cluster of the highest-scored pick that matched it. Notes a run missed are not
+    counted. Rule 6.2's κ ≥ 0.6 applies to this. The separate module in which each model labels all the notes is
+    dropped: it gives one κ per model rather than per pipeline, so it can't apply rule 6.2, and it would add a prompt.
+11. **Blind check** (`scripts/blind_check.py`): about 40 pipeline-only picks per finalist and 10 hand-picked notes'
+    source spans in one shuffled sheet. A span two finalists share appears once and counts for both.
 
 **Source correction before test scoring (2026-10-30).** The team split Amaree Jael's compound Tumblr/social-media note into three Community notes, using the revised Sheet1 wording exactly. The benchmark now has 433 notes: 58 from the three dev narrators and 375 from the other 14. Earlier counts and dev scores above describe the pre-split benchmark. Source links and completed link reviews retain their meanings; two new paraphrase links are pending review.
 
