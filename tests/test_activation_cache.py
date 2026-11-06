@@ -47,7 +47,7 @@ class CacheTests(unittest.TestCase):
         before = {p.name: file_sha256(p) for p in RAW.iterdir() if p.is_file()}
         dev, heldout = paired_conditions("dev"), paired_conditions("heldout")
         self.assertFalse(set(dev.speaker_name) & set(heldout.speaker_name))
-        self.assertEqual(len(dev) + len(heldout), 318 * 2)
+        self.assertEqual(len(dev) + len(heldout), 320 * 2)
         for frame in (dev, heldout):
             self.assertEqual(set(frame.condition), {"I", "IA"})
             unique = unique_texts(frame)

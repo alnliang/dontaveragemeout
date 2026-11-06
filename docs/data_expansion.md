@@ -206,6 +206,12 @@ not match the transcript verbatim, after normalization, is dropped automatically
      left out.
    - *Picks:* the top 80 sentences plus the model's P1 picks, ranked by the classifier's probability.
 
+**Source correction before test scoring (2026-10-30).** The team split Amaree Jael's compound Tumblr/social-media note into three Community notes, using the revised Sheet1 wording exactly. The benchmark now has 433 notes: 58 from the three dev narrators and 375 from the other 14. Earlier counts and dev scores above describe the pre-split benchmark. Source links and completed link reviews retain their meanings; two new paraphrase links are pending review.
+
+Pre-split picks, selector scores, positional judge decisions/candidate tables, and dev evaluations are archived under `outputs/collection/archive/2026-10-30-amaree-tumblr-split/` with the original source tables and completed judge checks. They must not be evaluated against the new row numbers. Exact-request response caches and transcript embeddings remain available. Rebuild picks/selector inputs and judging/evaluation against the revised source before reporting current scores; changed prompts or training inputs may need new model calls. No such calls were made during this correction.
+
+The three completed judge-check CSVs remain historical evidence with their original row numbers and embedded note text. Round 3 remains 41/50 (82%); its two checks of the old compound note were both labeled no. The human-review fallback still applies. The source correction does not reset judge validation or authorize another calibration round.
+
 **After test scoring:** none yet.
 
 ## References

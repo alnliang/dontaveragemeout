@@ -39,8 +39,8 @@ class ExperimentScopeTests(unittest.TestCase):
     def test_current_corpus_keeps_all_experimental_pairs(self):
         pairs = D.load_pairs()
         selected = D.select_experimental_pairs(pairs)
-        self.assertEqual(len(pairs), 407)
-        self.assertEqual(len(selected), 318)
+        self.assertEqual(len(pairs), 409)
+        self.assertEqual(len(selected), 320)
         self.assertEqual(set(selected["detail_kind"]), {"experimental"})
         self.assertEqual(set(selected["detail_cluster"]),
                          set(D.load_tab("experimental_details")["cluster"]) |

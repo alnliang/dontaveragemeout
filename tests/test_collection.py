@@ -24,13 +24,13 @@ def test_locate_folds_quotes_dashes_and_spaces_and_maps_back():
 
 def test_gold_marks_unreviewed_links_provisional_and_applies_reviews(tmp_path):
     g = C.gold()
-    assert len(g) == 431 and set(g["status"]) <= {"linked", "confirmed", "corrected", "unlinked", "provisional"}
+    assert len(g) == 433 and set(g["status"]) <= {"linked", "confirmed", "corrected", "unlinked", "provisional"}
     for name in ("gold_links.csv", "link_review.csv"):
         shutil.copy(C.EXP / name, tmp_path / name)
     review = pd.read_csv(tmp_path / "link_review.csv", dtype=str, keep_default_na=False)
     review[["correct", "corrected_source"]] = ""
     review.to_csv(tmp_path / "link_review.csv", index=False)
-    assert (C.gold(tmp_path)["status"] == "provisional").sum() == 50  # every flagged link, before any review
+    assert (C.gold(tmp_path)["status"] == "provisional").sum() == 52  # every flagged link, before any review
     row = review.iloc[0]
     text = C.transcript(row["narrator"])[0]
     review.loc[0, ["correct", "corrected_source"]] = ["n", text[100:160]]

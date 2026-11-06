@@ -1,7 +1,6 @@
 # Data
 
-`raw/` holds the four tabs of the Google Sheet **CSCI 618 Miro Data**. Three remain exactly as exported;
-`miro_assembled.csv` includes the requested Ash correction recorded below.
+`raw/` holds the four tabs of the Google Sheet **CSCI 618 Miro Data**. The current inputs include the requested Ash identity correction and Amaree Jael note split recorded below.
 
 Preserve source wording, quotes, and row order. A deliberate source correction must update its matching
 experimental inputs, checksums, dependent tables, and revision record together. A re-export goes through
@@ -13,9 +12,9 @@ benchmark and pipeline (see `transcripts/README.md` and `docs/data_expansion.md`
 
 | file | tab | rows | columns |
 |---|---|---|---|
-| `raw/miro_assembled.csv` | Miro - assembled | 407 | speaker_name, full_text, reduced_text, removed_detail, identity_text_type, detail_text_type, comparison_scope, detail_cluster |
-| `raw/sheet1.csv` | Sheet1 | 431 | speaker_name, cluster, note_text, identity_labels |
-| `raw/experimental_details.csv` | Experimental details | 314 | same as Sheet1 |
+| `raw/miro_assembled.csv` | Miro - assembled | 409 | speaker_name, full_text, reduced_text, removed_detail, identity_text_type, detail_text_type, comparison_scope, detail_cluster |
+| `raw/sheet1.csv` | Sheet1 | 433 | speaker_name, cluster, note_text, identity_labels |
+| `raw/experimental_details.csv` | Experimental details | 316 | same as Sheet1 |
 | `raw/background_comparisons.csv` | Background comparisons | 67 | same as Sheet1 |
 
 ## Provenance
@@ -29,9 +28,9 @@ benchmark and pipeline (see `transcripts/README.md` and `docs/data_expansion.md`
   - Google's own CSV export of the first tab (sha256 `7f5eb3f4dda15ddf9cd3d9e96376bb0a2dbd07f548b69bbeba213938aee31526`).
 
 ## Verification
-- **Sheet1:** `raw/sheet1.csv` is byte-identical to Google's CSV export of Sheet1.
+- **Original Sheet1 export:** byte-identical to Google's 2026-10-17 CSV export. The current copy includes the 2026-10-30 split below.
 - **Original other three tabs:** content-verified, not byte-verified. The Drive CSV export only reaches the first tab, so
-  these came from the same converter run on the same xlsx. The assembled tab now has the revision below.
+  these came from the same converter run on the same xlsx. The current inputs include the revisions below.
   `tests/test_data.py` checks that:
   - each formula tab equals, as a multiset, the Sheet1 rows of its clusters;
   - every pair satisfies `full_text == reduced_text + "\n\n" + removed_detail`;
@@ -41,7 +40,7 @@ benchmark and pipeline (see `transcripts/README.md` and `docs/data_expansion.md`
 - **Format:** UTF-8, CRLF between rows, LF inside quoted cells, no final newline (Google's export format).
   - Read with `averagemeout.data.read_csv_exact`, which keeps every cell as its exact string.
   - `.gitattributes` marks `raw/*` as binary, so git never rewrites the bytes.
-- **Not exported:** the workbook's 2,680 cell comments (never read) and its formatting.
+- **Not exported:** the workbook's 2,680 cell comments (excluded from experimental inputs) and its formatting.
 
 ## Recorded input revision — 2026-10-19
 
@@ -60,6 +59,20 @@ The revised hash is `f233929f7afee084cbbf7690dab50817fda9d8fdc9f63547bd2a6f77730
 do not describe this input. Existing calibration caches can still be reused when their own text/model/site
 match. The separate source review table now has one row per speaker.
 
+## Recorded input revision — 2026-10-30
+
+The source Sheet1 Tumblr/social-media note for Amaree Jael was split into three Community notes:
+
+- row 126: `I'm very much a Tumblr person`
+- row 127: `I use little social media`
+- row 128: `I feel much of social media can be somewhat fake.`
+
+Assembled row 89 now uses the first note; rows 409–410 append the other two pairs. Each uses row 89's exact existing identity baseline, including its spacing. All other assembled row numbers and contents are unchanged; the local Ash correction is retained. Source rows after Sheet1 row 126 move down by two. The formula-derived experimental tab, source links, eligibility tables, source hashes, and pinned checks are synchronized. Background comparisons, speaker splits, identity meanings, and calibration texts are unchanged.
+
+There are now 433 notes and 409 assembled pairs (320 experimental). The new single-detail IDs are pending eligibility review. The first source link is exact; the two paraphrase links have explicit transcript spans and are pending source review in `expansion/link_review.csv`. Existing review decisions are retained. The old compound detail/full-text IDs (`9734ed0513294da0` / `6c6ff5958c046d78`) are retired; do not use their cached measurements for the three new inputs. Unchanged exact-text caches can be reused.
+
+Pre-split expansion outputs are preserved separately; see `docs/data_expansion.md`, section 8. No model or API experiment was run for this correction.
+
 ## Facts worth knowing
 All of these are asserted in `tests/test_data.py` unless noted.
 - **Speakers and reduced texts:** 17 speakers, one `comparison_scope` each, and 13 distinct `reduced_text` strings.
@@ -67,7 +80,7 @@ All of these are asserted in `tests/test_data.py` unless noted.
 - **Amaree Jael** has two `reduced_text` strings that differ only by a double space, and both contain a non-breaking
   space. Texts are therefore keyed by exact string, never by speaker.
 - **Detail kinds:**
-  - 318 experimental (the Experimental details clusters);
+  - 320 experimental (the Experimental details clusters);
   - 65 background (Age, Hometown, Race, Religion, Sexual Orientation);
   - 24 identity-related (Pronouns, Gender Discovery, Transitioning, Gender Expression/Social Experiments).
 
@@ -76,8 +89,8 @@ All of these are asserted in `tests/test_data.py` unless noted.
   does not prove that every experimental detail is incidental to the communicated identity.
 - **Odd cells:** one `detail_cluster` cell is "Hobbies/Affinities; Media/Entertainment". Nine pairs remove two
   notes, joined by a blank line.
-- **Removed details vs. Sheet1 (recorded, not asserted):** 390 of the 407 `removed_detail` values are verbatim Sheet1
-  notes of the same speaker (382 single notes, 8 two-note blocks). The other 17 are the sheet's own edited excerpts:
+- **Removed details vs. Sheet1 (recorded, not asserted):** 392 of the 409 `removed_detail` values are verbatim Sheet1
+  notes of the same speaker (384 single notes, 8 two-note blocks). The other 17 are the sheet's own edited excerpts:
   split, trimmed or whitespace-cleaned versions of notes. They are left exactly as they are.
 - **Annotations:** `identity_labels` (Sheet1) and `comparison_scope` never go into a prompt.
 
@@ -131,8 +144,8 @@ The builder requires a detail to equal one exact Sheet1 note from that speaker. 
 edited excerpts without that exact match, inconsistent duplicate metadata, and overlapping pairs of details.
 These are construction exclusions, not deletions from the collected data. `exclusions.csv` records the reasons.
 
-For the current frozen export, the unrestricted candidate construction provides 297 distinct single-detail
-records across the two splits, producing 1,773 dev and 1,677 held-out A/B cases (3,741 and 3,469 unique input texts,
+For the current versioned inputs, the unrestricted candidate construction provides 299 distinct single-detail
+records across the two splits, producing 1,806 dev and 1,677 held-out A/B cases (3,809 and 3,469 unique input texts,
 respectively). A/B cases share speakers and details and are not independent observations. These counts describe
 the candidates before semantic eligibility review or an optional cap, not a final experimental sample.
 

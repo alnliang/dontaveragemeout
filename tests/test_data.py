@@ -8,12 +8,12 @@ from averagemeout.data import (IDENTITY_RELATED, RAW, TABS, csv_bytes, detail_ki
                                load_pairs, load_prompts, load_splits, load_tab)
 
 EXPECTED_SHA256 = {
-    "sheet1.csv": "7f5eb3f4dda15ddf9cd3d9e96376bb0a2dbd07f548b69bbeba213938aee31526",
-    "miro_assembled.csv": "f233929f7afee084cbbf7690dab50817fda9d8fdc9f63547bd2a6f777306ef65",
-    "experimental_details.csv": "f74432ab8a9f6ca35b560a95e5c0c8543c41171ac2e162a8e9cd594eb2d073c0",
+    "sheet1.csv": "65038182c13850c44d10e63a51eec3cdbad8dff3bf9729e10add58149703f290",
+    "miro_assembled.csv": "46c6474675d96b394149bd7aa8bfe013d880a3a2242323de315a0ed6c6102fad",
+    "experimental_details.csv": "4447553754437f4865c5bfd74025059fbba44c312c84f671a2f19537bce3dddb",
     "background_comparisons.csv": "c8e6d38dccabf10147f37b0619e0f7c72b3174112896a36a681d202ef41a32aa",
 }
-ROWS = {"sheet1": 431, "miro_assembled": 407, "experimental_details": 314, "background_comparisons": 67}
+ROWS = {"sheet1": 433, "miro_assembled": 409, "experimental_details": 316, "background_comparisons": 67}
 
 
 def rows(df):
@@ -69,7 +69,7 @@ def test_formula_tabs_equal_sheet1_rows_of_their_clusters():
 def test_detail_kinds():
     clusters = load_pairs()["detail_cluster"]
     kinds = collections.Counter(clusters.map(detail_kind))
-    assert kinds == {"experimental": 318, "background": 65, "identity_related": 24}
+    assert kinds == {"experimental": 320, "background": 65, "identity_related": 24}
     assert clusters.str.contains("; ").sum() == 1
     with pytest.raises(ValueError):
         detail_kind("Not A Cluster")

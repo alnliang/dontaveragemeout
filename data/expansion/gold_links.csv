@@ -151,336 +151,338 @@ O'Brien: Say what HMI is?
 125,Amaree Jael,Community,"Asking which communities they belong to: ""Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general""",char+words+embedding,86.5,33246,33403," communities you are a part of now?
 
 Jael: Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general",interviewer,False
-126,Amaree Jael,Community,"I'm very much a Tumblr person, though I use little social media because I feel much of it can be somewhat fake.",char+words+embedding,67.3,35567,35677,I'm very much a Tumblr person. I don't really do a lot of social media just because I feel like a lot of it ca,narrator,False
-127,Andrea Long Chu,Community,I love being an asshole on Twitter,words+embedding,70.6,2355,2605,"Chu: [laughter] I’m an asshole about all kinds of things on Twitter. Oh, I’m just, I mean I love Twitter, I really love Twitter and it—I mean I’m an asshole about pop culture stuff, I tweet mean things about people I don’t like in the public sphere. ",,False
-128,Ash,Community,"""I would just like to be remembered for my commitment to growing... and having really expansive community and  multiple places""",char+words+embedding,91.7,82433,82554, I would just like to be remembered for my commitment to growing. Yeah and having really expansive community and like mul,narrator,False
-129,Ash,Community,"I played soccer, and that was a place where I fit in",char+words,94.2,21402,21454,"to play soccer, and that was a place where I fit in.",narrator,False
-130,Ash,Community,"I find community in church, Southern food, and sports",char+words+embedding,60.4,3632,3685,urch and community that—so just the food in the South,narrator,False
-131,Ash,Community,"""in high school I had a really tight group of [Black] queer friends""",exact,100.0,3303,3361,in high school I had a really tight group of queer friends,narrator,False
-132,B. Hawk Snipes,Community,"""my group of friends were all different nationalities""",exact,100.0,69561,69613,my group of friends were all different nationalities,narrator,False
-133,B. Hawk Snipes,Community,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",char+words+embedding,56.7,16605,16725,"unity you didn’t talk about the LGBTQ+ community and if you did, if you spoke about being gay or queer it was a negative",narrator,False
-134,Capri Kasai,Community,"""I love the memes and the funny part of Tumblr""",exact,100.0,13625,13670,I love the memes and the funny part of Tumblr,narrator,False
-135,Abigail Thomas,Fashion/Appearance,"""I was growing my nails""",exact,100.0,16713,16735,I was growing my nails,narrator,False
-136,Abigail Thomas,Fashion/Appearance,I wear makeup,char+embedding,76.9,30591,30604, wearing make,narrator,False
-137,Aelita Parizek,Fashion/Appearance,"""I wore Hot Topic""",exact,100.0,7608,7624,I wore Hot Topic,narrator,False
-138,Aelita Parizek,Fashion/Appearance,"""ever since I was a little girl I’ve always made my own jewelry""",exact,100.0,29036,29098,ever since I was a little girl I’ve always made my own jewelry,narrator,False
-139,Aelita Parizek,Fashion/Appearance,"""I have a good radio voice""",exact,100.0,732,757,I have a good radio voice,narrator,False
-140,Allison Charde,Fashion/Appearance,"""I always want to dress really butch and really mascu-center.""",exact,100.0,34411,34470,I always want to dress really butch and really mascu-center,narrator,False
-141,Allison Charde,Fashion/Appearance,I felt really good having a short haircut,embedding only,61.0,6521,6796,"And I cut it really short and we went to Genie, who was my mom’s hairdresser to even it out and by the time it was evened out I had just truly looked like a little boy. And I looked like my cousins, my cousin Robert had the same haircut and I just remember reveling in that. ",narrator,True
-142,Allison Charde,Fashion/Appearance,"""I think that
+126,Amaree Jael,Community,I'm very much a Tumblr person,exact,100.0,35567,35596,I'm very much a Tumblr person,narrator,False
+127,Amaree Jael,Community,I use little social media,source_split,,35598,35637,I don't really do a lot of social media,narrator,True
+128,Amaree Jael,Community,I feel much of social media can be somewhat fake.,source_split,,35651,35695,I feel like a lot of it can be somewhat fake,narrator,True
+129,Andrea Long Chu,Community,I love being an asshole on Twitter,words+embedding,70.6,2355,2605,"Chu: [laughter] I’m an asshole about all kinds of things on Twitter. Oh, I’m just, I mean I love Twitter, I really love Twitter and it—I mean I’m an asshole about pop culture stuff, I tweet mean things about people I don’t like in the public sphere. ",,False
+130,Ash,Community,"""I would just like to be remembered for my commitment to growing... and having really expansive community and  multiple places""",char+words+embedding,91.7,82433,82554, I would just like to be remembered for my commitment to growing. Yeah and having really expansive community and like mul,narrator,False
+131,Ash,Community,"I played soccer, and that was a place where I fit in",char+words,94.2,21402,21454,"to play soccer, and that was a place where I fit in.",narrator,False
+132,Ash,Community,"I find community in church, Southern food, and sports",char+words+embedding,60.4,3632,3685,urch and community that—so just the food in the South,narrator,False
+133,Ash,Community,"""in high school I had a really tight group of [Black] queer friends""",exact,100.0,3303,3361,in high school I had a really tight group of queer friends,narrator,False
+134,B. Hawk Snipes,Community,"""my group of friends were all different nationalities""",exact,100.0,69561,69613,my group of friends were all different nationalities,narrator,False
+135,B. Hawk Snipes,Community,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",char+words+embedding,56.7,16605,16725,"unity you didn’t talk about the LGBTQ+ community and if you did, if you spoke about being gay or queer it was a negative",narrator,False
+136,Capri Kasai,Community,"""I love the memes and the funny part of Tumblr""",exact,100.0,13625,13670,I love the memes and the funny part of Tumblr,narrator,False
+137,Abigail Thomas,Fashion/Appearance,"""I was growing my nails""",exact,100.0,16713,16735,I was growing my nails,narrator,False
+138,Abigail Thomas,Fashion/Appearance,I wear makeup,char+embedding,76.9,30591,30604, wearing make,narrator,False
+139,Aelita Parizek,Fashion/Appearance,"""I wore Hot Topic""",exact,100.0,7608,7624,I wore Hot Topic,narrator,False
+140,Aelita Parizek,Fashion/Appearance,"""ever since I was a little girl I’ve always made my own jewelry""",exact,100.0,29036,29098,ever since I was a little girl I’ve always made my own jewelry,narrator,False
+141,Aelita Parizek,Fashion/Appearance,"""I have a good radio voice""",exact,100.0,732,757,I have a good radio voice,narrator,False
+142,Allison Charde,Fashion/Appearance,"""I always want to dress really butch and really mascu-center.""",exact,100.0,34411,34470,I always want to dress really butch and really mascu-center,narrator,False
+143,Allison Charde,Fashion/Appearance,I felt really good having a short haircut,embedding only,61.0,6521,6796,"And I cut it really short and we went to Genie, who was my mom’s hairdresser to even it out and by the time it was evened out I had just truly looked like a little boy. And I looked like my cousins, my cousin Robert had the same haircut and I just remember reveling in that. ",narrator,True
+144,Allison Charde,Fashion/Appearance,"""I think that
 butch is probably the better word for me.""",exact,100.0,32032,32085,I think that butch is probably the better word for me,narrator,False
-143,Angal Field,Fashion/Appearance,"""I chopped off all my hair""",exact,100.0,19858,19883,I chopped off all my hair,narrator,False
-144,Ari Brostoff,Fashion/Appearance,I grew facial hair,char+words+embedding,77.8,13312,13330,owing facial hair ,narrator,False
-145,Armani Dae,Fashion/Appearance,"""I wear black all the time""",exact,100.0,61887,61912,I wear black all the time,narrator,False
-146,Armani Dae,Fashion/Appearance,"I've had turquoise, pink, purple, and blue hair, with different styles and lengths. My hair is long now.",char+words+embedding,65.0,55391,55494,". I've had turquoise pink, purple, blue, like I've had so many different color types of hair colors, di",narrator,False
-147,Armani Dae,Fashion/Appearance,I am chubby,char+words,63.6,21294,21305, chubby kid,narrator,False
-148,B. Hawk Snipes,Fashion/Appearance,"I saw in baby photos that she dressed me mostly in clothing some consider female, including dresses and barrettes.",char+words,64.6,3462,3575,"s a baby and she would dress me up in predominantly what some may know as female clothing, dresses and barrettes ",narrator,False
-149,B. Hawk Snipes,Fashion/Appearance,"""I had acne, my teeth weren't straight""",exact,100.0,31098,31135,"I had acne, my teeth weren’t straight",narrator,False
-150,B. Hawk Snipes,Fashion/Appearance,I like wearing face paint,char+words,84.0,70833,70858, we’re wearing face paint,narrator,False
-151,B. Hawk Snipes,Fashion/Appearance,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",exact,100.0,14948,15026,"I wanted to cut up my jeans and wear like, tank tops and you know just be free",narrator,False
-152,B. Hawk Snipes,Fashion/Appearance,"""I was very feminine""",exact,100.0,31848,31867,I was very feminine,narrator,False
-153,B. Hawk Snipes,Fashion/Appearance,I like vintage clothes,char+words,77.3,26504,26526, of vintage clothes an,narrator,False
-154,B. Hawk Snipes,Fashion/Appearance,I like wearing feathers,char+words,78.3,70787,70810,"ally wearing feathers, ",narrator,False
-155,B. Hawk Snipes,Fashion/Appearance,"""I had a mohawk""",exact,100.0,27503,27517,I had a mohawk,narrator,False
-156,B. Hawk Snipes,Fashion/Appearance,"""I've had dreadlocks""",exact,100.0,27519,27538,I’ve had dreadlocks,narrator,False
-157,B. Hawk Snipes,Fashion/Appearance,I like wearing dashikis,char+words,82.6,70809,70832, we’re wearing dashikis,narrator,False
-158,B. Hawk Snipes,Fashion/Appearance,"""I'm 6'3""""",exact,100.0,66991,66998,I’m 6’3,narrator,False
-159,B. Hawk Snipes,Fashion/Appearance,"I have a ""very feminie, tall, black body""",char+words+embedding,85.0,40430,40470,"ing a very feminine, tall, black um body",narrator,False
-160,Capri Kasai,Fashion/Appearance,"""I shaved my head""",exact,100.0,28190,28206,I shaved my head,narrator,False
-161,Capri Kasai,Fashion/Appearance,I was really tomboyish,embedding only,63.6,11562,11678,"I think a lot of my family members really supported my tomboyness, and just being in to sports and stuff like that. ",narrator,True
-162,Abigail Thomas,Gender Discovery,"""But over the years, [my gender has] been informed by my experience to be sort of like a non-binary transfeminine.""",exact,100.0,1158,1259,"But over the years, it’s been informed by my experience to be sort of like a non-binary transfeminine",narrator,False
-163,Akasha Barker,Gender Discovery,"Captivated by a queer person, drawn to their flamboyance",char+embedding,53.6,21264,21320,"es B [self correction] experienced, from the flamboyancy",narrator,False
-164,Akasha Barker,Gender Discovery,"""I realized that I was lacking in masculinity, in some type of way. That
+145,Angal Field,Fashion/Appearance,"""I chopped off all my hair""",exact,100.0,19858,19883,I chopped off all my hair,narrator,False
+146,Ari Brostoff,Fashion/Appearance,I grew facial hair,char+words+embedding,77.8,13312,13330,owing facial hair ,narrator,False
+147,Armani Dae,Fashion/Appearance,"""I wear black all the time""",exact,100.0,61887,61912,I wear black all the time,narrator,False
+148,Armani Dae,Fashion/Appearance,"I've had turquoise, pink, purple, and blue hair, with different styles and lengths. My hair is long now.",char+words+embedding,65.0,55391,55494,". I've had turquoise pink, purple, blue, like I've had so many different color types of hair colors, di",narrator,False
+149,Armani Dae,Fashion/Appearance,I am chubby,char+words,63.6,21294,21305, chubby kid,narrator,False
+150,B. Hawk Snipes,Fashion/Appearance,"I saw in baby photos that she dressed me mostly in clothing some consider female, including dresses and barrettes.",char+words,64.6,3462,3575,"s a baby and she would dress me up in predominantly what some may know as female clothing, dresses and barrettes ",narrator,False
+151,B. Hawk Snipes,Fashion/Appearance,"""I had acne, my teeth weren't straight""",exact,100.0,31098,31135,"I had acne, my teeth weren’t straight",narrator,False
+152,B. Hawk Snipes,Fashion/Appearance,I like wearing face paint,char+words,84.0,70833,70858, we’re wearing face paint,narrator,False
+153,B. Hawk Snipes,Fashion/Appearance,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",exact,100.0,14948,15026,"I wanted to cut up my jeans and wear like, tank tops and you know just be free",narrator,False
+154,B. Hawk Snipes,Fashion/Appearance,"""I was very feminine""",exact,100.0,31848,31867,I was very feminine,narrator,False
+155,B. Hawk Snipes,Fashion/Appearance,I like vintage clothes,char+words,77.3,26504,26526, of vintage clothes an,narrator,False
+156,B. Hawk Snipes,Fashion/Appearance,I like wearing feathers,char+words,78.3,70787,70810,"ally wearing feathers, ",narrator,False
+157,B. Hawk Snipes,Fashion/Appearance,"""I had a mohawk""",exact,100.0,27503,27517,I had a mohawk,narrator,False
+158,B. Hawk Snipes,Fashion/Appearance,"""I've had dreadlocks""",exact,100.0,27519,27538,I’ve had dreadlocks,narrator,False
+159,B. Hawk Snipes,Fashion/Appearance,I like wearing dashikis,char+words,82.6,70809,70832, we’re wearing dashikis,narrator,False
+160,B. Hawk Snipes,Fashion/Appearance,"""I'm 6'3""""",exact,100.0,66991,66998,I’m 6’3,narrator,False
+161,B. Hawk Snipes,Fashion/Appearance,"I have a ""very feminie, tall, black body""",char+words+embedding,85.0,40430,40470,"ing a very feminine, tall, black um body",narrator,False
+162,Capri Kasai,Fashion/Appearance,"""I shaved my head""",exact,100.0,28190,28206,I shaved my head,narrator,False
+163,Capri Kasai,Fashion/Appearance,I was really tomboyish,embedding only,63.6,11562,11678,"I think a lot of my family members really supported my tomboyness, and just being in to sports and stuff like that. ",narrator,True
+164,Abigail Thomas,Gender Discovery,"""But over the years, [my gender has] been informed by my experience to be sort of like a non-binary transfeminine.""",exact,100.0,1158,1259,"But over the years, it’s been informed by my experience to be sort of like a non-binary transfeminine",narrator,False
+165,Akasha Barker,Gender Discovery,"Captivated by a queer person, drawn to their flamboyance",char+embedding,53.6,21264,21320,"es B [self correction] experienced, from the flamboyancy",narrator,False
+166,Akasha Barker,Gender Discovery,"""I realized that I was lacking in masculinity, in some type of way. That
 was in elementary school""",exact,100.0,17879,17975,"I realized that I was lacking in masculinity, in some type of way. That was in elementary school",narrator,False
-165,Allison Charde,Gender Discovery,"""When I learned gender fuck I was like 'yeah, this is me
+167,Allison Charde,Gender Discovery,"""When I learned gender fuck I was like 'yeah, this is me
 3000%'.""",char+words+embedding,98.4,18657,18718,"when I learned gender fuck I was like “yeah, this is me 3000%",narrator,False
-166,Allison Charde,Gender Discovery,"""Gender wasn't a question that I felt like I could really ask myself.""",char+words+embedding,85.1,19234,19301,"er wasn’t a question---um, that I felt that I could really ask myse",narrator,False
-167,Allison Charde,Gender Discovery,I identified with masculine women a lot,char+embedding,64.1,30994,31033," to think that masculine women, you kno",narrator,False
-168,Amanda Armstrong,Gender Discovery,"Since I was a child, I thought all people changed gender at some point in their life",words+embedding,56.0,1986,2297,"One of my early memories is looking at grown-ups at a party and trying to figure out, whether they had changed their gender yet because for some reason, I had an idea that halfway through someone’s life they changed genders, and this was not at all troubling to me in the way you might imagine it would be but…
+168,Allison Charde,Gender Discovery,"""Gender wasn't a question that I felt like I could really ask myself.""",char+words+embedding,85.1,19234,19301,"er wasn’t a question---um, that I felt that I could really ask myse",narrator,False
+169,Allison Charde,Gender Discovery,I identified with masculine women a lot,char+embedding,64.1,30994,31033," to think that masculine women, you kno",narrator,False
+170,Amanda Armstrong,Gender Discovery,"Since I was a child, I thought all people changed gender at some point in their life",words+embedding,56.0,1986,2297,"One of my early memories is looking at grown-ups at a party and trying to figure out, whether they had changed their gender yet because for some reason, I had an idea that halfway through someone’s life they changed genders, and this was not at all troubling to me in the way you might imagine it would be but…
 ",narrator,False
-169,Amanda Armstrong,Gender Discovery,I had gender dysphoria at a young age,char+words+embedding,83.8,2779,2816, had gender dysphoria as a very young,narrator,False
-170,Abigail Thomas,Gender Expression/Social Experiments,"""when I was nine, I snuck into [my sister's] room, and I tried on her bathing suit...""",char+words,76.1,13351,13418,"e, I snuck into her room, [Laughter], and I tried on her bathing su",narrator,False
-171,Akasha Barker,Gender Expression/Social Experiments,"""I wasn’t so much feminine but I would
+171,Amanda Armstrong,Gender Discovery,I had gender dysphoria at a young age,char+words+embedding,83.8,2779,2816, had gender dysphoria as a very young,narrator,False
+172,Abigail Thomas,Gender Expression/Social Experiments,"""when I was nine, I snuck into [my sister's] room, and I tried on her bathing suit...""",char+words,76.1,13351,13418,"e, I snuck into her room, [Laughter], and I tried on her bathing su",narrator,False
+173,Akasha Barker,Gender Expression/Social Experiments,"""I wasn’t so much feminine but I would
 do things with girls and boys""",exact,100.0,13661,13728,I wasn’t so much feminine but I would do things with girls and boys,narrator,False
-172,Akasha Barker,Gender Expression/Social Experiments,"""I don’t like masculine things too much, or I don’t want to be around other
+174,Akasha Barker,Gender Expression/Social Experiments,"""I don’t like masculine things too much, or I don’t want to be around other
 boys, I don’t want to be around other boys at all""",exact,100.0,15020,15144,"I don’t like masculine things too much, or I don’t want to be around other boys, I don’t want to be around other boys at all",narrator,False
-173,Alyssa Pariah,Gender Expression/Social Experiments,"Could only go into the single restrooms at school, which were never convenient",embedding only,51.3,5797,6519,"I went from my first day of middle school right so like 12 or 11 going into 12 in 6th grade. Before I made it to the home room, it was like I just walked into the building for the first time since like the tour we would go on, before we went to the school, like the first day, before I even made it to home room and I went into the front doors, and it was very crowded because everyone would be held outside, so standing around, couldn’t just go into the school, cause you know when your in a poor school they treat you like its jail right so like I would then later learn that there are other schools in other towns that kids go in and go on, they go wherever they want, they use whatever facilities they like, no no no. ",narrator,True
-174,Amanda Armstrong,Gender Expression/Social Experiments,I started wearing skirts out on campus,char+words+embedding,73.7,12881,12919,I started wearing skirts like pretty m,narrator,False
-175,Ash,Gender Expression/Social Experiments,"""I could... do the things that people would say that girl children can’t do. Like you can tackle people... be  super aggressive... be competitive... I could be like sweaty and not trying to be 'cute'""",char+words+embedding,70.7,21570,21754," I could just sort of do the things that people would say that girl children can’t do right. Like you can tackle people, well you’re not supposed to but you could tackle people. Right ",narrator,False
-176,B. Hawk Snipes,Gender Expression/Social Experiments,"""it wasn’t [easy] growing up kind of representing as  feminine cis-male""",char+words+embedding,72.6,2471,2533,ng up kind of representing as a black and more feminine cis-ma,narrator,False
-177,Abigail Thomas,Hobbies/Affinities,I go to the gym (specifically one with a pool),embedding only,58.7,31154,31163,The gym. ,narrator,True
-178,Abigail Thomas,Hobbies/Affinities,I want to run the NYC marathon,char+words+embedding,66.7,12823,12853, run the New York City Maratho,narrator,False
-179,Aelita Parizek,Hobbies/Affinities,I listen to a lot of podcasts,char+words+embedding,79.3,814,843, I listen to so many podcasts,narrator,False
-180,Aelita Parizek,Hobbies/Affinities,"""I never went to a single party.""",exact,100.0,8695,8725,I never went to a single party,narrator,False
-181,Aelita Parizek,Hobbies/Affinities,"""I did high school theater""",exact,100.0,31416,31441,I did high school theater,narrator,False
-182,Aelita Parizek,Hobbies/Affinities,"Apart from this T bottle necklace, I only wear chain or hardware jewelry. The bottle feels like a fun secret.",char+words,56.5,28191,28299,"ly jewelry I wear is chain or hardware jewelry. I usually don’t have anything that’s like, looks like a sort",narrator,False
-183,Aelita Parizek,Hobbies/Affinities,"""I love writing""",exact,100.0,34925,34939,I love writing,narrator,False
-184,Aiden Simon,Hobbies/Affinities,"""I started making a series of self-portraits when I was in high school""",exact,100.0,18850,18919,I started making a series of self-portraits when I was in high school,narrator,False
-185,Aiden Simon,Hobbies/Affinities,I used to sit and talk outside all night and drink cheap drinks with my friends,char+words+embedding,75.9,43748,43827,"e, sit and talk outside all night, um, and like, drink cheap drinks, and that s",narrator,False
-186,Aiden Simon,Hobbies/Affinities,I don't enjoy exercising,embedding only,62.5,7188,7392,"Um, I went to—when I was in high school, when I was a freshman, my sister, um, wanted me to join the track team with her, which I like, reluctantly did, because I’m like, not someone who like, exercises. ",narrator,True
-187,Akasha Barker,Hobbies/Affinities,Got a lot of hobbies in order to take my mind off things,embedding only,64.3,7616,7711,"Doing anything as in art, or playing with paper, or playing with whatever caught my attention.
+175,Alyssa Pariah,Gender Expression/Social Experiments,"Could only go into the single restrooms at school, which were never convenient",embedding only,51.3,5797,6519,"I went from my first day of middle school right so like 12 or 11 going into 12 in 6th grade. Before I made it to the home room, it was like I just walked into the building for the first time since like the tour we would go on, before we went to the school, like the first day, before I even made it to home room and I went into the front doors, and it was very crowded because everyone would be held outside, so standing around, couldn’t just go into the school, cause you know when your in a poor school they treat you like its jail right so like I would then later learn that there are other schools in other towns that kids go in and go on, they go wherever they want, they use whatever facilities they like, no no no. ",narrator,True
+176,Amanda Armstrong,Gender Expression/Social Experiments,I started wearing skirts out on campus,char+words+embedding,73.7,12881,12919,I started wearing skirts like pretty m,narrator,False
+177,Ash,Gender Expression/Social Experiments,"""I could... do the things that people would say that girl children can’t do. Like you can tackle people... be  super aggressive... be competitive... I could be like sweaty and not trying to be 'cute'""",char+words+embedding,70.7,21570,21754," I could just sort of do the things that people would say that girl children can’t do right. Like you can tackle people, well you’re not supposed to but you could tackle people. Right ",narrator,False
+178,B. Hawk Snipes,Gender Expression/Social Experiments,"""it wasn’t [easy] growing up kind of representing as  feminine cis-male""",char+words+embedding,72.6,2471,2533,ng up kind of representing as a black and more feminine cis-ma,narrator,False
+179,Abigail Thomas,Hobbies/Affinities,I go to the gym (specifically one with a pool),embedding only,58.7,31154,31163,The gym. ,narrator,True
+180,Abigail Thomas,Hobbies/Affinities,I want to run the NYC marathon,char+words+embedding,66.7,12823,12853, run the New York City Maratho,narrator,False
+181,Aelita Parizek,Hobbies/Affinities,I listen to a lot of podcasts,char+words+embedding,79.3,814,843, I listen to so many podcasts,narrator,False
+182,Aelita Parizek,Hobbies/Affinities,"""I never went to a single party.""",exact,100.0,8695,8725,I never went to a single party,narrator,False
+183,Aelita Parizek,Hobbies/Affinities,"""I did high school theater""",exact,100.0,31416,31441,I did high school theater,narrator,False
+184,Aelita Parizek,Hobbies/Affinities,"Apart from this T bottle necklace, I only wear chain or hardware jewelry. The bottle feels like a fun secret.",char+words,56.5,28191,28299,"ly jewelry I wear is chain or hardware jewelry. I usually don’t have anything that’s like, looks like a sort",narrator,False
+185,Aelita Parizek,Hobbies/Affinities,"""I love writing""",exact,100.0,34925,34939,I love writing,narrator,False
+186,Aiden Simon,Hobbies/Affinities,"""I started making a series of self-portraits when I was in high school""",exact,100.0,18850,18919,I started making a series of self-portraits when I was in high school,narrator,False
+187,Aiden Simon,Hobbies/Affinities,I used to sit and talk outside all night and drink cheap drinks with my friends,char+words+embedding,75.9,43748,43827,"e, sit and talk outside all night, um, and like, drink cheap drinks, and that s",narrator,False
+188,Aiden Simon,Hobbies/Affinities,I don't enjoy exercising,embedding only,62.5,7188,7392,"Um, I went to—when I was in high school, when I was a freshman, my sister, um, wanted me to join the track team with her, which I like, reluctantly did, because I’m like, not someone who like, exercises. ",narrator,True
+189,Akasha Barker,Hobbies/Affinities,Got a lot of hobbies in order to take my mind off things,embedding only,64.3,7616,7711,"Doing anything as in art, or playing with paper, or playing with whatever caught my attention.
 ",narrator,True
-188,Akasha Barker,Hobbies/Affinities,Wanted to go to Jones Beach,char+words,92.6,20748,20775, want to go to Jones Beach?,narrator,False
-189,Akasha Barker,Hobbies/Affinities,I played a lot of instruments and was in band at school,char+words+embedding,58.2,18584,18639,"—I started playing instruments in elementary school, an",narrator,False
-190,Alexandra Burrus,Hobbies/Affinities,I listened to a lot of screamo and hard metal growing up,char+words+embedding,76.8,5828,5884,",I listened to a lot of like, screamo, hard metal stuff.",narrator,False
-191,Alexandra Burrus,Hobbies/Affinities,I like the pushing and shoving but not the kicking and punching in mosh pits,char+words,61.8,17975,18051,"l for the pushing and the shoving. It's the active hitting and, like, that s",narrator,False
-192,Allison Charde,Hobbies/Affinities,I like poetry,embedding only,92.3,4962,5054,"In a very shallow way, I just like posted poetry and stalked, like internet stalked people.
+190,Akasha Barker,Hobbies/Affinities,Wanted to go to Jones Beach,char+words,92.6,20748,20775, want to go to Jones Beach?,narrator,False
+191,Akasha Barker,Hobbies/Affinities,I played a lot of instruments and was in band at school,char+words+embedding,58.2,18584,18639,"—I started playing instruments in elementary school, an",narrator,False
+192,Alexandra Burrus,Hobbies/Affinities,I listened to a lot of screamo and hard metal growing up,char+words+embedding,76.8,5828,5884,",I listened to a lot of like, screamo, hard metal stuff.",narrator,False
+193,Alexandra Burrus,Hobbies/Affinities,I like the pushing and shoving but not the kicking and punching in mosh pits,char+words,61.8,17975,18051,"l for the pushing and the shoving. It's the active hitting and, like, that s",narrator,False
+194,Allison Charde,Hobbies/Affinities,I like poetry,embedding only,92.3,4962,5054,"In a very shallow way, I just like posted poetry and stalked, like internet stalked people.
 ",narrator,True
-193,Allison Charde,Hobbies/Affinities,I did a lot of acting,exact,100.0,26895,26916,I did a lot of acting,narrator,False
-194,Allison Charde,Hobbies/Affinities,I never really listened to music,char+words+embedding,68.8,20627,20659,I never listened to but in the g,narrator,False
-195,Amanda Armstrong,Hobbies/Affinities,"""I played on the men’s basketball team in middle school""",exact,100.0,3032,3086,I played on the men’s basketball team in middle school,narrator,False
-196,Amanda Armstrong,Hobbies/Affinities,I was a theater kid,words+embedding,73.7,4817,4897,"And, I joined the theater, like I was in a musical, and joined the debate team. ",narrator,False
-197,Amanda Armstrong,Hobbies/Affinities,I used to be involved in sports but suddenly couldn't anymore early into high school,embedding only,58.3,4501,4708,"I did for—early on, I was pretty involved in sports like I did basketball as I mentioned, and I ran cross country for a few years. at some point I just—there was like a block, I just wouldn’t do it anymore. ",narrator,True
-198,Amanda Armstrong,Hobbies/Affinities,I read Bell Hooks in high school,exact,100.0,10345,10377,I read Bell Hooks in high school,narrator,False
-199,Amaree Jael,Hobbies/Affinities,"""I loved to read""",exact,100.0,7985,8000,I loved to read,narrator,False
-200,Amaree Jael,Hobbies/Affinities,I liked to chill and talk with my friends,embedding only,63.4,7115,7160,"Like, did you do things that you like to do? ",interviewer,True
-201,Amaree Jael,Hobbies/Affinities,"""I liked doing extra work""",exact,100.0,8172,8196,I liked doing extra work,narrator,False
-202,Anaïs Duplan,Hobbies/Affinities,I visit bookstores,char+words,72.2,31123,31141,ll the bookstores ,interviewer,False
-203,Andrea Long Chu,Hobbies/Affinities,I developed a diet soda addiction,char+words+embedding,84.8,12874,12907,developed like a diet soda addict,narrator,False
-204,Andrea Long Chu,Hobbies/Affinities,I do a lot of freelance writing,char+words+embedding,90.3,926,957,doing a lot of freelance writin,narrator,False
-205,Andrea Long Chu,Hobbies/Affinities,I started doing theater in eighth grade,char+embedding,94.9,18255,18294,I started doing theatre. In eighth grad,narrator,False
-206,Andrea Long Chu,Hobbies/Affinities,I was good at soccer as a kid,embedding only,69.0,13715,14083,"And I did sports when I was younger, I did soccer when I was younger, and was good at it for a period of time, and then at some point it became about sort of like, it became about like proving your, I don’t know it became sort of a kind of dick slapping contest at some point in middle school or high school and then it was, then it was really horrible and I got out. ",narrator,True
-207,Andrea Long Chu,Hobbies/Affinities,I love playing video games,char+words+embedding,69.2,13623,13649,. And I played video games,narrator,False
-208,Andrea Long Chu,Hobbies/Affinities,I read a lot of fantasy books,char+embedding,69.0,12736,12765," I read a lot of fiction, an ",narrator,False
-209,Andrea Long Chu,Hobbies/Affinities,I read a lot of science fiction as a teenager,char+words+embedding,80.0,12425,12470,"I read a lot of science fiction, Isaac Asimov",narrator,False
-210,Angal Field,Hobbies/Affinities,I am drawn to the ocean and coastlines,embedding only,57.9,2113,2612,"I was also thinking about just how much how often the coastline, this photograph, particularly of the sunset, which I'd call like one of the more or photographed things ever in the history of photography. And but then also, like in my experiences with the Pacific Coast, like in Oregon and Northern California and even a little bit in Malibu, I found, like because it is so expansive and just how often has such dense forest surrounding it and there were so many places to...So many shady groves... ",narrator,True
-211,Ari Brostoff,Hobbies/Affinities,"""I read a a lot of... Jewish historical fiction""",char+words+embedding,88.4,3269,3312,ead a alot of like Jewish historical fictio,narrator,False
-212,Ari Brostoff,Hobbies/Affinities,I do not care for rugby,words+embedding,60.9,17968,18107,"You know, like there were the the dyke scene at my college was like very much organized around the rugby team and I was lik I could never. ",narrator,False
-213,Armani Dae,Hobbies/Affinities,"""I am getting into film right now""",exact,100.0,32144,32176,I am getting into film right now,narrator,False
-214,Armani Dae,Hobbies/Affinities,I started going to the club at age 13,char+words+embedding,81.1,8436,8473,irst started going to the clubs I was,narrator,False
-215,Armani Dae,Hobbies/Affinities,I love music,words+embedding,66.7,33399,33533,"I am just a shy and nervous person um but yeah so that's just who I am, how I am but I still I don't know but music is my first love.
+195,Allison Charde,Hobbies/Affinities,I did a lot of acting,exact,100.0,26895,26916,I did a lot of acting,narrator,False
+196,Allison Charde,Hobbies/Affinities,I never really listened to music,char+words+embedding,68.8,20627,20659,I never listened to but in the g,narrator,False
+197,Amanda Armstrong,Hobbies/Affinities,"""I played on the men’s basketball team in middle school""",exact,100.0,3032,3086,I played on the men’s basketball team in middle school,narrator,False
+198,Amanda Armstrong,Hobbies/Affinities,I was a theater kid,words+embedding,73.7,4817,4897,"And, I joined the theater, like I was in a musical, and joined the debate team. ",narrator,False
+199,Amanda Armstrong,Hobbies/Affinities,I used to be involved in sports but suddenly couldn't anymore early into high school,embedding only,58.3,4501,4708,"I did for—early on, I was pretty involved in sports like I did basketball as I mentioned, and I ran cross country for a few years. at some point I just—there was like a block, I just wouldn’t do it anymore. ",narrator,True
+200,Amanda Armstrong,Hobbies/Affinities,I read Bell Hooks in high school,exact,100.0,10345,10377,I read Bell Hooks in high school,narrator,False
+201,Amaree Jael,Hobbies/Affinities,"""I loved to read""",exact,100.0,7985,8000,I loved to read,narrator,False
+202,Amaree Jael,Hobbies/Affinities,I liked to chill and talk with my friends,embedding only,63.4,7115,7160,"Like, did you do things that you like to do? ",interviewer,True
+203,Amaree Jael,Hobbies/Affinities,"""I liked doing extra work""",exact,100.0,8172,8196,I liked doing extra work,narrator,False
+204,Anaïs Duplan,Hobbies/Affinities,I visit bookstores,char+words,72.2,31123,31141,ll the bookstores ,interviewer,False
+205,Andrea Long Chu,Hobbies/Affinities,I developed a diet soda addiction,char+words+embedding,84.8,12874,12907,developed like a diet soda addict,narrator,False
+206,Andrea Long Chu,Hobbies/Affinities,I do a lot of freelance writing,char+words+embedding,90.3,926,957,doing a lot of freelance writin,narrator,False
+207,Andrea Long Chu,Hobbies/Affinities,I started doing theater in eighth grade,char+embedding,94.9,18255,18294,I started doing theatre. In eighth grad,narrator,False
+208,Andrea Long Chu,Hobbies/Affinities,I was good at soccer as a kid,embedding only,69.0,13715,14083,"And I did sports when I was younger, I did soccer when I was younger, and was good at it for a period of time, and then at some point it became about sort of like, it became about like proving your, I don’t know it became sort of a kind of dick slapping contest at some point in middle school or high school and then it was, then it was really horrible and I got out. ",narrator,True
+209,Andrea Long Chu,Hobbies/Affinities,I love playing video games,char+words+embedding,69.2,13623,13649,. And I played video games,narrator,False
+210,Andrea Long Chu,Hobbies/Affinities,I read a lot of fantasy books,char+embedding,69.0,12736,12765," I read a lot of fiction, an ",narrator,False
+211,Andrea Long Chu,Hobbies/Affinities,I read a lot of science fiction as a teenager,char+words+embedding,80.0,12425,12470,"I read a lot of science fiction, Isaac Asimov",narrator,False
+212,Angal Field,Hobbies/Affinities,I am drawn to the ocean and coastlines,embedding only,57.9,2113,2612,"I was also thinking about just how much how often the coastline, this photograph, particularly of the sunset, which I'd call like one of the more or photographed things ever in the history of photography. And but then also, like in my experiences with the Pacific Coast, like in Oregon and Northern California and even a little bit in Malibu, I found, like because it is so expansive and just how often has such dense forest surrounding it and there were so many places to...So many shady groves... ",narrator,True
+213,Ari Brostoff,Hobbies/Affinities,"""I read a a lot of... Jewish historical fiction""",char+words+embedding,88.4,3269,3312,ead a alot of like Jewish historical fictio,narrator,False
+214,Ari Brostoff,Hobbies/Affinities,I do not care for rugby,words+embedding,60.9,17968,18107,"You know, like there were the the dyke scene at my college was like very much organized around the rugby team and I was lik I could never. ",narrator,False
+215,Armani Dae,Hobbies/Affinities,"""I am getting into film right now""",exact,100.0,32144,32176,I am getting into film right now,narrator,False
+216,Armani Dae,Hobbies/Affinities,I started going to the club at age 13,char+words+embedding,81.1,8436,8473,irst started going to the clubs I was,narrator,False
+217,Armani Dae,Hobbies/Affinities,I love music,words+embedding,66.7,33399,33533,"I am just a shy and nervous person um but yeah so that's just who I am, how I am but I still I don't know but music is my first love.
 ",narrator,False
-216,Armani Dae,Hobbies/Affinities,I travel,exact,100.0,40273,40281,I travel,narrator,False
-217,Armani Dae,Hobbies/Affinities,"""I paint""",exact,100.0,31087,31094,I paint,narrator,False
-218,Armani Dae,Hobbies/Affinities,I did ballroom,embedding only,71.4,17725,17938,"[laugh]
+218,Armani Dae,Hobbies/Affinities,I travel,exact,100.0,40273,40281,I travel,narrator,False
+219,Armani Dae,Hobbies/Affinities,"""I paint""",exact,100.0,31087,31094,I paint,narrator,False
+220,Armani Dae,Hobbies/Affinities,I did ballroom,embedding only,71.4,17725,17938,"[laugh]
 
 Armani: [laughs] I'm not an expert in talking what ballroom is, but for me to understand and to be able to express it and explain it to other people who aren't familiar with it that is how I will put it. ",interviewer,True
-219,Armani Dae,Hobbies/Affinities,"""I like to sit in a room when it's dark when it's quiet""",exact,100.0,61914,61968,I like to sit in a room when it's dark when it’s quiet,narrator,False
-220,Ash,Hobbies/Affinities,I did clothing swaps,char+words+embedding,75.0,34307,34327,go to clothing swap ,narrator,False
-221,Ash,Hobbies/Affinities,I gained a lot of books,char+words+embedding,78.3,35061,35084,ained a lot of damn boo,narrator,False
-222,Ash,Hobbies/Affinities,I was in the band briefly in middle school and really liked the clarinet.,char+words+embedding,66.7,22238,22310,I was in the band for a minute in middle school too. [Laughs] I was like,narrator,False
-223,Ash,Hobbies/Affinities,"I went to parties, dinners, and potlucks",char+words,70.0,32878,32918," and turned into dinners, and potlucks, ",narrator,False
-224,B. Hawk Snipes,Hobbies/Affinities,"""I'm a Taurus""",char+words+embedding,75.0,39586,39598, a Taurus so,narrator,False
-225,B. Hawk Snipes,Hobbies/Affinities,I love alternative music,char+words,83.3,70901,70925,ic and alternative music,narrator,False
-226,B. Hawk Snipes,Hobbies/Affinities,I love fashion,char+words+embedding,92.9,26827,26841, love fashion ,narrator,False
-227,B. Hawk Snipes,Hobbies/Affinities,I took Barbizon classes,char+words+embedding,82.6,38731,38754,p for Barbizon classes.,narrator,False
-228,B. Hawk Snipes,Hobbies/Affinities,I went to an afro-punk festival one year and really loved it,char+words+embedding,78.3,70571,70631,"I went to, I think an afro-punk festival one year and I was ",narrator,False
-229,B. Hawk Snipes,Hobbies/Affinities,I love punk music,char+words+embedding,76.5,70887,70904,e for punk music ,narrator,False
-230,B. Hawk Snipes,Hobbies/Affinities,I love art,embedding only,80.0,45333,45383,"And I was like, ‘But mom, I want to be an artist. ",narrator,True
-231,B. Hawk Snipes,Hobbies/Affinities,I love to dance,embedding only,73.3,42384,42596,"I can do this.’ And they were looking for ballroom walkers and things of that nature, you know and people walking in drag and I was like, it was the first time that I felt comfortable, I felt seen, I felt heard. ",narrator,True
-232,B. Hawk Snipes,Hobbies/Affinities,Many men in my family joined the Army or Navy; I think I was the first who didn't want to.,char+words+embedding,67.4,15873,15962,o the Army and the Navy. [loud beep] I think that I was the first one that didn’t want to,narrator,False
-233,B. Hawk Snipes,Hobbies/Affinities,"""I enjoy being in front of the camera.""",words+embedding,88.9,30927,31059,So it was very eye opening experience for me to know that I did have the confidence to be in front of the camera and get that done. ,narrator,False
-234,B. Hawk Snipes,Hobbies/Affinities,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",char+words+embedding,82.5,61530,61610, and I played with like G.I. Joes and X-Men figurines and dolls at the same time,narrator,False
-235,Capri Kasai,Hobbies/Affinities,I want a farm,char+words+embedding,76.9,25563,25576,e. I want a f,narrator,False
-236,Capri Kasai,Hobbies/Affinities,I was really into sports,embedding only,66.7,1915,2036,"I mean it was, I met a lot of really cool people, which again in retrospect, I don’t actually keep in contact with them. ",narrator,True
-237,Capri Kasai,Hobbies/Affinities,I love tattoos,embedding only,85.7,20540,20755,"I think in the past, I've always been attracted to or interested in tattoos. It’s funny, when I was probably in High School, I used to want Bible verses tattooed on me and shit like “Love is Patient, Love is Kind”. ",narrator,True
-238,Capri Kasai,Hobbies/Affinities,"""I don't fuck with the military whatsoever""",exact,100.0,2182,2223,I don’t fuck with the military whatsoever,narrator,False
-239,Capri Kasai,Hobbies/Affinities,"""I’ve written poetry for a very long time""",exact,100.0,31050,31090,I’ve written poetry for a very long time,narrator,False
-240,Capri Kasai,Hobbies/Affinities,I've thought about doing more modeling.,char+words+embedding,81.6,32880,32918,I’ve thought about modeling more. I me,narrator,False
-241,Capri Kasai,Hobbies/Affinities,"""I'd like to have a mixed tape out""",exact,100.0,32794,32827,I'd like to have a mixed tape out,narrator,False
-242,Abigail Thomas,Hometown,"""...in 1987 I moved with my mother and my sister down to Miami, Florida.""",exact,100.0,2674,2741,"in 1987 I moved with my mother and my sister down to Miami, Florida",narrator,False
-243,Abigail Thomas,Hometown,"""I was originally born in Brooklyn, New York""",exact,100.0,2289,2332,"I was originally born in Brooklyn, New York",narrator,False
-244,Aelita Parizek,Hometown,"""I was born in Manhattan, Kansas""",exact,100.0,2583,2614,"I was born in Manhattan, Kansas",narrator,False
-245,Aelita Parizek,Hometown,"""And then my mom moved me and my family to Oahu, Hawaii when I was ten.""",exact,100.0,2785,2854,"And then my mom moved me and my family to Oahu, Hawaii when I was ten",narrator,False
-246,Aelita Parizek,Hometown,I'm from Hawaii,words+embedding,73.3,2785,2940,"And then my mom moved me and my family to Oahu, Hawaii when I was ten. And she is a professor of Teacher Education at the University of Hawaii, west Oahu. ",narrator,False
-247,Aiden Simon,Hometown,I grew up primarily in Stanford but moved around between California and Connecticut a lot,char+words+embedding,69.7,1803,1892,"s, and so we used to move around, um, kind of in between California and Connecticut a lot",narrator,False
-248,Akasha Barker,Hometown,"""I was born in Boston, Massachusetts""",exact,100.0,680,715,"I was born in Boston, Massachusetts",narrator,False
-249,Akasha Barker,Hometown,I moved to New York City with my mom at five and grew up in Brooklyn and New Jersey.,char+words+embedding,65.1,743,826,ht here to New York City with my mom at the age of 5 and I basically grew up here i,narrator,False
-250,Allison Charde,Hometown,"I'm from East Hampton, on Long Island, but not from a wealthy family.",char+words+embedding,75.0,543,611,"Island, the East Hampton, the Hamptons but not from a wealthy family",narrator,False
-251,Amanda Armstrong,Hometown,"""I was born in Gettysburg, Pennsylvania""",exact,100.0,1127,1165,"I was born in Gettysburg, Pennsylvania",narrator,False
-252,Amaree Jael,Hometown,I started going to Primarily White Institutions in middle and high school,char+words,68.5,7576,7649,"dn't start going to PWIs until I hit, like, middle school and high school",narrator,False
-253,Amaree Jael,Hometown,I am from the Bronx,embedding only,84.2,699,740,"So you were born here, in New York City.
+221,Armani Dae,Hobbies/Affinities,"""I like to sit in a room when it's dark when it's quiet""",exact,100.0,61914,61968,I like to sit in a room when it's dark when it’s quiet,narrator,False
+222,Ash,Hobbies/Affinities,I did clothing swaps,char+words+embedding,75.0,34307,34327,go to clothing swap ,narrator,False
+223,Ash,Hobbies/Affinities,I gained a lot of books,char+words+embedding,78.3,35061,35084,ained a lot of damn boo,narrator,False
+224,Ash,Hobbies/Affinities,I was in the band briefly in middle school and really liked the clarinet.,char+words+embedding,66.7,22238,22310,I was in the band for a minute in middle school too. [Laughs] I was like,narrator,False
+225,Ash,Hobbies/Affinities,"I went to parties, dinners, and potlucks",char+words,70.0,32878,32918," and turned into dinners, and potlucks, ",narrator,False
+226,B. Hawk Snipes,Hobbies/Affinities,"""I'm a Taurus""",char+words+embedding,75.0,39586,39598, a Taurus so,narrator,False
+227,B. Hawk Snipes,Hobbies/Affinities,I love alternative music,char+words,83.3,70901,70925,ic and alternative music,narrator,False
+228,B. Hawk Snipes,Hobbies/Affinities,I love fashion,char+words+embedding,92.9,26827,26841, love fashion ,narrator,False
+229,B. Hawk Snipes,Hobbies/Affinities,I took Barbizon classes,char+words+embedding,82.6,38731,38754,p for Barbizon classes.,narrator,False
+230,B. Hawk Snipes,Hobbies/Affinities,I went to an afro-punk festival one year and really loved it,char+words+embedding,78.3,70571,70631,"I went to, I think an afro-punk festival one year and I was ",narrator,False
+231,B. Hawk Snipes,Hobbies/Affinities,I love punk music,char+words+embedding,76.5,70887,70904,e for punk music ,narrator,False
+232,B. Hawk Snipes,Hobbies/Affinities,I love art,embedding only,80.0,45333,45383,"And I was like, ‘But mom, I want to be an artist. ",narrator,True
+233,B. Hawk Snipes,Hobbies/Affinities,I love to dance,embedding only,73.3,42384,42596,"I can do this.’ And they were looking for ballroom walkers and things of that nature, you know and people walking in drag and I was like, it was the first time that I felt comfortable, I felt seen, I felt heard. ",narrator,True
+234,B. Hawk Snipes,Hobbies/Affinities,Many men in my family joined the Army or Navy; I think I was the first who didn't want to.,char+words+embedding,67.4,15873,15962,o the Army and the Navy. [loud beep] I think that I was the first one that didn’t want to,narrator,False
+235,B. Hawk Snipes,Hobbies/Affinities,"""I enjoy being in front of the camera.""",words+embedding,88.9,30927,31059,So it was very eye opening experience for me to know that I did have the confidence to be in front of the camera and get that done. ,narrator,False
+236,B. Hawk Snipes,Hobbies/Affinities,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",char+words+embedding,82.5,61530,61610, and I played with like G.I. Joes and X-Men figurines and dolls at the same time,narrator,False
+237,Capri Kasai,Hobbies/Affinities,I want a farm,char+words+embedding,76.9,25563,25576,e. I want a f,narrator,False
+238,Capri Kasai,Hobbies/Affinities,I was really into sports,embedding only,66.7,1915,2036,"I mean it was, I met a lot of really cool people, which again in retrospect, I don’t actually keep in contact with them. ",narrator,True
+239,Capri Kasai,Hobbies/Affinities,I love tattoos,embedding only,85.7,20540,20755,"I think in the past, I've always been attracted to or interested in tattoos. It’s funny, when I was probably in High School, I used to want Bible verses tattooed on me and shit like “Love is Patient, Love is Kind”. ",narrator,True
+240,Capri Kasai,Hobbies/Affinities,"""I don't fuck with the military whatsoever""",exact,100.0,2182,2223,I don’t fuck with the military whatsoever,narrator,False
+241,Capri Kasai,Hobbies/Affinities,"""I’ve written poetry for a very long time""",exact,100.0,31050,31090,I’ve written poetry for a very long time,narrator,False
+242,Capri Kasai,Hobbies/Affinities,I've thought about doing more modeling.,char+words+embedding,81.6,32880,32918,I’ve thought about modeling more. I me,narrator,False
+243,Capri Kasai,Hobbies/Affinities,"""I'd like to have a mixed tape out""",exact,100.0,32794,32827,I'd like to have a mixed tape out,narrator,False
+244,Abigail Thomas,Hometown,"""...in 1987 I moved with my mother and my sister down to Miami, Florida.""",exact,100.0,2674,2741,"in 1987 I moved with my mother and my sister down to Miami, Florida",narrator,False
+245,Abigail Thomas,Hometown,"""I was originally born in Brooklyn, New York""",exact,100.0,2289,2332,"I was originally born in Brooklyn, New York",narrator,False
+246,Aelita Parizek,Hometown,"""I was born in Manhattan, Kansas""",exact,100.0,2583,2614,"I was born in Manhattan, Kansas",narrator,False
+247,Aelita Parizek,Hometown,"""And then my mom moved me and my family to Oahu, Hawaii when I was ten.""",exact,100.0,2785,2854,"And then my mom moved me and my family to Oahu, Hawaii when I was ten",narrator,False
+248,Aelita Parizek,Hometown,I'm from Hawaii,words+embedding,73.3,2785,2940,"And then my mom moved me and my family to Oahu, Hawaii when I was ten. And she is a professor of Teacher Education at the University of Hawaii, west Oahu. ",narrator,False
+249,Aiden Simon,Hometown,I grew up primarily in Stanford but moved around between California and Connecticut a lot,char+words+embedding,69.7,1803,1892,"s, and so we used to move around, um, kind of in between California and Connecticut a lot",narrator,False
+250,Akasha Barker,Hometown,"""I was born in Boston, Massachusetts""",exact,100.0,680,715,"I was born in Boston, Massachusetts",narrator,False
+251,Akasha Barker,Hometown,I moved to New York City with my mom at five and grew up in Brooklyn and New Jersey.,char+words+embedding,65.1,743,826,ht here to New York City with my mom at the age of 5 and I basically grew up here i,narrator,False
+252,Allison Charde,Hometown,"I'm from East Hampton, on Long Island, but not from a wealthy family.",char+words+embedding,75.0,543,611,"Island, the East Hampton, the Hamptons but not from a wealthy family",narrator,False
+253,Amanda Armstrong,Hometown,"""I was born in Gettysburg, Pennsylvania""",exact,100.0,1127,1165,"I was born in Gettysburg, Pennsylvania",narrator,False
+254,Amaree Jael,Hometown,I started going to Primarily White Institutions in middle and high school,char+words,68.5,7576,7649,"dn't start going to PWIs until I hit, like, middle school and high school",narrator,False
+255,Amaree Jael,Hometown,I am from the Bronx,embedding only,84.2,699,740,"So you were born here, in New York City.
 ",interviewer,True
-254,Anaïs Duplan,Hometown,"""I was born in Jacmel, Haiti.""",exact,100.0,3418,3445,"I was born in Jacmel, Haiti",narrator,False
-255,Anaïs Duplan,Hometown,"I've lived in Boston, Brooklyn, Long Island, Cuba, Vermont, Iowa, Rhode Island, Brooklyn again, and briefly Harlem.",char+words+embedding,75.4,3456,3570,"ved in Boston, and Brooklyn, and Long Island, and Cuba, and Vermont, and Iowa, and Rhode Island, and Brooklyn agai",narrator,False
-256,Andrea Long Chu,Hometown,"I was born in Chapel Hill, North Carolina",exact,100.0,3874,3915,"I was born in Chapel Hill, North Carolina",narrator,False
-257,Andrea Long Chu,Hometown,"We moved to Asheville, NC",char+words+embedding,96.0,4143,4168,"we moved to Asheville, No",narrator,False
-258,Angal Field,Hometown,"I grew up in Portland, Oregon and moved to the Bay",char+words+embedding,76.0,9779,9829,"I grew up in Portland, Oregon, and I was born in 1",narrator,False
-259,Ari Brostoff,Hometown,I was from the San Fernando Valley,char+words,85.3,5239,5273,his is umm the San Fernando Valley,narrator,False
-260,Armani Dae,Hometown,I'm from Philadelphia,char+words,71.4,1328,1349,"ised in Philadelphia,",narrator,False
-261,Armani Dae,Hometown,I illegally lived in Toronto for a month,char+words+embedding,70.0,47865,47905,like an illegally immigrate for a month.,narrator,False
-262,Ash,Hometown,"I'm mostly from Georgia, but also a bit of Texas",words+embedding,60.4,2587,2742,"I identify as being a southern person, I lived in Texas from a while too—yes so most of my early memories though, are mostly in Georgia and some in Texas.
+256,Anaïs Duplan,Hometown,"""I was born in Jacmel, Haiti.""",exact,100.0,3418,3445,"I was born in Jacmel, Haiti",narrator,False
+257,Anaïs Duplan,Hometown,"I've lived in Boston, Brooklyn, Long Island, Cuba, Vermont, Iowa, Rhode Island, Brooklyn again, and briefly Harlem.",char+words+embedding,75.4,3456,3570,"ved in Boston, and Brooklyn, and Long Island, and Cuba, and Vermont, and Iowa, and Rhode Island, and Brooklyn agai",narrator,False
+258,Andrea Long Chu,Hometown,"I was born in Chapel Hill, North Carolina",exact,100.0,3874,3915,"I was born in Chapel Hill, North Carolina",narrator,False
+259,Andrea Long Chu,Hometown,"We moved to Asheville, NC",char+words+embedding,96.0,4143,4168,"we moved to Asheville, No",narrator,False
+260,Angal Field,Hometown,"I grew up in Portland, Oregon and moved to the Bay",char+words+embedding,76.0,9779,9829,"I grew up in Portland, Oregon, and I was born in 1",narrator,False
+261,Ari Brostoff,Hometown,I was from the San Fernando Valley,char+words,85.3,5239,5273,his is umm the San Fernando Valley,narrator,False
+262,Armani Dae,Hometown,I'm from Philadelphia,char+words,71.4,1328,1349,"ised in Philadelphia,",narrator,False
+263,Armani Dae,Hometown,I illegally lived in Toronto for a month,char+words+embedding,70.0,47865,47905,like an illegally immigrate for a month.,narrator,False
+264,Ash,Hometown,"I'm mostly from Georgia, but also a bit of Texas",words+embedding,60.4,2587,2742,"I identify as being a southern person, I lived in Texas from a while too—yes so most of my early memories though, are mostly in Georgia and some in Texas.
 ",narrator,False
-263,B. Hawk Snipes,Hometown,"""I am a native New Yorker""",exact,100.0,929,953,I am a native New Yorker,narrator,False
-264,B. Hawk Snipes,Hometown,"""I grew up mostly in a Hispanic neighborhood""",exact,100.0,69513,69556,I grew up mostly in a Hispanic neighborhood,narrator,False
-265,Capri Kasai,Hometown,"""My, I guess, my hometown is Centralia, Illinois.""",exact,100.0,1604,1651,"My, I guess, my hometown is Centralia, Illinois",narrator,False
-266,Abigail Thomas,Identity Self-Description,"""my gender is basically developed from a trans girl, transfeminine.""",exact,100.0,1091,1156,"my gender is basically developed from a trans girl, transfeminine",narrator,False
-267,Aelita Parizek,Identity Self-Description,"""I am a trans masculine person""",exact,100.0,36429,36458,I am a trans masculine person,narrator,False
-268,Aiden Simon,Identity Self-Description,I am trans,embedding only,80.0,231,312,This is an oral history centered on the experiences of trans-identifying people. ,interviewer,True
-269,Alexandra Burrus,Identity Self-Description,I am a trans woman,exact,100.0,8274,8292,I am a trans woman,narrator,False
-270,Allison Charde,Identity Self-Description,"""I like to say I'm gender non-conforming.""",exact,100.0,39774,39813,I like to say I’m gender non-conforming,narrator,False
-271,Allison Charde,Identity Self-Description,"""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""",exact,100.0,35173,35291,"Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period",narrator,False
-272,Amanda Armstrong,Identity Self-Description,I am a trans woman,char+words,88.9,35969,35987,I was a trans woma,narrator,False
-273,Amaree Jael,Identity Self-Description,"""I identify as bigender.  Male and aporagender, which means that, basically, you have a gender but it's non-specified""",exact,100.0,493,608,"I identify as bigender. Male and aporagender, which means that, basically, you have a gender but it's non-specified",narrator,False
-274,Amaree Jael,Identity Self-Description,I am a trans male,char+words,76.5,367,384,"m, 19, trans male",narrator,False
-275,Anaïs Duplan,Identity Self-Description,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""",exact,100.0,22011,22183,"when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that",narrator,False
-276,Andrea Long Chu,Identity Self-Description,I am a trans woman,embedding only,88.9,24542,24565,We are now both trans. ,narrator,True
-277,Ari Brostoff,Identity Self-Description,"""I think I'm very attracted to the idea of like of like real androgyny""",exact,100.0,11558,11627,I think I'm very attracted to the idea of like of like real androgyny,narrator,False
-278,Ari Brostoff,Identity Self-Description,"""I would say I think I would say identify as as as trans masculine and depending on what day you got me, I would say that I'm non nonbinary or I would not say that if I'm feeling. irritable about that particular turn of phrase, and I think I also really still see it as being in motion.""",exact,100.0,10545,10829,"I would say I think I would say identify as as as trans masculine and depending on what day you got me, I would say that I'm non nonbinary or I would not say that if I'm feeling. irritable about that particular turn of phrase, and I think I also really still see it as being in motion",narrator,False
-279,Ash,Identity Self-Description,"Right now—perhaps today or this week—I feel mostly masculine, with a little sprinkle of something because it's warm out. That feels like freedom to be assertive and sure while also reserved and colorful.",char+words+embedding,66.8,692,894,"ybe right now, maybe today, maybe like this week, I feel mostly pretty masculine with a little sprinkle I guess or something because it’s warm out. So I guess to me that feels like, both, I don’t know, ",narrator,False
-280,Ash,Identity Self-Description,"How my gender feels today or this week can change week by week, both internally and externally, or only internally in how I relate to the world. I feel more fluid in my expression, particularly this week. Music can affect how I feel and how my gender feels that day; this also comes through in the colors I wear, how I talk, how I take up space or don't, and whether I want to be seen.",char+embedding,58.6,1296,1680,"that way today, this week, and like you know that can change week by week. Even if it’s either internally and externally, or just internally in the way that I feel I am relating to the world. But yeah I feel a lot more sort of like fluid in that expression and I think it comes out in many ways. Sometimes it’s through the music I listen to, and that will impact the way that I feel, ",narrator,False
-281,Ash,Identity Self-Description,"I ""mostly identif[y] as a masculine person""",char+words,92.3,42804,42843, mostly identifies as a masculine perso,narrator,False
-282,B. Hawk Snipes,Identity Self-Description,"""I take full power in the energies that are living within me, both male and female.""",exact,100.0,60751,60832,"I take full power in the energies that are living within me, both male and female",narrator,False
-283,Capri Kasai,Identity Self-Description,"""I would describe my gender; I mean as not really having one. I do identify as non-binary and gender non-conforming. ... I don’t feel necessarily an even split between male or female I just feel like a person. ... I just feel gender for me is just kind of a bit of an irrelevant concept.""",exact,100.0,17827,18172,"I would describe my gender; I mean as not really having one. I do identify as non-binary and gender non-conforming. But I mean, I guess, I don’t know. I don’t feel necessarily an even split between male or female I just feel like a person. Just like, I did...I don't know, I just feel gender for me is just kind of a bit of an irrelevant concept",narrator,False
-284,Abigail Thomas,Media/Entertainment,"""Carl Sagan I always liked.""",exact,100.0,6580,6605,Carl Sagan I always liked,narrator,False
-285,Abigail Thomas,Media/Entertainment,I like Janet Mock,char+words,70.6,8671,8688,eading Janet Mock,narrator,False
-286,Abigail Thomas,Media/Entertainment,I made a Doctor Who image with a speech bubble.,char+words+embedding,63.0,25844,25890,le picture of that where I put a speech bubble,narrator,False
-287,Aelita Parizek,Media/Entertainment,I like slime,words+embedding,83.3,14284,14764,"But that has been my biggest inspo for the past year as well as slime videos, if you know what slime is. I feel like—I was talking to a professor last semester and I was showing him these macro-photos that I took of from this video I took of slime and I was like, “do you know what slime is?” and he was like, “I know what slime is” and I was like, “no, but like—this thing like, instagram, like, kids make it” and he was like, “Yeah, I know what slime is” but he totally didn’t. ",narrator,False
-288,Aelita Parizek,Media/Entertainment,"""I started coming back to DIY [Do It Yourself] art shows""",char+words,78.9,9450,9488, started coming back to do DIY [Do It ,narrator,False
-289,Aelita Parizek,Media/Entertainment,I like to watch Dr. Pimple Popper,embedding only,78.8,24303,24735,"Pimple Popper is like literal Dermatologist and super smart and she’s also a personality now like, she just started recording these extractions and other dermatology related procedures on a pretty shitty camera originally and posting them on YouTube and now has like eight million views like within a day of her posting anything. And has her own show now, I forget which channel; I don’t have cable, but is literally on television.
+265,B. Hawk Snipes,Hometown,"""I am a native New Yorker""",exact,100.0,929,953,I am a native New Yorker,narrator,False
+266,B. Hawk Snipes,Hometown,"""I grew up mostly in a Hispanic neighborhood""",exact,100.0,69513,69556,I grew up mostly in a Hispanic neighborhood,narrator,False
+267,Capri Kasai,Hometown,"""My, I guess, my hometown is Centralia, Illinois.""",exact,100.0,1604,1651,"My, I guess, my hometown is Centralia, Illinois",narrator,False
+268,Abigail Thomas,Identity Self-Description,"""my gender is basically developed from a trans girl, transfeminine.""",exact,100.0,1091,1156,"my gender is basically developed from a trans girl, transfeminine",narrator,False
+269,Aelita Parizek,Identity Self-Description,"""I am a trans masculine person""",exact,100.0,36429,36458,I am a trans masculine person,narrator,False
+270,Aiden Simon,Identity Self-Description,I am trans,embedding only,80.0,231,312,This is an oral history centered on the experiences of trans-identifying people. ,interviewer,True
+271,Alexandra Burrus,Identity Self-Description,I am a trans woman,exact,100.0,8274,8292,I am a trans woman,narrator,False
+272,Allison Charde,Identity Self-Description,"""I like to say I'm gender non-conforming.""",exact,100.0,39774,39813,I like to say I’m gender non-conforming,narrator,False
+273,Allison Charde,Identity Self-Description,"""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""",exact,100.0,35173,35291,"Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period",narrator,False
+274,Amanda Armstrong,Identity Self-Description,I am a trans woman,char+words,88.9,35969,35987,I was a trans woma,narrator,False
+275,Amaree Jael,Identity Self-Description,"""I identify as bigender.  Male and aporagender, which means that, basically, you have a gender but it's non-specified""",exact,100.0,493,608,"I identify as bigender. Male and aporagender, which means that, basically, you have a gender but it's non-specified",narrator,False
+276,Amaree Jael,Identity Self-Description,I am a trans male,char+words,76.5,367,384,"m, 19, trans male",narrator,False
+277,Anaïs Duplan,Identity Self-Description,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""",exact,100.0,22011,22183,"when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that",narrator,False
+278,Andrea Long Chu,Identity Self-Description,I am a trans woman,embedding only,88.9,24542,24565,We are now both trans. ,narrator,True
+279,Ari Brostoff,Identity Self-Description,"""I think I'm very attracted to the idea of like of like real androgyny""",exact,100.0,11558,11627,I think I'm very attracted to the idea of like of like real androgyny,narrator,False
+280,Ari Brostoff,Identity Self-Description,"""I would say I think I would say identify as as as trans masculine and depending on what day you got me, I would say that I'm non nonbinary or I would not say that if I'm feeling. irritable about that particular turn of phrase, and I think I also really still see it as being in motion.""",exact,100.0,10545,10829,"I would say I think I would say identify as as as trans masculine and depending on what day you got me, I would say that I'm non nonbinary or I would not say that if I'm feeling. irritable about that particular turn of phrase, and I think I also really still see it as being in motion",narrator,False
+281,Ash,Identity Self-Description,"Right now—perhaps today or this week—I feel mostly masculine, with a little sprinkle of something because it's warm out. That feels like freedom to be assertive and sure while also reserved and colorful.",char+words+embedding,66.8,692,894,"ybe right now, maybe today, maybe like this week, I feel mostly pretty masculine with a little sprinkle I guess or something because it’s warm out. So I guess to me that feels like, both, I don’t know, ",narrator,False
+282,Ash,Identity Self-Description,"How my gender feels today or this week can change week by week, both internally and externally, or only internally in how I relate to the world. I feel more fluid in my expression, particularly this week. Music can affect how I feel and how my gender feels that day; this also comes through in the colors I wear, how I talk, how I take up space or don't, and whether I want to be seen.",char+embedding,58.6,1296,1680,"that way today, this week, and like you know that can change week by week. Even if it’s either internally and externally, or just internally in the way that I feel I am relating to the world. But yeah I feel a lot more sort of like fluid in that expression and I think it comes out in many ways. Sometimes it’s through the music I listen to, and that will impact the way that I feel, ",narrator,False
+283,Ash,Identity Self-Description,"I ""mostly identif[y] as a masculine person""",char+words,92.3,42804,42843, mostly identifies as a masculine perso,narrator,False
+284,B. Hawk Snipes,Identity Self-Description,"""I take full power in the energies that are living within me, both male and female.""",exact,100.0,60751,60832,"I take full power in the energies that are living within me, both male and female",narrator,False
+285,Capri Kasai,Identity Self-Description,"""I would describe my gender; I mean as not really having one. I do identify as non-binary and gender non-conforming. ... I don’t feel necessarily an even split between male or female I just feel like a person. ... I just feel gender for me is just kind of a bit of an irrelevant concept.""",exact,100.0,17827,18172,"I would describe my gender; I mean as not really having one. I do identify as non-binary and gender non-conforming. But I mean, I guess, I don’t know. I don’t feel necessarily an even split between male or female I just feel like a person. Just like, I did...I don't know, I just feel gender for me is just kind of a bit of an irrelevant concept",narrator,False
+286,Abigail Thomas,Media/Entertainment,"""Carl Sagan I always liked.""",exact,100.0,6580,6605,Carl Sagan I always liked,narrator,False
+287,Abigail Thomas,Media/Entertainment,I like Janet Mock,char+words,70.6,8671,8688,eading Janet Mock,narrator,False
+288,Abigail Thomas,Media/Entertainment,I made a Doctor Who image with a speech bubble.,char+words+embedding,63.0,25844,25890,le picture of that where I put a speech bubble,narrator,False
+289,Aelita Parizek,Media/Entertainment,I like slime,words+embedding,83.3,14284,14764,"But that has been my biggest inspo for the past year as well as slime videos, if you know what slime is. I feel like—I was talking to a professor last semester and I was showing him these macro-photos that I took of from this video I took of slime and I was like, “do you know what slime is?” and he was like, “I know what slime is” and I was like, “no, but like—this thing like, instagram, like, kids make it” and he was like, “Yeah, I know what slime is” but he totally didn’t. ",narrator,False
+290,Aelita Parizek,Media/Entertainment,"""I started coming back to DIY [Do It Yourself] art shows""",char+words,78.9,9450,9488, started coming back to do DIY [Do It ,narrator,False
+291,Aelita Parizek,Media/Entertainment,I like to watch Dr. Pimple Popper,embedding only,78.8,24303,24735,"Pimple Popper is like literal Dermatologist and super smart and she’s also a personality now like, she just started recording these extractions and other dermatology related procedures on a pretty shitty camera originally and posting them on YouTube and now has like eight million views like within a day of her posting anything. And has her own show now, I forget which channel; I don’t have cable, but is literally on television.
 ",narrator,True
-290,Aiden Simon,Media/Entertainment,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",char+words+embedding,62.9,19701,19841,"redible. She, uh, is—is thinking a lot about, um, globalization, and trade, and labor, and women’s labor, and, um, like, grotesque bodies. I",narrator,False
-291,Aiden Simon,Media/Entertainment,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",char+words+embedding,86.7,29823,29928,"recious object is a—this like, satin—pink satin blanket that my mom’s mom made for me when I was really l",narrator,False
-292,Akasha Barker,Media/Entertainment,"""I started reading the books about patients, cancer patients, runaways""",exact,100.0,19398,19467,"I started reading the books about patients, cancer patients, runaways",narrator,False
-293,Alexandra Burrus,Media/Entertainment,Really into supporting queer bands,words+embedding,61.8,39069,39182,And that was kind of one of the times where I got to see like all queer bands just like playing and rocking out. ,narrator,False
-294,Allison Charde,Media/Entertainment,My bike's name was Prince,char+words+embedding,84.0,64367,64392, bike. His name was Princ,narrator,False
-295,Allison Charde,Media/Entertainment,I'm reading The Argonauts by Maggie Nelson,exact,100.0,37646,37688,I’m reading The Argonauts by Maggie Nelson,narrator,False
-296,Alyssa Pariah,Media/Entertainment,I hate the mall that is at where the WTC used to be,embedding only,62.7,38559,38684,"If anybody goes over there, that mall that they have there is like dystopian. It makes me feel like I am not on this planet. ",narrator,True
-297,Anaïs Duplan,Media/Entertainment,I like the show Black Mirror,char+words+embedding,64.3,10601,10629,n people like Black Mirror a,narrator,False
-298,Andrea Long Chu,Media/Entertainment,I liked Orson Scott Card,char+words,75.0,12530,12555,"t—
+292,Aiden Simon,Media/Entertainment,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",char+words+embedding,62.9,19701,19841,"redible. She, uh, is—is thinking a lot about, um, globalization, and trade, and labor, and women’s labor, and, um, like, grotesque bodies. I",narrator,False
+293,Aiden Simon,Media/Entertainment,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",char+words+embedding,86.7,29823,29928,"recious object is a—this like, satin—pink satin blanket that my mom’s mom made for me when I was really l",narrator,False
+294,Akasha Barker,Media/Entertainment,"""I started reading the books about patients, cancer patients, runaways""",exact,100.0,19398,19467,"I started reading the books about patients, cancer patients, runaways",narrator,False
+295,Alexandra Burrus,Media/Entertainment,Really into supporting queer bands,words+embedding,61.8,39069,39182,And that was kind of one of the times where I got to see like all queer bands just like playing and rocking out. ,narrator,False
+296,Allison Charde,Media/Entertainment,My bike's name was Prince,char+words+embedding,84.0,64367,64392, bike. His name was Princ,narrator,False
+297,Allison Charde,Media/Entertainment,I'm reading The Argonauts by Maggie Nelson,exact,100.0,37646,37688,I’m reading The Argonauts by Maggie Nelson,narrator,False
+298,Alyssa Pariah,Media/Entertainment,I hate the mall that is at where the WTC used to be,embedding only,62.7,38559,38684,"If anybody goes over there, that mall that they have there is like dystopian. It makes me feel like I am not on this planet. ",narrator,True
+299,Anaïs Duplan,Media/Entertainment,I like the show Black Mirror,char+words+embedding,64.3,10601,10629,n people like Black Mirror a,narrator,False
+300,Andrea Long Chu,Media/Entertainment,I liked Orson Scott Card,char+words,75.0,12530,12555,"t—
 
 Chu: Orson Scott Card",interviewer,False
-299,Andrea Long Chu,Media/Entertainment,I don't like Jill Soloway,char+words,72.0,3459,3484,ien: Who is Jill Soloway?,,False
-300,Andrea Long Chu,Media/Entertainment,I liked Isaac Asimov,char+words+embedding,75.0,12450,12470,"iction, Isaac Asimov",narrator,False
-301,Angal Field,Media/Entertainment,"I loved the movie ""Tomboy""",char+words+embedding,76.0,17873,17898,I watched her movie Tombo,narrator,False
-302,Ari Brostoff,Media/Entertainment,I love Hedwig and the Angry Inch,char+words+embedding,90.6,12385,12417, like Hedwig and the Angry Inch ,narrator,False
-303,Ari Brostoff,Media/Entertainment,"As a child, I loved Shosha by Isaac Bashevis Singer, about a Communist young woman in Poland.",char+words+embedding,66.3,3644,3736,c Bashevis Singer that I loved as a kid. That's about like a Communist young woman in Poland,narrator,False
-304,Ari Brostoff,Media/Entertainment,I loved Lou Reed,char+words+embedding,75.0,12036,12052,ved umm Lou Reed,narrator,False
-305,Ari Brostoff,Media/Entertainment,"I like ""the TV show The X-Files""",char+words+embedding,80.6,2648,2679,Is about the TV show The X-File,narrator,False
-306,Ari Brostoff,Media/Entertainment,I loved Patti Smith,char+words,78.9,12056,12075, like Patti Smith a,narrator,False
-307,Ari Brostoff,Media/Entertainment,"Around age ten, I was obsessed with Davita’s Harp by Chaim Potok, about a Communist girl growing up in Brooklyn.",char+words+embedding,72.1,3785,3896,"tok, but I also just was obsessed with what I was about 10 umm about a Communist girl growing up in Brooklyn. U",narrator,False
-308,Ari Brostoff,Media/Entertainment,I loved David Bowie,char+words+embedding,78.9,12070,12089,ith and David Bowie,narrator,False
-309,Ash,Media/Entertainment,I don't like Fox News,words+embedding,71.4,38951,39001,You watching Fox News?” like “Stop watching that! ,narrator,False
-310,B. Hawk Snipes,Media/Entertainment,"I watched ""The L Word""",char+words+embedding,85.7,16504,16525,I watch? The L Word a,narrator,False
-311,B. Hawk Snipes,Media/Entertainment,I watched Noah's Arc,words+embedding,75.0,19750,19780,"O’Brien: What was Noah’s Arc?
+301,Andrea Long Chu,Media/Entertainment,I don't like Jill Soloway,char+words,72.0,3459,3484,ien: Who is Jill Soloway?,,False
+302,Andrea Long Chu,Media/Entertainment,I liked Isaac Asimov,char+words+embedding,75.0,12450,12470,"iction, Isaac Asimov",narrator,False
+303,Angal Field,Media/Entertainment,"I loved the movie ""Tomboy""",char+words+embedding,76.0,17873,17898,I watched her movie Tombo,narrator,False
+304,Ari Brostoff,Media/Entertainment,I love Hedwig and the Angry Inch,char+words+embedding,90.6,12385,12417, like Hedwig and the Angry Inch ,narrator,False
+305,Ari Brostoff,Media/Entertainment,"As a child, I loved Shosha by Isaac Bashevis Singer, about a Communist young woman in Poland.",char+words+embedding,66.3,3644,3736,c Bashevis Singer that I loved as a kid. That's about like a Communist young woman in Poland,narrator,False
+306,Ari Brostoff,Media/Entertainment,I loved Lou Reed,char+words+embedding,75.0,12036,12052,ved umm Lou Reed,narrator,False
+307,Ari Brostoff,Media/Entertainment,"I like ""the TV show The X-Files""",char+words+embedding,80.6,2648,2679,Is about the TV show The X-File,narrator,False
+308,Ari Brostoff,Media/Entertainment,I loved Patti Smith,char+words,78.9,12056,12075, like Patti Smith a,narrator,False
+309,Ari Brostoff,Media/Entertainment,"Around age ten, I was obsessed with Davita’s Harp by Chaim Potok, about a Communist girl growing up in Brooklyn.",char+words+embedding,72.1,3785,3896,"tok, but I also just was obsessed with what I was about 10 umm about a Communist girl growing up in Brooklyn. U",narrator,False
+310,Ari Brostoff,Media/Entertainment,I loved David Bowie,char+words+embedding,78.9,12070,12089,ith and David Bowie,narrator,False
+311,Ash,Media/Entertainment,I don't like Fox News,words+embedding,71.4,38951,39001,You watching Fox News?” like “Stop watching that! ,narrator,False
+312,B. Hawk Snipes,Media/Entertainment,"I watched ""The L Word""",char+words+embedding,85.7,16504,16525,I watch? The L Word a,narrator,False
+313,B. Hawk Snipes,Media/Entertainment,I watched Noah's Arc,words+embedding,75.0,19750,19780,"O’Brien: What was Noah’s Arc?
 ",,False
-312,B. Hawk Snipes,Media/Entertainment,"""Madonna's 'Express Yourself' was a thing for me.""",char+words+embedding,85.1,22262,22309,Madonna’s “Express Yourself” was like a thing f,narrator,False
-313,Aelita Parizek,Personality/Characteristics,"""I am inherently an extremely anxious person""",exact,100.0,5159,5202,I am inherently an extremely anxious person,narrator,False
-314,Aelita Parizek,Personality/Characteristics,"""I didn’t know how to go out and meet people and be sociable""",exact,100.0,8186,8245,I didn’t know how to go out and meet people and be sociable,narrator,False
-315,Allison Charde,Personality/Characteristics,"""I want to be friends with everyone""",exact,100.0,54881,54915,I want to be friends with everyone,narrator,False
-316,Allison Charde,Personality/Characteristics,"""I don't complain about a lot of stuff""",exact,100.0,45886,45923,I don’t complain about a lot of stuff,narrator,False
-317,Allison Charde,Personality/Characteristics,"""I'm a black and white thinker""",exact,100.0,21115,21144,I’m a black and white thinker,narrator,False
-318,Allison Charde,Personality/Characteristics,"""I'm the strong one... who doesn't need any help""",char+words+embedding,77.3,63436,63480, the person who really doesn’t need any help,narrator,False
-319,Alyssa Pariah,Personality/Characteristics,I hated taking pictures,embedding only,69.6,29746,29765,It was really bad. ,narrator,True
-320,Amanda Armstrong,Personality/Characteristics,"""I had a pretty positive experience as a child""",exact,100.0,1736,1781,I had a pretty positive experience as a child,narrator,False
-321,Amaree Jael,Personality/Characteristics,"""I was an observant kid""",exact,100.0,18951,18973,I was an observant kid,narrator,False
-322,Andrea Long Chu,Personality/Characteristics,I was a goody-two-shoes,char+words,91.3,10220,10243,I was a goody two shoes,narrator,False
-323,Andrea Long Chu,Personality/Characteristics,"I was ""very very shy"" as a teenager",char+words+embedding,71.4,12081,12116,"y, I was very very shy. I was reall",narrator,False
-324,Ari Brostoff,Personality/Characteristics,"I was a ""nerdy precocious kid""",char+words+embedding,79.3,5659,5688, kind of nerdy precocious kid,narrator,False
-325,Armani Dae,Personality/Characteristics,"""I come alive at night""",exact,100.0,61809,61830,I come alive at night,narrator,False
-326,Armani Dae,Personality/Characteristics,"""I love my laugh""",exact,100.0,70118,70133,I love my laugh,narrator,False
-327,Armani Dae,Personality/Characteristics,"""I love the things about darkness""",char+words,81.2,61848,61880,hings like things about darkness,narrator,False
-328,Armani Dae,Personality/Characteristics,I believe in manifestation,char+words,65.4,21825,21851, believe in him and what h,narrator,False
-329,Armani Dae,Personality/Characteristics,People say I seem very mature and respected in the community,char+words+embedding,66.7,19458,19518,"now you know people, you are respected in the community. I w",narrator,False
-330,Armani Dae,Personality/Characteristics,I'm very handy,char+words,78.6,4248,4262,nd very handy ,narrator,False
-331,Armani Dae,Personality/Characteristics,I'm very quiet,exact,100.0,4217,4231,I'm very quiet,narrator,False
-332,Armani Dae,Personality/Characteristics,"""I am a very shy person""",exact,100.0,32984,33006,I am a very shy person,narrator,False
-333,Armani Dae,Personality/Characteristics,"""I'm very ambitious""",exact,100.0,70033,70051,I'm very ambitious,narrator,False
-334,Armani Dae,Personality/Characteristics,"""I'm also very loud, and outgoing, and outspoken""",char+words+embedding,97.9,4283,4330," i'm also very loud, and outgoing and outspoken",narrator,False
-335,Armani Dae,Personality/Characteristics,"""I'm very loving""",exact,100.0,69448,69463,I'm very loving,narrator,False
-336,Ash,Personality/Characteristics,I don't like to be perceived,embedding only,67.9,56131,56660,"You are just visible, like people on this street and people differently and especially when I first moved here that was a lot of like, like anxiety right just sort of like, “Alright everybody can see me!” And I can see you and I can see all of you in your best day, and we can see each other on our worst days. And that means when like, whatever your experiencing that has nothing to do with me, but then it’s projected on to me cause you don’t like me or whoever I’m with or you don’t like what our gender is doing or whatever. ",narrator,True
-337,Ash,Personality/Characteristics,"""I hate talking in front of people""",exact,100.0,43590,43623,I hate talking in front of people,narrator,False
-338,B. Hawk Snipes,Personality/Characteristics,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",char+words+embedding,63.9,23234,23356,"I became a little bit more expressive with the way I look, with the way I carry myself, and the way I could kind of commun",narrator,False
-339,B. Hawk Snipes,Personality/Characteristics,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",exact,100.0,75085,75202,I’ve learned to step outside of my comfort zone and try different things and listen to a lot of different experiences,narrator,False
-340,B. Hawk Snipes,Personality/Characteristics,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,char+words+embedding,80.0,56801,56891,"I’m a people person—and then two, I don’t mind sharing my experience or my knowledge on th",narrator,False
-341,B. Hawk Snipes,Personality/Characteristics,"""What was I like as a teenager? feisty""",char+words+embedding,89.2,12185,12222,"at was I like as a teenager? Um, feis",narrator,False
-342,B. Hawk Snipes,Personality/Characteristics,"""I'm a little bit of a stubborn person""",exact,100.0,75044,75081,I’m a little bit of a stubborn person,narrator,False
-343,B. Hawk Snipes,Personality/Characteristics,"""I'm this glam, edgy person.""",exact,100.0,26221,26247,"I’m this glam, edgy person",narrator,False
-344,B. Hawk Snipes,Personality/Characteristics,"""I'm a very visual person""",exact,100.0,22224,22248,I’m a very visual person,narrator,False
-345,B. Hawk Snipes,Personality/Characteristics,I had trouble vocalizing things,embedding only,61.3,18878,19022,I really didn’t know my voice all I knew was like being trying to be cool and trying to be like dramatic and be petty about like stupid things. ,narrator,True
-346,B. Hawk Snipes,Personality/Characteristics,"""I  didn't want to be in front of the camera or be seen""",char+words+embedding,98.1,31143,31196, didn’t want to be in front of the camera or be seen ,narrator,False
-347,Capri Kasai,Personality/Characteristics,I have a negative relationship with creating,char+words+embedding,75.0,31850,31894,ind of negative relationship when I do creat,narrator,False
-348,Capri Kasai,Personality/Characteristics,"""I think I have a very innovative imagination""",exact,100.0,33082,33126,I think I have a very innovative imagination,narrator,False
-349,Capri Kasai,Personality/Characteristics,"""my internal monologue has a very negative voice""",exact,100.0,7544,7591,my internal monologue has a very negative voice,narrator,False
-350,Capri Kasai,Personality/Characteristics,I'm trying to prioritize and believe in myself more,char+words,80.4,33450,33501,n having to prioritize and believe in myself and ac,narrator,False
-351,Capri Kasai,Personality/Characteristics,"""I have a lot of anxiety""",exact,100.0,8885,8908,I have a lot of anxiety,narrator,False
-352,Capri Kasai,Personality/Characteristics,I'm shy,words+embedding,71.4,27417,27488,"But I'm still kind of a bit in that crook where I’m still shy as well.
+314,B. Hawk Snipes,Media/Entertainment,"""Madonna's 'Express Yourself' was a thing for me.""",char+words+embedding,85.1,22262,22309,Madonna’s “Express Yourself” was like a thing f,narrator,False
+315,Aelita Parizek,Personality/Characteristics,"""I am inherently an extremely anxious person""",exact,100.0,5159,5202,I am inherently an extremely anxious person,narrator,False
+316,Aelita Parizek,Personality/Characteristics,"""I didn’t know how to go out and meet people and be sociable""",exact,100.0,8186,8245,I didn’t know how to go out and meet people and be sociable,narrator,False
+317,Allison Charde,Personality/Characteristics,"""I want to be friends with everyone""",exact,100.0,54881,54915,I want to be friends with everyone,narrator,False
+318,Allison Charde,Personality/Characteristics,"""I don't complain about a lot of stuff""",exact,100.0,45886,45923,I don’t complain about a lot of stuff,narrator,False
+319,Allison Charde,Personality/Characteristics,"""I'm a black and white thinker""",exact,100.0,21115,21144,I’m a black and white thinker,narrator,False
+320,Allison Charde,Personality/Characteristics,"""I'm the strong one... who doesn't need any help""",char+words+embedding,77.3,63436,63480, the person who really doesn’t need any help,narrator,False
+321,Alyssa Pariah,Personality/Characteristics,I hated taking pictures,embedding only,69.6,29746,29765,It was really bad. ,narrator,True
+322,Amanda Armstrong,Personality/Characteristics,"""I had a pretty positive experience as a child""",exact,100.0,1736,1781,I had a pretty positive experience as a child,narrator,False
+323,Amaree Jael,Personality/Characteristics,"""I was an observant kid""",exact,100.0,18951,18973,I was an observant kid,narrator,False
+324,Andrea Long Chu,Personality/Characteristics,I was a goody-two-shoes,char+words,91.3,10220,10243,I was a goody two shoes,narrator,False
+325,Andrea Long Chu,Personality/Characteristics,"I was ""very very shy"" as a teenager",char+words+embedding,71.4,12081,12116,"y, I was very very shy. I was reall",narrator,False
+326,Ari Brostoff,Personality/Characteristics,"I was a ""nerdy precocious kid""",char+words+embedding,79.3,5659,5688, kind of nerdy precocious kid,narrator,False
+327,Armani Dae,Personality/Characteristics,"""I come alive at night""",exact,100.0,61809,61830,I come alive at night,narrator,False
+328,Armani Dae,Personality/Characteristics,"""I love my laugh""",exact,100.0,70118,70133,I love my laugh,narrator,False
+329,Armani Dae,Personality/Characteristics,"""I love the things about darkness""",char+words,81.2,61848,61880,hings like things about darkness,narrator,False
+330,Armani Dae,Personality/Characteristics,I believe in manifestation,char+words,65.4,21825,21851, believe in him and what h,narrator,False
+331,Armani Dae,Personality/Characteristics,People say I seem very mature and respected in the community,char+words+embedding,66.7,19458,19518,"now you know people, you are respected in the community. I w",narrator,False
+332,Armani Dae,Personality/Characteristics,I'm very handy,char+words,78.6,4248,4262,nd very handy ,narrator,False
+333,Armani Dae,Personality/Characteristics,I'm very quiet,exact,100.0,4217,4231,I'm very quiet,narrator,False
+334,Armani Dae,Personality/Characteristics,"""I am a very shy person""",exact,100.0,32984,33006,I am a very shy person,narrator,False
+335,Armani Dae,Personality/Characteristics,"""I'm very ambitious""",exact,100.0,70033,70051,I'm very ambitious,narrator,False
+336,Armani Dae,Personality/Characteristics,"""I'm also very loud, and outgoing, and outspoken""",char+words+embedding,97.9,4283,4330," i'm also very loud, and outgoing and outspoken",narrator,False
+337,Armani Dae,Personality/Characteristics,"""I'm very loving""",exact,100.0,69448,69463,I'm very loving,narrator,False
+338,Ash,Personality/Characteristics,I don't like to be perceived,embedding only,67.9,56131,56660,"You are just visible, like people on this street and people differently and especially when I first moved here that was a lot of like, like anxiety right just sort of like, “Alright everybody can see me!” And I can see you and I can see all of you in your best day, and we can see each other on our worst days. And that means when like, whatever your experiencing that has nothing to do with me, but then it’s projected on to me cause you don’t like me or whoever I’m with or you don’t like what our gender is doing or whatever. ",narrator,True
+339,Ash,Personality/Characteristics,"""I hate talking in front of people""",exact,100.0,43590,43623,I hate talking in front of people,narrator,False
+340,B. Hawk Snipes,Personality/Characteristics,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",char+words+embedding,63.9,23234,23356,"I became a little bit more expressive with the way I look, with the way I carry myself, and the way I could kind of commun",narrator,False
+341,B. Hawk Snipes,Personality/Characteristics,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",exact,100.0,75085,75202,I’ve learned to step outside of my comfort zone and try different things and listen to a lot of different experiences,narrator,False
+342,B. Hawk Snipes,Personality/Characteristics,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,char+words+embedding,80.0,56801,56891,"I’m a people person—and then two, I don’t mind sharing my experience or my knowledge on th",narrator,False
+343,B. Hawk Snipes,Personality/Characteristics,"""What was I like as a teenager? feisty""",char+words+embedding,89.2,12185,12222,"at was I like as a teenager? Um, feis",narrator,False
+344,B. Hawk Snipes,Personality/Characteristics,"""I'm a little bit of a stubborn person""",exact,100.0,75044,75081,I’m a little bit of a stubborn person,narrator,False
+345,B. Hawk Snipes,Personality/Characteristics,"""I'm this glam, edgy person.""",exact,100.0,26221,26247,"I’m this glam, edgy person",narrator,False
+346,B. Hawk Snipes,Personality/Characteristics,"""I'm a very visual person""",exact,100.0,22224,22248,I’m a very visual person,narrator,False
+347,B. Hawk Snipes,Personality/Characteristics,I had trouble vocalizing things,embedding only,61.3,18878,19022,I really didn’t know my voice all I knew was like being trying to be cool and trying to be like dramatic and be petty about like stupid things. ,narrator,True
+348,B. Hawk Snipes,Personality/Characteristics,"""I  didn't want to be in front of the camera or be seen""",char+words+embedding,98.1,31143,31196, didn’t want to be in front of the camera or be seen ,narrator,False
+349,Capri Kasai,Personality/Characteristics,I have a negative relationship with creating,char+words+embedding,75.0,31850,31894,ind of negative relationship when I do creat,narrator,False
+350,Capri Kasai,Personality/Characteristics,"""I think I have a very innovative imagination""",exact,100.0,33082,33126,I think I have a very innovative imagination,narrator,False
+351,Capri Kasai,Personality/Characteristics,"""my internal monologue has a very negative voice""",exact,100.0,7544,7591,my internal monologue has a very negative voice,narrator,False
+352,Capri Kasai,Personality/Characteristics,I'm trying to prioritize and believe in myself more,char+words,80.4,33450,33501,n having to prioritize and believe in myself and ac,narrator,False
+353,Capri Kasai,Personality/Characteristics,"""I have a lot of anxiety""",exact,100.0,8885,8908,I have a lot of anxiety,narrator,False
+354,Capri Kasai,Personality/Characteristics,I'm shy,words+embedding,71.4,27417,27488,"But I'm still kind of a bit in that crook where I’m still shy as well.
 ",narrator,False
-353,Capri Kasai,Personality/Characteristics,"""I think that I have an addictive personality""",exact,100.0,22433,22477,I think that I have an addictive personality,narrator,False
-354,Capri Kasai,Personality/Characteristics,I'm artistic,char+words+embedding,75.0,30957,30969,nd artistic ,narrator,False
-355,Capri Kasai,Personality/Characteristics,I'm creative,char+words,75.0,30944,30956,be creative ,narrator,False
-356,Capri Kasai,Personality/Characteristics,"""I edit things to shit""",exact,100.0,31897,31918,I edit things to shit,narrator,False
-357,Capri Kasai,Personality/Characteristics,"""throughout my life I've felt very comfortable in my body""",exact,100.0,29324,29380,throughout my life I’ve felt very comfortable in my body,narrator,False
-358,Abigail Thomas,Pronouns,"""My gender pronoun traditionally is she/her, but I can also go by they/them and xie/xem/xir.""",exact,100.0,930,1020,"My gender pronoun traditionally is she/her, but I can also go by they/them and xie/xem/xir",narrator,False
-359,Aelita Parizek,Pronouns,"""my pronouns are they/them""",char+words+embedding,68.0,36356,36381,uced my pronouns or anyth,narrator,False
-360,Aiden Simon,Pronouns,"""I go by he or they""",exact,100.0,511,529,I go by he or they,narrator,False
-361,Amaree Jael,Pronouns,"""I use He or They pronouns""",exact,100.0,654,679,I use He or They pronouns,narrator,False
-362,Anaïs Duplan,Pronouns,"""My pronouns are he/him/they/them. It depends on the day, it depends on my situation, it depends on the person.""",exact,100.0,2825,2934,"My pronouns are he/him/they/them. It depends on the day, it depends on my situation, it depends on the person",narrator,False
-363,Armani Dae,Pronouns,"""my pronouns are he, him""",exact,100.0,1124,1147,"my pronouns are he, him",narrator,False
-364,Ash,Pronouns,"""I use He/Him/They/Them.""",exact,100.0,561,583,I use He/Him/They/Them,narrator,False
-365,Allison Charde,Race,Being a white trans person affords me a lot more privilege than POC,char+words+embedding,62.7,54624,54691,"s-ness, my white gender queerness I have a lot more privilege in ci",narrator,False
-366,Alyssa Pariah,Race,I am half Puerto Rican,char+words+embedding,77.3,5489,5511, back and Puerto Rican,narrator,False
-367,Amaree Jael,Race,I am black,embedding only,80.0,11267,11316,"You are black and there are people that are not.
+355,Capri Kasai,Personality/Characteristics,"""I think that I have an addictive personality""",exact,100.0,22433,22477,I think that I have an addictive personality,narrator,False
+356,Capri Kasai,Personality/Characteristics,I'm artistic,char+words+embedding,75.0,30957,30969,nd artistic ,narrator,False
+357,Capri Kasai,Personality/Characteristics,I'm creative,char+words,75.0,30944,30956,be creative ,narrator,False
+358,Capri Kasai,Personality/Characteristics,"""I edit things to shit""",exact,100.0,31897,31918,I edit things to shit,narrator,False
+359,Capri Kasai,Personality/Characteristics,"""throughout my life I've felt very comfortable in my body""",exact,100.0,29324,29380,throughout my life I’ve felt very comfortable in my body,narrator,False
+360,Abigail Thomas,Pronouns,"""My gender pronoun traditionally is she/her, but I can also go by they/them and xie/xem/xir.""",exact,100.0,930,1020,"My gender pronoun traditionally is she/her, but I can also go by they/them and xie/xem/xir",narrator,False
+361,Aelita Parizek,Pronouns,"""my pronouns are they/them""",char+words+embedding,68.0,36356,36381,uced my pronouns or anyth,narrator,False
+362,Aiden Simon,Pronouns,"""I go by he or they""",exact,100.0,511,529,I go by he or they,narrator,False
+363,Amaree Jael,Pronouns,"""I use He or They pronouns""",exact,100.0,654,679,I use He or They pronouns,narrator,False
+364,Anaïs Duplan,Pronouns,"""My pronouns are he/him/they/them. It depends on the day, it depends on my situation, it depends on the person.""",exact,100.0,2825,2934,"My pronouns are he/him/they/them. It depends on the day, it depends on my situation, it depends on the person",narrator,False
+365,Armani Dae,Pronouns,"""my pronouns are he, him""",exact,100.0,1124,1147,"my pronouns are he, him",narrator,False
+366,Ash,Pronouns,"""I use He/Him/They/Them.""",exact,100.0,561,583,I use He/Him/They/Them,narrator,False
+367,Allison Charde,Race,Being a white trans person affords me a lot more privilege than POC,char+words+embedding,62.7,54624,54691,"s-ness, my white gender queerness I have a lot more privilege in ci",narrator,False
+368,Alyssa Pariah,Race,I am half Puerto Rican,char+words+embedding,77.3,5489,5511, back and Puerto Rican,narrator,False
+369,Amaree Jael,Race,I am black,embedding only,80.0,11267,11316,"You are black and there are people that are not.
 ",interviewer,True
-368,Andrea Long Chu,Race,I'm mixed -- white and Chinese,words+embedding,56.7,73468,73667,"But I just look white, occasionally mixed people can tell, but I think I just look like a white girl, and in practice I—what I say is I’m a white Asian American, the way that you can be a white Jew. ",narrator,False
-369,Armani Dae,Race,I'm Black Caribbean,char+words,89.5,3173,3192,"i: Black, Caribbean",,False
-370,Ash,Race,I am Black,words+embedding,90.0,64624,64735,"I’m always in support of Black people, always right and I’m also sometimes right harmed by Black people right. ",narrator,False
-371,B. Hawk Snipes,Race,I am Black,embedding only,90.0,69857,70164,"So I’ve always been open to having and surrounding myself with different nationalities, people with different backgrounds, different experiences, and that was so I could learn more about who I am and about others. So at this moment I’ve been doing a lot more work with identifying with my black experience. ",narrator,True
-372,Capri Kasai,Race,I'm Black,exact,100.0,20259,20268,I'm black,narrator,False
-373,Aiden Simon,Religion,I am Jewish,char+words+embedding,72.7,44242,44253,ally Jewish,narrator,False
-374,Allison Charde,Religion,"""I'm not spiritual""",exact,100.0,56740,56757,I’m not spiritual,narrator,False
-375,Andrea Long Chu,Religion,I was raised pretty Christian,exact,100.0,4778,4807,I was raised pretty Christian,narrator,False
-376,Angal Field,Religion,"""at age 10, I... refused to go to church""",exact,100.0,30181,30245,"at age 10, I threw a fit and would not...refused to go to church",narrator,False
-377,Angal Field,Religion,"""I was baptized Catholic""",exact,100.0,30147,30170,I was baptized Catholic,narrator,False
-378,Ari Brostoff,Religion,I reacted against the Zionist environment pretty early on,char+words+embedding,59.6,6278,6335," kind of reacted against, like fairly fairly early on. An",narrator,False
-379,Ash,Religion,"""my family is in many ways I feel like they’re typical Black southern Christian family""",exact,100.0,14268,14353,my family is in many ways I feel like they’re typical Black southern Christian family,narrator,False
-380,B. Hawk Snipes,Religion,"I went to a predominately catholic school from kindergarten to eighth grade, then went to an art public school in the city",char+words+embedding,77.9,12313,12435,I left catholic school that I went to from kindergarten to eighth grade and then going into an art public school in the ci,narrator,False
-381,B. Hawk Snipes,Religion,I want to express myself without always wearing uniforms or feeling ostracized for not being Catholic.,char+words+embedding,61.4,13035,13136,e to express myself. I don’t want to wear uniforms all the time. I don’t want to feel ostracized beca,narrator,False
-382,Capri Kasai,Religion,I grew up really religious,embedding only,73.1,10480,10532,"But yeah, I was raised religious for the most part. ",narrator,True
-383,Abigail Thomas,Representation/Influence,I'm reading trans literature and watching trans media and acting that I enjoy and wish I'd discovered years ago.,char+words+embedding,63.1,22713,22824,"I’m like, reading a lot of good trans literature, watching a lot of good trans media and trans acting and it’s ",narrator,False
-384,Abigail Thomas,Representation/Influence,"In my youth, Darth Vader was the only fictional character I looked up to, which may sound messed up.",char+words+embedding,66.7,5751,5850," up to actual people. The only fictional character I really looked up to in my youth, and this is g",narrator,False
-385,Akasha Barker,Representation/Influence,"""I would read all these books about sadness.
+370,Andrea Long Chu,Race,I'm mixed -- white and Chinese,words+embedding,56.7,73468,73667,"But I just look white, occasionally mixed people can tell, but I think I just look like a white girl, and in practice I—what I say is I’m a white Asian American, the way that you can be a white Jew. ",narrator,False
+371,Armani Dae,Race,I'm Black Caribbean,char+words,89.5,3173,3192,"i: Black, Caribbean",,False
+372,Ash,Race,I am Black,words+embedding,90.0,64624,64735,"I’m always in support of Black people, always right and I’m also sometimes right harmed by Black people right. ",narrator,False
+373,B. Hawk Snipes,Race,I am Black,embedding only,90.0,69857,70164,"So I’ve always been open to having and surrounding myself with different nationalities, people with different backgrounds, different experiences, and that was so I could learn more about who I am and about others. So at this moment I’ve been doing a lot more work with identifying with my black experience. ",narrator,True
+374,Capri Kasai,Race,I'm Black,exact,100.0,20259,20268,I'm black,narrator,False
+375,Aiden Simon,Religion,I am Jewish,char+words+embedding,72.7,44242,44253,ally Jewish,narrator,False
+376,Allison Charde,Religion,"""I'm not spiritual""",exact,100.0,56740,56757,I’m not spiritual,narrator,False
+377,Andrea Long Chu,Religion,I was raised pretty Christian,exact,100.0,4778,4807,I was raised pretty Christian,narrator,False
+378,Angal Field,Religion,"""at age 10, I... refused to go to church""",exact,100.0,30181,30245,"at age 10, I threw a fit and would not...refused to go to church",narrator,False
+379,Angal Field,Religion,"""I was baptized Catholic""",exact,100.0,30147,30170,I was baptized Catholic,narrator,False
+380,Ari Brostoff,Religion,I reacted against the Zionist environment pretty early on,char+words+embedding,59.6,6278,6335," kind of reacted against, like fairly fairly early on. An",narrator,False
+381,Ash,Religion,"""my family is in many ways I feel like they’re typical Black southern Christian family""",exact,100.0,14268,14353,my family is in many ways I feel like they’re typical Black southern Christian family,narrator,False
+382,B. Hawk Snipes,Religion,"I went to a predominately catholic school from kindergarten to eighth grade, then went to an art public school in the city",char+words+embedding,77.9,12313,12435,I left catholic school that I went to from kindergarten to eighth grade and then going into an art public school in the ci,narrator,False
+383,B. Hawk Snipes,Religion,I want to express myself without always wearing uniforms or feeling ostracized for not being Catholic.,char+words+embedding,61.4,13035,13136,e to express myself. I don’t want to wear uniforms all the time. I don’t want to feel ostracized beca,narrator,False
+384,Capri Kasai,Religion,I grew up really religious,embedding only,73.1,10480,10532,"But yeah, I was raised religious for the most part. ",narrator,True
+385,Abigail Thomas,Representation/Influence,I'm reading trans literature and watching trans media and acting that I enjoy and wish I'd discovered years ago.,char+words+embedding,63.1,22713,22824,"I’m like, reading a lot of good trans literature, watching a lot of good trans media and trans acting and it’s ",narrator,False
+386,Abigail Thomas,Representation/Influence,"In my youth, Darth Vader was the only fictional character I looked up to, which may sound messed up.",char+words+embedding,66.7,5751,5850," up to actual people. The only fictional character I really looked up to in my youth, and this is g",narrator,False
+387,Akasha Barker,Representation/Influence,"""I would read all these books about sadness.
 Shakespeare was one of my favorite books to read""",exact,100.0,16950,17042,I would read all these books about sadness. Shakespeare was one of my favorite books to read,narrator,False
-386,Akasha Barker,Representation/Influence,"""I wrote the first trans brochure—trans resource brochure ever,
+388,Akasha Barker,Representation/Influence,"""I wrote the first trans brochure—trans resource brochure ever,
 no other organization had them.""",exact,100.0,35151,35244,"I wrote the first trans brochure—trans resource brochure ever, no other organization had them",narrator,False
-387,Akasha Barker,Representation/Influence,"""I finally saw girls who I want to be like.""",char+words+embedding,68.3,27959,28000,I finally saw girls like my—like who I wa,narrator,False
-388,Allison Charde,Representation/Influence,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,embedding only,50.8,19230,19606,"Gender wasn’t a question---um, that I felt that I could really ask myself. There were—there was the feelings were there and they were underneath it all and I thought about it all the time but I knew that people who wanted to be—at the time I knew that people wanted to be-- that boys wanted to be boys and I would go through periods of convincing myself that that was my bag. ",narrator,True
-389,Allison Charde,Representation/Influence,Ellen DeGeneres was someone I looked up to,words+embedding,59.5,30661,30715,"She—you know, just another person who I looked up to. ",narrator,False
-390,Alyssa Pariah,Representation/Influence,I saw on TV that beautiful trans people were treated slightly better,char+words+embedding,64.7,12388,12456,"y were beautiful, but the beautiful ones were treated a bit better a",narrator,False
-391,Amanda Armstrong,Representation/Influence,The book The History of Sexuality was impactful to me,char+words+embedding,67.9,10210,10263,trong: The History of Sexuality. There was this book ,,False
-392,Anaïs Duplan,Representation/Influence,The poet Paul Celan influences me,words+embedding,63.6,7340,7547,"Xtian: In regards to poetry, who influences you?
+389,Akasha Barker,Representation/Influence,"""I finally saw girls who I want to be like.""",char+words+embedding,68.3,27959,28000,I finally saw girls like my—like who I wa,narrator,False
+390,Allison Charde,Representation/Influence,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,embedding only,50.8,19230,19606,"Gender wasn’t a question---um, that I felt that I could really ask myself. There were—there was the feelings were there and they were underneath it all and I thought about it all the time but I knew that people who wanted to be—at the time I knew that people wanted to be-- that boys wanted to be boys and I would go through periods of convincing myself that that was my bag. ",narrator,True
+391,Allison Charde,Representation/Influence,Ellen DeGeneres was someone I looked up to,words+embedding,59.5,30661,30715,"She—you know, just another person who I looked up to. ",narrator,False
+392,Alyssa Pariah,Representation/Influence,I saw on TV that beautiful trans people were treated slightly better,char+words+embedding,64.7,12388,12456,"y were beautiful, but the beautiful ones were treated a bit better a",narrator,False
+393,Amanda Armstrong,Representation/Influence,The book The History of Sexuality was impactful to me,char+words+embedding,67.9,10210,10263,trong: The History of Sexuality. There was this book ,,False
+394,Anaïs Duplan,Representation/Influence,The poet Paul Celan influences me,words+embedding,63.6,7340,7547,"Xtian: In regards to poetry, who influences you?
 
 Duplan: I still stay reading the same poets who are Paul Celan and this poet from Chuvashia which like—I don't know where that is, I think it’s near Russia. ",,False
-393,Andrea Long Chu,Representation/Influence,Valerie Solanas is very important to me,char+words,87.2,2227,2266,"alerie Solanas, who is very important t",narrator,False
-394,Angal Field,Representation/Influence,A particular filmmaker who I'm moved by is Celina Sciamma,words+embedding,54.4,17728,17869,"My inciting instance, so to speak, in terms of like a trans awakening was watching Celina Sciamma. She's a French, a queer French filmmaker. ",narrator,False
-395,Ari Brostoff,Representation/Influence,Gender-bending rock stars from the 1960s and 1970s were really influential to me.,char+words+embedding,66.2,11950,12030," of gender bending rock stars of like the 60s and 70s. You know, like I just rea",narrator,False
-396,Armani Dae,Representation/Influence,the world influences me,exact,100.0,49993,50016,the world influences me,narrator,False
-397,Armani Dae,Representation/Influence,my son influences me,embedding only,85.0,49773,49984,"So my sons really influences me because there's like a whole world out there that I know he's going to take by storm the older that her gets, the more he learns things, the stronger he gets and him as a person. ",narrator,True
-398,Armani Dae,Representation/Influence,"I influence myself by constantly evolving, trying new things, traveling to new places, and meeting different people.",char+words+embedding,83.5,49062,49177," Um because I'm constantly evolving, constantly trying new things, traveling to new places, meeting different peopl",narrator,False
-399,Ash,Representation/Influence,"""a lot of my inspiration and comfort came from family""",exact,100.0,2881,2933,a lot of my inspiration and comfort came from family,narrator,False
-400,B. Hawk Snipes,Representation/Influence,"""I saw Ru Paul, I saw Lenny Kravitz, but they were on TV. I didn’t see anyone in person that I could relate to""",exact,100.0,17640,17749,"I saw Ru Paul, I saw Lenny Kravitz, but they were on TV. I didn’t see anyone in person that I could relate to",narrator,False
-401,B. Hawk Snipes,Representation/Influence,"""I watched shows like Queer as Folk when my mother wasn’t watching""",exact,100.0,16402,16467,I watched shows like Queer as Folk when my mother wasn’t watching,narrator,False
-402,Akasha Barker,Safety Concerns,"""I was scared to say anything, I mean I’ve even
+395,Andrea Long Chu,Representation/Influence,Valerie Solanas is very important to me,char+words,87.2,2227,2266,"alerie Solanas, who is very important t",narrator,False
+396,Angal Field,Representation/Influence,A particular filmmaker who I'm moved by is Celina Sciamma,words+embedding,54.4,17728,17869,"My inciting instance, so to speak, in terms of like a trans awakening was watching Celina Sciamma. She's a French, a queer French filmmaker. ",narrator,False
+397,Ari Brostoff,Representation/Influence,Gender-bending rock stars from the 1960s and 1970s were really influential to me.,char+words+embedding,66.2,11950,12030," of gender bending rock stars of like the 60s and 70s. You know, like I just rea",narrator,False
+398,Armani Dae,Representation/Influence,the world influences me,exact,100.0,49993,50016,the world influences me,narrator,False
+399,Armani Dae,Representation/Influence,my son influences me,embedding only,85.0,49773,49984,"So my sons really influences me because there's like a whole world out there that I know he's going to take by storm the older that her gets, the more he learns things, the stronger he gets and him as a person. ",narrator,True
+400,Armani Dae,Representation/Influence,"I influence myself by constantly evolving, trying new things, traveling to new places, and meeting different people.",char+words+embedding,83.5,49062,49177," Um because I'm constantly evolving, constantly trying new things, traveling to new places, meeting different peopl",narrator,False
+401,Ash,Representation/Influence,"""a lot of my inspiration and comfort came from family""",exact,100.0,2881,2933,a lot of my inspiration and comfort came from family,narrator,False
+402,B. Hawk Snipes,Representation/Influence,"""I saw Ru Paul, I saw Lenny Kravitz, but they were on TV. I didn’t see anyone in person that I could relate to""",exact,100.0,17640,17749,"I saw Ru Paul, I saw Lenny Kravitz, but they were on TV. I didn’t see anyone in person that I could relate to",narrator,False
+403,B. Hawk Snipes,Representation/Influence,"""I watched shows like Queer as Folk when my mother wasn’t watching""",exact,100.0,16402,16467,I watched shows like Queer as Folk when my mother wasn’t watching,narrator,False
+404,Akasha Barker,Safety Concerns,"""I was scared to say anything, I mean I’ve even
 tried being in front of the cops""",exact,100.0,45634,45713,"I was scared to say anything, I mean I’ve even tried being in front of the cops",narrator,False
-403,Allison Charde,Safety Concerns,"""I just can't tolerate [most straight cis white men]""",exact,100.0,51458,51479,I just can’t tolerate,narrator,False
-404,Alyssa Pariah,Safety Concerns,I hate chasers because they're predatory,embedding only,65.0,72116,72187,"Men, who are chasers, who do know their T, are the ones who kill them. ",narrator,True
-405,Amaree Jael,Safety Concerns,"afraid of the cops, especially white male cops",char+words+embedding,65.2,4228,4274,"as usually the white cops, the white male cops",narrator,False
-406,Andrea Long Chu,Safety Concerns,"""I loved being around girls""",exact,100.0,17249,17275,I loved being around girls,narrator,False
-407,Ash,Safety Concerns,"For safety, I stay alert and share my location with someone. Safety practices include walking someone to the door, checking they get inside, or asking them to text when home. I'm not from here and don't have ownership over the neighborhoods I visit.",char+words+embedding,59.3,73204,73452," Yeah I feel like those are sort of like safety measures or cause I also don’t want to feel like I can’t move around in ways that I want to. Also understanding them right, I’m not from here I don’t have ownership over the neighborhoods that I visit",narrator,False
-408,Capri Kasai,Safety Concerns,I have safety concerns,words+embedding,81.8,15378,15435,"Silverman: What are your like, everyday safety concerns?
+405,Allison Charde,Safety Concerns,"""I just can't tolerate [most straight cis white men]""",exact,100.0,51458,51479,I just can’t tolerate,narrator,False
+406,Alyssa Pariah,Safety Concerns,I hate chasers because they're predatory,embedding only,65.0,72116,72187,"Men, who are chasers, who do know their T, are the ones who kill them. ",narrator,True
+407,Amaree Jael,Safety Concerns,"afraid of the cops, especially white male cops",char+words+embedding,65.2,4228,4274,"as usually the white cops, the white male cops",narrator,False
+408,Andrea Long Chu,Safety Concerns,"""I loved being around girls""",exact,100.0,17249,17275,I loved being around girls,narrator,False
+409,Ash,Safety Concerns,"For safety, I stay alert and share my location with someone. Safety practices include walking someone to the door, checking they get inside, or asking them to text when home. I'm not from here and don't have ownership over the neighborhoods I visit.",char+words+embedding,59.3,73204,73452," Yeah I feel like those are sort of like safety measures or cause I also don’t want to feel like I can’t move around in ways that I want to. Also understanding them right, I’m not from here I don’t have ownership over the neighborhoods that I visit",narrator,False
+410,Capri Kasai,Safety Concerns,I have safety concerns,words+embedding,81.8,15378,15435,"Silverman: What are your like, everyday safety concerns?
 ",,False
-409,Capri Kasai,Safety Concerns,men make me uncomfortable,char+words,80.0,17617,17642, make me feel comfortable,narrator,False
-410,Abigail Thomas,Sexual Orientation,"""Sometimes I wake up gay, sometimes I wake up bi, pan, aromantic, asexual, homoromantic asexual...""",exact,100.0,28197,28291,"Sometimes I wake up gay, sometimes I wake up bi, pan, aromantic, asexual, homoromantic asexual",narrator,False
-411,Aelita Parizek,Sexual Orientation,"""I came out as 'bisexual' when I was fourteen""",char+words+embedding,97.7,7969,8013,I came out as “bisexual’ when I was fourteen,narrator,False
-412,Aiden Simon,Sexual Orientation,I am queer,embedding only,80.0,6962,7188,"I don’t know. Like, I don’t—I don’t remember a moment at which I was like, exposed to like, queerness in any capacity when I was young, but I think that’s just because it was never, like—it was always like, there in some way. ",narrator,True
-413,Akasha Barker,Sexual Orientation,"""I don’t like gay on gay, masculine on masculine.""",exact,100.0,26742,26789,"I don’t like gay on gay, masculine on masculine",narrator,False
-414,Allison Charde,Sexual Orientation,I'm gay,exact,100.0,19221,19228,I’m gay,narrator,False
-415,Amaree Jael,Sexual Orientation,"From a very young age, I knew I wasn't straight or cis and identified more with boys than girls. I liked girls but wasn't sure what that meant because it wasn't explored at home; I just knew I was different.",char+words+embedding,73.8,23060,23266,"d from a very young age I always knew that I wasn't straight, or sort of cis, I knew I identified more with the boys than the girls. I knew I liked girls but I wasn't sure what it was because there was no e",narrator,False
-416,Andrea Long Chu,Sexual Orientation,I didn't find heterosexual sex interesting,char+words+embedding,61.9,35133,35175,"ked in, then heterosexual sex was just, it",narrator,False
-417,Andrea Long Chu,Sexual Orientation,"""I had no attraction to men.""",exact,100.0,18967,18993,I had no attraction to men,narrator,False
-418,Andrea Long Chu,Sexual Orientation,I'm in a relationship with a cis woman,embedding only,71.1,24542,24585,We are now both trans. They’re non binary. ,narrator,True
-419,Ari Brostoff,Sexual Orientation,"""I spent a lot of me in middle school announcing that I was Bisexual and... trying out different ways of expressing that""",char+words+embedding,87.1,8506,8622, time in middle school announcing that I was Bisexual and you know like trying out different ways of expressing that,narrator,False
-420,Armani Dae,Sexual Orientation,"[when asked about sexuality]: ""no label or pansexual""",exact,100.0,7344,7365,No label or pansexual,narrator,False
-421,B. Hawk Snipes,Sexual Orientation,"""I usually date mostly men that are more on the masculine side.""",exact,100.0,64575,64636,I usually date mostly men that are more on the masculine side,narrator,False
-422,B. Hawk Snipes,Sexual Orientation,"""I hid [my sexuality] with sarcasm and jokes and being an artist and entertainer""",char+words+embedding,93.8,4650,4714,it with sarcasm and jokes and being an artist and an entertainer,narrator,False
-423,Abigail Thomas,Transitioning,"""I’ve gotten SRS, my hormones, I’m transitioning well.""",exact,100.0,12336,12388,"I’ve gotten SRS, my hormones, I’m transitioning well",narrator,False
-424,Aelita Parizek,Transitioning,I've been on Testosterone since November 2017.,char+words+embedding,77.8,25603,25648, say. I’ve been on testosterone since—I feel ,narrator,False
-425,Akasha Barker,Transitioning,"""I transitioned, immediately. And I started taking hormones, off the streets,
+411,Capri Kasai,Safety Concerns,men make me uncomfortable,char+words,80.0,17617,17642, make me feel comfortable,narrator,False
+412,Abigail Thomas,Sexual Orientation,"""Sometimes I wake up gay, sometimes I wake up bi, pan, aromantic, asexual, homoromantic asexual...""",exact,100.0,28197,28291,"Sometimes I wake up gay, sometimes I wake up bi, pan, aromantic, asexual, homoromantic asexual",narrator,False
+413,Aelita Parizek,Sexual Orientation,"""I came out as 'bisexual' when I was fourteen""",char+words+embedding,97.7,7969,8013,I came out as “bisexual’ when I was fourteen,narrator,False
+414,Aiden Simon,Sexual Orientation,I am queer,embedding only,80.0,6962,7188,"I don’t know. Like, I don’t—I don’t remember a moment at which I was like, exposed to like, queerness in any capacity when I was young, but I think that’s just because it was never, like—it was always like, there in some way. ",narrator,True
+415,Akasha Barker,Sexual Orientation,"""I don’t like gay on gay, masculine on masculine.""",exact,100.0,26742,26789,"I don’t like gay on gay, masculine on masculine",narrator,False
+416,Allison Charde,Sexual Orientation,I'm gay,exact,100.0,19221,19228,I’m gay,narrator,False
+417,Amaree Jael,Sexual Orientation,"From a very young age, I knew I wasn't straight or cis and identified more with boys than girls. I liked girls but wasn't sure what that meant because it wasn't explored at home; I just knew I was different.",char+words+embedding,73.8,23060,23266,"d from a very young age I always knew that I wasn't straight, or sort of cis, I knew I identified more with the boys than the girls. I knew I liked girls but I wasn't sure what it was because there was no e",narrator,False
+418,Andrea Long Chu,Sexual Orientation,I didn't find heterosexual sex interesting,char+words+embedding,61.9,35133,35175,"ked in, then heterosexual sex was just, it",narrator,False
+419,Andrea Long Chu,Sexual Orientation,"""I had no attraction to men.""",exact,100.0,18967,18993,I had no attraction to men,narrator,False
+420,Andrea Long Chu,Sexual Orientation,I'm in a relationship with a cis woman,embedding only,71.1,24542,24585,We are now both trans. They’re non binary. ,narrator,True
+421,Ari Brostoff,Sexual Orientation,"""I spent a lot of me in middle school announcing that I was Bisexual and... trying out different ways of expressing that""",char+words+embedding,87.1,8506,8622, time in middle school announcing that I was Bisexual and you know like trying out different ways of expressing that,narrator,False
+422,Armani Dae,Sexual Orientation,"[when asked about sexuality]: ""no label or pansexual""",exact,100.0,7344,7365,No label or pansexual,narrator,False
+423,B. Hawk Snipes,Sexual Orientation,"""I usually date mostly men that are more on the masculine side.""",exact,100.0,64575,64636,I usually date mostly men that are more on the masculine side,narrator,False
+424,B. Hawk Snipes,Sexual Orientation,"""I hid [my sexuality] with sarcasm and jokes and being an artist and entertainer""",char+words+embedding,93.8,4650,4714,it with sarcasm and jokes and being an artist and an entertainer,narrator,False
+425,Abigail Thomas,Transitioning,"""I’ve gotten SRS, my hormones, I’m transitioning well.""",exact,100.0,12336,12388,"I’ve gotten SRS, my hormones, I’m transitioning well",narrator,False
+426,Aelita Parizek,Transitioning,I've been on Testosterone since November 2017.,char+words+embedding,77.8,25603,25648, say. I’ve been on testosterone since—I feel ,narrator,False
+427,Akasha Barker,Transitioning,"""I transitioned, immediately. And I started taking hormones, off the streets,
 immediately. I started taking shots, pills.""",exact,100.0,28468,28587,"I transitioned, immediately. And I started taking hormones, off the streets, immediately. I started taking shots, pills",narrator,False
-426,Akasha Barker,Transitioning,Surgery for a hernia I was born with made me realize it was possible to change myself.,char+words+embedding,57.6,20303,20388,"t—I had a hernia, I was born with a hernia, and I got surgery done to it. And I was l",narrator,False
-427,Alyssa Pariah,Transitioning,Got cosmetic surgery(like silicone injections) for feminization in Guadalajara,char+words+embedding,52.6,28977,29055,"gery. Yeah cosmetic surgery for femininization. Your face, your body, whatever",narrator,False
-428,Ash,Transitioning,"""I decided to go on T and have top surgery""",exact,100.0,63829,63870,I decided to go on T and have top surgery,narrator,False
-429,Akasha Barker,Identity Self-Description,I am a trans woman,embedding only,66.7,263,352,This is an oral history project centered on the experiences of trans identifying people. ,interviewer,True
-430,Alyssa Pariah,Identity Self-Description,I am a trans woman,embedding only,83.3,240,331,This is an oral history project centered from the experiences of trans identifying people. ,interviewer,True
-431,Angal Field,Identity Self-Description,I am a trans man,embedding only,81.2,219,308,This is an oral history project centered on the experiences of trans identifying people. ,interviewer,True
-432,Armani Dae,Identity Self-Description,I am a trans man,exact,100.0,23053,23069,I am a trans man,narrator,False
+428,Akasha Barker,Transitioning,Surgery for a hernia I was born with made me realize it was possible to change myself.,char+words+embedding,57.6,20303,20388,"t—I had a hernia, I was born with a hernia, and I got surgery done to it. And I was l",narrator,False
+429,Alyssa Pariah,Transitioning,Got cosmetic surgery(like silicone injections) for feminization in Guadalajara,char+words+embedding,52.6,28977,29055,"gery. Yeah cosmetic surgery for femininization. Your face, your body, whatever",narrator,False
+430,Ash,Transitioning,"""I decided to go on T and have top surgery""",exact,100.0,63829,63870,I decided to go on T and have top surgery,narrator,False
+431,Akasha Barker,Identity Self-Description,I am a trans woman,embedding only,66.7,263,352,This is an oral history project centered on the experiences of trans identifying people. ,interviewer,True
+432,Alyssa Pariah,Identity Self-Description,I am a trans woman,embedding only,83.3,240,331,This is an oral history project centered from the experiences of trans identifying people. ,interviewer,True
+433,Angal Field,Identity Self-Description,I am a trans man,embedding only,81.2,219,308,This is an oral history project centered on the experiences of trans identifying people. ,interviewer,True
+434,Armani Dae,Identity Self-Description,I am a trans man,exact,100.0,23053,23069,I am a trans man,narrator,False
