@@ -2,11 +2,12 @@
 
 Reads outputs/collection/picks/<pipeline>_<model>.csv and, when present, judge decisions in
 outputs/collection/judged.csv with each run's candidate pairs in judge_candidates.csv (judge_collection.py run).
-A person's label in data/expansion/fallback_check_N.csv (judge_collection.py fallback) replaces the judge's answer
-for that pair. Writes outputs/collection_eval/<split>/.
+For runs a person fully checked (data/expansion/fallback_check_N.csv, judge_collection.py fallback), the person's
+labels replace the judge's answers on the pairs it accepted. Writes outputs/collection_eval/<split>/.
 """
 import argparse
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -30,6 +31,8 @@ def person_labels(checks=CHECKS):
     """{pair: same fact?} from the labeled rows of every person check of the judge (fallback_check_N.csv)."""
     out = {}
     for path in sorted(checks.glob("fallback_check_*.csv")):
+        if not re.fullmatch(r"fallback_check_\d+\.csv", path.name):
+            continue  # card sheets and other copies are not label files
         df = pd.read_csv(path, dtype={"same_fact": str}, keep_default_na=False)
         df = df[df["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
         out |= {(n, int(s), int(e), int(r)): f.strip().lower().startswith("y")
@@ -37,36 +40,47 @@ def person_labels(checks=CHECKS):
     return out
 
 
-def judged(folder=OUTPUTS / "collection", checks=CHECKS):
-    """{(run, sample): the same-fact pairs among that run's own candidates}, so a run's semantic score never depends on
-    which other runs were judged. A person's label replaces the judge's answer wherever there is one."""
-    if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
-        return {}
-    answer = judge_answers(folder) | person_labels(checks)
+def _runs(folder, narrators):
+    """{(run, sample): that run's own candidate pairs}, limited to `narrators` when given."""
     c = pd.read_csv(folder / "judge_candidates.csv")
-    return {(run, int(sample)): frozenset(t for t in zip(part["narrator"], part["start"], part["end"], part["sheet_row"])
-                                          if answer.get(t)) for (run, sample), part in c.groupby(["run", "sample"])}
+    if narrators is not None:
+        c = c[c["narrator"].isin(narrators)]
+    return {(run, int(sample)): set(zip(part["narrator"], part["start"], part["end"], part["sheet_row"]))
+            for (run, sample), part in c.groupby(["run", "sample"])}
 
 
-def person_checked(folder=OUTPUTS / "collection", checks=CHECKS):
-    """{(run, sample): (pairs the judge accepted among the run's own candidates, how many of them a person labeled)}.
-    A run whose two counts are equal is scored entirely from people's labels for its semantic matches."""
+def judged(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
+    """{(run, sample): the same-fact pairs among that run's own candidates}, so a run's semantic score never depends on
+    which other runs were judged. For a run whose every judge-accepted pair a person checked (section 8's fallback),
+    the person's labels decide those pairs; every other run keeps the judge's answers. Labels on pairs the judge
+    rejected (the decoys) never change a score: they only measure how often the judge misses a match."""
     if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
         return {}
     judge, person = judge_answers(folder), person_labels(checks)
-    c = pd.read_csv(folder / "judge_candidates.csv")
     out = {}
-    for (run, sample), part in c.groupby(["run", "sample"]):
-        accepted = {t for t in zip(part["narrator"], part["start"], part["end"], part["sheet_row"]) if judge.get(t)}
-        out[(run, int(sample))] = (len(accepted), sum(t in person for t in accepted))
+    for key, own in _runs(folder, narrators).items():
+        accepted = {t for t in own if judge.get(t)}
+        full = bool(accepted) and all(t in person for t in accepted)
+        out[key] = frozenset(t for t in accepted if person[t]) if full else frozenset(accepted)
     return out
 
 
-def judge_vs_person(folder=OUTPUTS / "collection", checks=CHECKS):
+def person_checked(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
+    """{(run, sample): (pairs the judge accepted among the run's own candidates, how many of them a person labeled)}.
+    A run whose two counts are equal is scored from people's labels."""
+    if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
+        return {}
+    judge, person = judge_answers(folder), person_labels(checks)
+    return {key: (len(acc := {t for t in own if judge.get(t)}), sum(t in person for t in acc))
+            for key, own in _runs(folder, narrators).items()}
+
+
+def judge_vs_person(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
     """How the judge's answers compare with people's labels on the pairs a person checked."""
     if not (folder / "judged.csv").exists():
         return {}
     judge, person = judge_answers(folder), person_labels(checks)
+    person = {t: v for t, v in person.items() if narrators is None or t[0] in narrators}
     acc = [same for t, same in person.items() if judge.get(t) is True]
     rej = [same for t, same in person.items() if judge.get(t) is False]
     return dict(accepted_checked=len(acc), accepted_confirmed=int(sum(acc)),
@@ -92,7 +106,8 @@ def main():
     args = ap.parse_args()
     gold = C.gold()
     gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
-    pairs, checked = judged(), person_checked()
+    names = set(gold["narrator"])
+    pairs, checked = judged(narrators=names), person_checked(narrators=names)
     rows, per_narrator = [], []
     for path in sorted(PICKS.glob("*.csv")):
         if path.stem.endswith(("_dropped", "_votes")):
@@ -132,7 +147,7 @@ def main():
     if per_narrator:
         pd.concat(per_narrator).to_csv(out / "per_narrator.csv", index=False)
     (out / "judged_pairs.json").write_text(json.dumps(dict(count=len(frozenset().union(*pairs.values())))))
-    versus = judge_vs_person()
+    versus = judge_vs_person(narrators=names)
     if versus.get("accepted_checked") or versus.get("rejected_checked"):
         (out / "judge_vs_person.json").write_text(json.dumps(versus))
         print(f"person checks: {versus['accepted_confirmed']} of {versus['accepted_checked']} judge-accepted pairs "

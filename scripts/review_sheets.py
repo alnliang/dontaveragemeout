@@ -11,6 +11,7 @@ apply link|judge|fallback <export.csv>: copies the answers from a sheet download
 """
 import argparse
 import csv
+import re
 import textwrap
 from pathlib import Path
 
@@ -125,8 +126,10 @@ def answers(path):
             current = {}
         elif label in ANSWER:
             current[ANSWER[label]] = rest[0] if rest else ""
-        elif typed:  # the answer was typed into the label cell, e.g. "→ Same fact? y"
-            current[ANSWER[typed]] = rest[0] if rest else label.split("?", 1)[1].strip()
+        elif typed:  # the answer was typed into the label cell, e.g. "→ Same fact? y" or "→ Same fact? y/n n"
+            words = [w for w in re.split(r"[^a-z/]+", label.split("?", 1)[1].lower()) if w and w != "y/n"]
+            inline = next((w for w in words if w in ("y", "n", "yes", "no")), " ".join(words))
+            current[ANSWER[typed]] = rest[0] if rest and yes_no(rest[0]) in ("y", "n") else inline
         elif label == "ID":
             out[rest[0]], current = current, {}
     return out
@@ -138,6 +141,8 @@ def yes_no(value):
 
 
 def apply(kind, path, round_=1, part=1, labeler=""):
+    if labeler and kind != "judge":
+        raise SystemExit("--labeler is only for a second person's copy of a judge check")
     got = answers(path)
     name = {"link": "link_review.csv", "judge": judge_file(round_, labeler).name, "fallback": fallback_file(part).name}[kind]
     df = read_csv_exact(EXP / name)
@@ -149,6 +154,9 @@ def apply(kind, path, round_=1, part=1, labeler=""):
         df[col] = [got[i].get(col, "") for i in ids]
         if col != "corrected_source":
             df[col] = df[col].map(yes_no)
+            bad = sorted(set(df[col]) - {"y", "n", ""})
+            if bad:
+                raise SystemExit(f"answers that aren't y or n in {path}: {bad[:5]}; fix them in the sheet and download again")
     df.to_csv(EXP / name, index=False)
     answered = [c for c in df.columns if c in ("correct", "same_fact")][0]
     print(f"{name}: {(df[answered] != '').sum()} of {len(df)} answered; "

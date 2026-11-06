@@ -2,6 +2,7 @@ import csv
 import importlib.util
 
 import pandas as pd
+import pytest
 
 from averagemeout import collection as C
 
@@ -46,20 +47,23 @@ def test_answers_typed_into_the_label_cell_are_read(tmp_path):
     assert rs.answers(path) == {"1 / 0 / 5": {"same_fact": "y"}, "2 / 5 / 9": {"same_fact": "n"}}
 
 
-def test_person_labels_replace_the_judge_in_scoring(tmp_path):
+def test_person_labels_replace_the_judge_only_for_fully_checked_runs(tmp_path):
     ev = script("evaluate_collection")
-    a, b = ("N", 0, 10, 1), ("N", 20, 30, 2)
-    judged, cands = frames([a, b], [True, False], [("A", 0, a), ("A", 0, b)])
+    a, b, c, d = ("N", 0, 10, 1), ("N", 20, 30, 2), ("N", 40, 50, 3), ("T", 0, 10, 4)
+    judged, cands = frames([a, b, c, d], [True, False, True, True],
+                           [("A", 0, a), ("A", 0, b), ("B", 0, a), ("B", 0, c), ("A", 0, d)])
     judged.to_csv(tmp_path / "judged.csv", index=False)
     cands.to_csv(tmp_path / "judge_candidates.csv", index=False)
     pd.DataFrame([dict(zip(KEY, a), same_fact="n"), dict(zip(KEY, b), same_fact="y")]).to_csv(
         tmp_path / "fallback_check_1.csv", index=False)
-    assert ev.judged(tmp_path, tmp_path)[("A", 0)] == {b}  # the person overrules the judge both ways
-    assert ev.person_checked(tmp_path, tmp_path)[("A", 0)] == (1, 1)
-    assert ev.judge_vs_person(tmp_path, tmp_path) == dict(accepted_checked=1, accepted_confirmed=0,
-                                                          rejected_checked=1, rejected_but_same_fact=1)
-    (tmp_path / "fallback_check_1.csv").unlink()
-    assert ev.judged(tmp_path, tmp_path)[("A", 0)] == {a}  # no labels: the judge's answers stand
+    pd.DataFrame([dict(zip(KEY, a), same_fact="y")]).to_csv(tmp_path / "fallback_check_1_cards.csv", index=False)
+    got = ev.judged(tmp_path, tmp_path, narrators={"N"})
+    assert got[("A", 0)] == set()  # fully checked: the person's "no" on a counts; the decoy b's "yes" doesn't
+    assert got[("B", 0)] == {a, c}  # not fully checked (c has no label): the judge's answers stand
+    assert ev.person_checked(tmp_path, tmp_path, narrators={"N"}) == {("A", 0): (1, 1), ("B", 0): (2, 1)}
+    assert ev.person_checked(tmp_path, tmp_path)[("A", 0)] == (2, 1)  # without the split, T's pair counts too
+    assert ev.judge_vs_person(tmp_path, tmp_path, narrators={"N"}) == dict(
+        accepted_checked=1, accepted_confirmed=0, rejected_checked=1, rejected_but_same_fact=1)
 
 
 def test_a_second_labeler_gets_a_blank_shuffled_copy_and_answers_go_to_their_own_file(tmp_path, monkeypatch):
@@ -84,3 +88,21 @@ def test_a_second_labeler_gets_a_blank_shuffled_copy_and_answers_go_to_their_own
 def test_two_people_agreement_and_kappa():
     jc = script("judge_collection")
     assert jc.kappa([True, True, False, False], [True, False, False, False]) == (0.75, 0.5)
+
+
+def test_typed_answers_with_the_placeholder_or_a_comment_are_read_and_odd_answers_refused(tmp_path, monkeypatch):
+    rs = script("review_sheets")
+    monkeypatch.setattr(rs, "EXP", tmp_path)
+    path = tmp_path / "export.csv"
+    rows = [["→ Same fact? y/n n", ""], ["ID", "1 / 0 / 5"], ["→ Same fact? Y - implied", ""], ["ID", "2 / 5 / 9"],
+            ["→ Same fact? maybe", ""], ["ID", "3 / 9 / 12"]]
+    csv.writer(open(path, "w", encoding="utf-8", newline=""), lineterminator="\n").writerows(rows)
+    got = rs.answers(path)
+    assert got["1 / 0 / 5"]["same_fact"] == "n" and got["2 / 5 / 9"]["same_fact"] == "y"
+    sheet = pd.DataFrame([dict(narrator="N", start=str(s_), end=str(e), sheet_row=str(r), same_fact="")
+                          for r, s_, e in ((1, 0, 5), (2, 5, 9), (3, 9, 12))])
+    sheet.to_csv(tmp_path / "fallback_check_1.csv", index=False)
+    with pytest.raises(SystemExit, match="aren't y or n"):
+        rs.apply("fallback", path, part=1)
+    with pytest.raises(SystemExit, match="only for"):
+        rs.apply("fallback", path, part=1, labeler="katie")

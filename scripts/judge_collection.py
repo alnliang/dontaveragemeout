@@ -9,7 +9,9 @@ judge answer (fewer of each if either answer has fewer than 25 unused pairs), to
 agree --round N [--labeler NAME]: the judge's agreement with that round's labels (or a second person's copy of them,
 judge_check_N_NAME.csv); section 5 requires at least 90%.
 people --round N --labeler NAME: how often two people agree on the same round: the round's labels against NAME's.
-fallback --runs R ... [--part N] [--decoys 50]: the person check that replaces the judge when it misses 90% (section 8).
+fallback --runs R ... [--part N] [--decoys 50] [--split test]: the person check that replaces the judge when it misses
+90% (section 8); test narrators unless --split dev. For part 2 and later, list every run checked so far plus the new
+ones, so the decoys come from all of them and the sheet doesn't reveal which pipeline triggered the part.
 Writes data/expansion/fallback_check_N.csv: every pair the judge accepted among the runs' own candidates (first sample),
 plus --decoys random pairs it rejected, minus pairs earlier parts already hold, shuffled. The judge's answers and the
 run names are left out so labelers see neither. evaluate_collection.py then uses the labels in place of the judge's.
@@ -97,7 +99,7 @@ def decisions(reqs, alias):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["run", "sample", "agree", "fallback", "people"])
-    ap.add_argument("--split", choices=["dev", "test"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test"], help="dev by default; test for fallback")
     ap.add_argument("--k", type=int, default=3, help="candidate picks per unmatched note")
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--round", type=int, default=1, help="which labeled check to write or score")
@@ -106,6 +108,8 @@ def main():
     ap.add_argument("--decoys", type=int, default=50, help="fallback: rejected pairs mixed in")
     ap.add_argument("--labeler", default="", help="agree/people: a second person's copy (judge_check_N_NAME.csv)")
     args = ap.parse_args()
+    if args.action != "fallback":
+        args.split = args.split or "dev"
     cfg = load_config("configs/expansion.yaml")
     alias = cfg["judge"]
     if args.action == "run":
@@ -144,27 +148,42 @@ def main():
         sheet.to_csv(path, index=False)
         print(f"wrote {len(sheet)} pairs to {path}")
     elif args.action == "fallback":
+        split = args.split or "test"  # the fallback is for the test narrators; dev only when asked for
         path = fallback_file(args.part)
         if path.exists():
             raise SystemExit(f"{path} exists; it holds a person's labels")
         if not args.runs:
-            raise SystemExit("name the runs to check with --runs: the top pipeline and any within 5 points of it")
+            raise SystemExit("name the runs to check with --runs: every run checked so far plus any now within 5 points")
+        for f in (JUDGED, CANDIDATES, *(fallback_file(p) for p in range(1, args.part))):
+            if not f.exists():
+                raise SystemExit(f"{f} is missing; run judge_collection.py run --split {split} or build earlier parts first")
         gold = C.gold()
-        gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
-        cands = pd.read_csv(CANDIDATES)
-        missing = [r for r in args.runs if not ((cands["run"] == r) & cands["narrator"].isin(gold["narrator"])).any()]
+        gold = gold[gold["narrator"].isin(C.DEV) == (split == "dev")]
+        cands, judged = pd.read_csv(CANDIDATES), pd.read_csv(JUDGED)
+        mine = cands[cands["run"].isin(args.runs) & (cands["sample"] == 0) & cands["narrator"].isin(gold["narrator"])]
+        missing = sorted(set(args.runs) - set(mine["run"]))
         if missing:
-            raise SystemExit(f"no {args.split} candidates for {missing}; run judge_collection.py run --split {args.split}")
+            raise SystemExit(f"no {split} candidates for {missing}; run judge_collection.py run --split {split}")
+        decided = set(judged[KEY].itertuples(index=False, name=None))
+        undecided = {t for t in mine[KEY].itertuples(index=False, name=None) if t not in decided}
+        if undecided:
+            raise SystemExit(f"{len(undecided)} candidate pairs have no judge decision yet; rerun "
+                             f"judge_collection.py run --split {split} until every pair is judged")
+        notes = gold.set_index("sheet_row")
+        stale = {t for t in mine[KEY].itertuples(index=False, name=None)
+                 if t[3] not in notes.index or notes.loc[t[3], "narrator"] != t[0]}
+        if stale:
+            raise SystemExit(f"{len(stale)} candidate pairs point to notes that are no longer in the gold data; "
+                             f"rebuild picks and rerun judge_collection.py run --split {split}")
         exclude = {t for p in range(1, args.part) for t in pd.read_csv(fallback_file(p))[KEY].itertuples(index=False, name=None)}
-        pairs, accepted, rejected = fallback_pairs(pd.read_csv(JUDGED), cands, args.runs, set(gold["narrator"]),
+        pairs, accepted, rejected = fallback_pairs(judged, cands, args.runs, set(gold["narrator"]),
                                                    args.decoys, exclude, seed=618 + args.part)
-        notes = gold.set_index("sheet_row")["note_text"]
-        sheet = pairs.assign(note_text=pairs["sheet_row"].map(notes),
+        sheet = pairs.assign(note_text=pairs["sheet_row"].map(notes["note_text"]),
                              passage=[C.passage(n, s, e) for n, s, e in zip(pairs["narrator"], pairs["start"], pairs["end"])],
                              same_fact="")
         sheet.to_csv(path, index=False)
-        print(f"wrote {len(sheet)} pairs to {path}: {accepted} the judge accepted and {rejected} it rejected, shuffled "
-              f"(about {round(len(sheet) * 36 / 60)} minutes to label at round 3's pace)")
+        print(f"wrote {len(sheet)} {split} pairs ({gold['narrator'].nunique()} narrators) to {path}: {accepted} the judge "
+              f"accepted and {rejected} it rejected, shuffled (about {round(len(sheet) * 36 / 60)} minutes to label)")
     elif args.action == "people":
         if not args.labeler:
             raise SystemExit("name the second person's copy with --labeler")
