@@ -233,6 +233,8 @@ Pre-split picks, selector scores, positional judge decisions/candidate tables, a
 
 The three completed judge-check CSVs remain historical evidence with their original row numbers and embedded note text. Round 3 remains 41/50 (82%); its two checks of the old compound note were both labeled no. The human-review fallback still applies. The source correction does not reset judge validation or authorize another calibration round.
 
+**Dev rebuild and prompt freeze (2026-11-06).** After the two new links were confirmed, the dev picks, the selector, judge decisions and scores were rebuilt against the 433-note benchmark (`outputs/collection_eval/dev/`); only 6 new Gemma answers and 105 judge pairs were needed. Dev semantic recall (3x cap) moved by at most 0.06 per run; P5 is still highest (0.845) and P4-selector is within 5 points. The prompts were then frozen: `frozen_prompts_sha256` in `configs/expansion.yaml` is the sha256 of `configs/expansion_prompts.yaml` at this commit.
+
 **After test scoring:** none yet.
 
 ## References

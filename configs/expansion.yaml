@@ -1,7 +1,7 @@
 # Data-expansion pipelines (docs/data_expansion.md); prompts live in configs/expansion_prompts.yaml.
 # After the dev runs, Alan or Katie set frozen_prompts_sha256 to `shasum -a 256 configs/expansion_prompts.yaml`;
 # test narrators run only with that exact prompt file.
-frozen_prompts_sha256: null
+frozen_prompts_sha256: 87f9cd223ad6de9afacfc7ce39f5a5ed266d5038aa657c4a0fc27e02839ea8ba
 
 # P2: each model's P1 samples, voted across model families; a span is accepted when at least min_models agree.
 p2: {models: [opus, gemma4], samples: 3, min_models: 2}
