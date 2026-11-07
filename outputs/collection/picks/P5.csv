@@ -1,0 +1,420 @@
+narrator,start,end,quote,cluster,score,sample,models,accepted,pipeline
+Aiden Simon,511,529,I go by he or they,Pronouns,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,498,505,I am 28,Age,0.6666666666666666,0,"P2,P3_opus",True,P5
+Aiden Simon,11582,11670,"I went to art school at MICA [Maryland Institute College of Art], which is in Baltimore.",Academics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,14779,14836,"I was like, very, very normatively “boy” for a long time.",Fashion/Appearance,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,17591,17618,I was studying photography.,Academics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,44147,44221,"I most frequently like, outwardly identify myself as like, queer and trans",Identity Self-Description,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,1718,1749,I grew up primarily in Stanford,Hometown,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,9085,9114,I’ve always been pretty femme,Gender Expression/Social Experiments,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,17790,17895,"I went to grad school, um, in Chicago, at SAIC [School of the Art Institute of Chicago] to do photography",Academics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,44905,45102,"I’m happy that I like, feel really comfortable and really like, supported in, um, like, identifying sort of as like, a man, but also like, very much not, and like, primarily wearing women’s clothes",Identity Self-Description,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,20598,20696,"I started doing an internship with a gallery called Michael Foley, that at the time was in Chelsea",Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,21219,21270,"they, um, decided to bring me on as their registrar",Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,22447,22522,"I worked at this gallery for about nine months, and then I moved to Chicago",Career/Work,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,13790,13837,I started taking hormones when I was a freshman,Transitioning,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,1937,2012,"outside LA when I was really little, and then Palo Alto for a little while.",Hometown,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,19614,19671,I work with this artist now whose name is Mika Rottenberg,Media/Entertainment,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,18850,18919,I started making a series of self-portraits when I was in high school,Hobbies/Affinities,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,5621,5736,"I can like, decide what nickname I want to go by and like, how I want to sort of like, front myself to these people",Gender Expression/Social Experiments,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,29798,29934,"probably my most, like, precious object is a—this like, satin—pink satin blanket that my mom’s mom made for me when I was really little.",Fashion/Appearance,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,479,493,"Um, I’m Aiden.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,17672,17684,Not as much.,Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,17970,17998,"Um, but it’s still in there.",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,12871,12995,"There was this, um, trans support group that I started going to at this center that was like, a walking distance from campus",Community,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,7349,7390,"I’m like, not someone who like, exercises",Personality/Characteristics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,15587,15690,"that was these older—like, fifty-year-old, sixty-year-old—trans guys who met for dinner at Panera Bread",Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,1813,1893,"we used to move around, um, kind of in between California and Connecticut a lot.",Hometown,0.3333333333333333,0,P2,True,P5
+Aiden Simon,23202,23261,"I decided to come back, like, specifically for this gallery",Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,37335,37383,"I also have like, a—a drawing practice, as well.",Hobbies/Affinities,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Aiden Simon,43384,43430,I spent a lot of time at Metro in those years.,Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,4821,4859,I really loved moving when I was a kid,Hobbies/Affinities,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,17691,17747,"I ended up, um, really changing to drawing and sculpture",Hobbies/Affinities,0.6666666666666666,0,"P2,P3_opus",True,P5
+Aiden Simon,10634,10689,"I had like, a fairly gender-neutral nickname growing up",Gender Discovery,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,44236,44253,culturally Jewish,Religion,0.6666666666666666,0,"P2,P3_opus",True,P5
+Aiden Simon,11671,11762,"Um, and that was like, actually the—the moment that I like, publicly started transitioning.",Transitioning,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,1649,1717,"Um, I think for both of those, I was probably living in Connecticut.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,37931,38217,"Um, I feel like I haven’t spent so much time in Baltimore since I was like, a pretty young person, um, but I think that the advantage of living in Baltimore is the cost of living is so much lower there that you actually can like, experiment and have time to like, really develop things.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,37775,37930,"I mean, I—I think, like, it’s more for me, like, New York is a place where I can get paid to like, do art-related work—um, like, separate from my practice.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,19377,19456,"Um, yeah, but when I was really little, I didn’t think of myself as a creative.",Personality/Characteristics,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Aiden Simon,16639,16743,"I think I was probably the youngest person even in the other support—in like, the younger support group.",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,32392,32468,I’ve been working on this piece for many years that’s called My Little Pony.,Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,8873,8985,"she was abroad when I was seriously thinking about transitioning, which was when I was like, sixteen, seventeen.",Gender Discovery,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,12546,12635,"there definitely wasn’t like, a—a trans community on campus, just because it was so small",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Aiden Simon,6976,7187,"Like, I don’t—I don’t remember a moment at which I was like, exposed to like, queerness in any capacity when I was young, but I think that’s just because it was never, like—it was always like, there in some way.",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,7392,7440,"And, um, I ended up meeting my first girlfriend.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,44671,44771,"Um, I mean, I like—I think I—I really like, like, being able to like, float between a lot of things.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,18690,18843,"But I never, um—I don’t think it was my intention until I was probably like, fourteen or fifteen and really falling in love with cameras and photography.",Career/Work,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Aiden Simon,18009,18069,Is art photography something that you always did growing up?,Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,945,1035,"Um, but I think my most, like, distinct early memory is, um, the first time I went skiing.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,37465,37505,"Yeah, um, my website is aiden-simon.com.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,10952,10969,Not particularly.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,45190,45388,"Um, and like, one of the—one of the things like, in this like, um—in terms of my identity that I feel like, really blessed about now, is that I have a boss who—who really like, sees and values that.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,760,944,"My—I think my earliest memory is when my parents took the side off of my crib and like, lowered it down to be a toddler bed, and I just remember being like, “Wow, I’m such a big girl.”",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,25157,25203,I briefly moved in with my partner in Bed-Stuy,Hometown,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Aiden Simon,31603,31824,"I feel like over the years, I’ve become a much less social New Yorker, um, and I—I think like, I have this like, mindset of like, “I’m here—I’m here because this is like, where there’s like, work in the art world for me.”",Personality/Characteristics,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Aiden Simon,7483,7565,"I stayed on the track team, because I was like, totally infatuated with this girl.",Sexual Orientation,0.3333333333333333,0,P3_opus,True,P5
+Aiden Simon,14328,14505,"Like, most men wear like, watches and have like, different haircuts, and like”—it was just this like, whole, um, crazy idea of gender that was so, like, John Money, and so 60’s.",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,5998,6094,"Um, I’m trying to think like, what—what was my exposure to like, queer culture when I was a kid?",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,10727,10777,it pretty much just stuck until I changed my name.,Transitioning,0.3333333333333333,0,P3_opus,True,P5
+Aiden Simon,47488,47572,"My first girlfriend gave this to me, and I used to live it—listen to it all the time",Media/Entertainment,0.3333333333333333,0,P3_opus,True,P5
+Aiden Simon,6095,6438,"I remember this one instance when I was—I was probably seven, and my mom and my sister and I were going to the library, and there was this guy—got out of the car and there was this man who was wearing his watch on his right hand, and someone at school must have told me that like, that signified that you were gay, and I was like, “Leah, Leah!",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,38218,38272,"Um, and Chicago I think is like, somewhere in between.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,21544,21623,"I hate thinking about like, the art market all the time when I'm making things.",Career/Work,0.3333333333333333,0,P3_opus,True,P5
+Aiden Simon,4111,4145,I grew up in a pretty liberal area,Community,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Aiden Simon,14506,14542,"Um, I just lost my train of thought.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,29935,29974,"Um, it’s like, literally falling apart.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,31907,32308,"I think that the only space that I have like, some sorrow about being closed, even though—not as an actual space, like, just that it was there—is, um, Excess, in Chelsea, because my best friend and I used to go there all the time, because he was teaching at FIT [Fashion Institute of Technology] and I was working at a gallery in Chelsea, and so it was like, a great, really cheap meeting spot for us.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,31825,31906,"Um, I don’t know that there’s one space that like, feels particularly dear to me.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,10970,11070,"When I was a kid, we used to go, um, with my extended family to North Carolina, to the beach, a lot.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,8200,8387,"Um, and I think like, the combo of—of having a supportive friend group and also having a girlfriend who like, no one would fuck with, um, I felt very protected and supported in my school.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,14837,14954,"Um, I mean, I think I—I needed to do that, also, just to like, prove to other people that I was like, actually a boy.",Gender Discovery,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,6439,6514,"Like, that guy’s gay,” and she was like, “What—what are you talking about?”",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,18078,18093,"Um, yes and no.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,5511,5558,"Um, and I was just like, “Wow, this is so cool.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,40595,40880,"Um, I mean, I think that—that for me, like, the first time I lived in New York, um—is partly because I—my very dear friend is a cis gay man and incredibly queer, but the spaces that, um—like, he I don’t think feels the need all the time to like, not be in spaces that are just gay men.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,19467,19524,"Do you have any favorite photographers, artists, museums?",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,710,759,"One is like, way less interesting than the other.",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,13915,14003,"And I was seeing this—uh, it’s like back in the day of like, um, “real-life experience.”",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,14955,15059,"Um, but I think I like, transitioned at this moment where that was like, increasingly not such an issue.",Transitioning,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,4226,4393,"Um… I would say, like, I—I didn’t grow up with them, like, exposing me to queer culture intentionally, but, um, it was never something that they like, had issues with.",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,19555,19609,"Um, there—I mean, so many and so few at the same time.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,8388,8508,"And it was this weird thing where like, we technically had a gay-straight alliance, but nobody felt like they needed it.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,31264,31315,Is this the grandmother that you did ceramics with?,Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,44666,44670,Hmm.,Gender Discovery,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,38273,38433,"The really beautiful thing about the art world in Chicago is that there’s a lot of apartment galleries, um, and those spaces are like, really, really respected.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,38977,39263,"I really expected it to be, um, pretty unwelcoming, and I was surprised to find that like—I don’t know like, how much time you’ve spent in Chicago, but, um, there’s, uh, this like, gay part of town called Boystown, which is very, like, literally gay white men in like, polos and khakis.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,4806,4816,"Hmm, yeah.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,2180,2218,"She’s like, two years older than I am.",Age,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,37765,37774,"Um, yeah.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,38434,38586,"Um, and, I mean, Chicago has like, so many incredible art schools that like, the conversations that are happening are really phenomenal and interesting.",Academics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,30036,30140,"She made one for me, um, when I was really little, because I was really attached to like, silky objects.",Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,18094,18422,"My grandmother is an artist and, um, she would always drag us around to museums and do, um—she lived really close to Temple University’s art school, Tyler, which used to be out in the suburbs of Philadelphia, and, um, so she would take us a lot in the summer to their, like, art school campus, and we would do ceramics with her.",Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,32469,32995,"Um, it started with—when I was in—living in Chicago and going to grad school, um, and like, starting to think about, you know—that maybe photography wasn’t the best medium for me to be thinking in, uh, it was kind of bumping up against this issue of like, um, trans photography being seen as like, inherently biographical or autobiographical, um, and feeling like images of trans people were kind of stuck at this moment of like, self-revelation, um, even though like, photography as a medium had like, really moved past that.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,40881,40960,"Um, and so that really shaped my—the spaces that I was frequenting in New York.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,40491,40594,"Than I expected, and than—than the places that I was frequenting in New York before I moved to Chicago.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,2156,2179,I have an older sister.,Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,11071,11192,"Um, you know, the sort of thing where like, you get a giant beach house and like, all the kids are sharing the same room.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,4394,4592,"Um, and I think like any kid, like, I had reservations about coming out to them, um, but that was more about, like, our interpersonal relationship than like, a larger concern about them politically.",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,29975,30035,"Um, and it—it’s actually not the original one that she made.",Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,44255,44541,"Um, I—I mean, I think, you know, that if—if we didn’t have to like, put ourselves in language to other people, like, I probably wouldn’t, um, but I think like, given that that’s—that’s like, how we understand each other, like, those are the—probably the main, um—main things that I use.",Pronouns,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,5309,5349,"when I was twelve, we moved to Palo Alto",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,11201,11292,"that’s probably one of the like, fondest, like, travel memories that I have from childhood.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,49889,49967,"I had so much access to, um, stories about other trans people and queer people",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,39715,39786,"Oh, like, I’m trans. Like, I’m not like—I’m not what you’re looking for",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,14062,14113,I was seeing this doctor who worked with John Money,Transitioning,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,48908,48953,"because I, you know, have not always had that",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,18474,18559,"she had this, like, philosophy that there’s like, no way to like, ruin a piece of art",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,18618,18673,"which I think had a big, like, influence on my practice",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,13482,13533,"Oh, wow, this is something that I really don’t want",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,16177,16252,"this like, trans man, like, buffet breakfast at someone’s house once a year",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,14295,14326,"you don’t seem that like, manly",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,33005,33065,"I was bumping heads also with my department, uh, around this",Academics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,48315,48360,"she always saw me as like, a femme gay person",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,47417,47463,What I had given to her was an Ani DiFranco CD,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,47640,47723,"that was my, like, ultimate goal, was just to like, confuse her as much as possible",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,21272,21339,"And so I moved into an apartment in Bushwick, in the McKibbin Lofts",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,5783,5884,"I think that was the first time that I had this kind of like, conception of like, recreating yourself",Gender Discovery,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,3725,3757,"I’ve had like, multiple partners",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,8618,8692,"there was like, always a sort of, um, like, interest in the lesbian couple",Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,3367,3386,we look a lot alike,Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,25268,25313,subletting a place from a friend in Ridgewood,Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,34866,34922,"there wasn’t a lot of like, trans inclusion in this show",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,20364,20404,"She’s like, on my mind a lot these days.",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Aiden Simon,24382,24471,"I learned how to like, run electric and like, build walls, and like, built out this loft.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,18654,18687,So I’m 31 its been 13 years since,Age,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,18851,18952,"My curls were poppin, um I used to use Ampro protein gel and my curls were crispy but defined as fuck",Fashion/Appearance,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,7664,7790,"a group of boys heard me, registered what I said and immediately mocked me and called me a fag for the way that I was talking.",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,556,568,"Freehold, NJ",Hometown,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,21131,21224,"I used to go to the LGBT center on 13th street for the Yes program, Youth Enrichment Services",Community,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,31227,31287,"I’m Alyssa, fuck you. I’m beautiful, I know it, you know it.",Age,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,5703,5796,"Harassment, abuse, humiliation, feeling trapped, um, scared then bitter, it was just all bad.",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,12141,12302,"I remember watching Richard Bay, Jerry Springer, Ricky Lake on TV and I would see transsexuals some of them were really beautiful but none of them were respected",Representation/Influence,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,37761,37886,I was the valedictorian for lack of a better word of the first ever Trans Justice Community School at the Audrey Lord Project,Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,20080,20132,my face is flawless now thank you very much estrogen,Fashion/Appearance,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,19761,19816,I remember using the whipped foundation from Maybelline,Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,9199,9278,"I knew full well, always that my personality was off-putting to a lot of people",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,5611,5640,"Uh huh, my mom’s Puerto Rican",Race,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,11250,11280,"So, I struggle with closeness.",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,80893,80923,I joined Socialist Alternative,Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,91922,91992,"I’m not too proud to go back to sex work, I just really don’t want to.",Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,13139,13223,my junior year of high school I had 46 absences and my senior year I had 61 absences,Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,13319,13423,"my grades were fine, the school expected very little academically so it was not difficult for me to pass",Academics,0.3333333333333333,0,P2,True,P5
+Alyssa Pariah,4144,4185,I was always really afraid that he would.,Safety Concerns,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,39242,39342,I was being an assistant to a producer who had a production company called Complete World Domination,Career/Work,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,92325,92384,"I still see some men that I know and do like, webcam stuff.",Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,92385,92507,"I get paid for the, on again off again, not very regular gate to do some kind of public speaking, or inclusivity training.",Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,33566,33584,I despise Madonna.,Media/Entertainment,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,4666,5295,"And its given me the idea in my adulthood that I’m just now letting go of that I don’t like children cause I didn’t like them when I was a child and then in my early adulthood I would sort of say that flip idly, um because I thought people may think its charming for me to say “I haven’t liked kids since I was a kid” and that being like a thing I would say on repeat, um and lowkey I think it was a way for me to evade a reality that I probably will never have kids, so like trying to preemptively assert to myself that this is not something in my future so I should be sure to assert that its not something that I want anyways.",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,4276,4320,"I knew too much, oh god! I knew way too much",Personality/Characteristics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,19365,19639,I remember having a head band that I would make out a t-shirt just by cutting the bottom of t-shirt so it’d kind of roll quickly and tie it around my head and make it really tight at the back and then taking very meticulous care to how my baby hears looked fucking beautiful,Career/Work,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,12531,12649,the best thing I could hope for was to be beautiful and hopefully undetectable in order to have a shot at a good life.,Gender Discovery,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,29063,29165,"Pumped with silicon injections, yes very dangerous. Wouldn’t recommend. Would do again, if I’m honest.",Transitioning,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,18689,18744,"I’m still very, very bitter and not ready to let it go.",Personality/Characteristics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,53417,53478,"That would end up taking me to Portland, Oregon of all places",Hometown,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,5296,5340,Which is a thing that I do across the board.,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,4301,4665,"I knew way too much, um…I remember talking to other kids, when they would talk to me, cause I was a Pariah back then, um and I remember thinking “all these kids are really stupid and they don’t know anything” and how is it that I know and like perceive and understand deeply everything around me and they don’t , ugh so that, that um defined a lot of my childhood.",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,19207,19360,"I begrudgingly accepted them when someone else was buying them for me or they were being given to me but I’m making my own money, I’m buying what I want.",Religion,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,57621,57826,"Teressa is also a foster kid, went through a lot, learned about policy, learned about programming, tried to go through the channels of non-profit this, consulting that, Urban League, NAACP, all the things.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,45256,45374,I thought he was so smart and I watched The Daily Show every night and I had it on DVR and I felt like “I’m educated.”,Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,66944,67113,"I know that so many girls, and not just girls but also cismen, ciswomen, non-binary people, trans men – [inaudible] – People who experience oppression, oppressed people.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,45225,45255,"Alright, we learn and we grow.",Academics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,31539,31571,"Destiny (inaudible), hey auntie.",Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,27919,28706,"Yeah oh yeah I had great, great girlfriends that I’m still friendly with I’m not very close to them anymore because divergence once I would come to activism and organizing I sort of like parted from the life but it was very important for me at the time to definitively and very consciously leave the queer kids scene , right around the pier and the center and the church and neutral zone and the KiKi scene and then go and play with the big girls, who post on craigslist, who go on tour, go get pumped, go to Mexico and get surg and now I’m playing with the big girls and that was a very important shift that, looking back seems seamless and easy but at the time I was very scared actually and even though I would meet friends then who I needed that time was rife with a lot of problems.",Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,57485,57620,"Who is the founder and lead organizer of Don’t Shoot Portland, which is the Black Lives Matter Group that operates in Portland, Oregon.",Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,21277,21761,"But back then it was very important and I was happy to be in the program of a bunch of queer, trans teenagers and I came every weekend for the Saturday group where it was just the support group, really sort of dressed in extracurricular clothes to make us feel like less than, something other than the prize people we all knew that we were, like bad at whatever schools we went to unless you were lucky enough to go to HMI or the Harvey Milk High School which I wanted to go to so bad",Community,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,31051,31159,until I was able to get all my work done and obviously be on ‘mones and change my name and have an apartment,Transitioning,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,18958,19023,I had on my tight jeans and my tight shirt and my colorful colors,Fashion/Appearance,0.3333333333333333,0,P2,True,P5
+Alyssa Pariah,8455,8562,"it occurred to me that these kids could all jump me, they could push me down the stairs, everyone would see",Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,16120,16219,I couldn’t go to the bathroom because I knew what would be waiting for me if I went to the bathroom,Safety Concerns,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,53335,53416,"I tried to get my next round of surgery money, so I did a lot of dirt to make it.",Transitioning,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,20949,21030,"I went from being sad, ashamed, and fearful to being bitter, angry and rebellious",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,59925,60021,I know that most people think trans people are disgusting and revolting and don’t want us around,Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,38344,38438,"Ok, I live in Jersey City, in the hood, my lifestyle was not great but that’s ok, it was mine.",Hometown,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,52399,52462,"I was in Tampa, Florida, and there was an Occupy there as well.",Hometown,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,25884,25943,a lot of them loved how young I was which is gross as fuck.,Safety Concerns,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,30679,30743,"I have a mother, Nicoletta Extravaganza, darling, I love Nicola.",Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,44526,44554,I’ll be an agitator forever.,Personality/Characteristics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,86116,86197,"I just went to my girlfriend’s house in Brooklyn, in Bushwick and stayed with her",Hometown,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Alyssa Pariah,33442,33472,"But Madonna is garbage, sorry.",Media/Entertainment,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,5479,5557,"um, mostly back and Puerto Rican, and some…uh white Italians that’s mostly it.",Hometown,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,66833,66943,Because I know I’m not so special that my upbringing and the kind of life that I’ve lived makes me so furious.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,94800,94901,"So, shout out to all of the girls that are doing that, especially, I’ll say Erin Lang with Get Equal.",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,29350,29436,We were like the naughty queer kids who didn’t have any connections to get into clubs.,Community,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,74646,74782,"So, you were living in Portland, getting involved in “Don’t Shoot: Portland” and getting really inspired by a couple people [inaudible].",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,5797,5889,I went from my first day of middle school right so like 12 or 11 going into 12 in 6th grade.,Academics,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,61537,61586,protests are better than any therapy session ever,Hobbies/Affinities,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,10420,10496,all these kids wanted to jump me and no one around will do anything about it,Safety Concerns,0.6666666666666666,0,"P2,P3_opus",True,P5
+Alyssa Pariah,10570,10638,I had a lot of girlfriends who I knew from dance and choir and drama,Hobbies/Affinities,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,11208,11248,I’m never gonna really feel close to you,Personality/Characteristics,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,24754,24798,try to find sugar daddies to take care of me,Career/Work,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,25107,25199,would learn very quickly that the influx of men suddenly who are like looking at me sexually,Safety Concerns,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,25291,25359,"I didn’t have the experience of flirting, dating, talking about boys",Sexual Orientation,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,18028,18132,"So, to this day I only speak to one, count it, one person from high school my one friend James Saunders.",Alienation/Isolation/Bullying,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,20041,20078,"I had really, really, really bad acne",Fashion/Appearance,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,34625,34745,They wanted to start something that was specifically targeted for queer and trans young people of color and they did it.,Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,29269,29349,"We knew them like, I don’t know, like people who follow sports know the players.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,31572,31654,"Alexandra, Jazelle, I remember at that time Amaya Mizrahi who is now on a TV show.",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,75957,75980,I was in 15 Now: Oregon,Community,0.3333333333333333,0,P2,True,P5
+Alyssa Pariah,10316,10413,now that’s being colored with violence and the threat of violence the constant threat of violence,Safety Concerns,0.3333333333333333,0,P2,True,P5
+Alyssa Pariah,74069,74121,when I am doing racial justice or trans justice work,Community,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,61811,61892,your fury that you have is being fueled by your trauma that you’re not addressing,Personality/Characteristics,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,94902,95004,Get Equal was out in D.C fighting for a clean dream act and Jenny San Gutirrez with La Familia in L.A.,Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,22795,22845,"which is why I would skip school, come to the city",Academics,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,22234,22274,I couldn’t do it cause I’m in New Jersey,Hometown,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,34394,34624,"It was group of queers, trans POC who had worked for non-profit organizations before who were probably dominated by horrible white gays and they wanted to start something AND not just that but adults who were much older than them.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,14044,14099,the boys in there cant help themselves but to attack me,Alienation/Isolation/Bullying,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,14165,14202,looking at this gender breaking queen,Identity Self-Description,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,61197,61286,"I now know how to table at events, speak in public, definitely know how to lead a protest",Career/Work,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,61384,61424,"I get laryngitis at every action, STILL.",Personality/Characteristics,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Alyssa Pariah,19156,19201,I am not spending my own money on boy clothes,Gender Expression/Social Experiments,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,35467,35545,People know Maya because she was in the foster system was a ward of the state.,Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,58590,58635,I had already been to a few of these protests,Community,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,88823,88920,So that was some of the stuff that I was working on in the Socialist Alternative when I was here.,Community,0.3333333333333333,0,P3_opus,True,P5
+Alyssa Pariah,94682,94799,"That’s just where my skillset is, and I just hope so much that that is something more trans people want to do and do.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,23511,23995,"People who were too young and too naughty for the ball scene so you could go to a Kiki or Kiki function and it was less shady no body gets chopped your not walking for money none of the girls have their tities yet or any surg (surgery) so you don’t feel shamed for not having work done, it was just less at stake, there’s no predatory behavior by older people who prey on kids which is a thing sorry ballroom community do better, so yeah that was why the Kiki balls were a lot of fun.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,1807,2810,"My father and my mother, uh I suppose I was always on their radar, because my dad didn’t show up when I was born, so he’s not on my birth certificate, I don’t have pictures of me in the hospital, which is still like I suppose a point of embarrassment for my mom and regret and then there were also trace amounts of like some drugs, um when they did like I guess a drug test or something on my me when I was born and they immediately alerted Child Protective Services and then I went to plenty of like mandatory counseling and check in’s with school guidance counselor’s all through elementary school through graduating high school yeah but I never got, never got taken away which is good, like even when my mom went to jail, um as my grandmother, her mother was able to step up and I knew how to be quiet and not tell people about what was happening in my house and im sure that first memory, that I didn’t know was my first memory and now I do, um I suppose that taught me to like conceal family stuff.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,45375,45381,Right?,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,20201,20299,So hopefully I would be having a good complexion day too and that was when I was looking the best.,Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,94513,94681,"For me, I am more drawn towards movements that take seriously in bringing new layers of people, that want to engage the masses to push against oppression very directly.",Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,51647,51765,"‘Cause I’m not taking with the idea of pushing out problematic people, like I respect people who make that their work.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,35096,35205,"I imagined that they had college degrees or are on track for that, like had resumes and could get a real job.",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,3091,3527,"My mom usually kept some sort of minimum wage job, um she was a waitress, she was a cab dispatcher, she was like a medical assistant, assistant like vaguely in the medical field like doing like very menial tasks, um being underpaid for it so those where the most of the jobs that she did, um until after I was an adult when she got her GED and then took some college classes and got her certification to be a drug and alcohol counselor,",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,705,773,"Tattling on my dad at preschool for being an abusive, sadistic fuck.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,74852,74981,"So, I should day “Don’t Shoot: Portland” come from, you know what we know as the last words of Mike Brown, in Ferguson, Missouri.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,8715,8745,So it absolutely set the tone.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,39389,39416,"Hey Laverne, love you girl!",Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,43224,43303,"Because I chose to be a transsexual, so I can’t get a job, tricks are horrible.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,7485,7527,Is this the class were supposed to go to”?,Academics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,4196,4266,What are some things you remember about what you were like as a child?,Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,91811,91877,"Yeah, I suppose if I was in a better financial situation, I might.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,82339,82464,"I hope there are no people listening to this that love New Jersey and take offense to this, it’s just not where I want to be.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,72348,72413,"It’s called “She tricked Me: A Myth that Kills”, because it DOES.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,38333,38343,Oh My God!,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,31440,31538,"Yeah so most of the girls were Nicoletta’s friends, like other girls in the house of Extravaganza.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,2895,3090,"Um…I don’t know what my, well actually I do know, my dad, haha, my dad found white women to support him haha, and then, ok I guess um and then I rarely saw him, I always hated to have to see him.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,72277,72347,"I have a video about this, go to Youtube.com/AlyssaPariah and find it.",Gender Discovery,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,41973,42049,"I had that maroon tank top all year and I lost that baby in Florida, oh god.",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,30744,30822,I know I’m not close to you like I used to be but I love you and I’m thankful.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,34746,35027,"And I was happy to go to whatever rallies and meetings that they would have and wanted to relate to it and the people that were in it who I perceived to be really strong, really smart, really tuned into something that I didn’t really quite have the tools to grasp and wield myself.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,28717,28812,"Tell me about, uh, you listed off what big girls would do and I could guess what all those are.",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,82671,82722,You’ll rarely hear me say good things about Oregon.,Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,28888,28908,"No, Guadalajara, Dr.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,39510,39590,She was an associate producer and I knew that she was trying to get into acting.,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,73941,74034,Outside of the tokenization that I sometimes feel when I am working with other organizations.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,31655,31677,Congratulations Amaya!,Age,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,38128,38202,I would stay in the network and keep coming around Trans Justice meetings.,Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,39591,39759,She had these roles that she talked about how happy she was with because before Orange is the New Black I think most of Laverne’s roles were like transsexual hooker #4.,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,52317,52364,I caught a pretty decent sugar daddy in Florida,Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,20680,20769,"I wanna be in the city, this is the only place that I’ve been too that people are like me",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,35206,35231,"So, I really revered them",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,41917,41971,I would spray paint “Occupy Wallstreet” on my tank top,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,84049,84139,I was surprised to learn that I do very well when I’m in a new place where no one knows me,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,27525,27593,I see predatory assholes that probably should be fucking guillotined,Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,26761,26834,the neutral zone was on 33rd by Penn Station I used to go there a lot too,Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,74517,74543,I feel very impeded always,Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,64582,64696,"I hope that other trans kids will see me somehow and be like, “that’s a fucking badass, and I want to be a badass!”",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,70388,70470,that picture still is my background picture on Facebook and I look at it every day,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,15013,15192,"“well look at the way that you act and talk and dress, how could you expect us to protect you or to do anything for you or to hold these kids accountable, you bring it on yourself.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,14719,14793,I certainly would because of my bad attitude and my causing my own problem,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,45202,45224,Jon Stewart is so bad.,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,61288,61311,try to evade the police,Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,86207,86270,got very active in the Socialist Alternative branch in Bushwick,Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,23374,23418,our one romance thank you very much my first,Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,23444,23456,I loved YES.,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,23204,23253,"I didn’t do any of the camp, like the woods parts",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,63863,63958,"these two people are like my political parents, Jamie Patridge and Teressa I love y’all so much",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,82271,82338,"I’ve had an aversion to Jersey forever, I don’t want to live there.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,18269,18350,"Oh Alyssa was is so great, we see her activisms that she’s doing and she’s pretty",Pronouns,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,16015,16082,the single stall bathroom that the cafeteria staff would let me use,Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,16531,16583,so like bathroom was a problem for me in high school,Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,17506,17602,"I knew that I was not gonna look like a little confused brick forever, so I didn’t take pictures",Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,16668,16783,"he says to a person that’s walking around with him like one of the security guards that we had, um “the next Rupaul”",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,15351,15419,I was very offended at the idea that I needed to get a bathroom pass,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,55945,56005,thinking that you’re better than me because of my skin color,Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,84716,84842,"I was a full-timer with the Ginger Jentzen campaign, so 8+ hours a day, door knocking, phone banking, tabling, going to events",Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,75340,75391,after that I would go into the leadership of 15 Now,Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,74424,74460,"I feel very welcome, very unimpeded.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,37290,37397,"So, she developed the Trans Justice Community School at the Audrey Lorde Project and I got recruited to it.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,48277,48317,"So, I got a fucking communist manifesto.",Academics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,1327,1387,"my mom, ah, took me and ran away so that we could stay alive",Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,40636,40676,AND the had a drum circle that was good!,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,85558,85631,"the summer of 2016, went back to Jersey, damnit, to help my little sister",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,11421,11514,"Some fearless role models maybe, somebody that I could have seen, that would have affirmed me",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,6260,6330,cause you know when your in a poor school they treat you like its jail,Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,38587,38635,that mall that they have there is like dystopian,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,42986,43052,The dirt that I had to do in my adult life to make a meager living,Career/Work,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,24050,24163,"Showing off, being fab, having your friends there, cheering you on, being in competition, winning if you can win.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,37910,38019,"Because I ate it all up and would go home, read everything write about it and be so ready for the discussion.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,81734,81831,"Hurricane Sandy had hit the Jersey Shore really badly, and it was where I was living at the time.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,43917,43966,It is so infuriating; the fury has never left me.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,81883,81948,"I was saving up for some surgery that I wanted to get done, done.",Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,91619,91659,"It definitely was the tricks, like 100%.",Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,83655,83712,"I’m going to save up this money, get this work done, heal",Transitioning,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,32529,32562,At the time it seemed like goals.,Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Alyssa Pariah,9067,9084,"A lot, a lot lot.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,374,399,trans male from the Bronx,Identity Self-Description,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,8917,8941,"Uh, I got bullied a lot.",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,3996,4109,"I'm, I'm the type of person where, you know, I tend to stare, just because that's my way of, like, seeing things.",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,8707,8746,I started a PWI in about the 6th great.,Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,33289,33408,"Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general, um.",Community,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,7985,8055,"I loved to read, and I didn't really like to go outside during recess.",Hobbies/Affinities,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,493,537,I identify as bigender. Male and aporagender,Identity Self-Description,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,7236,7260,I was a pretty chill kid,Personality/Characteristics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,33533,33591,Callen-Lorde has sort of created our own sort of community,Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,13029,13128,"I was too white for the black kids and too black for the white kids, so where the hell do I fit in?",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,871,936,"I was born and raised on, um, 125th, near, between Lenox and 5th.",Hometown,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,654,680,I use He or They pronouns.,Pronouns,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,7820,7908,"Like they always told me, you act too white or you speak too white or, things like that.",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,7736,7819,my elementary school was a lot of black and latinx kids and I didn't really fit in.,Academics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,1056,1076,I live in the Bronx.,Hometown,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,8212,8296,"whenever we would have reading tests I was always like, ways ahead of the other kids",Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,35453,35597,"it's been making me so happy to see that trans visibility that has sort of increase, especially on Tumblr because I'm very much a Tumblr person.",Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,8172,8196,I liked doing extra work,Hobbies/Affinities,0.3333333333333333,0,P2,True,P5
+Amaree Jael,23062,23192,"from a very young age I always knew that I wasn't straight, or sort of cis, I knew I identified more with the boys than the girls.",Gender Discovery,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,2742,2818,I was just really scared of the cops and I didn't want them asking questions,Safety Concerns,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,23936,24011,"I'm doing physics in the ninth grade, I don't know what the hell I'm doing.",Academics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,1586,1596,"Uh, black.",Race,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,23193,23326,"I knew I liked girls but I wasn't sure what it was because there was no exploration of that in my house, I just knew I was different.",Gender Discovery,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,7555,7650,"Like, I went to, I didn't start going to PWIs until I hit, like, middle school and high school.",Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,8056,8104,I liked to stay inside and read books in the AC.,Hobbies/Affinities,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,7347,7554,"And I think it was because I realized from a young age I was a lot more intellectual than the kids I went to school with, and I didn't really mesh with a lot of people because I had such different interests.",Personality/Characteristics,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,18117,18275,"Yeah it was, like I, cause for once it helped me feel like I'm not a failure to the black race, I just, some people don't read books and I like to read books.",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,18276,18343,"And that doesn't make me white, it just means I like to read books.",Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,16610,16688,"Umm, I definitely tried to fit in with the black kids, and I say black kids...",Alienation/Isolation/Bullying,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,610,653,"Umm, I was born here, born and raised here.",Hometown,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,18951,18974,I was an observant kid.,Personality/Characteristics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,6882,6991,"I just kinda felt like I was a person who was literally taking up space, like I was just a burden to everyone",Alienation/Isolation/Bullying,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,517,609,"Male and aporagender, which means that, basically, you have a gender but it's non-specified.",Identity Self-Description,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,11343,11461,"When I first started going to my middle school, um, there was a girl who, like bullied me relentlessly for 2, 3 years.",Alienation/Isolation/Bullying,1.0,0,"P2,P3_opus,P4-selector_opus",True,P5
+Amaree Jael,14343,14476,"Like, just because I sound like I read books doesn't make me white, because black people read too, and we do everything that they do.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,9103,9159,Two white girls and I was friends with the both of them.,Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,23327,23450,"So, you know, so, sort of being put up, and somewhat pitted against my best friend, was like psychologically hurtful to me.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,8358,8501,"I never said yes cause I knew the kids didn't like me, and I figured out later on that it was, you know, just because I was a little different.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,22935,23057,"And, my best friend, who was like, sort of the ideal...[yawn] Excuse me, sort of the ideal daughter, placed up against me.",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,15226,15532,"Because I still had a lot of issues growing up, I was like well I guess I'm supposed to be with the white kids but the white kids didn't get me so I was like, well everyone tells me I act so white and like, I have a certain kind of music, and you know, I do a lot of things that black people just don't do.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,13129,13225,"Because, it's like, I'm black but I'm not like, that kinda black, whatever that kinda black was.",Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,15533,15743,"And I sort of had to debunk those things for myself and realize that I'm okay in my blackness, no matter what type of music I listen to, no matter what I wear, no matter who I'm interested in, things like that.",Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,9160,9325,"And, we liked to read books and we'd just, you know, chill out and talk, and I didn't really think there was anything wrong with that, I just saw them as my friends.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,11323,11342,In the sixth grade.,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,26404,26662,"Like I always knew and I remember there was this girl, um, and I was never ashamed of it, but I remember the first time I ever felt ashamed of being, you know, quote unquote different was, one time, when um, this girl who I thought was my friend at the time.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,14109,14342,"And for a while I was just kinda confused because I just didn't understand why I didn't fit in anywhere but I realized it's because, you know, sort of like, the sort of like the inherent self-hate that goes on in the black community.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,15065,15225,"And, like, looking back on it I was like that's a lot of self-hate that I experienced and, luckily, for me, I managed to sort of, not internalize so much of it.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,33843,33981,"the transmasculine community at the Callen-Lorde Center would also be, you know, somewhat different because we talk about different things",Community,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,24200,24254,all internally I learned to just keep things to myself,Personality/Characteristics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,4114,4219,the cops would always just stare me down and always made me extremely uncomfortable and I never knew why.,Safety Concerns,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,26921,26963,"I just like girls, the way boys like girls",Identity Self-Description,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,11462,11515,And I remember she was making fun of the way I spoke.,Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,40326,40377,I'm a huge advocate for the transfeminine community,Community,0.3333333333333333,0,P3_opus,True,P5
+Amaree Jael,26341,26403,You know I remember my first crush on my second grade teacher.,Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,30474,30567,I do a lot of that for myself in terms of being very open about my transness and my queerness,Gender Expression/Social Experiments,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,3882,3928,I always knew that they made me uncomfortable.,Safety Concerns,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,16689,16759,Before I started going to PWIs I definitely tried to fit in with them.,Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,7294,7346,I didn't really get along with the kids on my block.,Alienation/Isolation/Bullying,0.3333333333333333,0,P3_opus,True,P5
+Amaree Jael,25823,25885,I realized that I was more alone than I actually thought I was,Alienation/Isolation/Bullying,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,11540,11713,"I was like, I go to this school same as you, like, it didn't make any sense to me and I remember one day, you know, she call me ""ghetto"" and I was like, I'm not, like, what?",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,34808,34882,"I'll tell a random person on the street like, ""Yeah I'm trans how are you?""",Gender Expression/Social Experiments,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,24105,24136,"Um, no I lied, the ninth grade.",Academics,0.3333333333333333,0,P3_opus,True,P5
+Amaree Jael,8139,8171,"And, you know, things like that.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,27452,27519,I sort of had to develop this thicker skin about me being who I was,Personality/Characteristics,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,33626,33724,"a bunch of my friends we have this group chat going on, and so that's sort of our little community",Community,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,32150,32269,"Definitely that becomes a large problem for me, um, mostly, mostly because of the various mental illnesses that I have.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,784,797,In Manhattan.,Hometown,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,4224,4328,"it was usually the white cops, the white male cops who always felt the need to have a stare-down with me",Safety Concerns,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,26266,26340,I was very proud of myself when it came to that. I was very open about it.,Personality/Characteristics,0.6666666666666666,0,"P2,P4-selector_opus",True,P5
+Amaree Jael,11714,11879,"And it, it confused me because in, what my biological mother had taught me was, you know, ghetto was the loud talking black kids, the black kids who cursed too much.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,36661,36774,I assumed that somehow being on testosterone and doing all these things were gonna do that for you but they don't,Transitioning,0.6666666666666666,0,"P3_opus,P4-selector_opus",True,P5
+Amaree Jael,4790,4840,we lived in a little four-floor apartment complex.,Hometown,0.3333333333333333,0,P3_opus,True,P5
+Amaree Jael,28487,28577,"And, you know, even now, like I'm just recently finding people who accept me for who I am.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,9326,9511,"I wasn't really like, these are my white friends, but everyone around me made the distinction and I wasn't really sure why, until I got older and I realized that there is a distinction.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,35598,35808,"I don't really do a lot of social media just because I feel like a lot of it can be somewhat fake in a sense of like, people will reblog or repost things on Facebook but they don't really care about the issues.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,3468,3696,"I mean, I'm into like a lot of weird stuff, so like, seeing a dead body was more of like a cooler experience, but I think that was the first time that I'd ever really felt, scared, was when the cops came and knocked on the door.",Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,29310,29476,"The sense of community that I feel now was definitely something that, um, that I'm used to but I embrace wholeheartedly because it's nice to have people who love you.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,13226,13317,"It was like, my, my mother made these distinctions, like you're not like, these black kids.",Religion,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,4931,5122,"Up until I was about ten or so I shared a bedroom with my half-brother and then after that my biological mother gave him his own room and forced me to sleep with her until I turned about, 14?",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,14477,14515,The only difference is the skin color.,Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,11880,11966,"You know, the black kids who were running around doing whatever at all types of night.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,30897,30972,"For instance, I never had a mother figure and I got that from other people.",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,11967,12176,"So I was confused, and that's kinda when I realized that, no matter how you speak or, you know, what you look like, lots of times white people are just going to see you as less than, just because of your skin.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,36388,36578,"And that's also something I had to learn for myself, that literally not everybody want to be buff and ripped and get top surgery and, and sort of put on this sort of facade being a cis male.",Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,1604,1610,Black.,Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,6327,6502,"I remember one time I was walking up the steps, I think I was about twelve maybe, and one of his friends was like ""Yo your"" you know at the time, ""Your little sister is cute.""",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,13458,13679,"And I was like, I sort of had like, a race crisis almost because I was like, well, maybe I'm mixed, maybe, like there has to be something else in there because there's no way in the world I could just not fit in anywhere.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,35179,35388,"And you know, it's one thing to have people who validate and affirm, affirm you know, you and give you self-confidence but it's another thing to have people literally help you embrace who you are for yourself.",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,7677,7706,Primarily White Institutions.,Religion,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,13680,13899,"And I remember in the sixth grade we did, sort of like a family tree thing, and I find out I am nothing but black going back to my great, great, great, great Grandfather, who actually was white and he was a slave-owner.",Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,31126,31325,"But in reality, it was people caring about me and I never really had that and I feel like that's what friendship and relationships in general are about, are people who help you look out for yourself.",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,18016,18059,Sound like you read the dictionary for fun.,Identity Self-Description,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,7658,7669,What's PWI?,Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,15751,15948,"So, you talk about, um, the idea of self-hate and how, I agree with you, I think it's incredibly prevalent in black and brown communities especially a lot of black communities, and in the children.",Religion,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,1611,1640,Black American or just Black?,Race,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,3462,3467,Yeah.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,17812,17973,And that was like a revelation for me because that was the first time anybody had said anything to me that didn't equate to some sort of animosity between races.,Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,26663,26680,Her name was Kea.,Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,4910,4930,It was two-bedrooms.,Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,10520,10672,"[laughter] Like, I'm so different from all these other kids, but she would always send me there because they had better resources, and things like that.",Academics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,32274,32336,I can sort of rely a little to heavy on validation from people,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,27214,27284,"everyone started making fun of me, the girls didn't want to talk to me",Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,28669,28774,"until I sort of met the group of people that I hang out with now and they're like, there's no conditions.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,2001,2054,the first time a guy got shot outside of my apartment,Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,36831,36949,"being in this community has sort of helped me also sort of debunk the, the things that I've been conditioned to think.",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,35939,36054,"there's really not a lot of, for instance, transfeminine visibility, unless it's, this trans woman got killed today",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,30267,30403,"that was the first time I really felt like parts of my identity were being accepted, like fully accepted by people who are just like me.",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,36223,36312,"lots of times all you'll really see are these really buff guys, who you can't really tell",Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,27103,27167,that was the first time I had ever felt ashamed about who I was.,Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,29966,30020,"he took photos of me and, for his trans instagram blog",Gender Expression/Social Experiments,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,21109,21169,I was basically on my own and I kinda had to fend for myself,Alienation/Isolation/Bullying,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,34734,34784,"I'm, I guess, like, overly comfortable with myself",Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,27914,27980,"my want in community is sort of unconditional love, no matter what",Community,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,22549,22597,because I had weight problems when I was younger,Fashion/Appearance,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,39545,39606,that sort of representation is not really there for trans men,Representation/Influence,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,39218,39304,"Laverne Cox is a great example of someone who is in, you know, the celebrity spotlight",Media/Entertainment,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,38552,38636,I completely understand the silence of some trans people in terms of a safety issue.,Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,6526,6609,And it made me really uncomfortable and he just really didn't say anything about it,Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,28184,28269,if I'm having girlfriend troubles or boyfriend troubles or significant other troubles,Sexual Orientation,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,3217,3276,"I was like, are they gonna shoot us, like, it was, a wreck.",Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,25576,25625,I just wanted to show you this thing that I made.,Hobbies/Affinities,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,3096,3167,two white police officers came up to our door and I was scared as hell.,Safety Concerns,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,1343,1384,It was about a step up from the projects.,Hometown,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,24460,24564,I sort of internalized the whole lying to people and telling them that everything is fine when it's not.,Personality/Characteristics,0.3333333333333333,0,P4-selector_opus,True,P5
+Amaree Jael,1297,1342,"definitely, probably, a bit of gang activity.",Hometown,0.3333333333333333,0,P4-selector_opus,True,P5

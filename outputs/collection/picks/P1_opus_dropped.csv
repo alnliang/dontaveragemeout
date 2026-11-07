@@ -1,0 +1,3 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P1,opus,1,Alyssa Pariah,personality,Personality/Characteristics,who thought that my personality was cute and charming,0.4736842105263158,-1,-1,5c6e263194399e77
+P1,opus,0,Aiden Simon,social,Community,"I think it’s such a blessing to have had like, a really strong support system, like, consistently throughout my young life",0.8571428571428572,-1,-1,ff2475ea965f46b1
