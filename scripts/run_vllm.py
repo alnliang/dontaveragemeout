@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--model", required=True, help="a vllm entry of models in configs/expansion.yaml")
     ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, or narrator names")
     ap.add_argument("--samples", type=int, default=1)
+    ap.add_argument("--gpus", type=int, help="GPUs to split the model across, if not the config's (e.g. 1 A100 80GB "
+                                              "instead of 2 A40s); request ids and cached answers stay the same")
     args = ap.parse_args()
     cfg = load_config("configs/expansion.yaml")
     m = cfg["models"][args.model]
@@ -41,7 +43,7 @@ def main():
         return
     from vllm import LLM, SamplingParams
     from vllm.sampling_params import StructuredOutputsParams
-    engine = LLM(model=m["id"], revision=m["revision"], tensor_parallel_size=m["gpus"],
+    engine = LLM(model=m["id"], revision=m["revision"], tensor_parallel_size=args.gpus or m["gpus"],
                  max_model_len=m["max_model_len"], **m.get("engine", {}))
     chats = [[{"role": "system", "content": r["system"]}, {"role": "user", "content": f"{r['transcript']}\n\n{r['task']}"}]
              for r in todo]  # the system prompt and transcript lead, so vLLM's prefix cache serves a narrator's groups
