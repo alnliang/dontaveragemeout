@@ -1,3 +1,21 @@
 pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
-P1,opus,1,Alyssa Pariah,personality,Personality/Characteristics,who thought that my personality was cute and charming,0.4736842105263158,-1,-1,5c6e263194399e77
+P1,opus,0,Aelita Parizek,life,Academics,"I went to a pretty, like, I guess you could say conservative private school",0.8958333333333334,-1,-1,fa91555080c14b36
 P1,opus,0,Aiden Simon,social,Community,"I think it’s such a blessing to have had like, a really strong support system, like, consistently throughout my young life",0.8571428571428572,-1,-1,ff2475ea965f46b1
+P1,opus,0,Akasha Barker,life,Academics,I also got a scholarship into an arts school museum that was here in Manhattan.,0.9649122807017544,-1,-1,919bc13ba108d6b9
+P1,opus,1,Alexandra Burrus,life,Hobbies/Affinities,"I've been doing some uh, volunteer work with Dave's Lesbian Bar",0.4871794871794872,-1,-1,bacefeb29f88cae4
+P1,opus,0,Allison Charde,demographics,Sexual Orientation,"I also identify as, like, masc (masculine) of center dyke",0.4,-1,-1,1bba64761725a883
+P1,opus,1,Allison Charde,demographics,Sexual Orientation,"I also identify as, like, masc (masculine) of center dyke, you know, masculine of center dyke.",0.25,-1,-1,13af39837dbdacf9
+P1,opus,2,Allison Charde,demographics,Sexual Orientation,"I also identify as, like, masc (masculine) of center dyke, you know, masculine of center dyke.",0.3157894736842105,-1,-1,fe42e698356899af
+P1,opus,1,Alyssa Pariah,personality,Personality/Characteristics,who thought that my personality was cute and charming,0.4736842105263158,-1,-1,5c6e263194399e77
+P1,opus,0,Amanda Armstrong,social,Representation/Influence,"I got pretty close to, Penelope and Franklin Rosemont",0.05128205128205132,-1,-1,67b1fbbb8250d1f0
+P1,opus,2,Andrea Long Chu,social,Alienation/Isolation/Bullying,"I was very, I was very very shy. I was really painfully shy and really socially awkward.",1.0,-1,-1,5c854959f471de5b
+P1,opus,1,Ari Brostoff,personality,Personality/Characteristics,I actually think I actually sort of enjoy educating people,0.5714285714285714,-1,-1,0285ee776ee69986
+P1,opus,0,Armani Dae,demographics,Race,My dad is from Jamaica [laugh] so let's put that out there.,0.5,-1,-1,fe1bf00d9f53731e
+P1,opus,1,Armani Dae,social,Safety Concerns,"I tell people all the time like no matter what happens to me, especially if I'm traveling know that I die happy",0.0357142857142857,-1,-1,b2b8af4aee54681c
+P1,opus,0,Ash,demographics,Hometown,it also means a different thing for me to be a trans person who is from the deepest of the bible belt,0.5652173913043479,-1,-1,805ab59fa601e71a
+P1,opus,1,Ash,demographics,Hometown,it also means a different thing for me to be a trans person who is from the deepest of the bible belt,0.5,-1,-1,2d10c569cca770a3
+P1,opus,1,Ash,life,Media/Entertainment,I loved Chicago so much.,0.39473684210526316,-1,-1,b8995bca1749a61f
+P1,opus,2,Ash,demographics,Hometown,it also means a different thing for me to be a trans person who is from the deepest of the bible belt,0.4444444444444444,-1,-1,4c1f2fb4d4b1af60
+P1,opus,2,Ash,social,Alienation/Isolation/Bullying,So I tend to not because you can’t be anonymous in those places,0.3414634146341463,-1,-1,2d0bceda443d27cc
+P1,opus,0,B. Hawk Snipes,life,Hobbies/Affinities,I just stuck with my love for art,0.5344827586206897,-1,-1,24f0173cc7bea30c
+P1,opus,1,B. Hawk Snipes,life,Hobbies/Affinities,I just stuck with my love for art,0.49122807017543857,-1,-1,25d88945c69233d4
