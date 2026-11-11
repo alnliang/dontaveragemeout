@@ -174,11 +174,15 @@ def main():
             raise SystemExit(f"{len(undecided)} candidate pairs have no judge decision yet; rerun "
                              f"judge_collection.py run --split {split} until every pair is judged")
         notes = gold.set_index("sheet_row")
-        stale = {tuple(t) for *t, text in mine[KEY + ["note_text"]].itertuples(index=False, name=None)
-                 if t[3] not in notes.index or notes.loc[t[3], "narrator"] != t[0] or notes.loc[t[3], "note_text"] != text}
+        # judge_candidates.csv keeps no note text, so a reworded note shows up as a judge request never answered.
+        model = dict(cfg["models"][alias], alias=alias)
+        answered = {r["id"] for r in llm.load_responses(alias) if r.get("parsed")}
+        stale = {t for t in set(mine[KEY].itertuples(index=False, name=None))
+                 if t[3] not in notes.index or notes.loc[t[3], "narrator"] != t[0]
+                 or C.judge_request(*t, notes.loc[t[3], "note_text"], model)["id"] not in answered}
         if stale:
-            raise SystemExit(f"{len(stale)} candidate pairs point to notes that are no longer in the gold data; "
-                             f"rebuild picks and rerun judge_collection.py run --split {split}")
+            raise SystemExit(f"{len(stale)} candidate pairs point to notes that are gone or reworded since the judge "
+                             f"answered; rebuild picks and rerun judge_collection.py run --split {split}")
         exclude = {t for p in range(1, args.part) for t in pd.read_csv(fallback_file(p))[KEY].itertuples(index=False, name=None)}
         pairs, accepted, rejected = fallback_pairs(judged, cands, args.runs, set(gold["narrator"]),
                                                    args.decoys, exclude, seed=618 + args.part)

@@ -121,3 +121,29 @@ def test_a_fallback_overlap_copy_is_a_blank_sample_and_its_answers_stay_out_of_s
     copy.assign(same_fact="n").to_csv(path, index=False)
     labels = ev.person_labels(tmp_path)
     assert len(labels) == 80 and set(labels.values()) == {True}
+
+
+def test_fallback_runs_on_the_files_judge_run_writes_and_refuses_reworded_notes(tmp_path, monkeypatch):
+    jc = script("judge_collection")
+    cfg = jc.load_config("configs/expansion.yaml")
+    model = dict(cfg["models"][cfg["judge"]], alias=cfg["judge"])
+    gold = pd.DataFrame(dict(narrator="T", sheet_row=[1, 2, 3], note_text=["a", "b", "c"]))
+    p = [("T", 10 * i, 10 * i + 5, i) for i in (1, 2, 3)]
+    judged, cands = frames(p, [True, False, True], [("A", 0, t) for t in p])
+    judged.to_csv(tmp_path / "judged.csv", index=False)
+    cands.to_csv(tmp_path / "judge_candidates.csv", index=False)  # as `run` writes it: no note text
+    monkeypatch.setattr(C, "passage", lambda n, s, e: "x [[y]] z")
+    monkeypatch.setattr(C, "gold", lambda: gold)
+    answered = [dict(id=C.judge_request(*t, text, model)["id"], parsed={"same_fact": True}) for t, text in zip(p, "abc")]
+    monkeypatch.setattr(jc.llm, "load_responses", lambda alias: answered)
+    monkeypatch.setattr(jc, "JUDGED", tmp_path / "judged.csv")
+    monkeypatch.setattr(jc, "CANDIDATES", tmp_path / "judge_candidates.csv")
+    monkeypatch.setattr(jc, "fallback_file", lambda part, labeler="": tmp_path / f"fallback_check_{part}.csv")
+    monkeypatch.setattr("sys.argv", ["judge_collection.py", "fallback", "--runs", "A"])
+    jc.main()
+    sheet = pd.read_csv(tmp_path / "fallback_check_1.csv")
+    assert sorted(sheet["sheet_row"]) == [1, 2, 3] and sheet["same_fact"].isna().all()
+    (tmp_path / "fallback_check_1.csv").unlink()
+    gold.loc[gold["sheet_row"] == 2, "note_text"] = "b, reworded"  # the judge answered the old wording only
+    with pytest.raises(SystemExit, match="1 candidate pairs .* reworded"):
+        jc.main()
