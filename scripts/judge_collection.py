@@ -174,15 +174,19 @@ def main():
             raise SystemExit(f"{len(undecided)} candidate pairs have no judge decision yet; rerun "
                              f"judge_collection.py run --split {split} until every pair is judged")
         notes = gold.set_index("sheet_row")
-        # judge_candidates.csv keeps no note text, so a reworded note shows up as a judge request never answered.
+        # judge_candidates.csv keeps no note text, so each pair's answer in judged.csv must be the judge's cached answer
+        # for the note's current wording (latest response per request, as decisions() reads them).
         model = dict(cfg["models"][alias], alias=alias)
-        answered = {r["id"] for r in llm.load_responses(alias) if r.get("parsed")}
+        latest = {r["id"]: r for r in llm.load_responses(alias)}
+        cached = {i: r["parsed"]["same_fact"] for i, r in latest.items() if r.get("parsed")}
+        verdict = dict(zip(judged[KEY].itertuples(index=False, name=None), judged["same_fact"].astype(bool)))
         stale = {t for t in set(mine[KEY].itertuples(index=False, name=None))
                  if t[3] not in notes.index or notes.loc[t[3], "narrator"] != t[0]
-                 or C.judge_request(*t, notes.loc[t[3], "note_text"], model)["id"] not in answered}
+                 or cached.get(C.judge_request(*t, notes.loc[t[3], "note_text"], model)["id"]) != verdict[t]}
         if stale:
-            raise SystemExit(f"{len(stale)} candidate pairs point to notes that are gone or reworded since the judge "
-                             f"answered; rebuild picks and rerun judge_collection.py run --split {split}")
+            raise SystemExit(f"{len(stale)} candidate pairs no longer match the judge's answers (a note gone or "
+                             f"reworded, or the judge's prompt, settings or passages changed since it answered); "
+                             f"rebuild picks and rerun judge_collection.py run --split {split}")
         exclude = {t for p in range(1, args.part) for t in pd.read_csv(fallback_file(p))[KEY].itertuples(index=False, name=None)}
         pairs, accepted, rejected = fallback_pairs(judged, cands, args.runs, set(gold["narrator"]),
                                                    args.decoys, exclude, seed=618 + args.part)

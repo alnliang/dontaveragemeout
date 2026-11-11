@@ -134,7 +134,8 @@ def test_fallback_runs_on_the_files_judge_run_writes_and_refuses_reworded_notes(
     cands.to_csv(tmp_path / "judge_candidates.csv", index=False)  # as `run` writes it: no note text
     monkeypatch.setattr(C, "passage", lambda n, s, e: "x [[y]] z")
     monkeypatch.setattr(C, "gold", lambda: gold)
-    answered = [dict(id=C.judge_request(*t, text, model)["id"], parsed={"same_fact": True}) for t, text in zip(p, "abc")]
+    answered = [dict(id=C.judge_request(*t, text, model)["id"], parsed={"same_fact": a})
+                for t, text, a in zip(p, "abc", [True, False, True])]
     monkeypatch.setattr(jc.llm, "load_responses", lambda alias: answered)
     monkeypatch.setattr(jc, "JUDGED", tmp_path / "judged.csv")
     monkeypatch.setattr(jc, "CANDIDATES", tmp_path / "judge_candidates.csv")
@@ -146,4 +147,7 @@ def test_fallback_runs_on_the_files_judge_run_writes_and_refuses_reworded_notes(
     (tmp_path / "fallback_check_1.csv").unlink()
     gold.loc[gold["sheet_row"] == 2, "note_text"] = "b, reworded"  # the judge answered the old wording only
     with pytest.raises(SystemExit, match="1 candidate pairs .* reworded"):
+        jc.main()
+    gold.loc[gold["sheet_row"] == 2, "note_text"] = "a"  # note 1's wording: answered, but not judged.csv's answer
+    with pytest.raises(SystemExit, match="1 candidate pairs "):
         jc.main()
