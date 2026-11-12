@@ -12,6 +12,8 @@ build blind: writes only blind_check_cards.csv, the finalists' blind check (blin
 apply link|judge|fallback|blind <export.csv>: copies the answers from a sheet downloaded as CSV into
        data/expansion/link_review.csv (correct, corrected_source), judge_check.csv or fallback_check_N.csv (same_fact), or blind_check.csv (include, cluster).
        An answer may sit in the next cell or be typed into the label cell itself ("→ Same fact? y").
+       Refuses a sheet whose items aren't the file's, in the file's order (e.g. the other person's copy), and lists
+       the items left unanswered.
 """
 import argparse
 import csv
@@ -173,6 +175,8 @@ def answers(path):
             inline = next((w for w in words if w in ("y", "n", "yes", "no")), " ".join(words))
             current[ANSWER[typed]] = rest[0] if rest and yes_no(rest[0]) in ("y", "n") else inline
         elif label == "ID":
+            if rest[0] in out:  # e.g. another person's cards pasted into the sheet: whose answer counts is unclear
+                raise SystemExit(f"{path} has item {rest[0]} more than once; is another sheet pasted into it?")
             out[rest[0]], current = current, {}
     return out
 
@@ -193,9 +197,12 @@ def apply(kind, path, round_=1, part=1, labeler=""):
     df = read_csv_exact(EXP / name)
     ids = df["sheet_row"] if kind == "link" else df["item"] if kind == "blind" else \
         df["sheet_row"] + " / " + df["start"] + " / " + df["end"]
-    missing = sorted(set(ids) - set(got))
-    if missing:
-        raise SystemExit(f"{len(missing)} items not found in {path}: {missing[:5]}")
+    if list(got) != list(ids):  # a sheet made from another file, e.g. the other person's copy of the same check
+        missing, extra = sorted(set(ids) - set(got)), sorted(set(got) - set(ids))
+        why = [f"{len(missing)} of {name}'s items aren't in it, e.g. {missing[:3]}"] if missing else []
+        why += [f"{len(extra)} of its items aren't in {name}, e.g. {extra[:3]}"] if extra else []
+        raise SystemExit(f"{path} isn't the sheet made from {name}: {'; '.join(why) or 'it has the same items in another order'}. "
+                         f"Is it another person's copy, or another round or part? (--labeler, --round and --part pick the file)")
     cols = {"link": ("correct", "corrected_source"), "blind": ("include", "cluster")}.get(kind, ("same_fact",))
     for col in cols:
         df[col] = [got[i].get(col, "") for i in ids]
@@ -213,6 +220,10 @@ def apply(kind, path, round_=1, part=1, labeler=""):
     answered = [c for c in df.columns if c in ("correct", "same_fact", "include")][0]
     print(f"{name}: {(df[answered] != '').sum()} of {len(df)} answered; "
           f"values {df[answered].value_counts().to_dict()}")
+    blank = [str(i) for i, v in enumerate(df[answered], start=1) if v == ""]  # the sheet's ITEM numbers
+    if blank:
+        print(f"{len(blank)} unanswered: ITEM {', '.join(blank[:30])}{' …' if len(blank) > 30 else ''} "
+              f"(answer them in the sheet, download it again and rerun apply)")
     if kind == "link":
         C.gold.cache_clear()
         g = C.gold()  # raises if a corrected source is not verbatim in its transcript

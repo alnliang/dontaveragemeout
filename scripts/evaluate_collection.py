@@ -6,6 +6,7 @@ For runs a person fully checked (data/expansion/fallback_check_N.csv, judge_coll
 labels replace the judge's answers on the pairs it accepted. Writes outputs/collection_eval/<split>/:
 summary.csv (one row per run, with cluster agreement), per_narrator.csv, by_group.csv (recall per identity group),
 comparisons.csv (the top run against each other run: paired sign-flip tests, Holm-corrected) and clusters/<run>.json.
+On the test split it ends by flagging the top run and any run within 5 points of it that a person hasn't fully checked.
 """
 import argparse
 import json
@@ -131,6 +132,24 @@ def comparisons(first):
     return out.round(4)
 
 
+def person_check_flags(status, comps, split):
+    """Section 8: the judge missed 90% in round 3, so on the test narrators the top run and every run within 5 points
+    of it are scored from people's labels once a person has labeled every pair the judge accepted for them. One line
+    per such run that isn't there yet; status is {run: (judge-accepted pairs, how many a person labeled)}."""
+    if split != "test":
+        return []
+    top = comps["top"].iloc[0] if len(comps) else next(iter(status), None)
+    close = comps.loc[comps["within_5_points"], "run"].tolist() if len(comps) else []
+    lines = [f"  {run} ({'top run' if run == top else f'within 5 points of {top}'}): {labeled} of {accepted} "
+             f"judge-accepted pairs person-labeled" for run in [top, *close]
+             for accepted, labeled in [status.get(run, (0, 0))] if labeled < accepted]
+    if lines:
+        lines.insert(0, "PERSON CHECK (section 8): these runs keep the judge's answers until a person has labeled every "
+                        "pair the judge accepted for them. Finish their sheets, or draw a part for runs on none "
+                        "(judge_collection.py fallback --part N --runs <every run checked so far> <new runs>):")
+    return lines
+
+
 def bias(picks, gold):
     """Picks per note, quote length, cluster mix (JSD vs. the team's) and transcript position, pooled over narrators."""
     lengths = {n: len(C.transcript(n)[0]) for n in gold["narrator"].unique()}
@@ -152,7 +171,7 @@ def main():
     gold = gold[gold["narrator"].isin(C.DEV) == (args.split == "dev")]
     names = set(gold["narrator"])
     pairs, checked = judged(narrators=names), person_checked(narrators=names)
-    rows, per_narrator, agreement = [], [], {}
+    rows, per_narrator, agreement, status, comps = [], [], {}, {}, pd.DataFrame()
     for path in sorted(PICKS.glob("*.csv")):
         if path.stem.endswith(("_dropped", "_votes")):
             continue
@@ -185,7 +204,8 @@ def main():
             a = agreement[path.stem]
             row |= dict(cluster_notes=a["matched_notes"], cluster_accuracy=round(a["accuracy"], 3),
                         cluster_kappa=round(a["kappa"], 3), cluster_macro_f1=round(a["macro_f1"], 3))
-        row["judge_accepted"], row["person_checked"] = checked.get((path.stem, int(picks["sample"].min())), (0, 0))
+        status[path.stem] = checked.get((path.stem, int(picks["sample"].min())), (0, 0))
+        row["judge_accepted"], row["person_checked"] = status[path.stem]
         if picks["sample"].nunique() > 1:
             row["stability"] = round(float(np.mean([E.stability([list(zip(r["start"], r["end"])) for _, r in part.groupby("sample")])
                                                     for _, part in picks.groupby("narrator")])), 3)
@@ -200,7 +220,8 @@ def main():
         first = everything[(everything["cap"] == 3) &
                            (everything["sample"] == everything.groupby("run")["sample"].transform("min"))]
         by_group(first).to_csv(out / "by_group.csv", index=False)
-        comparisons(first).to_csv(out / "comparisons.csv", index=False)
+        comps = comparisons(first)
+        comps.to_csv(out / "comparisons.csv", index=False)
     (out / "clusters").mkdir(exist_ok=True)
     for run, a in agreement.items():
         if a:
@@ -215,6 +236,8 @@ def main():
               f"confirmed; {versus['rejected_but_same_fact']} of {versus['rejected_checked']} judge-rejected pairs "
               f"were the same fact after all")
     print(pd.DataFrame(rows).T.to_string())
+    for line in person_check_flags(status, comps, args.split):  # last, so the long table doesn't hide them
+        print(line)
 
 
 if __name__ == "__main__":

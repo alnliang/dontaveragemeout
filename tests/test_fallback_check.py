@@ -123,6 +123,64 @@ def test_a_fallback_overlap_copy_is_a_blank_sample_and_its_answers_stay_out_of_s
     assert len(labels) == 80 and set(labels.values()) == {True}
 
 
+def card_export(path, sheet, answers):
+    """A downloaded card sheet for the rows of `sheet` in that order, with `answers` typed into the answer cells."""
+    rows = [row for i, (r, a) in enumerate(zip(sheet.itertuples(), answers), start=1)
+            for row in ([f"ITEM {i} of {len(sheet)}", r.narrator], ["→ Same fact? y/n", a],
+                        ["ID", f"{r.sheet_row} / {r.start} / {r.end}"])]
+    csv.writer(open(path, "w", encoding="utf-8", newline=""), lineterminator="\n").writerows(rows)
+    return path
+
+
+def test_an_export_is_applied_only_to_the_file_its_sheet_was_made_from(tmp_path, monkeypatch):
+    rs = script("review_sheets")
+    monkeypatch.setattr(rs, "EXP", tmp_path)
+    full = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), note_text="x",
+                              passage="a [[b]] c", same_fact="") for i in range(60)])
+    full.to_csv(tmp_path / "fallback_check_1.csv", index=False)
+    copy_path = rs.fallback_overlap_file(1, "alan")
+    copy = pd.read_csv(copy_path, dtype=str, keep_default_na=False)
+    before = {p.name: p.read_bytes() for p in tmp_path.glob("fallback_check_1*.csv")}
+    with pytest.raises(SystemExit, match="10 of its items aren't in fallback_check_1_alan.csv"):
+        rs.apply("fallback", card_export(tmp_path / "full.csv", full, ["y"] * 60), part=1, labeler="alan")
+    with pytest.raises(SystemExit, match="10 of fallback_check_1.csv's items aren't in it"):
+        rs.apply("fallback", card_export(tmp_path / "copy.csv", copy, ["y"] * 50), part=1)
+    with pytest.raises(SystemExit, match="another order"):  # the same pairs, shuffled: e.g. a judge round's two copies
+        rs.apply("fallback", card_export(tmp_path / "rev.csv", full[::-1], ["y"] * 60), part=1)
+    with pytest.raises(SystemExit, match="more than once"):  # the other copy's cards pasted below this one's
+        rs.apply("fallback", card_export(tmp_path / "both.csv", pd.concat([copy, copy[::-1]]), ["y"] * 50 + ["n"] * 50),
+                 part=1, labeler="alan")
+    assert {p.name: p.read_bytes() for p in tmp_path.glob("fallback_check_1*.csv")} == before
+    rs.apply("fallback", card_export(tmp_path / "copy.csv", copy, ["n"] * 50), part=1, labeler="alan")
+    assert set(pd.read_csv(copy_path, dtype=str)["same_fact"]) == {"n"}
+
+
+def test_apply_lists_the_items_left_unanswered(tmp_path, monkeypatch, capsys):
+    rs = script("review_sheets")
+    monkeypatch.setattr(rs, "EXP", tmp_path)
+    sheet = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), same_fact="")
+                          for i in range(5)])
+    sheet.to_csv(tmp_path / "fallback_check_1.csv", index=False)
+    rs.apply("fallback", card_export(tmp_path / "e.csv", sheet, ["y", "", "n", "y", ""]), part=1)
+    assert "2 unanswered: ITEM 2, 5" in capsys.readouterr().out
+    rs.apply("fallback", card_export(tmp_path / "e.csv", sheet, ["y"] * 5), part=1)
+    assert "unanswered" not in capsys.readouterr().out
+
+
+def test_the_top_test_run_and_runs_within_5_points_are_flagged_until_all_their_accepted_pairs_are_labeled():
+    ev = script("evaluate_collection")
+    comps = pd.DataFrame(dict(top="P5", run=["P1", "P0", "P2"], within_5_points=[True, False, True]))
+    status = {"P5": (115, 115), "P1": (98, 60), "P0": (100, 0), "P2": (0, 0)}
+    flags = "\n".join(ev.person_check_flags(status, comps, "test"))
+    assert "P1 (within 5 points of P5): 60 of 98" in flags  # P0 isn't within 5 points; P2 has no pairs to check
+    assert "P5" not in flags.replace("of P5", "") and "P0" not in flags and "P2" not in flags
+    status["P5"] = (115, 112)  # blanks on the sheet: P5 keeps the judge's answers
+    assert "P5 (top run): 112 of 115" in "\n".join(ev.person_check_flags(status, comps, "test"))
+    assert ev.person_check_flags(status, comps, "dev") == []  # section 8's person check covers the test narrators
+    assert ev.person_check_flags({"P5": (115, 115), "P1": (98, 98), "P2": (0, 0)}, comps, "test") == []
+    assert "P5 (top run): 0 of 3" in "\n".join(ev.person_check_flags({"P5": (3, 0)}, comps.iloc[:0], "test"))
+
+
 def test_fallback_runs_on_the_files_judge_run_writes_and_refuses_reworded_notes(tmp_path, monkeypatch):
     jc = script("judge_collection")
     cfg = jc.load_config("configs/expansion.yaml")
