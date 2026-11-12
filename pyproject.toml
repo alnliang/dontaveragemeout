@@ -19,7 +19,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest==8.3.2"]
-expansion = ["pymupdf==1.27.1", "rapidfuzz==3.14.6", "requests==2.33.1", "sentence-transformers==6.1.0", "anthropic==1.17.0"]
+expansion = ["pymupdf==1.27.1", "rapidfuzz==3.14.6", "requests==2.33.1", "sentence-transformers==6.1.0", "anthropic==1.17.0",
+             "openpyxl==3.1.5"]
 
 [tool.setuptools]
 packages = ["averagemeout"]

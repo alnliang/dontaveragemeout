@@ -1,0 +1,112 @@
+import importlib.util
+import shutil
+
+import pandas as pd
+import pytest
+from openpyxl import load_workbook
+
+from averagemeout import collection as C
+from averagemeout.data import read_csv_exact
+
+
+def script(name):
+    spec = importlib.util.spec_from_file_location(name, C.ROOT / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def edit(path, title_start, changes):
+    """Simulate a reviewer: {(key column, key value, column): value} on the tab whose title starts with title_start."""
+    wb = load_workbook(path)
+    ws = next(wb[t] for t in wb.sheetnames if t.startswith(title_start))
+    cols = {c.value: c.column for c in ws[1]}
+    for (key_col, key, col), value in changes.items():
+        row = next(r for r in range(2, ws.max_row + 1) if str(ws.cell(r, cols[key_col]).value) == str(key))
+        ws.cell(row, cols[col]).value = value
+    wb.save(path)
+
+
+def test_eligibility_answers_go_back_to_the_annotation_files(tmp_path, monkeypatch):
+    rt = script("review_tables")
+    elig = {}
+    for title, path in rt.ELIG.items():
+        shutil.copy(path, tmp_path / path.name)
+        elig[title] = tmp_path / path.name
+    monkeypatch.setattr(rt, "ELIG", elig)
+    book = tmp_path / "eligibility.xlsx"
+    rt.workbook(book, rt.ELIG_HOW, rt.eligibility_tables())
+    ids = read_csv_exact(elig["Dev"])["detail_id"].tolist()
+    edit(book, "Dev (", {("detail_id", ids[0], "decision"): "include", ("detail_id", ids[0], "preserves identity meaning"): "yes",
+                         ("detail_id", ids[1], "decision"): "exclude", ("detail_id", ids[1], "note"): "names a drag show"})
+    rt.apply_eligibility(book)
+    d = read_csv_exact(elig["Dev"]).set_index("detail_id")
+    assert d.loc[ids[0], ["decision", "preserves_identity_meaning"]].tolist() == ["include", "true"]
+    assert d.loc[ids[1], ["decision", "note"]].tolist() == ["exclude", "names a drag show"]
+    assert (d.drop(index=ids[:2])["decision"] == "pending").all()
+    edit(book, "Dev (", {("detail_id", ids[2], "decision"): "include"})  # include without the yes
+    with pytest.raises(SystemExit, match="preserves identity meaning"):
+        rt.apply_eligibility(book)
+
+
+def test_calibration_edits_are_validated_and_reworded_statements_get_new_ids(tmp_path, monkeypatch):
+    rt = script("review_tables")
+    cal = tmp_path / "identity_axes_draft.csv"
+    shutil.copy(rt.CAL, cal)
+    monkeypatch.setattr(rt, "CAL", cal)
+    book = tmp_path / "calibration.xlsx"
+    rt.workbook(book, rt.CAL_HOW, rt.calibration_tables())
+    c = read_csv_exact(cal)
+    first = c.iloc[0]
+    new = first["text"].replace("I identify", "I truly identify", 1)
+    edit(book, "Calibration (", {("id", first["text_id"], "statement"): new,
+                                 ("id", first["text_id"], "manhood evidence"): new,
+                                 ("id", first["text_id"], "womanhood evidence"): new,
+                                 **{("id", t, "review"): "approved" for t in c["text_id"]}})
+    rt.apply_calibration(book)
+    out = read_csv_exact(cal)
+    assert set(out["review_status"]) == {"approved"} and out.loc[0, "text"] == new
+    assert out.loc[0, "text_id"] != first["text_id"] and (out["text_id"].iloc[1:] == c["text_id"].iloc[1:]).all()
+    gone = c[(c["target"] == "both") & (c["split"] == "test")]["text_id"]  # leaves a split without a target
+    rt.workbook(book, rt.CAL_HOW, rt.calibration_tables())
+    edit(book, "Calibration (", {("id", t, "review"): "excluded" for t in gone})
+    before = cal.read_bytes()
+    with pytest.raises(Exception):
+        rt.apply_calibration(book)
+    assert cal.read_bytes() == before and not (tmp_path / "identity_axes_draft.check.csv").exists()
+
+
+def test_silver_identity_choices_become_exact_quoted_descriptions(tmp_path, monkeypatch):
+    rt = script("review_tables")
+    monkeypatch.setattr(rt, "SILVER_IDENTITY", tmp_path / "silver_identity.csv")
+    book = tmp_path / "silver.xlsx"
+    rt.workbook(book, rt.IDENTITY_HOW, rt.silver_identity_tables(), {"comparison scope": rt.SCOPES})
+    tab = rt.read_tab(book, next(s for s in pd.ExcelFile(book).sheet_names if s.startswith("Identity statements (")))
+    names = sorted(tab["narrator"].unique())
+    assert len(names) == 31 and set(tab["option"]) >= {"1", "other", "none"}
+    wb = load_workbook(book)
+    ws = next(wb[t] for t in wb.sheetnames if t.startswith("Identity statements ("))
+    cols = {c.value: c.column for c in ws[1]}
+    first_quote = {}
+    for r in range(2, ws.max_row + 1):
+        n, opt = ws.cell(r, cols["narrator"]).value, str(ws.cell(r, cols["option"]).value)
+        if n == names[0] and opt == "none" or n == names[1] and opt == "other" or \
+                n not in names[:2] and opt == "1":
+            ws.cell(r, cols["choose"]).value = "yes"
+            ws.cell(r, cols["comparison scope"]).value = "" if opt == "none" else "Trans woman"
+        if n == names[1] and opt == "other":
+            s, e = C.narrator_turns(names[1])[0]
+            pasted = C.transcript(names[1])[0][s:e].split(". ")[0]
+            ws.cell(r, cols["quote"]).value = pasted
+        if opt == "1":
+            first_quote[n] = ws.cell(r, cols["quote"]).value
+    wb.save(book)
+    rt.apply_silver_identity(book)
+    out = read_csv_exact(tmp_path / "silver_identity.csv").set_index("narrator")
+    assert out.loc[names[0], "included"] == "no"
+    assert out.loc[names[1], "identity_text"] == f'"{pasted}"'
+    n = names[2]
+    assert out.loc[n, ["identity_text", "identity_text_type", "comparison_scope", "included"]].tolist() == \
+        [f'"{first_quote[n]}"', "Quoted", "Trans woman", "yes"]
+    s, e = (int(x) for x in out.loc[n, "spans"].split("-"))
+    assert C.transcript(n)[0][s:e] == first_quote[n] and C.in_narrator_turn(n, s, e)
