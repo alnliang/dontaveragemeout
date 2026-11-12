@@ -46,6 +46,22 @@ def turn_label(narrator, start, end):
     return hit["label"].iat[0]
 
 
+EXCLUDED = C.EXP / "silver_excluded.csv"  # notes a person judged unclear alone or not a fact about the narrator
+
+
+def drop_unusable(notes):
+    """Notes without a usable fact: those holding a transcript artifact ("[inaudible]"), and those listed in
+    silver_excluded.csv (narrator, span and note). (The notes, how many were dropped for each reason.)"""
+    gone = notes["note"].str.contains(r"\[inaudible\]", case=False, regex=True)
+    listed = read_csv_exact(EXCLUDED)
+    key = list(zip(listed["narrator"], listed["start"], listed["end"], listed["note"]))
+    hit = pd.Series([k in set(key) for k in zip(notes["narrator"], notes["start"].astype(str), notes["end"].astype(str),
+                                                 notes["note"].str.strip('"“” '))], index=notes.index)
+    print(f"dropped {int(gone.sum())} notes with [inaudible] and {int(hit.sum())} of {len(listed)} listed in "
+          f"{EXCLUDED.name}")
+    return notes[~gone & ~hit].reset_index(drop=True)
+
+
 def silver(picks):
     """The silver notes for gated picks (all columns as strings, as read_csv_exact reads them)."""
     manifest = read_csv_exact(C.TDIR / "manifest.csv").set_index("narrator")
@@ -149,7 +165,7 @@ def main():
         return write_standard(notes, args.out.parent)
     picks = read_csv_exact(args.picks)
     check_narrators(picks)
-    notes = silver(picks)
+    notes = drop_unusable(silver(picks))
     write(notes, args.out)
     print(f"wrote {len(notes)} silver notes for {notes['narrator'].nunique()} narrators to {args.out}")
     write_standard(notes, args.out.parent)

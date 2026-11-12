@@ -178,3 +178,14 @@ def test_the_layout_matches_the_hand_picked_notes_with_labels_from_the_teams_nar
     manifest.loc[0, "doc_note"] = "an unmapped note"
     with pytest.raises(SystemExit, match="no label mapping"):
         be.standard(notes)
+
+
+def test_unusable_notes_are_dropped_but_inserted_i_brackets_stay(tmp_path, monkeypatch):
+    be = script("build_expansion")
+    listed = tmp_path / "excluded.csv"
+    listed.write_text("narrator,start,end,note,reason\nA,1,5,\"Yeah, pretty young.\",x\n", encoding="utf-8")
+    monkeypatch.setattr(be, "EXCLUDED", listed)
+    notes = pd.DataFrame({"narrator": ["A", "A", "A", "B"], "start": [1, 9, 20, 1], "end": [5, 12, 30, 5],
+                          "note": ["Yeah, pretty young.", "I [inaudible] to Queens", "[I] had short hair", "Yeah, pretty young."]})
+    kept = be.drop_unusable(notes)
+    assert kept["note"].tolist() == ["[I] had short hair", "Yeah, pretty young."] and kept["narrator"].tolist() == ["A", "B"]
