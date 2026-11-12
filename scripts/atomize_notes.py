@@ -25,7 +25,8 @@ PROMPT = ROOT / "configs" / "atomize_prompt.yaml"
 PICKS = OUTPUTS / "expansion" / "picks" / "P6.csv"
 OUT = OUTPUTS / "expansion" / "atomic_notes.csv"
 WIDTH = 600  # characters of conversation on each side of a quote
-NEGATION = re.compile(r"\b(not|never|no|nobody|nothing|nowhere|neither|nor|none|without|hardly|barely)\b|n't", re.I)
+NEGATION = re.compile(r"\b(not|cannot|never|no|nope|nobody|nothing|nowhere|neither|nor|none|without|hardly|barely)\b|n[’']t\b",
+                      re.I)
 STOP = {"the", "and", "was", "were", "has", "have", "had", "with", "from", "that", "this", "they", "their", "them",
         "about", "into", "for", "but", "who", "what", "when", "where", "which", "been", "being", "are", "her", "his",
         "she", "him", "its", "our", "your", "you", "she's", "he's", "i'm", "my", "me", "at", "in", "on", "of", "to",
@@ -64,20 +65,24 @@ def request(narrator, picks, model):
     return dict(req, id=C.request_id(req))
 
 
-IDENTITY = re.compile(r"\b(trans\w*|nonbinary|non-binary|enby|genderqueer|gender\w*|queer|gay|lesbian|bi(sexual)?|"
-                      r"dyke|butch|femme|wom[ae]n|m[ae]n|girls?|boys?|female|male|feminin\w*|masculin\w*|"
-                      r"identif\w*)\b", re.I)
+# Never inside a bracket: identity words, and gendered pronouns (a bracket names the person instead).
+IDENTITY = re.compile(r"\b(\w*gender\w*|trans\w*|non[\s-]?binary|enby|cis\w*|queer|gay|lesbian|bi|bi-?sexual|"
+                      r"pan-?sexual|a-?sexual|aromantic|intersex|two[\s-]?spirit|dyke|butch|femme|masc|wom[ae]n|m[ae]n|"
+                      r"girls?|boys?|female|male|feminin\w*|masculin\w*|identif\w*|he|she|him|her|his|hers|himself|"
+                      r"herself)\b", re.I)
+TOKEN = re.compile(r"[a-z0-9]+(?:['’][a-z]+)?")
 
 
 def bracket_problem(content, transcript):
-    """Why a bracket is not allowed: over four words, identity words, or words that are not in the interview."""
+    """Why a bracket is not allowed: over four words, identity words or gendered pronouns, or words that are not
+    whole words of the interview."""
     if len(content.split()) > 4:
         return "longer than four words"
     if IDENTITY.search(content):
-        return "identity words"
-    words = [w for w in re.findall(r"[a-z0-9']+", T.fold_with_map(content)[0]) if w not in STOP and len(w) > 2]
+        return "identity words or gendered pronouns"
     hay = T.fold_with_map(transcript)[0]
-    missing = [w for w in words if not re.search(rf"\b{re.escape(w)}", hay)]
+    words = [w for w in TOKEN.findall(T.fold_with_map(content)[0]) if w not in STOP]
+    missing = [w for w in words if not re.search(rf"(?<![a-z0-9'’]){re.escape(w)}(?![a-z0-9'’])", hay)]
     return f"not in the interview: {missing}" if missing else None
 
 
@@ -91,10 +96,13 @@ def check_note(note, quote, context):
 def exact(note, quote, context):
     """(the note rebuilt with the quote's own characters for every cut-out piece, or None; why it fails, or None)."""
     text = note.strip().strip('"“”').strip()
+    parts = re.split(r"(\[[^\[\]]*\]|\.\.\.|…)", text)
+    if any(("[" in p or "]" in p) and not (p.startswith("[") and p.endswith("]")) for p in parts):
+        return None, "unbalanced or nested brackets"
     folded, index = T.fold_with_map(quote)
     pos, found, out = 0, False, []
-    for part in re.split(r"(\[[^\]]*\]|\.\.\.|…)", text):
-        if not part.strip():
+    for part in parts:
+        if not part.strip() or part in ("...", "…"):
             out.append(part)
             continue
         if part.startswith("["):
@@ -103,23 +111,22 @@ def exact(note, quote, context):
                 return None, f"bracket {part}: {why}"
             out.append(part)
             continue
-        if part in ("...", "…"):
-            out.append(part)
-            continue
-        lead = part[:len(part) - len(part.lstrip())]
         chunk = T.fold_with_map(part)[0].strip(" ,;:")
         if not chunk:
             out.append(part)
             continue
         i = folded.find(chunk, pos)
+        while i >= 0 and not C.whole_words(folded, i, i + len(chunk)):
+            i = folded.find(chunk, i + 1)
         if i < 0:
             return None, f"not the narrator's words: {part.strip()}"
         gap = folded[pos:i]  # text between chunks is always a marked cut: chunks are split only at marks
         if found and NEGATION.search(gap):
             return None, f"a cut removes a negation: {gap.strip()}"
-        trail = part[len(part.rstrip()):]
+        lead, trail = part[:len(part) - len(part.lstrip())], part[len(part.rstrip()):]
         out.append(lead + quote[index[i]:index[i + len(chunk) - 1] + 1] + trail)
-        pos, found = i + len(chunk), True
+        pos = i + len(chunk)
+        found = found or bool(TOKEN.search(chunk))  # punctuation alone is not a note
     return ("".join(out).strip(), None) if found else (None, "no words from the quote")
 
 
@@ -131,7 +138,9 @@ def build(picks, responses):
     for narrator in sorted(picks["narrator"].unique()):
         req = request(narrator, picks, model)
         answer = ((by_id.get(req["id"]) or {}).get("parsed") or {}).get("quotes", [])
-        notes = {a["id"]: a["notes"] for a in answer}
+        notes = {}
+        for a in answer:  # an id answered twice keeps every note given for it
+            notes.setdefault(a["id"], []).extend(a["notes"])
         for r in picks[picks["narrator"] == narrator].sort_values("start").itertuples():
             base = r._asdict()
             base.pop("Index", None)
@@ -156,7 +165,8 @@ def build(picks, responses):
                 kept_whole += 1
             for n in good:
                 rows.append(dict(base, note=n["text"], note_cluster=n["cluster"], atomized="yes"))
-    out = pd.DataFrame(rows).drop_duplicates(["narrator", "note"])
+    out = pd.DataFrame(rows, columns=[c for c in picks.columns] + ["note", "note_cluster", "atomized"])
+    out = out.drop_duplicates(["narrator", "note"])
     return out, dict(quotes=len(picks), notes=len(out), kept_whole=kept_whole, no_fact=no_fact,
                      failed_notes=len(failures)), pd.DataFrame(failures)
 

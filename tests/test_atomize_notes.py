@@ -35,3 +35,25 @@ def test_a_checked_note_keeps_the_transcripts_own_characters():
     quote = "I couldn’t really write songs, so I moved to film."
     assert exact("I couldn't really write songs", quote, "film songs") == ("I couldn’t really write songs", None)
     assert exact("so I moved to film [from music]", quote, "music film")[0] == "so I moved to film [from music]"
+
+
+def test_the_check_refuses_every_way_found_to_change_a_narrators_meaning():
+    exact = script("atomize_notes").exact
+    assert exact("I am a man", "I am a manager.", "")[0] is None  # a word cut short
+    assert exact("I can... sing", "I can't sing", "")[0] is None  # "can't" cut to "can"
+    assert exact("I... work", "I cannot work", "")[0] is None  # a dropped negation
+    assert exact("[gay... I worked", "I worked", "gay")[0] is None  # a malformed bracket
+    assert exact(".", "I worked.", "")[0] is None  # punctuation alone
+    hay = "non binary cisgender she Arthur"
+    for bracket in ("[non binary]", "[cisgender]", "[she]", "[LA]", "[art]"):
+        assert exact(f"I worked {bracket} there", "I worked there", hay)[0] is None, bracket
+    assert exact("I worked [with Arthur] there", "I worked there", hay)[0] == "I worked [with Arthur] there"
+
+
+def test_the_gate_never_finds_a_quote_inside_a_longer_word(monkeypatch):
+    from averagemeout import transcripts as T
+    text = "Smith: I am a manager now, and I am a man."
+    monkeypatch.setattr(C, "transcript", lambda n: (text, *T.fold_with_map(text)))
+    monkeypatch.setattr(C, "narrator_turns", lambda n: ((7, len(text)),))
+    start = C.locate("I am a man", "N", narrator_only=True)[0]
+    assert text[start:start + 11] == "I am a man."  # the second, whole-word occurrence

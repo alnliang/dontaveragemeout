@@ -110,3 +110,46 @@ def test_silver_identity_choices_become_exact_quoted_descriptions(tmp_path, monk
         [f'"{first_quote[n]}"', "Quoted", "Trans woman", "yes"]
     s, e = (int(x) for x in out.loc[n, "spans"].split("-"))
     assert C.transcript(n)[0][s:e] == first_quote[n] and C.in_narrator_turn(n, s, e)
+
+
+def test_a_bad_held_out_tab_leaves_dev_unwritten(tmp_path, monkeypatch):
+    rt = script("review_tables")
+    elig = {}
+    for title, path in rt.ELIG.items():
+        shutil.copy(path, tmp_path / path.name)
+        elig[title] = tmp_path / path.name
+    monkeypatch.setattr(rt, "ELIG", elig)
+    book = tmp_path / "eligibility.xlsx"
+    rt.workbook(book, rt.ELIG_HOW, rt.eligibility_tables())
+    dev, held = (read_csv_exact(elig[t])["detail_id"].tolist() for t in ("Dev", "Held-out"))
+    before = elig["Dev"].read_bytes()
+    edit(book, "Dev (", {("detail_id", dev[0], "decision"): "exclude"})
+    edit(book, "Held-out (", {("detail_id", held[0], "decision"): "include"})  # no preserves = yes
+    with pytest.raises(SystemExit):
+        rt.apply_eligibility(book)
+    assert elig["Dev"].read_bytes() == before
+
+
+def test_silver_identity_refuses_edited_candidates_and_unknown_scopes(tmp_path, monkeypatch):
+    rt = script("review_tables")
+    monkeypatch.setattr(rt, "SILVER_IDENTITY", tmp_path / "silver_identity.csv")
+    book = tmp_path / "silver.xlsx"
+    rt.workbook(book, rt.IDENTITY_HOW, rt.silver_identity_tables(), {"comparison scope": rt.SCOPES})
+    wb = load_workbook(book)
+    ws = next(wb[t] for t in wb.sheetnames if t.startswith("Identity statements ("))
+    cols = {c.value: c.column for c in ws[1]}
+    first = {}
+    for r in range(2, ws.max_row + 1):
+        n, opt = ws.cell(r, cols["narrator"]).value, str(ws.cell(r, cols["option"]).value)
+        if opt == "1" and n not in first:
+            first[n] = r
+            ws.cell(r, cols["choose"]).value = "yes"
+            ws.cell(r, cols["comparison scope"]).value = "Trans woman"
+    names = list(first)
+    ws.cell(first[names[0]], cols["quote"]).value = "I am a woman"  # edited text
+    ws.cell(first[names[1]], cols["comparison scope"]).value = "banana"
+    wb.save(book)
+    with pytest.raises(SystemExit) as err:
+        rt.apply_silver_identity(book)
+    assert f"{names[0]}: option 1 was edited" in str(err.value) and f"{names[1]}: set one comparison scope" in str(err.value)
+    assert not (tmp_path / "silver_identity.csv").exists()

@@ -57,9 +57,14 @@ def silver(picks):
                 or not C.in_narrator_turn(r["narrator"], start, end) or C.PAGE_HEADER.search(r["quote"])):
             raise ValueError(f"{r['narrator']} {start}-{end}: not an exact narrator-turn quote in a known cluster")
         note = r.get("note") or r["quote"]  # one-fact note from atomize_notes.py, else the whole quote
-        if note != r["quote"] and AT.check_note(note, r["quote"], C.transcript(r["narrator"])[0]):
-            raise ValueError(f"{r['narrator']} {start}-{end}: note {note!r} fails atomize_notes.check_note")
-        rows.append(dict(narrator=r["narrator"], cluster=r.get("note_cluster") or r["cluster"], note=note,
+        if note != r["quote"]:
+            note, why = AT.exact(note, r["quote"], C.transcript(r["narrator"])[0])
+            if why:
+                raise ValueError(f"{r['narrator']} {start}-{end}: note fails atomize_notes.check_note: {why}")
+        cluster = r.get("note_cluster") or r["cluster"]
+        if cluster not in C.CLUSTERS:
+            raise ValueError(f"{r['narrator']} {start}-{end}: unknown cluster {cluster!r}")
+        rows.append(dict(narrator=r["narrator"], cluster=cluster, note=note,
                          atomized=r.get("atomized", ""), quote=r["quote"], start=start, end=end,
                          turn_label=turn_label(r["narrator"], start, end), pipeline=r["pipeline"],
                          found_by=r.get("found_by") or r.get("models") or r.get("model", ""),

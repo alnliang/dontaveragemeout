@@ -153,7 +153,8 @@ def eligibility_tables():
 
 def apply_eligibility(export):
     sheets = pd.ExcelFile(export).sheet_names
-    for title, path in ELIG.items():
+    updated = {}
+    for title, path in ELIG.items():  # check both tabs before writing either
         tab = read_tab(export, next(s for s in sheets if s.startswith(title + " (")))
         d = read_csv_exact(path)
         if sorted(tab["detail_id"]) != sorted(d["detail_id"]):
@@ -170,6 +171,8 @@ def apply_eligibility(export):
         d["decision"] = d["detail_id"].map(decision)
         d["preserves_identity_meaning"] = d["detail_id"].map(keep).map({"yes": "true", "no": "false", "": ""})
         d["note"] = d["detail_id"].map(tab["note"])
+        updated[path] = d
+    for path, d in updated.items():
         d.to_csv(path, index=False)
         print(f"{path.name}: {d['decision'].value_counts().to_dict()}")
 
@@ -318,22 +321,28 @@ def apply_silver_identity(export):
             rows.append(dict(narrator=narrator, identity_text="", identity_text_type="", comparison_scope="",
                              group=manifest.at[narrator, "group"], spans="", included="no"))
             continue
-        spans = []
+        spans, text = [], C.transcript(narrator)[0]
         for r in part.itertuples():
             if r.option == "other":
                 span = C.locate(r.quote, narrator, narrator_only=True)
                 if span is None:
                     problems.append(f"{narrator}: the pasted quote is not exact text from the narrator's own turns")
                     continue
-                spans.append(span)
-            else:
-                s, e = (int(x) for x in r.span.split("-"))
-                spans.append((s, e))
+            else:  # a candidate: its span must still be the shown quote, inside the narrator's own speech
+                try:
+                    span = tuple(int(x) for x in r.span.split("-"))
+                except ValueError:
+                    span = None
+                if not span or len(span) != 2 or text[span[0]:span[1]] != r.quote or \
+                        not C.in_narrator_turn(narrator, *span) or not C.whole_words(text, *span):
+                    problems.append(f"{narrator}: option {r.option} was edited; choose it again from a fresh sheet")
+                    continue
+            spans.append(span)
         scopes = set(part["comparison scope"]) - {""}
-        if len(scopes) != 1:
-            problems.append(f"{narrator}: set one comparison scope on the chosen rows (got {sorted(scopes) or 'none'})")
+        if len(scopes) != 1 or not scopes <= set(SCOPES):
+            problems.append(f"{narrator}: set one comparison scope from the list on the chosen rows "
+                            f"(got {sorted(scopes) or 'none'})")
             continue
-        text = C.transcript(narrator)[0]
         spans.sort()
         rows.append(dict(narrator=narrator, identity_text="\n\n".join(f'"{text[s:e]}"' for s, e in spans),
                          identity_text_type="Quoted", comparison_scope=scopes.pop(), group=manifest.at[narrator, "group"],

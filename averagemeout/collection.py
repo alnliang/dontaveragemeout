@@ -58,15 +58,26 @@ def in_narrator_turn(narrator, start, end):
 PAGE_HEADER = re.compile(r"NYC\s*TOHP")  # a page's running header ("NYC TOHP Transcript #001: ...", "NYC TOHP# 232: ...")
 
 
+def word_char(c):
+    return c.isalpha() or c.isdigit() or c in "'’"
+
+
+def whole_words(text, start, end):
+    """The span (start, end) of `text` does not cut through a word at either end."""
+    return not ((start > 0 and word_char(text[start - 1]) and word_char(text[start])) or
+                (end < len(text) and word_char(text[end - 1]) and word_char(text[end])))
+
+
 def locate(quote, narrator, narrator_only=False):
     """(start, end) in the transcript of the first verbatim occurrence of `quote` after folding; None if absent.
-    With narrator_only, the first occurrence that lies inside one of the narrator's own turns."""
-    _, folded, index = transcript(narrator)
+    With narrator_only, the first occurrence that lies inside one of the narrator's own turns and cuts no word (so
+    "I am a man" is not found in "I am a manager")."""
+    text, folded, index = transcript(narrator)
     q = T.fold_with_map(quote)[0].strip(' "')
     i = folded.find(q) if len(q.split()) >= 2 else -1
     while i >= 0:
         span = (index[i], index[i + len(q) - 1] + 1)
-        if not narrator_only or in_narrator_turn(narrator, *span):
+        if not narrator_only or (in_narrator_turn(narrator, *span) and whole_words(text, *span)):
             return span
         i = folded.find(q, i + 1)
     return None
@@ -254,7 +265,7 @@ def gate(df):
     """The narrator-turn gate for picks that already have spans (P2-P5 merge or add sentences): (kept, dropped). A pick
     is kept only inside the narrator's own speech and without a page header; its quote becomes the exact transcript."""
     text = [transcript(n)[0][s:e] for n, s, e in zip(df["narrator"], df["start"], df["end"])]
-    ok = pd.Series([in_narrator_turn(n, s, e) and not PAGE_HEADER.search(t)
+    ok = pd.Series([in_narrator_turn(n, s, e) and whole_words(transcript(n)[0], s, e) and not PAGE_HEADER.search(t)
                     for n, s, e, t in zip(df["narrator"], df["start"], df["end"], text)], index=df.index, dtype=bool)
     out = df.assign(quote=text)  # a boolean mask keeps the columns even when there are no rows
     return out.loc[ok].reset_index(drop=True), df.loc[~ok].reset_index(drop=True)
