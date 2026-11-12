@@ -23,6 +23,13 @@ def record(req_id, out, model_id):
     return dict(id=req_id, model=model_id, stop_reason=stop, usage=usage, text=gen.text, parsed=parsed, batch=None)
 
 
+def prompt_tokens(tok, chat, m):
+    """Tokens in a chat once the model's chat template is applied, as vLLM applies it."""
+    ids = tok.apply_chat_template(chat, tokenize=True, add_generation_prompt=True,
+                                  **(m.get("chat_template_kwargs") or {}))
+    return len(ids["input_ids"] if hasattr(ids, "keys") else ids)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pipeline", choices=["P0", "P1"], required=True)
@@ -31,6 +38,8 @@ def main():
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--gpus", type=int, help="GPUs to split the model across, if not the config's (e.g. 1 A100 80GB "
                                               "instead of 2 A40s); request ids and cached answers stay the same")
+    ap.add_argument("--chunk", type=int, help="narrators per vLLM call; each call's answers are saved before the next "
+                                              "starts, so a job that runs out of time keeps them")
     args = ap.parse_args()
     cfg = load_config("configs/expansion.yaml")
     m = cfg["models"][args.model]
@@ -45,18 +54,33 @@ def main():
     from vllm.sampling_params import StructuredOutputsParams
     engine = LLM(model=m["id"], revision=m["revision"], tensor_parallel_size=args.gpus or m["gpus"],
                  max_model_len=m["max_model_len"], **m.get("engine", {}))
-    chats = [[{"role": "system", "content": r["system"]}, {"role": "user", "content": f"{r['transcript']}\n\n{r['task']}"}]
-             for r in todo]  # the system prompt and transcript lead, so vLLM's prefix cache serves a narrator's groups
-    params = [SamplingParams(max_tokens=m["max_tokens"], seed=r["sample"], **m["sampling"],
-                             structured_outputs=StructuredOutputsParams(json=r["schema"])) for r in todo]
-    outs = engine.chat(chats, params, chat_template_kwargs=m.get("chat_template_kwargs"))
+    tok = engine.get_tokenizer()
+    names = list(dict.fromkeys(r["narrator"] for r in todo))
+    step = args.chunk or len(names)
     llm.RESPONSES.mkdir(parents=True, exist_ok=True)
-    with (llm.RESPONSES / f"{args.model}.jsonl").open("a", encoding="utf-8") as f:
-        for r, out in zip(todo, outs):
-            row = record(r["id"], out, m["id"])
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
-            print(f"  {r['id']} {r['narrator']} {r['group']} {row['stop_reason']} out={row['usage']['output_tokens']}"
-                  f" parsed={row['parsed'] is not None}")
+    for i in range(0, len(names), step):
+        part = [r for r in todo if r["narrator"] in names[i:i + step]]
+        chats = [[{"role": "system", "content": r["system"]},
+                  {"role": "user", "content": f"{r['transcript']}\n\n{r['task']}"}]
+                 for r in part]  # the system prompt and transcript lead, so vLLM's prefix cache serves a narrator's groups
+        # A long transcript leaves less room than max_tokens: cap the answer at the room left, or skip the request
+        # (left pending) when under 2,048 tokens remain. Sampling settings are not part of the request id.
+        room = [m["max_model_len"] - prompt_tokens(tok, c, m) - 16 for c in chats]
+        for r, left in zip(part, room):
+            if left < 2048:
+                print(f"  skipped {r['id']} {r['narrator']} {r['group']}: only {left} tokens of room")
+        keep = [k for k, left in enumerate(room) if left >= 2048]
+        if not keep:
+            continue
+        params = [SamplingParams(max_tokens=min(m["max_tokens"], room[k]), seed=part[k]["sample"], **m["sampling"],
+                                 structured_outputs=StructuredOutputsParams(json=part[k]["schema"])) for k in keep]
+        outs = engine.chat([chats[k] for k in keep], params, chat_template_kwargs=m.get("chat_template_kwargs"))
+        with (llm.RESPONSES / f"{args.model}.jsonl").open("a", encoding="utf-8") as f:
+            for k, out in zip(keep, outs):
+                r, row = part[k], record(part[k]["id"], out, m["id"])
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                print(f"  {r['id']} {r['narrator']} {r['group']} {row['stop_reason']} out={row['usage']['output_tokens']}"
+                      f" parsed={row['parsed'] is not None}", flush=True)
 
 
 if __name__ == "__main__":
