@@ -3,7 +3,8 @@
 build eligibility OUT.xlsx: the gold detail-eligibility review for Experiment 2
        (data/annotations/detail_eligibility_{dev,heldout}.csv): one row per candidate detail with the speaker's identity
        description, hint flags, and dropdowns for decision (include / exclude / pending) and preserves identity meaning.
-build calibration OUT.xlsx: the review of the 84 drafted calibration statements for Experiment 1's two measurements
+build calibration OUT.xlsx: the review of the 84 drafted calibration statements
+       plus a Transfer tab of 42 test-only statements (data/calibration/identity_axes_transfer_draft.csv) for Experiment 1's two measurements
        (data/calibration/identity_axes_draft.csv): read each statement and its labels, correct them if needed, and mark
        it approved or excluded.
 build silver-identity OUT.xlsx: one identity description per expansion narrator: up to five candidate
@@ -28,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import build_expansion as BE  # noqa: E402
 
 ANN, CAL = ROOT / "data" / "annotations", ROOT / "data" / "calibration" / "identity_axes_draft.csv"
+TRANSFER = ROOT / "data" / "calibration" / "identity_axes_transfer_draft.csv"
 ELIG = {"Dev": ANN / "detail_eligibility_dev.csv", "Held-out": ANN / "detail_eligibility_heldout.csv"}
 SILVER_IDENTITY = C.EXP / "silver_identity.csv"
 PICKS = OUTPUTS / "expansion" / "picks"
@@ -193,6 +195,12 @@ CAL_HOW = [
     "keep at least one approved row in every split. Leave 'id' as it is.",
     "When done, tell Claude: the answers are read back into data/calibration/identity_axes_draft.csv and checked with "
     "the repo's own validator (the text id is recomputed for edited statements).",
+    "Second tab, 'Transfer': 42 more statements for a TEST-ONLY check (never used to fit) of whether the measurements "
+    "follow identity rather than keywords: trans-specific and partly specified wording ('I'm a trans woman' affirms "
+    "womanhood and leaves manhood unspecified), statements about other people (both relations unspecified), personal "
+    "details with no gender, and oral-history-style implicit wording. Same columns and rules; the 'note' column says "
+    "where the draft is unsure (unclear = the wording leaves it open). Review them the same way. Here the target "
+    "column is replaced by 'kind'.",
 ]
 
 
@@ -208,13 +216,51 @@ def calibration_tables():
                "review": "approved|excluded|pending"}
     widths = {"statement": 55, "manhood evidence": 40, "womanhood evidence": 40, "note": 30, "family": 18,
               "target": 18}
-    return {f"Calibration ({len(frame)})": (frame, edit, choices, widths)}
+    t = read_csv_exact(TRANSFER)
+    tframe = pd.DataFrame({"id": t["text_id"], "kind": t["kind"], "statement": t["text"],
+                           "manhood relation": t["manhood_relation"], "womanhood relation": t["womanhood_relation"],
+                           "manhood evidence": t["manhood_evidence"], "womanhood evidence": t["womanhood_evidence"],
+                           "review": t["review_status"], "note": t["note"]})
+    return {f"Calibration ({len(frame)})": (frame, edit, choices, widths),
+            f"Transfer ({len(tframe)})": (tframe, edit, choices, widths)}
+
+
+def transfer_update(export):
+    """The transfer file with the reviewer's answers, validated; None if the workbook has no Transfer tab."""
+    sheets = [s for s in pd.ExcelFile(export).sheet_names if s.startswith("Transfer (")]
+    if not sheets:
+        return None
+    tab, t = read_tab(export, sheets[0]), read_csv_exact(TRANSFER)
+    if sorted(tab["id"]) != sorted(t["text_id"]):
+        raise SystemExit("the Transfer tab's ids are not identity_axes_transfer_draft.csv's text_ids")
+    tab = tab.set_index("id").loc[t["text_id"]]
+    out = t.copy()
+    out["text"] = tab["statement"].to_numpy()
+    out["text_id"] = [old if new == text else D.text_id(new) for old, text, new in zip(t["text_id"], t["text"], out["text"])]
+    for col, src in (("manhood_relation", "manhood relation"), ("womanhood_relation", "womanhood relation"),
+                     ("manhood_evidence", "manhood evidence"), ("womanhood_evidence", "womanhood evidence"),
+                     ("review_status", "review"), ("note", "note")):
+        out[col] = tab[src].to_numpy()
+    if not set(out["review_status"]) <= {"approved", "excluded", "pending"} or \
+            not (set(out["manhood_relation"]) | set(out["womanhood_relation"])) <= set(RELATIONS):
+        raise SystemExit("Transfer: values outside the dropdowns")
+    if out["text_id"].duplicated().any() or out["text"].duplicated().any():
+        raise SystemExit("Transfer: duplicate statements")
+    for r in out.itertuples():
+        for axis in ("manhood", "womanhood"):
+            rel, ev = getattr(r, f"{axis}_relation"), getattr(r, f"{axis}_evidence")
+            if ev and ev not in r.text:
+                raise SystemExit(f"Transfer: {axis} evidence is not exact text of the statement: {r.text}")
+            if rel != "unspecified" and not ev:
+                raise SystemExit(f"Transfer: {axis} is {rel} but has no evidence: {r.text}")
+    return out
 
 
 def apply_calibration(export):
     from averagemeout import axis_data as A
     tab = read_tab(export, next(s for s in pd.ExcelFile(export).sheet_names if s.startswith("Calibration (")))
     c = read_csv_exact(CAL)
+    transfer = transfer_update(export)  # both tabs are checked before either file is written
     if sorted(tab["id"]) != sorted(c["text_id"]):
         raise SystemExit("the sheet's ids are not identity_axes_draft.csv's text_ids")
     tab = tab.set_index("id").loc[c["text_id"]]
@@ -238,6 +284,9 @@ def apply_calibration(export):
         check.unlink()
         raise
     check.replace(CAL)
+    if transfer is not None:
+        transfer.to_csv(TRANSFER, index=False)
+        print(f"{TRANSFER.name}: {transfer['review_status'].value_counts().to_dict()}")
     print(f"{CAL.name}: {out['review_status'].value_counts().to_dict()}; "
           f"{int((out['text'] != c['text']).sum())} statements reworded")
 

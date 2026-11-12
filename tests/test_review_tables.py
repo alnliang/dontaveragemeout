@@ -16,6 +16,14 @@ def script(name):
     return module
 
 
+def pending_copy(path, dest):
+    """A copy of an eligibility file as it was before the review (every decision pending)."""
+    d = read_csv_exact(path)
+    d["decision"], d["preserves_identity_meaning"] = "pending", ""
+    d.to_csv(dest, index=False)
+    return dest
+
+
 def edit(path, title_start, changes):
     """Simulate a reviewer: {(key column, key value, column): value} on the tab whose title starts with title_start."""
     wb = load_workbook(path)
@@ -31,8 +39,7 @@ def test_eligibility_answers_go_back_to_the_annotation_files(tmp_path, monkeypat
     rt = script("review_tables")
     elig = {}
     for title, path in rt.ELIG.items():
-        shutil.copy(path, tmp_path / path.name)
-        elig[title] = tmp_path / path.name
+        elig[title] = pending_copy(path, tmp_path / path.name)
     monkeypatch.setattr(rt, "ELIG", elig)
     book = tmp_path / "eligibility.xlsx"
     rt.workbook(book, rt.ELIG_HOW, rt.eligibility_tables())
@@ -54,6 +61,8 @@ def test_calibration_edits_are_validated_and_reworded_statements_get_new_ids(tmp
     cal = tmp_path / "identity_axes_draft.csv"
     shutil.copy(rt.CAL, cal)
     monkeypatch.setattr(rt, "CAL", cal)
+    shutil.copy(rt.TRANSFER, tmp_path / "transfer.csv")
+    monkeypatch.setattr(rt, "TRANSFER", tmp_path / "transfer.csv")
     book = tmp_path / "calibration.xlsx"
     rt.workbook(book, rt.CAL_HOW, rt.calibration_tables())
     c = read_csv_exact(cal)
@@ -116,8 +125,7 @@ def test_a_bad_held_out_tab_leaves_dev_unwritten(tmp_path, monkeypatch):
     rt = script("review_tables")
     elig = {}
     for title, path in rt.ELIG.items():
-        shutil.copy(path, tmp_path / path.name)
-        elig[title] = tmp_path / path.name
+        elig[title] = pending_copy(path, tmp_path / path.name)
     monkeypatch.setattr(rt, "ELIG", elig)
     book = tmp_path / "eligibility.xlsx"
     rt.workbook(book, rt.ELIG_HOW, rt.eligibility_tables())
@@ -153,3 +161,32 @@ def test_silver_identity_refuses_edited_candidates_and_unknown_scopes(tmp_path, 
         rt.apply_silver_identity(book)
     assert f"{names[0]}: option 1 was edited" in str(err.value) and f"{names[1]}: set one comparison scope" in str(err.value)
     assert not (tmp_path / "silver_identity.csv").exists()
+
+
+def test_transfer_tab_is_validated_with_the_calibration_and_written_with_it(tmp_path, monkeypatch):
+    rt = script("review_tables")
+    cal, tr = tmp_path / "identity_axes_draft.csv", tmp_path / "transfer.csv"
+    shutil.copy(rt.CAL, cal)
+    shutil.copy(rt.TRANSFER, tr)
+    monkeypatch.setattr(rt, "CAL", cal)
+    monkeypatch.setattr(rt, "TRANSFER", tr)
+    book = tmp_path / "calibration.xlsx"
+    rt.workbook(book, rt.CAL_HOW, rt.calibration_tables())
+    t = read_csv_exact(tr)
+    assert len(t) == 42 and set(t["review_status"]) == {"pending"}
+    first = t.iloc[0]
+    edit(book, "Transfer (", {("id", t["text_id"].iloc[1], "review"): "approved",
+                              ("id", first["text_id"], "womanhood evidence"): "trans"})
+    rt.apply_calibration(book)
+    out = read_csv_exact(tr)
+    assert out.loc[1, "review_status"] == "approved" and out.loc[0, "womanhood_evidence"] == "trans"
+    before_c, before_t = cal.read_bytes(), tr.read_bytes()
+    edit(book, "Transfer (", {("id", first["text_id"], "womanhood evidence"): "not in the statement"})
+    with pytest.raises(SystemExit, match="exact text"):
+        rt.apply_calibration(book)
+    assert cal.read_bytes() == before_c and tr.read_bytes() == before_t
+    edit(book, "Transfer (", {("id", first["text_id"], "womanhood evidence"): "trans woman",
+                              ("id", first["text_id"], "womanhood relation"): "unspecified"})
+    edit(book, "Transfer (", {("id", t["text_id"].iloc[2], "womanhood evidence"): ""})
+    with pytest.raises(SystemExit, match="no evidence"):
+        rt.apply_calibration(book)
