@@ -5,8 +5,11 @@ classifier (so `run` for P4 runs P1's requests). P2 votes each configured model'
 P5 votes the picks of the pipelines listed in configs/expansion.yaml. Responses are cached by request id in
 outputs/collection/responses/<model>.jsonl, so identical requests (P1 and each model's runs in P2) are paid for once.
 API models run here, on the laptop; open models run on CARC (run_vllm.py).
+The expansion (docs/data_expansion.md, section 8): --narrators candidates, and picks with --narrator-turns-only and
+--out outputs/expansion/picks, so the scored picks in outputs/collection/picks stay as they are.
 """
 import argparse
+from pathlib import Path
 
 import pandas as pd
 
@@ -25,10 +28,9 @@ def build(cfg, pipeline, alias, names, samples):
     return [R.p3_request(n, model, s) for n in names for s in range(samples)]
 
 
-def combined(cfg, args, names):
+def combined(cfg, args, names, out):
     """P2: P1 samples of each model, voted across model families; accepted spans are the scored picks and the rest are
     flagged for people. P5: a union of other pipelines' picks, ranked by how many pipelines found the span."""
-    out = OUTPUTS / "collection" / "picks"
     if args.pipeline == "P2":
         p2 = cfg["p2"]
         frames = []
@@ -62,17 +64,25 @@ def main():
     ap.add_argument("action", choices=["run", "picks"])
     ap.add_argument("--pipeline", choices=["P0", "P1", "P2", "P3", "P4", "P5"], required=True)
     ap.add_argument("--model", help="a key of models in configs/expansion.yaml (not used by P2 and P5)")
-    ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, or narrator names")
+    ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, candidates (the expansion), or names")
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--batch", action="store_true", help="use the Message Batches API (half price)")
     ap.add_argument("--limit", type=int, help="run at most this many new requests")
     ap.add_argument("--p4-scorer", choices=["selector", "lr"], default="selector",
                     help="P4's classifier: the fine-tuned selector (train_selector.py) or logistic regression")
+    ap.add_argument("--out", type=Path, default=OUTPUTS / "collection" / "picks",
+                    help="picks folder (the expansion writes outputs/expansion/picks, leaving the scored picks alone)")
+    ap.add_argument("--narrator-turns-only", action="store_true",
+                    help="picks, P0/P1: keep only picks inside the narrator's own turns, quoted exactly (the expansion)")
     args = ap.parse_args()
+    if args.narrator_turns_only and args.pipeline not in ("P0", "P1"):
+        raise SystemExit("--narrator-turns-only covers P0 and P1 picks only")
     cfg = load_config("configs/expansion.yaml")
     names = C.narrators(args.narrators)
+    if args.action == "picks":
+        args.out.mkdir(parents=True, exist_ok=True)
     if args.pipeline in ("P2", "P5"):
-        return combined(cfg, args, names)
+        return combined(cfg, args, names, args.out)
     reqs = build(cfg, args.pipeline, args.model, names, args.samples)
     if args.action == "run":
         if cfg["models"][args.model]["provider"] != "anthropic":
@@ -85,21 +95,22 @@ def main():
         print(f"estimated cost of this run: ${llm.cost(new, cfg['models'][args.model]['usd_per_mtok']):.2f}")
         return
     done = llm.load_responses(args.model)
-    kept, dropped = C.picks(reqs, done)
+    kept, dropped = C.picks(reqs, done, narrator_only=args.narrator_turns_only)
     if args.pipeline == "P3":
         kept = pd.concat([R.p3_picks(kept[kept["narrator"] == n], n) for n in names], ignore_index=True)
     elif args.pipeline == "P4":
         sel = OUTPUTS / "collection" / "selector"
         kept = pd.concat([R.p4_picks(n, kept[kept["sample"] == 0], scores=None if args.p4_scorer == "lr" else
                                      pd.read_csv(sel / f"{T.slug(n)}.csv")) for n in names], ignore_index=True)
-    out = OUTPUTS / "collection" / "picks"
-    out.mkdir(parents=True, exist_ok=True)
+    out = args.out
     stem = f"P4-{args.p4_scorer}_{args.model}" if args.pipeline == "P4" else f"{args.pipeline}_{args.model}"
     kept.to_csv(out / f"{stem}.csv", index=False)
     dropped.to_csv(out / f"{stem}_dropped.csv", index=False)
     answered = {r["id"] for r in done if r.get("parsed") is not None}
+    gated = int((dropped["start"] >= 0).sum()) if len(dropped) else 0
     print(f"{sum(r['id'] in answered for r in reqs)}/{len(reqs)} requests answered; {len(kept)} picks kept, "
-          f"{len(dropped)} dropped as not verbatim")
+          f"{len(dropped) - gated} dropped as not verbatim" +
+          (f", {gated} outside the narrator's own turns or with a page header" if args.narrator_turns_only else ""))
     print(kept.groupby("narrator").size().to_string() if len(kept) else "no picks")
     print(dropped["quote"].head(10).to_string() if len(dropped) else "")
 

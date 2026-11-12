@@ -186,6 +186,19 @@ person's identity; they describe the collected texts and the measurements applie
     embeddings.
   - *Review:* links with no agreement are listed in `expansion/link_review.csv` for a person to check.
 
+## Silver expansion
+- **`expansion/silver_notes.csv`:** notes about the 31 expansion narrators (manifest status `candidate`), picked by
+  P0_opus and written by `scripts/build_expansion.py`. They are **silver**: machine-selected and reviewed by no one.
+  Hand-picked notes in `raw/` are the gold.
+  - *Guarantees:* every quote is the exact transcript text, inside one of the narrator's own turns (`turn_label`
+    gives the speaker label), in one of the 20 clusters, with its provenance (request id, prompts hash, transcript URL
+    and PDF hash).
+  - *Not guaranteed:* that the team would pick the note, that its cluster is the one the team would choose, or that
+    it describes the narrator now rather than in the past. Nobody checked identity terms or pronouns.
+  - *Not included:* pairs. Choosing each narrator's identity statement needs a person. The experiment code reads
+    only `raw/`.
+  - Why there was no person review: `docs/data_expansion.md`, section 8, "After test scoring (2026-11-12)".
+
 ## Privacy
 The repository must stay private while `raw/` is tracked. A public code release must be a copy without `data/` and
 `outputs/`, which holds model outputs on these passages.

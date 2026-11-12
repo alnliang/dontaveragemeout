@@ -188,9 +188,10 @@ not match the transcript verbatim, after normalization, is dropped automatically
      9 disagreements are pairs the judge accepted and the person rejected; the judge missed no match the person saw.
      The fallback above applies. Those labels are Katie's.
    - *Two people on round 3* (`judge_check_3_alan.csv`, Alan's blind copy): Alan and Katie agree on 41 of 50 (82%,
-     κ 0.64), and the judge agrees with Alan on 46 of 50 (92%). All 9 disagreements are Alan yes, Katie no; Alan had
-     seen those 9 pairs before. On the other 41 they agree on 39. The team settled all 9 Katie's way (2026-11-05), so
-     `judge_check_3.csv` is unchanged.
+     κ 0.64), and the judge agrees with Alan on 46 of 50 (92%). All 9 disagreements are Alan yes, Katie no. Alan had
+     seen the 9 pairs the judge accepted and Katie rejected before, and said yes to 7 of them; on the 41 pairs he
+     hadn't seen they agree on 39, the other 2 disagreements being pairs the judge rejected (wording corrected
+     2026-11-12). The team settled all 9 Katie's way (2026-11-05), so `judge_check_3.csv` is unchanged.
    - *How the person check runs* (set 2026-11-05, before any test run; `judge_collection.py fallback`,
      `review_sheets.py`):
      1. The sheet mixes every judge-accepted pair with about 50 judge-rejected decoys, shuffled, so labelers can't
@@ -235,7 +236,49 @@ The three completed judge-check CSVs remain historical evidence with their origi
 
 **Dev rebuild and prompt freeze (2026-11-06).** After the two new links were confirmed, the dev picks, the selector, judge decisions and scores were rebuilt against the 433-note benchmark (`outputs/collection_eval/dev/`); only 6 new Gemma answers and 105 judge pairs were needed. Dev semantic recall (3x cap) moved by at most 0.06 per run; P5 is still highest (0.845) and P4-selector is within 5 points. The prompts were then frozen: `frozen_prompts_sha256` in `configs/expansion.yaml` is the sha256 of `configs/expansion_prompts.yaml` at this commit.
 
-**After test scoring:** none yet.
+**After test scoring (2026-11-12): no labeling; P0_opus chosen by deviation; a silver expansion.** Alan decided this
+after seeing the test scores in `outputs/collection_eval/test/`, because the team ran out of time for the remaining
+person checks. No pipeline is selected under section 6.
+- *Dropped:* the person check of the judge (part 1 is drawn in `fallback_check_1*.csv` and stays unlabeled; a part 2
+  was likely) and the blind check (rule 6.2). Every test score is therefore judge-only, an upper bound: in round 3
+  the judge's yes was right on 16 of 25 pairs, its no on 25 of 25 (round 2, before the written rules, had errors
+  both ways: 3 false yes, 5 false no).
+- *Already computed when this entry was written:* the test scores; a sensitivity analysis of judge errors (if the
+  same share of judge-only matches is wrong for every run, P5 leads P1_opus by 0.057–0.096 and P0_opus by
+  0.061–0.123; if only the accepted pairs P5 alone found were wrong, P5 would trail them by 0.009 and 0.030); a
+  review of alternatives to the person check (a stronger judge, judge panels, the alternative annotator test,
+  agreement weighted by the pool's mix), none of which can be validated without new labels; counts of picks outside
+  the narrator's own turns; a re-scoring with those picks removed (secondary, not used for the choice); P5's cluster κ
+  without judge matches; recall per identity group; cost per narrator. `scripts/decide_pipeline.py` reproduces them
+  in `outputs/collection_eval/test/decision.md`.
+- *Rule 6.1 fails as scored:* in Alexandra Burrus's joint interview, all seven runs file Emmy Pritykin's answer
+  "They, them." as Burrus's pronouns. Picks outside a narrator turn are otherwise rare (P0_opus: 13 of 793 scored
+  picks, 3 of them pronoun or identity notes). The expansion prevents this with a narrator-turn gate
+  (`run_collection.py picks --narrator-turns-only`): a pick is kept only inside one narrator turn, and its quote is
+  the exact transcript text. No person reviews identity terms or misgendering; the gate guarantees the speaker and
+  the wording, not the meaning or tense.
+- *Rule 6.3 and the choice:* the rule counts overlapping intervals as ties, though `evaluate_collection.py` tests only
+  the 5-point gap. P5's interval [0.768, 0.870] overlaps P0_opus [0.668, 0.840], P1_opus [0.695, 0.825] and P2
+  [0.592, 0.772], so they tie, and a tie goes to the cheaper and more stable pipeline. P0_opus is the cheapest
+  (Opus spend per test narrator: P0 $0.21; P1_opus $0.85 for three samples; P2 $0.85 and P5 $1.02, both plus GPU
+  time) and needs no CARC step. Its stability was never measured (one sample), so choosing on cost alone is a reading
+  made after seeing the scores. Person labels could only lower the runs they check, so they could not have moved
+  P0_opus out of the tie. Its κ is 0.726.
+- *What the choice costs:* P0_opus's test recall is about 6 points below P5's (0.759 against 0.820), and it recalls
+  trans women's notes worst (0.637 against 0.775 for P5; 4 test narrators), while 18 of the 31 expansion narrators
+  are trans women.
+- *Expansion (section 7; go-ahead given 2026-11-12):* P0_opus with the narrator-turn gate on the 31 narrators whose
+  manifest status is plain `candidate`. Left out: the joint interviews (Emmy Pritykin's transcript is Alexandra
+  Burrus's; Chelsea Goodwin's is shared with Rusty Mae Moore) and the two narrators whose identity group is
+  unconfirmed (Barms, Christy Road Carrera). The result, `data/expansion/silver_notes.csv`, is a **silver** set:
+  machine-selected, unreviewed verbatim notes with provenance, kept apart from the hand-picked data and not read by
+  the experiment code. Not done: review of flagged items and the random audit (7.1), pairs (7.2: each narrator's
+  identity statement needs a person to choose it), new clusters (7.3) and the rest of the archive (7.4).
+- *Cannot be claimed:* that a pipeline passed or was selected under section 6; validated semantic recall; any
+  precision or acceptance rate for the extra picks; identity-term or misgendering reviews; team-selected silver notes
+  or pooled gold-plus-silver estimates; the 10x goal (this is about 5x) or balanced coverage by identity group.
+- *Correction:* the "Two people on round 3" bullet above wrongly said Alan had seen all 9 disagreement pairs; it
+  now gives the actual split.
 
 ## References
 Each entry was checked at its source. "arXiv" marks preprints without a confirmed peer-reviewed venue.

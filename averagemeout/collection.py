@@ -31,12 +31,45 @@ def transcript(narrator):
     return (text, *T.fold_with_map(text))
 
 
-def locate(quote, narrator):
-    """(start, end) in the transcript of the first verbatim occurrence of `quote` after folding; None if absent."""
+@functools.cache
+def narrator_turns(narrator):
+    """(start, end) of the narrator's own speech: each turn with role "narrator" in data/transcripts/turns/<slug>.csv,
+    cut where another speaker's label sits inside it (the PDF text sometimes runs a reply into the narrator's line,
+    e.g. "...the Verrazano- Jones-Williams: Oh my god.")."""
+    t = pd.read_csv(TDIR / "turns" / f"{T.slug(narrator)}.csv")
+    roles = dict(zip(t["label"], t["role"]))
+    inline = re.compile(r"(?<=\s)(" + "|".join(map(re.escape, sorted(roles, key=len, reverse=True))) + r"):\s")
+    text, spans = transcript(narrator)[0], []
+    for start, end in zip(t.loc[t["role"] == "narrator", "start"].tolist(), t.loc[t["role"] == "narrator", "end"].tolist()):
+        mine = True
+        for m in inline.finditer(text, start, end):
+            if mine:
+                spans.append((start, m.start()))
+            mine, start = roles[m.group(1)] == "narrator", m.end()
+        if mine:
+            spans.append((start, end))
+    return tuple((a, b) for a, b in spans if b > a)
+
+
+def in_narrator_turn(narrator, start, end):
+    return any(s <= start and end <= e for s, e in narrator_turns(narrator))
+
+
+PAGE_HEADER = re.compile(r"NYC\s*TOHP")  # a page's running header ("NYC TOHP Transcript #001: ...", "NYC TOHP# 232: ...")
+
+
+def locate(quote, narrator, narrator_only=False):
+    """(start, end) in the transcript of the first verbatim occurrence of `quote` after folding; None if absent.
+    With narrator_only, the first occurrence that lies inside one of the narrator's own turns."""
     _, folded, index = transcript(narrator)
     q = T.fold_with_map(quote)[0].strip(' "')
     i = folded.find(q) if len(q.split()) >= 2 else -1
-    return None if i < 0 else (index[i], index[i + len(q) - 1] + 1)
+    while i >= 0:
+        span = (index[i], index[i + len(q) - 1] + 1)
+        if not narrator_only or in_narrator_turn(narrator, *span):
+            return span
+        i = folded.find(q, i + 1)
+    return None
 
 
 def overlap(a, b):
@@ -168,11 +201,15 @@ def extraction_requests(pipeline, narrator, model, sample=0):
 
 
 def narrators(names):
-    """'dev', 'test' (the other gold narrators) or explicit narrator names."""
+    """'dev', 'test' (the other gold narrators), 'candidates' (the expansion: manifest status exactly "candidate", so
+    joint interviews and unconfirmed identity groups are left out) or explicit narrator names."""
     if names == ["dev"]:
         return list(DEV)
     if names == ["test"]:
         return [n for n in sorted(gold()["narrator"].unique()) if n not in DEV]
+    if names == ["candidates"]:
+        m = read_csv_exact(TDIR / "manifest.csv")
+        return sorted(m.loc[m["status"] == "candidate", "narrator"])
     return names
 
 
@@ -183,20 +220,30 @@ def pipeline_requests(cfg, pipeline, alias, names, samples):
     return [r for n in names for s in range(samples) for r in extraction_requests(pipeline, n, model, sample=s)]
 
 
-def picks(requests, responses):
+def picks(requests, responses, narrator_only=False):
     """Verbatim-gated picks from parsed responses, as (kept, dropped) DataFrames.
 
     score = 1 - rank / n within each response, so each cluster group's list starts at 1 (P1's equal recall pressure).
+    narrator_only is the expansion's narrator-turn gate: a pick is kept only inside one of the narrator's own turns and
+    without a page header, and its quote becomes the exact transcript text. A dropped row has start = -1 when its quote
+    is not verbatim, and the quote's first span when only the gate dropped it.
     """
     by_id = {r["id"]: r for r in responses}
     kept, dropped = [], []
     for req in requests:
+        narrator = req["narrator"]
         details = ((by_id.get(req["id"]) or {}).get("parsed") or {}).get("details", [])
         for rank, d in enumerate(details):
-            span = locate(d["quote"], req["narrator"])
+            quote = d["quote"]
+            span = where = locate(quote, narrator)
+            if span and narrator_only:
+                inside = locate(quote, narrator, narrator_only=True)
+                if inside:
+                    where, quote = inside, transcript(narrator)[0][inside[0]:inside[1]]
+                span = inside if inside and not PAGE_HEADER.search(quote) else None
             row = dict(pipeline=req["pipeline"], model=req["model"]["alias"], sample=req["sample"],
-                       narrator=req["narrator"], group=req["group"], cluster=d["cluster"], quote=d["quote"],
-                       score=1 - rank / len(details), start=span[0] if span else -1, end=span[1] if span else -1,
+                       narrator=narrator, group=req["group"], cluster=d["cluster"], quote=quote,
+                       score=1 - rank / len(details), start=where[0] if where else -1, end=where[1] if where else -1,
                        request=req["id"])
             (kept if span else dropped).append(row)
     cols = ["pipeline", "model", "sample", "narrator", "group", "cluster", "quote", "score", "start", "end", "request"]

@@ -1,0 +1,13 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P0,opus,0,Aoife,all,Representation/Influence,I met a lot of other really androgynous and gender non-conforming people,0.2410714285714286,-1,-1,034fb10d5d35dee6
+P0,opus,0,Brenda Holder,all,Identity Self-Description,Woman.,1.0,-1,-1,2cec0f4b05710a74
+P0,opus,0,Brenda Holder,all,Age,1966.,0.9259259259259259,-1,-1,2cec0f4b05710a74
+P0,opus,0,Carla Roldos,all,Pronouns,Her/she.,1.0,-1,-1,49d15019bb9a12a9
+P0,opus,0,Carolyn Connolly,all,Gender Discovery,"knowing I was trans from a really early age, or gender dysphoric from a really early age",0.9523809523809523,11341,11429,c2428ea3e4cc9bac
+P0,opus,0,Chaya/Zoe Belinsky,all,Pronouns,I use any pronouns but he.,0.9375,782,808,1508560c9a1839a5
+P0,opus,0,Chaya/Zoe Belinsky,all,Hometown,"I was born in Meadowbrook, PA, which is outside of Philadelphia, and I grew up in Warminster, which is a suburb of Philadelphia.",0.8958333333333334,809,937,1508560c9a1839a5
+P0,opus,0,Chaya/Zoe Belinsky,all,Gender Expression/Social Experiments,"So, my name is Chaya. I also go by Zoe.",0.6666666666666667,661,700,1508560c9a1839a5
+P0,opus,0,Chaya/Zoe Belinsky,all,Academics,"And I did my undergrad in D.C. at American University, and then I came back to Philadelphia for my Ph.D. program in philosophy at Villanova University.",0.5416666666666667,938,1089,1508560c9a1839a5
+P0,opus,0,Dezi,all,Pronouns,They/them,1.0,-1,-1,8e13bc70bdc468ba
+P0,opus,0,Dr. T.J. Byron,all,Gender Expression/Social Experiments,"No, I always go in the women's bathroom, of course.",0.41538461538461535,31092,31143,8c3c0b0388ae9a34
+P0,opus,0,Dr. T.J. Byron,all,Fashion/Appearance,"I had to take my bra off and, you know, breast forms.",0.3384615384615385,-1,-1,8c3c0b0388ae9a34
