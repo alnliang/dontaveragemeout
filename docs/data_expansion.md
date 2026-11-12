@@ -292,6 +292,14 @@ person checks. No pipeline is selected under section 6.
   affinity diagramming): the group heading, or the labels the doc notes. They are provisional: for the 17 hand-picked
   narrators the final labels matched the heading for 8 and were refined for 9.
 
+- *One fact per note (2026-11-12):* the team's affinity-diagram rule is that every note holds one fact and is clear
+  without the interview. `scripts/atomize_notes.py` (prompt in `configs/atomize_prompt.yaml`, outside the frozen
+  prompts) turns each silver quote into notes in the team's style. It cuts each quote to one fact, resolves references
+  in short [brackets] (at most four words, no identity words, every word found in the interview), and marks cuts in
+  the middle with "...", never cutting a negation. A mechanical check rejects any other edit and rebuilds each note
+  from the transcript's own characters. Pilot on two narrators: 117 quotes became 129 notes, and 12 quotes stayed
+  whole because none of their notes passed the check. It runs on the final P6 set.
+
 ## References
 Each entry was checked at its source. "arXiv" marks preprints without a confirmed peer-reviewed venue.
 

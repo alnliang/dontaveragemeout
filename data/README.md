@@ -193,6 +193,8 @@ person's identity; they describe the collected texts and the measurements applie
   - *Guarantees:* every quote is the exact transcript text, inside one of the narrator's own turns (`turn_label`
     gives the speaker label), in one of the 20 clusters, with its provenance (request id, prompts hash, transcript URL
     and PDF hash).
+  - *One fact per note:* `note` is the quote cut to one fact in the team's style (scripts/atomize_notes.py:
+    references in short [brackets], cuts marked "..."); `quote` is the exact transcript passage it came from.
   - *Not guaranteed:* that the team would pick the note, that its cluster is the one the team would choose, or that
     it describes the narrator now rather than in the past. Nobody checked identity terms or pronouns.
   - *Not included:* pairs. Choosing each narrator's identity statement needs a person. The experiment code reads

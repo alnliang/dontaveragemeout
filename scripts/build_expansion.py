@@ -14,6 +14,7 @@ silver_notes.csv.
 """
 import argparse
 import functools
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -23,7 +24,10 @@ from averagemeout import data as D
 from averagemeout import transcripts as T
 from averagemeout.data import OUTPUTS, ROOT, file_sha256, read_csv_exact
 
-PICKS = OUTPUTS / "expansion" / "picks" / "P6.csv"
+sys.path.insert(0, str(Path(__file__).parent))
+import atomize_notes as AT  # noqa: E402
+
+PICKS = OUTPUTS / "expansion" / "atomic_notes.csv"  # P6, one fact per note
 OUT = C.EXP / "silver_notes.csv"
 RAW = ROOT / "data" / "raw"
 
@@ -52,7 +56,11 @@ def silver(picks):
         if (C.transcript(r["narrator"])[0][start:end] != r["quote"] or r["cluster"] not in C.CLUSTERS
                 or not C.in_narrator_turn(r["narrator"], start, end) or C.PAGE_HEADER.search(r["quote"])):
             raise ValueError(f"{r['narrator']} {start}-{end}: not an exact narrator-turn quote in a known cluster")
-        rows.append(dict(narrator=r["narrator"], cluster=r["cluster"], quote=r["quote"], start=start, end=end,
+        note = r.get("note") or r["quote"]  # one-fact note from atomize_notes.py, else the whole quote
+        if note != r["quote"] and AT.check_note(note, r["quote"], C.transcript(r["narrator"])[0]):
+            raise ValueError(f"{r['narrator']} {start}-{end}: note {note!r} fails atomize_notes.check_note")
+        rows.append(dict(narrator=r["narrator"], cluster=r.get("note_cluster") or r["cluster"], note=note,
+                         atomized=r.get("atomized", ""), quote=r["quote"], start=start, end=end,
                          turn_label=turn_label(r["narrator"], start, end), pipeline=r["pipeline"],
                          found_by=r.get("found_by") or r.get("models") or r.get("model", ""),
                          score=r["score"], request_id=r.get("request", ""), prompts_sha256=prompts,
@@ -90,7 +98,8 @@ def standard(notes):
     (from the team's narrator doc; see identity_labels()). Sorted by cluster, narrator and transcript order."""
     labels = identity_labels(set(notes["narrator"]))
     out = pd.DataFrame(dict(speaker_name=notes["narrator"], cluster=notes["cluster"],
-                            note_text='"' + notes["quote"] + '"', identity_labels=notes["narrator"].map(labels),
+                            note_text='"' + notes.get("note", notes["quote"]) + '"',
+                            identity_labels=notes["narrator"].map(labels),
                             start=notes["start"].astype(int)))
     if out["identity_labels"].isna().any():
         raise SystemExit(f"no identity labels for {sorted(out.loc[out['identity_labels'].isna(), 'speaker_name'].unique())}")
