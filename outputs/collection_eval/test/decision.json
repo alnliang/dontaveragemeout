@@ -181,6 +181,14 @@
   "P1_opus": -0.009,
   "P2": 0.085
  },
+ "p6_post_hoc": {
+  "semantic_recall": 0.851,
+  "strict_recall": 0.658,
+  "kappa": 0.642,
+  "trans_woman_recall": 0.789,
+  "picks": 1992,
+  "found_by_both": 779
+ },
  "recall_by_group": {
   "nonbinary_other": {
    "P0_opus": 0.785,

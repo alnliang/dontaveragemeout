@@ -30,7 +30,8 @@ def build(cfg, pipeline, alias, names, samples):
 
 def combined(cfg, args, names, out):
     """P2: P1 samples of each model, voted across model families; accepted spans are the scored picks and the rest are
-    flagged for people. P5: a union of other pipelines' picks, ranked by how many pipelines found the span."""
+    flagged for people. P5: a union of other pipelines' picks, ranked by how many pipelines found the span. P6: P0_opus
+    and P5 merged (collection.merge), the final expansion set."""
     if args.pipeline == "P2":
         p2 = cfg["p2"]
         frames = []
@@ -45,15 +46,22 @@ def combined(cfg, args, names, out):
                 new = llm.run_api(todo, alias, args.batch)
                 print(f"  estimated cost: ${llm.cost(new, cfg['models'][alias]['usd_per_mtok']):.2f}")
             else:
-                frames.append(C.picks(reqs, llm.load_responses(alias))[0])
+                frames.append(C.picks(reqs, llm.load_responses(alias), narrator_only=args.narrator_turns_only)[0])
         if args.action == "run":
             return
         votes = C.vote(pd.concat(frames), min_models=p2["min_models"])
         votes.to_csv(out / "P2_votes.csv", index=False)
         kept = votes[votes["accepted"]]
-    else:
+    elif args.pipeline == "P5":
         frames = [pd.read_csv(out / f"{run}.csv").assign(model=run, sample=0) for run in cfg["p5"]["runs"]]
         kept = C.vote(pd.concat(frames).query("narrator in @names"), min_models=1)
+    else:  # P6: P0_opus and P5 merged: P5's span and P0's cluster where they found it
+        frames = {run: pd.read_csv(out / f"{run}.csv") for run in cfg["p6"]["runs"]}
+        frames = {run: f[f["narrator"].isin(names)] for run, f in frames.items()}
+        kept = C.merge(frames, span_from=cfg["p6"]["span_from"], cluster_from=cfg["p6"]["cluster_from"])
+    if args.narrator_turns_only:
+        kept, gated = C.gate(kept)
+        print(f"{len(gated)} picks outside the narrator's own turns or with a page header dropped")
     kept.assign(pipeline=args.pipeline).to_csv(out / f"{args.pipeline}.csv", index=False)
     print(f"{args.pipeline}: {len(kept)} picks")
     print(kept.groupby("narrator").size().to_string())
@@ -62,7 +70,7 @@ def combined(cfg, args, names, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["run", "picks"])
-    ap.add_argument("--pipeline", choices=["P0", "P1", "P2", "P3", "P4", "P5"], required=True)
+    ap.add_argument("--pipeline", choices=["P0", "P1", "P2", "P3", "P4", "P5", "P6"], required=True)
     ap.add_argument("--model", help="a key of models in configs/expansion.yaml (not used by P2 and P5)")
     ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, candidates (the expansion), or names")
     ap.add_argument("--samples", type=int, default=1)
@@ -73,15 +81,13 @@ def main():
     ap.add_argument("--out", type=Path, default=OUTPUTS / "collection" / "picks",
                     help="picks folder (the expansion writes outputs/expansion/picks, leaving the scored picks alone)")
     ap.add_argument("--narrator-turns-only", action="store_true",
-                    help="picks, P0/P1: keep only picks inside the narrator's own turns, quoted exactly (the expansion)")
+                    help="picks: keep only picks inside the narrator's own turns, quoted exactly (the expansion)")
     args = ap.parse_args()
-    if args.narrator_turns_only and args.pipeline not in ("P0", "P1"):
-        raise SystemExit("--narrator-turns-only covers P0 and P1 picks only")
     cfg = load_config("configs/expansion.yaml")
     names = C.narrators(args.narrators)
     if args.action == "picks":
         args.out.mkdir(parents=True, exist_ok=True)
-    if args.pipeline in ("P2", "P5"):
+    if args.pipeline in ("P2", "P5", "P6"):
         return combined(cfg, args, names, args.out)
     reqs = build(cfg, args.pipeline, args.model, names, args.samples)
     if args.action == "run":
@@ -100,8 +106,17 @@ def main():
         kept = pd.concat([R.p3_picks(kept[kept["narrator"] == n], n) for n in names], ignore_index=True)
     elif args.pipeline == "P4":
         sel = OUTPUTS / "collection" / "selector"
-        kept = pd.concat([R.p4_picks(n, kept[kept["sample"] == 0], scores=None if args.p4_scorer == "lr" else
-                                     pd.read_csv(sel / f"{T.slug(n)}.csv")) for n in names], ignore_index=True)
+
+        def scores(n):  # with the gate, only the narrator's own sentences compete for the top 80
+            if args.p4_scorer == "lr":
+                return None
+            sc = pd.read_csv(sel / f"{T.slug(n)}.csv")
+            return sc[[C.in_narrator_turn(n, a, e) for a, e in zip(sc["start"], sc["end"])]] if args.narrator_turns_only \
+                else sc
+        kept = pd.concat([R.p4_picks(n, kept[kept["sample"] == 0], scores=scores(n)) for n in names], ignore_index=True)
+    if args.narrator_turns_only and args.pipeline in ("P3", "P4"):  # P3 trims and P4 adds transcript sentences
+        kept, gated = C.gate(kept)
+        dropped = pd.concat([dropped, gated], ignore_index=True)
     out = args.out
     stem = f"P4-{args.p4_scorer}_{args.model}" if args.pipeline == "P4" else f"{args.pipeline}_{args.model}"
     kept.to_csv(out / f"{stem}.csv", index=False)

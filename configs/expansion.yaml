@@ -7,6 +7,8 @@ frozen_prompts_sha256: 87f9cd223ad6de9afacfc7ce39f5a5ed266d5038aa657c4a0fc27e028
 p2: {models: [opus, gemma4], samples: 3, min_models: 2}
 # P5: union of the best of P2-P4 (files in outputs/collection/picks), chosen on dev before any test scoring.
 p5: {runs: [P2, P3_opus, P4-selector_opus]}
+# P6: P0_opus and P5 merged, the final expansion set; designed after test scoring (docs/data_expansion.md, section 8).
+p6: {runs: [P0_opus, P5], span_from: P5, cluster_from: P0_opus}
 
 # The fixed semantic judge (docs/data_expansion.md, section 5).
 judge: opus_judge

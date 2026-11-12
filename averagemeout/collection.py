@@ -250,6 +250,16 @@ def picks(requests, responses, narrator_only=False):
     return dedupe(pd.DataFrame(kept, columns=cols)), pd.DataFrame(dropped, columns=cols)
 
 
+def gate(df):
+    """The narrator-turn gate for picks that already have spans (P2-P5 merge or add sentences): (kept, dropped). A pick
+    is kept only inside the narrator's own speech and without a page header; its quote becomes the exact transcript."""
+    text = [transcript(n)[0][s:e] for n, s, e in zip(df["narrator"], df["start"], df["end"])]
+    ok = pd.Series([in_narrator_turn(n, s, e) and not PAGE_HEADER.search(t)
+                    for n, s, e, t in zip(df["narrator"], df["start"], df["end"], text)], index=df.index, dtype=bool)
+    out = df.assign(quote=text)  # a boolean mask keeps the columns even when there are no rows
+    return out.loc[ok].reset_index(drop=True), df.loc[~ok].reset_index(drop=True)
+
+
 def same_span(a, b, frac=0.5):
     """Spans overlapping by at least `frac` of the shorter one."""
     return overlap(a, b) >= frac * min(a[1] - a[0], b[1] - b[0])
@@ -291,6 +301,39 @@ def vote(df, min_models=None):
                             cluster=hits["cluster"].mode().iat[0], score=support, sample=0,
                             models=",".join(sorted(set(hits["model"]))), accepted=hits["model"].nunique() >= need))
     return pd.DataFrame(out)
+
+
+def merge(frames, span_from, cluster_from):
+    """P6, the final expansion set (docs/data_expansion.md, section 8), from two runs' picks ({run: picks}): every
+    span of `span_from` (P5, whose spans match the team's linked passages best), plus each span of `cluster_from` (P0)
+    that overlaps none of them (same_span). A span_from span overlapped by cluster_from picks takes the cluster and
+    request of the one it overlaps most (P0's clusters agree best with the team's). score = how many of the two runs
+    found the span + the best of their scores, so spans both found rank first; found_by lists the runs. No span of
+    either run is dropped, and no two output spans are the same span."""
+    spans, labels = frames[span_from], frames[cluster_from]
+    rows = []
+    for narrator in sorted(set(spans["narrator"]) | set(labels["narrator"])):
+        mine, theirs = spans[spans["narrator"] == narrator], labels[labels["narrator"] == narrator]
+        used = set()
+        for _, r in mine.iterrows():
+            hits = [(overlap((r["start"], r["end"]), (o["start"], o["end"])), i, o) for i, o in theirs.iterrows()
+                    if same_span((r["start"], r["end"]), (o["start"], o["end"]))]
+            best = max(hits, key=lambda h: (h[0], h[2]["score"])) if hits else None
+            used |= {i for _, i, _ in hits}
+            request = best[2].get("request") if best else None
+            rows.append(dict(narrator=narrator, start=int(r["start"]), end=int(r["end"]), quote=r["quote"],
+                             cluster=best[2]["cluster"] if best else r["cluster"],
+                             request="" if request is None or pd.isna(request) else request, sample=0,
+                             score=(2 if best else 1) + max([r["score"]] + [o["score"] for _, _, o in hits]),
+                             found_by=",".join(sorted({span_from, cluster_from})) if best else span_from))
+        for i, o in theirs.iterrows():
+            if i not in used:
+                request = o.get("request")
+                rows.append(dict(narrator=narrator, start=int(o["start"]), end=int(o["end"]), quote=o["quote"],
+                                 cluster=o["cluster"], request="" if request is None or pd.isna(request) else request,
+                                 sample=0, score=1 + o["score"], found_by=cluster_from))
+    return pd.DataFrame(rows, columns=["narrator", "start", "end", "quote", "cluster", "request", "sample", "score",
+                                       "found_by"])
 
 
 JUDGE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["same_fact"],

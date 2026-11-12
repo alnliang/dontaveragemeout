@@ -38,3 +38,11 @@ Worst case with unequal errors (P5 keeps only the accepted pairs the other run a
 | nonbinary_other |     0.785 |       0.628 |     0.798 | 0.684 |     0.42  |              0.737 | 0.807 |
 | trans_masc      |     0.843 |       0.53  |     0.851 | 0.608 |     0.674 |              0.815 | 0.884 |
 | trans_woman     |     0.637 |       0.619 |     0.622 | 0.786 |     0.531 |              0.689 | 0.775 |
+
+## Post hoc: P6, P0_opus and P5 merged (the final expansion set)
+
+Designed after test scoring, so these figures are optimistic: three span and cluster choices were compared on these narrators before settling on P5's spans with P0's clusters. Semantic recall reuses the judge's answers on P0's and P5's own candidate pairs; P6's own candidates were not judged.
+
+| semantic_recall | strict_recall | kappa | trans_woman_recall | picks | found_by_both |
+|---|---|---|---|---|---|
+| 0.851 | 0.658 | 0.642 | 0.789 | 1992 | 779 |

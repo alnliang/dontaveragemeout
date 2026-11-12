@@ -118,6 +118,23 @@ def sensitivity(per_narrator, top):
     return pd.DataFrame(rows)
 
 
+def post_hoc_p6(cfg, runs, gold, judged):
+    """P6 (configs/expansion.yaml p6) on the test narrators, merged from the scored runs' first samples."""
+    p6 = cfg["p6"]
+    merged = C.gate(C.merge({r: first_sample(runs[r]) for r in p6["runs"]}, span_from=p6["span_from"],
+                            cluster_from=p6["cluster_from"]))[0]  # gated, as the expansion's P6 is
+    acc = frozenset().union(*(judged.get((r, 0), frozenset()) for r in p6["runs"]))
+    g = gold[gold["narrator"].isin(merged["narrator"])]
+    s = E.scores(merged, g, 3, acc)
+    group = pd.read_csv(C.TDIR / "manifest.csv").set_index("narrator")["group"]
+    by_group = s.groupby(s["narrator"].map(group))["semantic_recall"].mean()
+    return dict(semantic_recall=round(float(s["semantic_recall"].mean()), 3),
+                strict_recall=round(float(s["strict_recall"].mean()), 3),
+                kappa=round(float(kappa(cluster_pairs(merged, g, acc))), 3),
+                trans_woman_recall=round(float(by_group.get("trans_woman", np.nan)), 3),
+                picks=len(merged), found_by_both=int((merged["found_by"] == ",".join(sorted(p6["runs"]))).sum()))
+
+
 def main():
     cfg = load_config("configs/expansion.yaml")
     gold = C.gold()
@@ -171,6 +188,7 @@ def main():
         shared = E.scores(first_top, g_top, 3, acc_top & acc)["semantic_recall"].mean()
         worst[run] = round(float(shared - interval(report["runs"][run]["semantic_recall"])[0]), 3)
     report.update(sensitivity=sens.to_dict(orient="index"), worst_case_lead=worst)
+    report["p6_post_hoc"] = post_hoc_p6(cfg, runs, gold, judged)
     groups = pd.read_csv(OUT / "by_group.csv").pivot(index="group", columns="run", values="semantic_recall")
     report["recall_by_group"] = groups.round(3).to_dict(orient="index")
     (OUT / "decision.json").write_text(json.dumps(report, indent=1, default=str))
@@ -191,7 +209,13 @@ def main():
         sens.to_markdown(), "",
         f"Worst case with unequal errors ({top} keeps only the accepted pairs the other run also has): "
         + ", ".join(f"{r} {v:+.3f}" for r, v in worst.items()) + ".", "",
-        "## Semantic recall by identity group (first sample, 3x cap)", "", groups.round(3).to_markdown(), ""]
+        "## Semantic recall by identity group (first sample, 3x cap)", "", groups.round(3).to_markdown(), "",
+        "## Post hoc: P6, P0_opus and P5 merged (the final expansion set)", "",
+        "Designed after test scoring, so these figures are optimistic: three span and cluster choices were compared on "
+        "these narrators before settling on P5's spans with P0's clusters. Semantic recall reuses the judge's answers "
+        "on P0's and P5's own candidate pairs; P6's own candidates were not judged.", "",
+        "| " + " | ".join(report["p6_post_hoc"]) + " |", "|" + "---|" * len(report["p6_post_hoc"]),
+        "| " + " | ".join(str(v) for v in report["p6_post_hoc"].values()) + " |", ""]
     (OUT / "decision.md").write_text("\n".join(lines))
     print("\n".join(lines))
 

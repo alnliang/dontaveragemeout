@@ -279,6 +279,18 @@ person checks. No pipeline is selected under section 6.
   or pooled gold-plus-silver estimates; the 10x goal (this is about 5x) or balanced coverage by identity group.
 - *Correction:* the "Two people on round 3" bullet above wrongly said Alan had seen all 9 disagreement pairs; it
   now gives the actual split.
+- *Later the same day: P5 and the final set P6.* Alan approved running P5 on the expansion narrators too (Opus P1 x3
+  and P3 through the Batch API, $15.76; Gemma P1 x3 and the selector on CARC) and making the final set **P6**: P0_opus
+  and P5 merged, with P5's spans and P0's clusters (`configs/expansion.yaml` p6, `collection.merge`). P6 was designed
+  after test scoring: three span and cluster choices were compared on the test narrators. Its post-hoc test figures,
+  gated and reusing the judge's answers on P0's and P5's own candidates: semantic recall 0.851, strict 0.658, κ
+  0.642, trans women's notes 0.789 (`decision.md`). The narrator-turn gate now covers every pipeline. Until the Gemma job runs,
+  `data/expansion/` holds P0's notes.
+- *Layout:* the silver notes are also written in the hand-picked data's own layout (`silver_sheet1.csv`,
+  `silver_experimental_details.csv`, `silver_background_comparisons.csv`; the Google Sheet "CSCI 618 Miro Data –
+  silver expansion (unreviewed)"). Their identity_labels come from the team's narrator doc (Project Ideas, Dataset >
+  affinity diagramming): the group heading, or the labels the doc notes. They are provisional: for the 17 hand-picked
+  narrators the final labels matched the heading for 8 and were refined for 9.
 
 ## References
 Each entry was checked at its source. "arXiv" marks preprints without a confirmed peer-reviewed venue.

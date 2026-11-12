@@ -1,13 +1,16 @@
 """The silver expansion (docs/data_expansion.md, section 8, "After test scoring (2026-11-12)"): verbatim notes about the
 expansion narrators, machine-selected and unreviewed, kept apart from the hand-picked data in data/raw.
 
-Reads the gated picks of
-    run_collection.py picks --pipeline P0 --model opus --narrators candidates --narrator-turns-only \
-        --out outputs/expansion/picks
-and writes data/expansion/silver_notes.csv: one row per note with its source span, the speaker label of the narrator
-turn it sits in, and its provenance (pipeline, model, request id, prompts hash, transcript url and PDF hash). Every row
-is checked again: the quote is the exact transcript text inside one narrator turn, in a known cluster. No pairs are
-built: choosing each narrator's identity statement needs a person. Never writes under data/raw.
+Reads P6's gated picks (P0_opus and P5 merged; run_collection.py picks --pipeline P6 --narrators candidates
+--narrator-turns-only --out outputs/expansion/picks, after P0, P2, P3, P4 and P5 were built the same way) and writes
+data/expansion/silver_notes.csv: one row per note with its source span, the speaker label of the narrator turn it sits
+in, found_by (the runs that found it: P0_opus, P5 or both), and its provenance (pipeline, P0's request id when P0 found
+it, prompts hash, transcript url and PDF hash). Every row
+is checked again: the quote is the exact transcript text inside one narrator turn, in a known cluster. Also writes the
+notes in the hand-picked data's own layout: silver_sheet1.csv, silver_experimental_details.csv and
+silver_background_comparisons.csv (see standard()). No pairs are built: choosing each narrator's identity statement
+needs a person. Never writes under data/raw. --standard-only rewrites just the three layout files from an existing
+silver_notes.csv.
 """
 import argparse
 import functools
@@ -16,10 +19,11 @@ from pathlib import Path
 import pandas as pd
 
 from averagemeout import collection as C
+from averagemeout import data as D
 from averagemeout import transcripts as T
 from averagemeout.data import OUTPUTS, ROOT, file_sha256, read_csv_exact
 
-PICKS = OUTPUTS / "expansion" / "picks" / "P0_opus.csv"
+PICKS = OUTPUTS / "expansion" / "picks" / "P6.csv"
 OUT = C.EXP / "silver_notes.csv"
 RAW = ROOT / "data" / "raw"
 
@@ -49,11 +53,59 @@ def silver(picks):
                 or not C.in_narrator_turn(r["narrator"], start, end) or C.PAGE_HEADER.search(r["quote"])):
             raise ValueError(f"{r['narrator']} {start}-{end}: not an exact narrator-turn quote in a known cluster")
         rows.append(dict(narrator=r["narrator"], cluster=r["cluster"], quote=r["quote"], start=start, end=end,
-                         turn_label=turn_label(r["narrator"], start, end), pipeline=r["pipeline"], model=r["model"],
-                         sample=r["sample"], request_id=r["request"], score=r["score"], prompts_sha256=prompts,
+                         turn_label=turn_label(r["narrator"], start, end), pipeline=r["pipeline"],
+                         found_by=r.get("found_by") or r.get("models") or r.get("model", ""),
+                         score=r["score"], request_id=r.get("request", ""), prompts_sha256=prompts,
                          transcript_url=manifest.at[r["narrator"], "url"],
                          pdf_sha256=manifest.at[r["narrator"], "pdf_sha256"]))
     return pd.DataFrame(rows).sort_values(["narrator", "start"], kind="stable").reset_index(drop=True)
+
+
+STANDARD = ["speaker_name", "cluster", "note_text", "identity_labels"]  # data/raw/sheet1.csv's columns
+# Identity labels from the team's narrator doc (Project Ideas, Dataset > affinity diagramming; in the manifest as
+# doc_group and doc_note): the group heading, or the labels the doc notes for a narrator. For the 17 hand-picked
+# narrators the team's final labels matched the heading for 8 and refined it for 9, so these are provisional.
+GROUP_LABELS = {"nonbinary": "nonbinary", "trans women": "trans woman", "trans men": "trans man",
+                "genderless": "genderless"}
+NOTE_LABELS = {"genderfluid": "nonbinary; genderfluid", "Trans Non-binary": "trans non-binary",
+               "Transmasc Non-binary": "transmasc non-binary",
+               "said mostly transfemme but also nonbinary": "transfemme (mostly); nonbinary"}
+
+
+def identity_labels(narrators):
+    """{narrator: identity labels from the team's narrator doc} for `narrators`; a doc note with no entry in
+    NOTE_LABELS raises, so a person decides how it reads."""
+    m = read_csv_exact(C.TDIR / "manifest.csv")
+    m = m[m["narrator"].isin(narrators) & m["doc_group"].isin(GROUP_LABELS)]
+    unknown = sorted(set(m["doc_note"]) - set(NOTE_LABELS) - {""})
+    if unknown:
+        raise SystemExit(f"doc notes with no label mapping in build_expansion.NOTE_LABELS: {unknown}")
+    return {n: NOTE_LABELS[note] if note else GROUP_LABELS[g] for n, g, note in zip(m["narrator"], m["doc_group"],
+                                                                                    m["doc_note"])}
+
+
+def standard(notes):
+    """The silver notes in the layout of the hand-picked notes (data/raw/sheet1.csv, the Sheet1 tab): speaker_name,
+    cluster, note_text (the quote in straight double quotes, as the team wrote verbatim notes) and identity_labels
+    (from the team's narrator doc; see identity_labels()). Sorted by cluster, narrator and transcript order."""
+    labels = identity_labels(set(notes["narrator"]))
+    out = pd.DataFrame(dict(speaker_name=notes["narrator"], cluster=notes["cluster"],
+                            note_text='"' + notes["quote"] + '"', identity_labels=notes["narrator"].map(labels),
+                            start=notes["start"].astype(int)))
+    if out["identity_labels"].isna().any():
+        raise SystemExit(f"no identity labels for {sorted(out.loc[out['identity_labels'].isna(), 'speaker_name'].unique())}")
+    return out.sort_values(["cluster", "speaker_name", "start"], kind="stable")[STANDARD].reset_index(drop=True)
+
+
+def write_standard(notes, folder):
+    """silver_sheet1.csv (every note) and the hand-picked data's two formula-tab splits by cluster kind:
+    silver_experimental_details.csv and silver_background_comparisons.csv. Pairs (Miro - assembled) need a person."""
+    tables = standard(notes)
+    kinds = tables["cluster"].map(D.cluster_kinds())
+    for name, part in (("silver_sheet1", tables), ("silver_experimental_details", tables[kinds == "experimental"]),
+                       ("silver_background_comparisons", tables[kinds == "background"])):
+        write(part, Path(folder) / f"{name}.csv")
+        print(f"{name}.csv: {len(part)} notes")
 
 
 def check_narrators(picks):
@@ -62,7 +114,7 @@ def check_narrators(picks):
     if got != expected:
         raise SystemExit(f"picks must cover exactly the {len(expected)} expansion narrators; missing "
                          f"{sorted(expected - got)}, not expansion narrators {sorted(got - expected)}. Finish "
-                         f"run_collection.py run --pipeline P0 --model opus --narrators candidates, then rerun picks")
+                         f"the runs for every P6 input, then rerun picks")
 
 
 def write(df, path):
@@ -76,12 +128,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--picks", type=Path, default=PICKS)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--standard-only", action="store_true", help="only rewrite the layout files from --out")
     args = ap.parse_args()
+    if args.standard_only:
+        notes = read_csv_exact(args.out)
+        return write_standard(notes, args.out.parent)
     picks = read_csv_exact(args.picks)
     check_narrators(picks)
     notes = silver(picks)
     write(notes, args.out)
     print(f"wrote {len(notes)} silver notes for {notes['narrator'].nunique()} narrators to {args.out}")
+    write_standard(notes, args.out.parent)
     print(notes.groupby("cluster").size().sort_values(ascending=False).to_string())
 
 

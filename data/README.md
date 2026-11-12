@@ -197,6 +197,10 @@ person's identity; they describe the collected texts and the measurements applie
     it describes the narrator now rather than in the past. Nobody checked identity terms or pronouns.
   - *Not included:* pairs. Choosing each narrator's identity statement needs a person. The experiment code reads
     only `raw/`.
+- **`expansion/silver_sheet1.csv`, `silver_experimental_details.csv`, `silver_background_comparisons.csv`:** the same
+  notes in the layout of `raw/sheet1.csv` and its two formula tabs (speaker_name, cluster, note_text in double quotes,
+  identity_labels), also in the Google Sheet "CSCI 618 Miro Data – silver expansion (unreviewed)". identity_labels
+  come from the team's narrator doc (the group heading, or the labels the doc notes) and are provisional.
   - Why there was no person review: `docs/data_expansion.md`, section 8, "After test scoring (2026-11-12)".
 
 ## Privacy

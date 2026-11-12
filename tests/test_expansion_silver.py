@@ -68,8 +68,7 @@ def test_candidates_are_the_manifests_plain_candidates():
         be.check_narrators(pd.DataFrame(dict(narrator=names + ["Alexandra Burrus"])))
 
 
-def test_run_collection_writes_gated_picks_to_out_and_refuses_the_gate_for_voted_pipelines(interview, tmp_path,
-                                                                                           monkeypatch):
+def test_run_collection_writes_gated_picks_to_out_for_model_and_voted_pipelines(interview, tmp_path, monkeypatch):
     rc = script("run_collection")
     reqs, responses = interview
     monkeypatch.setattr(rc, "build", lambda *args: reqs)
@@ -79,9 +78,14 @@ def test_run_collection_writes_gated_picks_to_out_and_refuses_the_gate_for_voted
     monkeypatch.setattr("sys.argv", argv)
     rc.main()
     assert set(pd.read_csv(tmp_path / "picks" / "P0_opus.csv")["quote"]) == {"they, them.", "I’m Alex."}
-    monkeypatch.setattr("sys.argv", argv[:3] + ["P5"] + argv[4:])
-    with pytest.raises(SystemExit, match="P0 and P1"):
-        rc.main()
+    pritykin = TEXT.index("They, them.")
+    for run in ("P2", "P3_opus", "P4-selector_opus"):  # P5's inputs; P4 can add another speaker's sentence
+        pd.DataFrame(dict(narrator="N", start=[NARRATOR[0], pritykin], end=[NARRATOR[0] + 9, pritykin + 11],
+                          quote=["I’m Alex.", "They, them."], cluster="Pronouns", score=1.0)).to_csv(
+            tmp_path / "picks" / f"{run}.csv", index=False)
+    monkeypatch.setattr("sys.argv", argv[:3] + ["P5"] + argv[6:])
+    rc.main()
+    assert pd.read_csv(tmp_path / "picks" / "P5.csv")["quote"].tolist() == ["I’m Alex."]
 
 
 def test_silver_notes_are_rechecked_and_never_written_under_data_raw(interview, tmp_path, monkeypatch):
@@ -96,10 +100,52 @@ def test_silver_notes_are_rechecked_and_never_written_under_data_raw(interview, 
     assert notes.loc[0, "turn_label"] == "Burrus" and notes.loc[0, "transcript_url"] == "u"
     with pytest.raises(ValueError, match="not an exact"):
         be.silver(picks.assign(quote="I'm Alex."))  # the model's spelling, not the transcript's
+    voted = picks.drop(columns=["model", "request"]).assign(pipeline="P5", models="P2,P3_opus")  # P5's columns
+    assert be.silver(voted).loc[0, ["found_by", "request_id"]].tolist() == ["P2,P3_opus", ""]
+    assert be.silver(picks).loc[0, ["found_by", "request_id"]].tolist() == ["opus", "r1"]
     with pytest.raises(SystemExit, match="data/raw"):
         be.write(notes, C.ROOT / "data" / "raw" / "silver_notes.csv")
     be.write(notes, tmp_path / "silver_notes.csv")
     assert len(pd.read_csv(tmp_path / "silver_notes.csv")) == 1
+
+
+def test_the_gate_for_spans_keeps_only_narrator_speech_quoted_exactly(interview):
+    start = TEXT.index("I’m Alex.")
+    spans = pd.DataFrame(dict(narrator="N", start=[start, TEXT.index("They, them."), TEXT.index("not now.")],
+                              end=[start + 9, TEXT.index("They, them.") + 11, TEXT.index("Burris") + 6],
+                              quote=["I'm Alex.", "They, them.", "x"]))
+    kept, dropped = C.gate(spans)
+    assert kept["quote"].tolist() == ["I’m Alex."] and len(dropped) == 2  # another speaker; a page header
+    none, _ = C.gate(spans.iloc[:0])
+    assert list(none.columns) == list(spans.columns)  # no picks: still a table with every column
+
+
+def test_the_merge_takes_spans_from_one_run_and_clusters_from_the_other_and_ranks_shared_spans_first():
+    p0 = pd.DataFrame(dict(narrator="N", start=[10, 100], end=[30, 120], quote=["a short", "only p0"],
+                           cluster=["Age", "Race"], score=[1.0, 0.5], request=["r1", "r2"]))
+    p5 = pd.DataFrame(dict(narrator="N", start=[8, 200], end=[40, 220], quote=["a longer one", "only p5"],
+                           cluster=["Hometown", "Religion"], score=[0.33, 1.0]))
+    m = C.merge({"P0_opus": p0, "P5": p5}, span_from="P5", cluster_from="P0_opus")
+    first = m.iloc[0]
+    assert (first["start"], first["quote"], first["cluster"], first["request"], first["found_by"]) == \
+        (8, "a longer one", "Age", "r1", "P0_opus,P5")  # P5's span, P0's cluster and request
+    assert first["score"] > m["score"].iloc[1:].max() and len(m) == 3  # shared spans rank first; nothing lost
+    assert set(m.loc[m["found_by"] == "P5", "request"]) == {""}
+
+
+def test_the_merge_keeps_every_distinct_passage_and_never_repeats_one():
+    # One long P0 quote covers two separate P5 quotes (Abigail Thomas's case): both P5 quotes stay, with P0's cluster.
+    p0 = pd.DataFrame(dict(narrator="N", start=[1091, 5000], end=[1260, 5100], quote=["long", "inside"],
+                           cluster=["Identity Self-Description", "Age"], score=[1.0, 0.9], request=["r1", "r2"]))
+    p5 = pd.DataFrame(dict(narrator="N", start=[1091, 1178, 4990], end=[1156, 1259, 5150],
+                           quote=["first", "second", "around"], cluster=["Pronouns", "Pronouns", "Hometown"],
+                           score=[1.0, 0.67, 0.33]))
+    m = C.merge({"P0_opus": p0, "P5": p5}, span_from="P5", cluster_from="P0_opus")
+    assert sorted(m["quote"]) == ["around", "first", "second"]  # P0's two quotes are covered; no P5 quote is lost
+    assert set(m.loc[m["quote"].isin(["first", "second"]), "cluster"]) == {"Identity Self-Description"}
+    assert m.loc[m["quote"] == "around", ["cluster", "found_by"]].values.tolist() == [["Age", "P0_opus,P5"]]
+    assert not any(C.same_span((a.start, a.end), (b.start, b.end))
+                   for i, a in enumerate(m.itertuples()) for b in list(m.itertuples())[i + 1:])
 
 
 def test_rule_6_3_ties_count_overlapping_intervals_among_runs_that_pass_kappa():
@@ -111,3 +157,24 @@ def test_rule_6_3_ties_count_overlapping_intervals_among_runs_that_pass_kappa():
     exact = pd.DataFrame(dict(run=["A", "B"], cluster_kappa=[0.7, 0.7],
                               semantic_recall_cap3=["0.850 [0.820, 0.880]", "0.800 [0.700, 0.810]"]))
     assert dp.ties(exact) == ("A", ["A"], ["A"])  # exactly 5 points apart with disjoint intervals: no tie
+
+
+def test_the_layout_matches_the_hand_picked_notes_with_labels_from_the_teams_narrator_doc(tmp_path, monkeypatch):
+    from averagemeout.data import read_csv_exact
+    be = script("build_expansion")
+    assert be.STANDARD == list(read_csv_exact(C.ROOT / "data" / "raw" / "sheet1.csv").columns)
+    manifest = pd.DataFrame(dict(narrator=["N", "M", "X"], doc_group=["trans men", "nonbinary", "trans women"],
+                                 doc_note=["", "Trans Non-binary", ""]))
+    monkeypatch.setattr(be, "read_csv_exact", lambda path: manifest)
+    notes = pd.DataFrame(dict(narrator=["N", "M", "N"], cluster=["Hometown", "Academics", "Academics"],
+                              quote=["I grew up in Ohio", "I studied art", "I'm a major"], start=["50", "10", "5"]))
+    be.write_standard(notes, tmp_path)
+    sheet = pd.read_csv(tmp_path / "silver_sheet1.csv", keep_default_na=False)
+    assert list(sheet.columns) == be.STANDARD
+    assert sheet["note_text"].tolist() == ['"I studied art"', '"I\'m a major"', '"I grew up in Ohio"']  # by cluster, narrator
+    assert sheet["identity_labels"].tolist() == ["trans non-binary", "trans man", "trans man"]  # the doc's note, else group
+    assert len(pd.read_csv(tmp_path / "silver_experimental_details.csv")) == 2  # Academics
+    assert len(pd.read_csv(tmp_path / "silver_background_comparisons.csv")) == 1  # Hometown
+    manifest.loc[0, "doc_note"] = "an unmapped note"
+    with pytest.raises(SystemExit, match="no label mapping"):
+        be.standard(notes)

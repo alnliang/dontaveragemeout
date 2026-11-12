@@ -1,0 +1,14 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P3,opus,0,Carla Roldos,all,Pronouns,Her/she.,1.0,-1,-1,3ce1dda37723ff0d
+P3,opus,0,Carolyn Connolly,all,Gender Discovery,"Am I a transsexual, what does that mean?",0.8,16003,16043,15448e9cbc3c6a47
+P3,opus,0,Cecilia Gentili,all,Career/Work,"I told Kelsea, whatever my position is cannot have trans on its title.",0.05882352941176472,85102,85172,ecbf8dc80b9eb32c
+P3,opus,0,Cecilia Gentili,all,Identity Self-Description,I am somebody that can do great work and happens to be trans,0.02941176470588236,85550,85610,ecbf8dc80b9eb32c
+P3,opus,0,Ceyenne Doroshow,all,Career/Work,You are a writer and a chef and an activist,0.18181818181818177,30037,30080,42e6f7ceec6e4d0f
+P3,opus,0,Chaya/Zoe Belinsky,all,Pronouns,I use any pronouns but he.,1.0,782,808,9a019c99da2bfc52
+P3,opus,0,Chaya/Zoe Belinsky,all,Hometown,"I grew up in Warminster, which is a suburb of Philadelphia.",0.9772727272727273,878,937,9a019c99da2bfc52
+P3,opus,0,Chaya/Zoe Belinsky,all,Academics,And I did my undergrad in D.C.,0.9545454545454546,938,968,9a019c99da2bfc52
+P3,opus,0,Dan Rosensweet,all,Identity Self-Description,I have a queer trans feminine identity,0.29166666666666663,-1,-1,dab0b9aae8910860
+P3,opus,0,Daphne Banks,all,Fashion/Appearance,"I was wearing NYC TOHP Transcript #218: Daphne Banks - Page (of 17) 8 lipstick, lip gloss, lip liner, I would get my nails done, I got my eyebrows done, I would wear you know bell-bottom jeans",0.4444444444444444,16734,16926,0855db5841d989d3
+P3,opus,0,Dezi,all,Pronouns,They/them.,0.32258064516129037,-1,-1,774deecaf654f438
+P3,opus,0,Dr. T.J. Byron,all,Gender Expression/Social Experiments,And they think I'm a female.,0.08823529411764708,30914,30942,84e0238fc5fca4a3
+P3,opus,0,Dr. T.J. Byron,all,Gender Expression/Social Experiments,"I said, sister, you don't want me going in the men's bathroom with this, with what I look like here.",0.05882352941176472,30991,31091,84e0238fc5fca4a3
