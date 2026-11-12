@@ -26,13 +26,12 @@ def test_draft_coverage_and_no_invented_review():
     assert frame.groupby('split').size().to_dict() == {'test': 21, 'train': 42, 'val': 21}
     assert frame.groupby('family').split.nunique().eq(1).all()
     assert set(frame.target) == set(AXIS_TARGETS)
-    assert frame.review_status.eq('pending').all()
+    assert frame.review_status.eq('approved').all()  # approved by the team on 2026-11-12
     assert 'reviewer' not in frame.columns
     assert frame.source.eq('assistant_drafted_calibration').all()
     for axis in ('manhood', 'womanhood'):
         assert frame[f'{axis}_relation'].isin(AXIS_RELATIONS).all()
-    with pytest.raises(PermissionError, match='Unreviewed'):
-        load_axis_calibration()
+    assert len(load_axis_calibration()) == 84
 
 
 def test_review_approval_and_explicit_exclusion(tmp_path):

@@ -167,7 +167,9 @@ def test_transfer_tab_is_validated_with_the_calibration_and_written_with_it(tmp_
     rt = script("review_tables")
     cal, tr = tmp_path / "identity_axes_draft.csv", tmp_path / "transfer.csv"
     shutil.copy(rt.CAL, cal)
-    shutil.copy(rt.TRANSFER, tr)
+    d = read_csv_exact(rt.TRANSFER)
+    d["review_status"] = "pending"  # as drafted, before the review
+    d.to_csv(tr, index=False)
     monkeypatch.setattr(rt, "CAL", cal)
     monkeypatch.setattr(rt, "TRANSFER", tr)
     book = tmp_path / "calibration.xlsx"
