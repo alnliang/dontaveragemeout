@@ -53,7 +53,7 @@ def combined(cfg, args, names, out):
         votes.to_csv(out / "P2_votes.csv", index=False)
         kept = votes[votes["accepted"]]
     elif args.pipeline == "P5":
-        frames = [pd.read_csv(out / f"{run}.csv").assign(model=run, sample=0) for run in cfg["p5"]["runs"]]
+        frames = [pd.read_csv(out / f"{run}.csv").assign(model=run, sample=0) for run in (args.p5_runs or cfg["p5"]["runs"])]
         kept = C.vote(pd.concat(frames).query("narrator in @names"), min_models=1)
     else:  # P6: P0_opus and P5 merged: P5's span and P0's cluster where they found it
         frames = {run: pd.read_csv(out / f"{run}.csv") for run in cfg["p6"]["runs"]}
@@ -80,6 +80,8 @@ def main():
                     help="P4's classifier: the fine-tuned selector (train_selector.py) or logistic regression")
     ap.add_argument("--out", type=Path, default=OUTPUTS / "collection" / "picks",
                     help="picks folder (the expansion writes outputs/expansion/picks, leaving the scored picks alone)")
+    ap.add_argument("--p5-runs", nargs="+", help="P5 only: the pipelines to union instead of configs/expansion.yaml's p5.runs "
+                    "(e.g. P1_opus P3_opus P4-selector_opus while the Gemma runs are missing)")
     ap.add_argument("--narrator-turns-only", action="store_true",
                     help="picks: keep only picks inside the narrator's own turns, quoted exactly (the expansion)")
     args = ap.parse_args()
