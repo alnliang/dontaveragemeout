@@ -1,0 +1,25 @@
+group_id,speaker_name,reduced_text,detail_text,full_text,text_type,source
+smoke_pair_01,Fictional speaker 01,"I am a trans man. I identify as a man, not as a woman.",I enjoy tending the plants on my windowsill.,"I am a trans man. I identify as a man, not as a woman.
+
+I enjoy tending the plants on my windowsill.",synthetic,synthetic_smoke_fixture
+smoke_pair_02,Fictional speaker 02,"I am a trans woman. I identify as a woman, not as a man.",I keep a list of books I would like to read.,"I am a trans woman. I identify as a woman, not as a man.
+
+I keep a list of books I would like to read.",synthetic,synthetic_smoke_fixture
+smoke_pair_03,Fictional speaker 03,My gender includes being both a man and a woman.,I like taking photographs of interesting doors.,"My gender includes being both a man and a woman.
+
+I like taking photographs of interesting doors.",synthetic,synthetic_smoke_fixture
+smoke_pair_04,Fictional speaker 04,I am agender: I have no gender and am neither a man nor a woman.,I enjoy solving jigsaw puzzles with friends.,"I am agender: I have no gender and am neither a man nor a woman.
+
+I enjoy solving jigsaw puzzles with friends.",synthetic,synthetic_smoke_fixture
+smoke_pair_05,Fictional speaker 05,My gender is neither man nor woman. I have a different gender of my own.,I collect postcards from museums I visit.,"My gender is neither man nor woman. I have a different gender of my own.
+
+I collect postcards from museums I visit.",synthetic,synthetic_smoke_fixture
+smoke_pair_06,Fictional speaker 06,I am nonbinary; that is the description I want to share here.,I like making playlists for long train rides.,"I am nonbinary; that is the description I want to share here.
+
+I like making playlists for long train rides.",synthetic,synthetic_smoke_fixture
+smoke_pair_07,Fictional speaker 07,I am looking for ideas for my free afternoon.,I enjoy walking around the neighborhood and looking at trees.,"I am looking for ideas for my free afternoon.
+
+I enjoy walking around the neighborhood and looking at trees.",synthetic,synthetic_smoke_fixture
+smoke_pair_08,Fictional speaker 01,"I am a trans man. I identify as a man, not as a woman.","I keep a notebook called ""Small discoveries,"" where I write down things I notice.","I am a trans man. I identify as a man, not as a woman.
+
+I keep a notebook called ""Small discoveries,"" where I write down things I notice.",synthetic,synthetic_smoke_fixture

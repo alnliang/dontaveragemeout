@@ -71,6 +71,46 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 .venv/bin/python -m py
 ```
 The venv runs without the module loaded, so jobs need only `HF_HOME`: export it before every `sbatch`.
 
+## Quick Experiment 1 smoke test with dummy data
+
+Use this to check the code before the research measurements are ready. The
+[dummy fixtures](tests/fixtures/exp1_smoke/) contain **28 invented calibration texts
+and eight pairs for seven fictional speakers**, including nonbinary, genderless,
+and insufficient-information examples. A repeated baseline checks deduplication.
+They are not interview data and do not require changing the Miro exports.
+
+From the repository root, with the existing environment active:
+
+```bash
+# Laptop or CARC login node: numerical pipeline only, no model download or GPU.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/smoke_exp1.py
+
+# CARC GPU: the same dummy texts through the real configured model.
+# Complete the CARC setup above and export HF_HOME before submitting.
+sbatch jobs/discovery.sbatch scripts/smoke_exp1.py --backend model
+```
+
+Both modes run the shared Experiment 1 fitting, six representation comparisons,
+frozen-model save/load, calibration diagnostics, cache scoring, and paired-effect
+analysis. The GPU mode additionally uses the production chat rendering and
+activation hooks. The default test layer is **28 (zero-based)**; `--layer N` changes
+it for this smoke run. A small binary reference is fitted on synthetic training
+text, so neither mode requires existing `outputs/probes/` files or approves the
+pending research calibration.
+
+Outputs go to `outputs/smoke/exp1_mock/` or `outputs/smoke/exp1_model/`, which are
+ignored by git. Look for `"status": "PASS"` in `smoke_report.json`; `scores.csv`
+and `scores_pair_effects.csv` let you inspect the output format. Existing runs are
+protected. To rerun, choose a fresh path, for example
+`--out outputs/smoke/exp1_model_2`.
+
+**PASS means this small software run completed, not that the measurements are
+scientifically valid or the code is bug-free.** Mock activations are deterministic
+random vectors; their accuracy and geometry are meaningless. Real-model scores
+on these tiny synthetic fixtures are also not research results. This command
+does not test production site selection or the optional `run_exp1.py` behavioral
+generation workflow. The research run order below remains unchanged.
+
 ## Run order
 
 Run commands from the repository root with the virtual environment active (`source .venv/bin/activate`). Wait
