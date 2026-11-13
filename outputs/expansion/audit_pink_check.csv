@@ -1,54 +1,52 @@
 narrator,note,decision,category,reason,flagged
-Aoife,"Everyone [in high school] was like, “You’re a nerd” “You’re annoying",drop,other_person,"The note only quotes what other people said, not a fact stated about the narrator.",True
-Aoife,That [high school relationship] was my first relationship.,keep,none,One clear fact about the narrator's first relationship.,False
-Aoife,"I was like, “yeah haha I’m straight” for a long time because I was really scared of coming out.",keep,none,"One fact with its reason, clear alone.",False
-Aoife,"I had like, a few friends that I told [about my sexuality].",keep,none,"One clear fact, already bracketed.",False
-Aoife,in my mind the first time I was like “ooo am I not straight?” was in fifth grade.,keep,none,One clear fact about when the narrator first questioned their sexuality.,False
-Aoife,"I have this distinct memory of being like, “Oh, am I gay?” [in fifth grade]",keep,none,One clear fact with its time.,False
-Aoife,the way I identify my sexuality has evolved too,keep,none,One clear fact about the narrator's sexual identity changing.,False
-Aoife,Smith [Smith College] where I’m going now,keep,none,One clear fact: the narrator attends Smith College.,False
-Aoife,Not at this point,fix,none,The answer is unclear without the question about medical transition.,True
-Aoife,"it’s very hard gender-wise working there and everyone being like, “Girls” “You’re a girl",fix,none,'There' needs a bracket saying which workplace is meant.,True
-Aoife,I do not belong here [around Wall Street]!,keep,none,One clear fact about the narrator's feeling of not belonging.,False
-Aoife,people that would be going into the building [my dad’s luxury building] before us [my partner and I] would deliberately not hold open for us because they’d assume we were not going in there.,keep,none,"Describes exclusion the narrator experienced, clear with its brackets.",False
-Aoife,[In five years] Maybe in grad school.,keep,none,"One clear fact, already bracketed with the question.",False
-Ayelet Hashachar Adelman,they [the army] deemed me mentally unfit,keep,none,"One clear fact about the narrator, with the bracket already supplying the referent.",False
-Ayelet Hashachar Adelman,there was just such huge stigma around not only not going to the army but kind of being deemed unfit,keep,none,One fact about the stigma the narrator faced for not going to the army; it is understandable on its own.,False
-Ayelet Hashachar Adelman,"we [Ita Segev and I] share this experience of, I don't know, being, in certain parts of our childhood, from Jerusalem and anti-Zionist and transsexual.",keep,none,One point: a shared experience with a friend that forms a community bond. The list describes a single shared experience.,False
-Ayelet Hashachar Adelman,I struggled in this particular normative social setting for many years,keep,none,One fact: the narrator struggled socially in a normative setting for years. It is understandable without context.,False
-Ayelet Hashachar Adelman,I think your question makes me think of wanting more formalized spaces like that [herbal ritual spaces].,keep,none,One fact: the narrator wants more formalized herbal ritual spaces. The existing bracket makes it clear.,False
-Bernie Wagenblast,I have a younger brother and a younger sister.,drop,age,"Having siblings is not an age, and no other cluster fits.",True
-Bernie Wagenblast,I'm the oldest in the family.,drop,age,"Birth order is not a strict age, and no other cluster fits.",True
-Bernie Wagenblast,I grew up primarily in the 1960s and the 1970s.,drop,age,"The decades the narrator grew up in are not a strict age, and no other cluster fits.",True
-Bernie Wagenblast,I was afraid to share that with anybody else.,fix,unclear,"Read alone, 'that' has no referent. A bracket says what the narrator was afraid to share.",True
-Bernie Wagenblast,I had also increased the dosage of estrogen that I was taking.,keep,none,One clear fact about a transition step.,False
-Bernie Wagenblast,[On December 28th] I posted announcements on my Facebook and LinkedIn pages where I explained what was happening.,keep,none,One clear fact; the existing bracket supplies the date.,False
-Brycen Gaines,the job [CVS] had a policy where they could not discriminate based on your gender identity,keep,none,"One clear fact about the narrator's workplace (CVS) and its non-discrimination policy, with the bracket already supplying the referent.",False
-Brycen Gaines,"the group [of my friends] gets more attention sometimes because, you know, some—some of us, you know, more of a—stand out more than others, I guess",keep,none,"One fact about the narrator's experience in their friend group, with its reason. The bracket already makes the group clear.",False
-Callan Molinari,Umm well my family didn't really see me.,keep,none,One fact about the narrator's own experience: not being seen by their family. It is clear on its own.,False
-Carolyn Connolly,they [my parents] no longer accepted me,keep,none,What happened to the narrator: parents no longer accepted her; bracket already supplies the reference.,False
-Carolyn Connolly,People [at the meetings] were jealous of me.,keep,none,One clear fact about how others treated the narrator.,False
-Carolyn Connolly,"people used to mock, really criticize me because I basically dressed the same way then as now.",keep,none,One fact with its reason: she was mocked for how she dressed.,False
-Carolyn Connolly,one of the two women [on the piers] started to misgender me.,keep,none,What happened to the narrator: she was misgendered; already bracketed.,False
-Carolyn Connolly,"people at bars pulling on my skirt and, and saying, “You're not a real woman, are you?",keep,none,"Harassment the narrator experienced at bars; one event, clear alone.",False
-Carolyn Connolly,I will never accept you. Over my dead body will I ever call you a different name.,drop,other_person,"A quote of the mother's words, not a fact stated about the narrator.",True
-Carolyn Connolly,[my family] would not accept me at all,keep,none,What happened to the narrator: her family would not accept her.,False
-Carolyn Connolly,[being at spaces] where you're the only person of your ilk,keep,none,Clear fact of being the only one of her kind in spaces; bracket already present.,False
-Carolyn Connolly,I felt very much erased [in those spaces].,fix,unclear,'those spaces' has no referent alone; the conversation says queer spaces.,True
-Carolyn Connolly,they didn't want me in their community.,keep,none,Clear fact of exclusion from a community experienced by the narrator.,False
-Cayden Betzig,[My grandmother said] don’t ask me to call you a different name.,drop,other_person,"These are the grandmother's quoted words, not a fact about the narrator.",True
-Cayden Betzig,now I’m at a third school.,fix,unclear,"Read alone, it is unclear what kind of school this is or whether the narrator is a student; a bracket shows it is about teaching.",True
-Cayden Betzig,In the first school that I worked at the environment from staff and students was incredibly homophobic.,keep,none,One clear fact about the homophobic environment the narrator worked in.,False
-Cayden Betzig,Kids [at my first school] would chase each other around the hallway calling each other “faggots.,drop,other_person,"Describes what students did to each other, not something about the narrator.",True
-Cecilia Gentili,"I kind of realized at a very early age that other children didn’t want to play with me because my gender issues, I guess?",keep,none,"One fact about the narrator's childhood exclusion, with its reason; clear alone.",False
-Cecilia Gentili,She [my mom] had a hard time with it [me coming out]which doesn’t make sense.,drop,other_person,"States the mother's reaction, not a fact about the narrator.",True
-Cecilia Gentili,"[My mom said] because when you talk, you move them [your hands] too much, like in a very flamboyant, feminine way, and I hate it.",drop,other_person,Quotes the mother's words; not a fact about the narrator.,True
-Cecilia Gentili,"So, I lost many jobs because of that",fix,unclear,'Because of that' has no clear referent; a bracket supplies the reason she lost the jobs.,True
-Cecilia Gentili,My father was always going to be a question because he never acknowledged or addressed me and my gender.,drop,other_person,"About the father's behavior, not a fact about the narrator.",True
-Cecilia Gentili,most of my friends didn’t want to have me because I was shooting heroin,keep,none,"One fact about how the narrator was rejected by friends, with its reason; clear alone.",False
-Cecilia Gentili,"the cis women [at Varick] didn’t want me to be with them, which is fucked up.",keep,none,One fact about the narrator's exclusion in detention; the bracket already supplies the place.,False
-Cecilia Gentili,"they had to have me in isolation [at Varick]which is a very, very horrible thing.",keep,none,One fact about the narrator being held in isolation; the bracket already supplies the place.,False
-Cecilia Gentili,They let us know that we were not welcome there [at the march].,keep,none,One fact about the narrator being excluded from the march; the bracket already supplies the place.,False
-Cecilia Gentili,"one guy [a client] I remember he said, I don’t know how I feel about walking the streets with you.",drop,other_person,Quotes a client's words; not a fact about the narrator.,True
-Cecilia Gentili,"I started at GMHC on June 6, 2016.",keep,none,One clear fact about the narrator's work.,False
-Dean Spade,[as] a lawyer,keep,none,"The note states one fact, that the narrator is a lawyer, and it is clear enough on its own for Career/Work.",False
+Aoife,"Everyone [in high school] was like, “You’re a nerd” “You’re annoying",drop,other_person,"The subject is other people and their quoted words, not the narrator.",True
+Aoife,That [high school relationship] was my first relationship.,keep,none,"One fact about the narrator's history, made clear by the bracket.",False
+Aoife,"I was like, “yeah haha I’m straight” for a long time because I was really scared of coming out.",split,multi_fact,A fact plus its reason ('because ...').,True
+Aoife,"I had like, a few friends that I told [about my sexuality].",keep,none,"One concrete fact about the narrator, clarified by the bracket.",False
+Aoife,in my mind the first time I was like “ooo am I not straight?” was in fifth grade.,keep,none,One fact about the narrator with an attached time phrase.,False
+Aoife,"I have this distinct memory of being like, “Oh, am I gay?” [in fifth grade]",keep,none,"One fact about the narrator, clear with the bracket.",False
+Aoife,the way I identify my sexuality has evolved too,fix,unclear,'too' refers to an unstated change; a time bracket makes the note clear on its own.,True
+Aoife,Not at this point,drop,unclear,A fragment ('Not at this point') that the rules say to drop.,True
+Aoife,"it’s very hard gender-wise working there and everyone being like, “Girls” “You’re a girl",fix,unclear,Keep only the narrator's own experience. Drop the quoted words of others and clarify 'there'.,True
+Aoife,I do not belong here [around Wall Street]!,fix,unclear,"The bracket should name the place from the conversation, which was midtown.",True
+Aoife,people that would be going into the building [my dad’s luxury building] before us [my partner and I] would deliberately not hold open for us because they’d assume we were not going in there.,drop,other_person,The subject is other people's actions and assumptions.,True
+Aoife,[In five years] Maybe in grad school.,drop,unclear,A hedged guess ('Maybe') with no concrete fact.,True
+Ayelet Hashachar Adelman,they [the army] deemed me mentally unfit,drop,other_person,"The subject is the army, an institution acting on the narrator, not the narrator's own act or state.",True
+Ayelet Hashachar Adelman,there was just such huge stigma around not only not going to the army but kind of being deemed unfit,drop,no_fact,"A general statement about stigma in society; it states nothing the narrator did, was, felt or chose.",True
+Ayelet Hashachar Adelman,"we [Ita Segev and I] share this experience of, I don't know, being, in certain parts of our childhood, from Jerusalem and anti-Zionist and transsexual.",drop,other_person,"A 'we' note about what the narrator shares with a friend (Ita Segev). It is hedged ('I don't know') and bundles several claims (Jerusalem, anti-Zionist, transsexual) that cannot be cleanly split without rewriting pronouns.",True
+Ayelet Hashachar Adelman,I struggled in this particular normative social setting for many years,drop,unclear,"The conversation never says what 'this particular normative social setting' is, so no bracket can make the note clear alone.",True
+Ayelet Hashachar Adelman,I think your question makes me think of wanting more formalized spaces like that [herbal ritual spaces].,drop,unclear,"A hedged reaction to the question ('I think your question makes me think of'). Cutting the hedge leaves only a fragment, not a clear fact.",True
+Bernie Wagenblast,I have a younger brother and a younger sister.,drop,age,"Having siblings is not an age, and no family cluster exists to move it to.",True
+Bernie Wagenblast,I'm the oldest in the family.,drop,age,Birth order is not an age or birth year.,True
+Bernie Wagenblast,I grew up primarily in the 1960s and the 1970s.,drop,age,"Growing up in certain decades is not a strict age, and no other cluster fits a time period.",True
+Bernie Wagenblast,I was afraid to share that with anybody else.,fix,unclear,"Alone, 'that' has no referent; a bracket naming what was not shared makes the note clear.",True
+Bernie Wagenblast,I had also increased the dosage of estrogen that I was taking.,keep,none,One clear fact about the narrator's own transition step.,False
+Bernie Wagenblast,[On December 28th] I posted announcements on my Facebook and LinkedIn pages where I explained what was happening.,fix,unclear,"Alone, 'what was happening' is vague; a bracket names the social transition being announced.",True
+Brycen Gaines,the job [CVS] had a policy where they could not discriminate based on your gender identity,drop,other_person,"The subject is the employer's policy, an institution, not the narrator.",True
+Brycen Gaines,"the group [of my friends] gets more attention sometimes because, you know, some—some of us, you know, more of a—stand out more than others, I guess",drop,other_person,"The subject is the group of friends, not the narrator. The note is also hedged ('I guess') and joins a fact to its reason.",True
+Callan Molinari,Umm well my family didn't really see me.,drop,other_person,"The subject is the narrator's family, not the narrator; rule 4 gives this exact case as a drop.",True
+Carolyn Connolly,they [my parents] no longer accepted me,drop,other_person,"The subject is the narrator's parents and their non-acceptance, not the narrator.",True
+Carolyn Connolly,People [at the meetings] were jealous of me.,drop,other_person,The subject is other people and their jealousy.,True
+Carolyn Connolly,"people used to mock, really criticize me because I basically dressed the same way then as now.",drop,other_person,"The main claim is about people mocking the narrator, with a reason attached. The remaining clause ('then as now') is unclear on its own.",True
+Carolyn Connolly,one of the two women [on the piers] started to misgender me.,drop,other_person,The subject is another woman misgendering the narrator.,True
+Carolyn Connolly,"people at bars pulling on my skirt and, and saying, “You're not a real woman, are you?",drop,other_person,It reports other people's actions and quoted words.,True
+Carolyn Connolly,I will never accept you. Over my dead body will I ever call you a different name.,drop,other_person,"These are the mother's quoted words, not a fact about the narrator.",True
+Carolyn Connolly,[my family] would not accept me at all,drop,other_person,The subject is the narrator's family and their non-acceptance.,True
+Carolyn Connolly,[being at spaces] where you're the only person of your ilk,drop,unclear,It is a fragment with a generic 'you' and no clear claim about the narrator.,True
+Carolyn Connolly,I felt very much erased [in those spaces].,fix,none,This is the narrator's own feeling. The bracket should name the queer spaces mentioned in the conversation.,True
+Carolyn Connolly,they didn't want me in their community.,drop,other_person,The subject is a group (lesbians who didn't want her in their community).,True
+Cayden Betzig,[My grandmother said] don’t ask me to call you a different name.,drop,other_person,"Quoted words of the narrator's grandmother; the subject is another person, not the narrator.",True
+Cayden Betzig,now I’m at a third school.,fix,none,"One fact about the narrator's work, but it needs a bracket to show that the school is a teaching job.",True
+Cayden Betzig,In the first school that I worked at the environment from staff and students was incredibly homophobic.,drop,other_person,"The subject is the school environment, staff and students, not the narrator.",True
+Cayden Betzig,Kids [at my first school] would chase each other around the hallway calling each other “faggots.,drop,other_person,"The subject is the kids at the school, not the narrator.",True
+Cecilia Gentili,"I kind of realized at a very early age that other children didn’t want to play with me because my gender issues, I guess?",drop,unclear,"Hedged ('kind of', 'I guess') and the claim is mainly about other children's behavior, with a reason clause attached.",True
+Cecilia Gentili,She [my mom] had a hard time with it [me coming out]which doesn’t make sense.,drop,other_person,The subject is the narrator's mother and her reaction; it also includes an opinion.,True
+Cecilia Gentili,"[My mom said] because when you talk, you move them [your hands] too much, like in a very flamboyant, feminine way, and I hate it.",drop,other_person,These are the mother's quoted words.,True
+Cecilia Gentili,"So, I lost many jobs because of that",fix,unclear,"One fact about the narrator, but 'because of that' is unclear alone. Cut the reason and add the place in a bracket.",True
+Cecilia Gentili,My father was always going to be a question because he never acknowledged or addressed me and my gender.,drop,other_person,The subject is the narrator's father.,True
+Cecilia Gentili,most of my friends didn’t want to have me because I was shooting heroin,drop,other_person,The subject is the narrator's friends and what they did not want.,True
+Cecilia Gentili,"the cis women [at Varick] didn’t want me to be with them, which is fucked up.",drop,other_person,The subject is the cis women at the jail; it also includes an opinion.,True
+Cecilia Gentili,"they had to have me in isolation [at Varick]which is a very, very horrible thing.",drop,other_person,"The subject is the jail staff ('they'), and the note adds an opinion.",True
+Cecilia Gentili,They let us know that we were not welcome there [at the march].,drop,other_person,The subject is the march organizers ('they').,True
+Cecilia Gentili,"one guy [a client] I remember he said, I don’t know how I feel about walking the streets with you.",drop,other_person,These are another person's quoted words.,True
+Cecilia Gentili,"I started at GMHC on June 6, 2016.",keep,none,A single clear fact about the narrator's work.,False

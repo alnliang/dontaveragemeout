@@ -63,6 +63,18 @@ def test_decide_drops_a_note_whose_fix_fails_the_check_and_follows_the_model_oth
 
 def test_pink_split_has_no_shared_narrators_and_ids_are_stable():
     ex, held = A.pink_split()
-    assert not set(ex["narrator"]) & set(held["narrator"]) and len(ex) + len(held) == 97
+    assert not set(ex["narrator"]) & set(held["narrator"]) and len(ex) + len(held) == 95
     notes = pd.DataFrame(dict(narrator=["A", "A", "A"], start=[5, 5, 9], end=[8, 8, 12]))
     assert list(A.with_ids(notes)["nid"]) == ["5-8#0", "5-8#1", "9-12#0"]
+
+
+def test_a_pink_note_never_survives_unchanged():
+    r = type("R", (), dict(note="I became a nurse", note_cluster="Career/Work"))
+    out, _ = A.decide(r, dict(decision="keep", notes=[]), CONTEXT, QUOTE, pink=True)
+    assert out == []
+    same = dict(decision="fix", notes=[dict(text="I became a nurse", cluster="Career/Work", strict_age=False)])
+    assert A.decide(r, same, CONTEXT, QUOTE, pink=True)[0] == []
+    fix = dict(decision="split", notes=[dict(text="I became a nurse because when I was 13 years old",
+                                             cluster="Career/Work", strict_age=False)])
+    out, _ = A.decide(r, fix, CONTEXT, QUOTE, pink=True)
+    assert [n["note"] for n in out] == ["I became a nurse because when I was 13 years old"]

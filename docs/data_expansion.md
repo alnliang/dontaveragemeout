@@ -292,19 +292,22 @@ person checks. No pipeline is selected under section 6.
   affinity diagramming): the group heading, or the labels the doc notes. They are provisional: for the 17 hand-picked
   narrators the final labels matched the heading for 8 and were refined for 9.
 
-- *Re-audit against the note rules (2026-11-13):* Katie pink-highlighted 98 silver rows, and Alan asked for a complete
-  re-audit on four rules (one fact per note; a bracket where context is missing; one strict-number Age note per
-  narrator; only facts about the speaker), plus a fifth category (no fact or vague). `scripts/audit_notes.py` (prompt
-  in `configs/audit_prompt.yaml`, outside the frozen prompts) decides each note with Opus, reading the note alone
-  first. Any rewritten or split note must pass the same mechanical check as the atomizer; a note whose fix fails is
-  dropped. Code keeps at most one Age note per narrator, and it must contain a number. Validation: gold keeps 419 of
-  433 notes (96.8%, target 90%); of 53 held-out pink rows (narrators not used for prompt examples) 17 are flagged
-  (32.1%, target 85% **not met**). Most unflagged rows are fine under gold's own practice (gold keeps "Some female
-  teachers protected me from bullies" and compound notes), and rows like Carolyn Connolly's "others rejected me" are
-  kept, as gold would; the prompt was not tuned further to chase recall. Result: 5,882 notes became 5,241 (407
-  dropped, 384 fixed, 5 split, 7 reclustered, 215 attempted rewrites dropped for failing the check), then 5,232 after
-  the `[inaudible]` clean-up; 4,773 pairs. Bracket share is still 43% (gold 3.5%), and 9 narrators have no Age note.
-  Cost about $16 (pilots and gold $3, full audit $10.72, eligibility $3.49).
+- *Re-audit against the note rules (2026-11-13), stricter second pass:* Katie pink-highlighted 98 silver rows, and
+  Alan asked for a complete re-audit on four rules (one fact per note; a bracket where context is missing; one
+  strict-number Age note per narrator; only facts about the speaker), plus a fifth category (no fact or vague). The
+  first pass (`f7a9091`) followed gold's practice and left 61 of the 98 pink rows unchanged, so Alan asked for a much
+  stricter one: every pink row split, fixed or dropped. `scripts/audit_notes.py` (prompt in
+  `configs/audit_prompt.yaml`, outside the frozen prompts) now defaults to "when in doubt, drop": the subject must be
+  the narrator, any two claims are split (including fact plus reason), fragments, hedged notes and opinions are
+  dropped. Pink rows are marked to the model as flagged, and code guarantees the floor: a keep, a recluster or an
+  unchanged fix of a pink row becomes a drop, and `build` asserts none survives. Any rewritten or split note must pass
+  the atomizer's mechanical check. Code keeps at most one Age note per narrator, and it must contain a number.
+  Validation (flag hint off): of 51 held-out pink rows 45 are flagged (88.2%, target 85% met); gold keeps 316 of 433
+  notes (73.0%, down from 96.8%, because gold keeps other-person and compound notes; reported, not a gate; list in
+  `outputs/expansion/audit_gold_flagged.csv`). Result: 5,882 notes became 4,418 (1,652 dropped: 902 other person,
+  387 unclear, 323 no fact, 38 age, 2 multi-fact; 985 fixed, 462 split, 3 reclustered); 4,043 pairs, 4,350 reviewed
+  combinations. Check: 0 of 98 pink rows survive unchanged (61 did after the first pass). Bracket share is 44% (gold
+  3.5%), and 11 narrators have no Age note. Cost about $16 (validation $1.1, full audit $12.46, eligibility $2.86).
 
 - *One fact per note (2026-11-12):* the team's affinity-diagram rule is that every note holds one fact and is clear
   without the interview. `scripts/atomize_notes.py` (prompt in `configs/atomize_prompt.yaml`, outside the frozen

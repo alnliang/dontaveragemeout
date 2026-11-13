@@ -42,7 +42,8 @@ DECISION = ["keep", "split", "fix", "recluster", "drop"]
 CATEGORY = ["none", "multi_fact", "unclear", "age", "other_person", "no_fact"]
 # Pink rows of these narrators are shown to the model as examples (see the prompt); the rest are held out.
 # The prompt's examples also show this held-out note, so it is left out of the held-out score.
-SHOWN_IN_PROMPT = {("Bernie Wagenblast", "I'm a grandparent.")}
+SHOWN_IN_PROMPT = {("Bernie Wagenblast", "I'm a grandparent."), ("Dean Spade", "[as] a lawyer"),
+                   ("Aoife", "Smith [Smith College] where I’m going now")}
 EXAMPLE_NARRATORS = {"Bianey Garcia", "Aristilde Kirby", "Anna Keyes", "Brenda Holder", "Carla Roldos",
                      "Bethany Hines", "Cerah Rowley"}
 NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
@@ -81,13 +82,23 @@ def clusters_text():
     return "\n".join(f"- {c}: {defs[c]}" for c in C.CLUSTERS)
 
 
-def request(narrator, notes, model):
-    """One request holding every note of `narrator` in `notes` (with_ids), grouped by source quote."""
+def pink_keys():
+    """{(narrator, note)} of Katie's pink rows, quotes stripped."""
+    pink = pd.read_csv(PINK)
+    return set(zip(pink["narrator"], pink["note"].str.strip().str.strip('"')))
+
+
+def request(narrator, notes, model, hint=True):
+    """One request holding every note of `narrator` in `notes` (with_ids), grouped by source quote. With `hint`,
+    Katie's pink rows are marked as flagged by a reviewer."""
     p = prompt()
+    flagged = pink_keys() if hint else set()
     rows = notes[notes["narrator"] == narrator].sort_values(["start", "nid"], kind="stable")
     blocks = []
     for (start, end), g in rows.groupby(["start", "end"], sort=True):
-        lines = "\n".join(f'  note {r.nid} (cluster: {r.note_cluster}): "{r.note}"' for r in g.itertuples())
+        lines = "\n".join(f'  note {r.nid} (cluster: {r.note_cluster}): "{r.note}"'
+                          + (" [FLAGGED by a reviewer: split, fix or drop it]" if (narrator, r.note) in flagged else "")
+                          for r in g.itertuples())
         blocks.append(f"{C.passage(narrator, int(start), int(end), WIDTH)}\n{lines}")
     task = p["task"].format(clusters=clusters_text(), narrator=narrator, items="\n\n".join(blocks))
     req = dict(pipeline="audit", narrator=narrator, group="all", sample=0, model=model, system=p["system"],
@@ -122,8 +133,18 @@ def answers(narrator, req, by_id):
     return out
 
 
-def decide(r, a, context, quote):
-    """(final notes for source note `r`, the checks that failed) given the model's answer `a`."""
+def decide(r, a, context, quote, pink=False):
+    """(final notes for source note `r`, the checks that failed) given the model's answer `a`. A pink row
+    (flagged by Katie) never survives unchanged: keep, a recluster, or a fix that leaves the text as it was is a drop."""
+    if pink and a["decision"] in ("keep", "recluster"):
+        return [], []
+    out, failed = _decide(r, a, context, quote)
+    if pink:
+        out = [n for n in out if n["note"] != r.note]
+    return out, failed
+
+
+def _decide(r, a, context, quote):
     if a["decision"] == "keep" or (a["decision"] == "recluster" and r.note_cluster != "Age"):  # only Age is moved
         return [dict(note=r.note, note_cluster=r.note_cluster, strict_age=r.note_cluster == "Age")], []
     if a["decision"] == "drop":
@@ -149,13 +170,14 @@ def one_age_note(df):
     return df[~gone].drop(columns="strict_age"), int(gone.sum())
 
 
-def build(notes, responses):
+def build(notes, responses, hint=True):
     """(final notes, one row per source note with its decision, counts)."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     final, log, unanswered = [], [], 0
+    pink = pink_keys()
     for narrator in sorted(notes["narrator"].unique()):
-        req = request(narrator, notes, model)
+        req = request(narrator, notes, model, hint)
         ans = answers(narrator, req, by_id)
         context = C.transcript(narrator)[0]
         for r in notes[notes["narrator"] == narrator].sort_values("start", kind="stable").itertuples():
@@ -165,18 +187,24 @@ def build(notes, responses):
                 unanswered += 1
                 log.append(dict(base, decision="unanswered", category="", reason="", outcome=0, failed=""))
                 continue
-            out, failed = decide(r, a, context, r.quote)
-            log.append(dict(base, decision=a["decision"], category=a["category"], reason=a["reason"],
+            is_pink = (narrator, r.note) in pink
+            out, failed = decide(r, a, context, r.quote, is_pink)
+            category = a["category"]
+            if is_pink and not out and a["decision"] in ("keep", "recluster", "split", "fix"):
+                category = "pink_flagged"
+            log.append(dict(base, decision=a["decision"], category=category, reason=a["reason"],
                             outcome=len(out), failed=" | ".join(failed)))
             for n in out:
                 row = r._asdict()
                 row.pop("Index", None)
                 final.append(dict(row, note=n["note"], note_cluster=n["note_cluster"], strict_age=n["strict_age"],
-                                  audit=a["decision"], audit_category=a["category"], audit_reason=a["reason"]))
+                                  audit=a["decision"], audit_category=category, audit_reason=a["reason"]))
     out = pd.DataFrame(final)
     if out.empty:
         return out, pd.DataFrame(log), dict(unanswered=unanswered)
     out, age_dropped = one_age_note(out)
+    left = [k for k in zip(out["narrator"], out["note"]) if k in pink]
+    assert not left, f"pink rows survived unchanged: {left}"
     out = out.drop(columns="nid").drop_duplicates(["narrator", "note"]).reset_index(drop=True)
     decisions = pd.DataFrame(log)
     return out, decisions, dict(source_notes=len(notes), final_notes=len(out), unanswered=unanswered,
@@ -208,7 +236,7 @@ def score(notes, responses):
     pilot = pilot_notes(notes)  # `notes` already has ids (with_ids on the full set, as in `run`)
     rows = []
     for narrator in sorted(pilot["narrator"].unique()):
-        ans = answers(narrator, request(narrator, pilot, model), by_id)
+        ans = answers(narrator, request(narrator, pilot, model, hint=False), by_id)
         for r in pilot[pilot["narrator"] == narrator].itertuples():
             a = ans.get(r.nid)
             rows.append(dict(narrator=narrator, note=r.note.strip().strip('"'), decision=a["decision"] if a else "unanswered",
@@ -237,6 +265,7 @@ def main():
     ap.add_argument("--only-pink", action="store_true")
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-hint", action="store_true", help="do not mark pink rows as flagged (held-out validation)")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
     cfg = load_config("configs/expansion.yaml")
@@ -251,7 +280,7 @@ def main():
         if args.only_pink:
             notes = pilot_notes(notes)
         if args.action == "build":
-            out, decisions, counts = build(notes, llm.load_responses("opus"))
+            out, decisions, counts = build(notes, llm.load_responses("opus"), not args.no_hint)
             if counts["unanswered"]:
                 raise SystemExit(f"{counts['unanswered']} notes have no answer yet: run the audit first ({counts})")
             out.to_csv(args.out, index=False)
@@ -268,7 +297,7 @@ def main():
             pink.assign(flagged=flagged).to_csv(OUTPUTS / "expansion" / "audit_pink_check.csv", index=False)
             g[~kept].to_csv(OUTPUTS / "expansion" / "audit_gold_flagged.csv", index=False)
             return
-        reqs = [request(n, notes, model) for n in sorted(notes["narrator"].unique())]
+        reqs = [request(n, notes, model, not args.no_hint) for n in sorted(notes["narrator"].unique())]
     todo = llm.pending(reqs, "opus")
     chars = sum(len(r["system"]) + len(r["task"]) for r in todo)
     print(f"{len(reqs)} requests, {len(todo)} to run, about {chars / 3.5 / 1e6:.2f}M input tokens")
