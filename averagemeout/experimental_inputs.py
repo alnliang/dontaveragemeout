@@ -1,12 +1,13 @@
 """Mappings between exact experimental strings and their source conditions."""
 import pandas as pd
 
-from averagemeout.data import load_pairs, load_splits, select_experimental_pairs, sheet_row, text_id
+from averagemeout.data import load_pairs, load_splits, select_experimental_pairs, sheet_row, source, text_id
 
 
 def paired_conditions(split, limit=None):
-    splits = load_splits()
-    pairs = load_pairs().assign(sheet_row=lambda df: sheet_row(df))
+    src = source(split)
+    splits = load_splits(src)
+    pairs = load_pairs(src).assign(sheet_row=lambda df: sheet_row(df))
     pairs = select_experimental_pairs(pairs)
     pairs = pairs[pairs.speaker_name.isin(splits.loc[splits.split == split, "speaker_name"])]
     if limit is not None:

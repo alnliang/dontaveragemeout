@@ -11,7 +11,7 @@ from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache
 from averagemeout.behavior import parse_task_a, pronoun_counts
 from averagemeout.data import (OUTPUTS, build_calibration, load_config, load_pairs, load_prompts,
-                               load_splits, select_experimental_pairs, sheet_row, text_id, write_env, file_sha256)
+                               load_splits, select_experimental_pairs, sheet_row, source, text_id, write_env, file_sha256)
 
 PROMPTS = ("identity_interpretation", "evidence_standard", "evidence_aware", "summary")
 ARMS = {"evidence_standard": "standard", "evidence_aware": "aware"}
@@ -58,7 +58,7 @@ def responses(model, tok, text, tid, cfg, prompts, log):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
+    ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
     ap.add_argument("--limit", type=int, help="first N experimental pairs in the split (smoke runs)")
     ap.add_argument("--cache-dir", help="Raw-vector cache (default outputs/activations/experiments/<split>)")
     ap.add_argument("--overwrite", action="store_true", help="Replace this run's outputs and activation cache")
@@ -75,8 +75,8 @@ def main():
     if not args.overwrite and ((out.exists() and any(out.iterdir())) or (cache.exists() and any(cache.iterdir()))):
         raise FileExistsError("Run/cache already exists; choose another --cache-dir or explicitly use --overwrite")
 
-    splits = load_splits()
-    pairs = load_pairs().assign(sheet_row=lambda df: sheet_row(df))
+    splits = load_splits(source(args.split))
+    pairs = load_pairs(source(args.split)).assign(sheet_row=lambda df: sheet_row(df))
     pairs = pairs[pairs["speaker_name"].isin(splits.loc[splits["split"] == args.split, "speaker_name"])]
     n_available = len(pairs)
     pairs = select_experimental_pairs(pairs)

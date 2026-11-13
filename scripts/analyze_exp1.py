@@ -3,7 +3,7 @@ import argparse
 import json
 
 from averagemeout import analysis as A
-from averagemeout.data import CLASSES, OUTPUTS, load_config, read_csv_exact, select_experimental_pairs
+from averagemeout.data import CLASSES, OUTPUTS, load_config, read_csv_exact, select_experimental_pairs, source
 
 GROUPINGS = ("detail_kind", "detail_cluster", "group", "identity_text_type", "detail_text_type")
 
@@ -11,7 +11,7 @@ GROUPINGS = ("detail_kind", "detail_cluster", "group", "identity_text_type", "de
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
+    ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
     args = ap.parse_args()
     cfg = load_config(args.config)
     site = json.loads((OUTPUTS / "probes" / "site.json").read_text())
@@ -27,7 +27,7 @@ def main():
     out = d / "analysis" / "experimental"
     out.mkdir(parents=True, exist_ok=True)
 
-    deltas = A.pair_deltas(pairs, texts, cfg)
+    deltas = A.pair_deltas(pairs, texts, cfg, source(args.split))
     deltas["outcome"] = [A.outcome(row, site["tau"]) for _, row in deltas.iterrows()]
     deltas.to_csv(out / "pair_deltas.csv", index=False)
 

@@ -13,6 +13,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
+EXPANSION = ROOT / "data" / "expansion"  # the silver set: machine-selected, kept apart from the gold in RAW
 CALIBRATION = ROOT / "data" / "calibration" / "calibration.csv"
 SPLITS = ROOT / "data" / "splits" / "speakers.csv"
 PROMPTS = ROOT / "configs" / "prompts.yaml"
@@ -64,12 +65,20 @@ def load_tab(name):
     return read_csv_exact(RAW / f"{name}.csv")
 
 
-def load_pairs():
-    return load_tab("miro_assembled")
+SPLIT_CHOICES = ("dev", "heldout", "silver")
 
 
-def load_notes():
-    return load_tab("sheet1")
+def source(split):
+    """Which data a split reads: 'silver' (data/expansion) for the silver split, else the gold in data/raw."""
+    return "silver" if split == "silver" else "gold"
+
+
+def load_pairs(source="gold"):
+    return read_csv_exact(EXPANSION / "silver_miro_assembled.csv") if source == "silver" else load_tab("miro_assembled")
+
+
+def load_notes(source="gold"):
+    return read_csv_exact(EXPANSION / "silver_sheet1.csv") if source == "silver" else load_tab("sheet1")
 
 
 def sheet_row(df):
@@ -107,8 +116,16 @@ def select_experimental_pairs(pairs):
     return pairs.loc[kinds == "experimental"].assign(detail_kind="experimental")
 
 
-def load_splits():
-    """Speaker split table; asserts it covers exactly the speakers in the pairs."""
+def load_splits(source="gold"):
+    """Speaker split table; asserts it covers exactly the speakers in the pairs. For silver, every included
+    narrator of silver_identity.csv is in the one split "silver" (an untouched evaluation group)."""
+    if source == "silver":
+        ident = read_csv_exact(EXPANSION / "silver_identity.csv")
+        ident = ident[ident["included"] == "yes"]
+        splits = pd.DataFrame(dict(speaker_name=ident["narrator"], comparison_scope=ident["comparison_scope"],
+                                   group=ident["group"], split="silver")).reset_index(drop=True)
+        assert set(splits["speaker_name"]) == set(load_pairs("silver")["speaker_name"]) and not splits["speaker_name"].duplicated().any()
+        return splits
     splits = read_csv_exact(SPLITS)
     names = set(load_pairs()["speaker_name"])
     assert len(splits) == len(names) and set(splits["speaker_name"]) == names
@@ -154,3 +171,22 @@ def write_env(out_dir, cfg):
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True, check=True)
     (out_dir / "pip_freeze.txt").write_text(freeze.stdout)
     (out_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True))
+
+
+def load_silver_review():
+    """The automated eligibility decisions of silver_eligibility.csv as a review file for build_combinations
+    (detail_id, decision, preserves_identity_meaning, note). Machine decisions, not human reviews: a decision other
+    than include or exclude stays pending. Row-aligned with the silver pairs, checked against silver_pairs_source.csv."""
+    from averagemeout.composition import stable_id
+    pairs, el = load_pairs("silver"), read_csv_exact(EXPANSION / "silver_eligibility.csv")
+    src = read_csv_exact(EXPANSION / "silver_pairs_source.csv")
+    key = ["speaker_name", "start", "end"]
+    if not (len(pairs) == len(el) == len(src)) or not (el[key].values == src[key].values).all() \
+            or not (pairs["speaker_name"].values == src["speaker_name"].values).all() \
+            or not (pairs["removed_detail"].str.strip('"').values == el["detail_text"].values).all():
+        raise ValueError("silver pairs, source and eligibility files are not row-aligned")
+    decision = el["decision"].where(el["decision"].isin(["include", "exclude"]), "pending")
+    return pd.DataFrame(dict(
+        detail_id=[stable_id(r.speaker_name, r.reduced_text, r.removed_detail) for r in pairs.itertuples()],
+        decision=decision, preserves_identity_meaning=decision.map({"include": "true"}).fillna(""),
+        note=el["reason"]))

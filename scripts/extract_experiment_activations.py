@@ -98,7 +98,7 @@ def parser():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--source", choices=("pairs", "combinations"), default="pairs")
-    ap.add_argument("--split", choices=("dev", "heldout"), default="dev")
+    ap.add_argument("--split", choices=("dev", "heldout", "silver"), default="dev")
     ap.add_argument("--input-dir", help="Combination builder output; ignored for pairs")
     ap.add_argument("--cache-dir")
     ap.add_argument("--out")

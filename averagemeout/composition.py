@@ -74,8 +74,8 @@ def build_combinations(pairs, notes, splits, split="dev", review=None, require_r
     Returns conditions, unique texts, cases, exclusions, review template, manifest.
     Multiple mappings of an identical input share text_id but retain group/speaker.
     """
-    if split not in {"dev", "heldout"}:
-        raise ValueError("split must be dev or heldout")
+    if split not in {"dev", "heldout", "silver"}:
+        raise ValueError("split must be dev, heldout or silver")
     if max_cases_per_speaker is not None and max_cases_per_speaker < 1:
         raise ValueError("max_cases_per_speaker must be positive")
     if splits["speaker_name"].duplicated().any():

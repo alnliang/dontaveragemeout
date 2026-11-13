@@ -9,7 +9,7 @@ from averagemeout.data import OUTPUTS, RAW, ROOT, file_sha256, read_csv_exact
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
+    ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
     ap.add_argument("--input-dir", type=Path, help="default: data/derived/combinations/<split>")
     ap.add_argument("--scores", type=Path, help="default: outputs/combinations/<split>/scores.csv")
     ap.add_argument("--out", type=Path, help="default: outputs/combinations/<split>/analysis")

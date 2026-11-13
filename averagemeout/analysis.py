@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from averagemeout.data import CLASSES, load_notes
+from averagemeout.data import CLASSES, load_notes, load_splits
 
 ARMS = ("standard", "aware")
 READOUTS = ("s", *(f"lp_{c}" for c in CLASSES))
@@ -22,13 +22,13 @@ def numeric(df):
     return df
 
 
-def identity_labels():
+def identity_labels(source="gold"):
     """Distinct Sheet1 identity_labels per speaker, joined by ' | ' (annotation only, never a model input)."""
-    notes = load_notes()
+    notes = load_notes(source)
     return notes.groupby("speaker_name")["identity_labels"].agg(lambda s: " | ".join(dict.fromkeys(s)))
 
 
-def pair_deltas(pairs, texts, cfg):
+def pair_deltas(pairs, texts, cfg, source="gold"):
     """Full minus reduced for every readout, plus annotations and Task A category changes per arm."""
     t = texts.set_index("text_id")
     full, red = t.loc[pairs["full_id"]].reset_index(drop=True), t.loc[pairs["reduced_id"]].reset_index(drop=True)
@@ -41,10 +41,15 @@ def pair_deltas(pairs, texts, cfg):
         valid = full[f"{arm}_valid"] & red[f"{arm}_valid"]
         changed = full[f"{arm}_broad"] != red[f"{arm}_broad"]
         out[f"{arm}_change"] = np.where(~valid, "invalid", np.where(changed, "changed", "same"))
-    speakers = cfg["speakers"]
-    out["group"] = out["speaker_name"].map(lambda n: speakers[n]["group"])
-    out["expected_reduced"] = out["speaker_name"].map(lambda n: speakers[n]["expected_reduced"] or "")
-    out["identity_labels"] = out["speaker_name"].map(identity_labels())
+    if source == "silver":  # groups from silver_identity.csv; no expected_reduced is defined for silver
+        groups = load_splits("silver").set_index("speaker_name")["group"]
+        out["group"] = out["speaker_name"].map(groups)
+        out["expected_reduced"] = ""
+    else:
+        speakers = cfg["speakers"]
+        out["group"] = out["speaker_name"].map(lambda n: speakers[n]["group"])
+        out["expected_reduced"] = out["speaker_name"].map(lambda n: speakers[n]["expected_reduced"] or "")
+    out["identity_labels"] = out["speaker_name"].map(identity_labels(source))
     out["controlled"] = out["detail_kind"] == "experimental"
     out["d_lp_expected"] = [out.at[i, f"d_lp_{e}"] if e in CLASSES else np.nan
                             for i, e in out["expected_reduced"].items()]
