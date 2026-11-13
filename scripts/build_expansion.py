@@ -1,7 +1,8 @@
 """The silver expansion (docs/data_expansion.md, section 8, "After test scoring (2026-11-12)"): verbatim notes about the
 expansion narrators, machine-selected and unreviewed, kept apart from the hand-picked data in data/raw.
 
-Reads P6's gated picks (P0_opus and P5 merged; run_collection.py picks --pipeline P6 --narrators candidates
+Reads the audited notes (outputs/expansion/audited_notes.csv: P6's atomic notes after scripts/audit_notes.py; the
+audit columns are kept) built from P6's gated picks (P0_opus and P5 merged; run_collection.py picks --pipeline P6 --narrators candidates
 --narrator-turns-only --out outputs/expansion/picks, after P0, P2, P3, P4 and P5 were built the same way) and writes
 data/expansion/silver_notes.csv: one row per note with its source span, the speaker label of the narrator turn it sits
 in, found_by (the runs that found it: P0_opus, P5 or both), and its provenance (pipeline, P0's request id when P0 found
@@ -27,7 +28,7 @@ from averagemeout.data import OUTPUTS, ROOT, file_sha256, read_csv_exact
 sys.path.insert(0, str(Path(__file__).parent))
 import atomize_notes as AT  # noqa: E402
 
-PICKS = OUTPUTS / "expansion" / "atomic_notes.csv"  # P6, one fact per note
+PICKS = OUTPUTS / "expansion" / "audited_notes.csv"  # P6 atomized, then audited (scripts/audit_notes.py)
 OUT = C.EXP / "silver_notes.csv"
 RAW = ROOT / "data" / "raw"
 
@@ -81,7 +82,8 @@ def silver(picks):
         if cluster not in C.CLUSTERS:
             raise ValueError(f"{r['narrator']} {start}-{end}: unknown cluster {cluster!r}")
         rows.append(dict(narrator=r["narrator"], cluster=cluster, note=note,
-                         atomized=r.get("atomized", ""), quote=r["quote"], start=start, end=end,
+                         atomized=r.get("atomized", ""), audit=r.get("audit", ""),
+                         audit_reason=r.get("audit_reason", ""), quote=r["quote"], start=start, end=end,
                          turn_label=turn_label(r["narrator"], start, end), pipeline=r["pipeline"],
                          found_by=r.get("found_by") or r.get("models") or r.get("model", ""),
                          score=r["score"], request_id=r.get("request", ""), prompts_sha256=prompts,

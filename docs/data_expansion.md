@@ -292,6 +292,20 @@ person checks. No pipeline is selected under section 6.
   affinity diagramming): the group heading, or the labels the doc notes. They are provisional: for the 17 hand-picked
   narrators the final labels matched the heading for 8 and were refined for 9.
 
+- *Re-audit against the note rules (2026-11-13):* Katie pink-highlighted 98 silver rows, and Alan asked for a complete
+  re-audit on four rules (one fact per note; a bracket where context is missing; one strict-number Age note per
+  narrator; only facts about the speaker), plus a fifth category (no fact or vague). `scripts/audit_notes.py` (prompt
+  in `configs/audit_prompt.yaml`, outside the frozen prompts) decides each note with Opus, reading the note alone
+  first. Any rewritten or split note must pass the same mechanical check as the atomizer; a note whose fix fails is
+  dropped. Code keeps at most one Age note per narrator, and it must contain a number. Validation: gold keeps 419 of
+  433 notes (96.8%, target 90%); of 53 held-out pink rows (narrators not used for prompt examples) 17 are flagged
+  (32.1%, target 85% **not met**). Most unflagged rows are fine under gold's own practice (gold keeps "Some female
+  teachers protected me from bullies" and compound notes), and rows like Carolyn Connolly's "others rejected me" are
+  kept, as gold would; the prompt was not tuned further to chase recall. Result: 5,882 notes became 5,241 (407
+  dropped, 384 fixed, 5 split, 7 reclustered, 215 attempted rewrites dropped for failing the check), then 5,232 after
+  the `[inaudible]` clean-up; 4,773 pairs. Bracket share is still 43% (gold 3.5%), and 9 narrators have no Age note.
+  Cost about $16 (pilots and gold $3, full audit $10.72, eligibility $3.49).
+
 - *One fact per note (2026-11-12):* the team's affinity-diagram rule is that every note holds one fact and is clear
   without the interview. `scripts/atomize_notes.py` (prompt in `configs/atomize_prompt.yaml`, outside the frozen
   prompts) turns each silver quote into notes in the team's style. It cuts each quote to one fact, resolves references

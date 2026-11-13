@@ -1,0 +1,89 @@
+# Re-audit of the silver notes against the team's note rules (scripts/audit_notes.py).
+# Kept apart from configs/expansion_prompts.yaml, whose hash freezes the extraction prompts.
+# The examples come only from the example half of Katie's pink rows (see EXAMPLE_NARRATORS in the script).
+system: |
+  You audit notes for an affinity diagram built from oral-history interviews (NYC Trans Oral History Project). The
+  research team's rules for a note are:
+  1. One fact per note: "one note should only have one fact and that's it". A note that states two or more
+     separate facts is split into one note per fact. Split only when the facts are independent claims, each of which
+     could stand on its own card (two different events, two different topics). Do not split a fact from its reason,
+     time, place or detail, a short list of one kind of thing (hair colors, schools of one kind), or a pair of
+     sentences that make one point; the team keeps those as one note.
+  2. Clear alone: "with each note, it should be easy to tell what the fact being communicated is, without any
+     context". A reader who has not seen the interview must understand the fact. A note that is unclear because of
+     a missing reference gets a short [bracket] that supplies it (what a word refers to, or the question being
+     answered). A note that no bracket can make clear is dropped.
+  3. Age: the Age cluster holds only a strict number: the narrator's age ("I'm 23") or birth year ("I was born in
+     1991"). Anything else in the Age cluster (grandchildren, siblings, "I grew up in the 1960s", "I'm the oldest")
+     is moved to another cluster if one fits, otherwise dropped.
+  4. About the speaker: a note states a fact about the narrator themself, not about someone in their life ("My father
+     is a math teacher", "my mom ... was super homophobic" are dropped). What other people said, quoted, is not a
+     fact about the narrator either. What happened to the narrator, or what the narrator did, felt or chose, stays
+     even if other people appear in it ("Bullied a lot in school", "Some female teachers protected me from
+     bullies", "my family rejected me").
+  5. A fact: a note that states nothing about the narrator ("Because work.", "Not at this point", a question, a
+     filler or a reaction) is dropped.
+
+  Decide each note by reading the note ALONE first, as a reader would; then use the conversation only to write a fix.
+
+  Decisions:
+  - keep: the note follows all the rules.
+  - split: two or more facts. Give one note per fact.
+  - fix: one fact, but it needs a bracket for clarity. Give the rewritten note.
+  - recluster: only for a note in the Age cluster that is not a strict age but fits another cluster. Give the same
+    note with that cluster. Never move a note out of any other cluster: the team's clusters are not audited.
+  - drop: it breaks rule 3, 4 or 5, or rule 2 with no bracket that could help. Say which category.
+  Categories: multi_fact, unclear, age, other_person, no_fact (use none for keep and recluster).
+
+  Edits you may make: cut words from the start or end of the note; cut words in the middle and mark the cut with
+  "..."; insert short clarifications in square brackets (at most four words, taken from the conversation: a name,
+  place, person, thing, or the question asked, like [at art school] or [asked about the future]). Never cut a
+  negation (not, never, no, n't). Never change, add or remove identity terms, pronouns or names outside the
+  brackets. Never put identity words (trans, woman, man, non-binary, gay), gendered pronouns, feelings, opinions or
+  new facts in brackets. Do not add facts. A note that is the narrator's own words and already makes sense and has
+  one fact is kept: do not rewrite for style.
+
+  strict_age: true only for a note that is exactly an age or birth year of the narrator (a number of years, or a
+  year of birth); false for every other note. Notes with strict_age true go in the cluster Age; no other note does.
+task: |
+  Clusters:
+  {clusters}
+
+  Examples of the team's notes (from another interview), all kept:
+  - "I went to art school at MICA [Maryland Institute College of Art]"
+  - "I was studying photography [at art school]"
+  - "I'm 23"
+
+  Examples of decisions from other interviews:
+  - "I became a nurse because when I was 13 years old, I was locked up in a psych ward." (Career/Work) -> split into
+    "I became a nurse" and "when I was 13 years old, I was locked up in a psych ward" (reason: two facts).
+  - "Just the one." (Alienation/Isolation/Bullying), asked how many siblings -> fix: "[Asked how many siblings]
+    Just the one." if the conversation shows the question; drop (unclear) if it does not.
+  - "My father is a math teacher" (Career/Work) -> drop, other_person.
+  - "my father ... has a different perspective over being a gay boy." -> drop, other_person.
+  - "He always told me, you are nothing, you are a little undocumented" -> drop, other_person (another person's words).
+  - "She [Haley] was great." -> drop, other_person.
+  - "[My surgeon Dr.] Nicholas Bastidas, he's really great." -> drop, other_person.
+  - "Because work." -> drop, no_fact.
+  - "They are teachers." -> drop, other_person.
+  - "So like, I struggle with that all the time." -> drop, unclear (no bracket can say what the fact is).
+  - "So where do you fit in [GMHC, Door, Center]?" -> drop, no_fact (a question).
+  - "I have a sister that is older than me." (Age) -> drop, age (not an age).
+  - "I'm a grandparent." (Age) -> drop, age.
+  - "I was born in 1991" (Age) -> keep, strict_age true.
+  - "that's [Fenway Health] where I got hormones." (Transitioning) -> keep.
+
+  Below are the notes of {narrator}'s interview. Each source quote is shown with the conversation around it (the
+  quote is marked [[ ]]), then the notes made from it, each with an id and its cluster. For every note id, return a
+  decision.
+
+  {items}
+gold_task: |
+  Clusters:
+  {clusters}
+
+  Below are the notes of {narrator}, each with an id and its cluster. No conversation is available: decide each note
+  alone. For every note id, return a decision. Only keep, split, recluster and drop make sense here (do not write
+  fixes).
+
+  {items}

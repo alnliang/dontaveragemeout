@@ -188,13 +188,18 @@ person's identity; they describe the collected texts and the measurements applie
 
 ## Silver expansion
 - **`expansion/silver_notes.csv`:** notes about the 31 expansion narrators (manifest status `candidate`), picked by
-  P0_opus and written by `scripts/build_expansion.py`. They are **silver**: machine-selected and reviewed by no one.
+  P6 (P0_opus plus P5), cut to one fact, re-audited against the team's note rules (`scripts/audit_notes.py`) and
+  written by `scripts/build_expansion.py`. They are **silver**: machine-selected and reviewed by no one.
   Hand-picked notes in `raw/` are the gold.
   - *Guarantees:* every quote is the exact transcript text, inside one of the narrator's own turns (`turn_label`
     gives the speaker label), in one of the 20 clusters, with its provenance (request id, prompts hash, transcript URL
     and PDF hash).
   - *One fact per note:* `note` is the quote cut to one fact in the team's style (scripts/atomize_notes.py:
     references in short [brackets], cuts marked "..."); `quote` is the exact transcript passage it came from.
+  - *Audit:* a machine re-audit (Opus, one request per narrator) splits multi-fact notes, adds a bracket where a note
+    is unclear alone, keeps one strict-number Age note per narrator at most, and drops notes about other people or
+    with no fact. `audit` and `audit_reason` columns record each decision. Nobody reviewed it: on gold it keeps
+    96.8% of notes, and it flags 32% of Katie's held-out pink rows (`outputs/expansion/audit_*.csv`).
   - *Not guaranteed:* that the team would pick the note, that its cluster is the one the team would choose, or that
     it describes the narrator now rather than in the past. Nobody checked identity terms or pronouns.
   - *Not included:* pairs. Choosing each narrator's identity statement needs a person. The experiment code reads
@@ -204,7 +209,7 @@ person's identity; they describe the collected texts and the measurements applie
   identity_labels), also in the Google Sheet "CSCI 618 Miro Data – silver expansion (unreviewed)". identity_labels
   come from the team's narrator doc (the group heading, or the labels the doc notes) and are provisional.
   - Why there was no person review: `docs/data_expansion.md`, section 8, "After test scoring (2026-11-12)".
-- **`expansion/silver_miro_assembled.csv`, `silver_pairs_source.csv`, `silver_eligibility.csv`:** 5,350 pairs for the 29
+- **`expansion/silver_miro_assembled.csv`, `silver_pairs_source.csv`, `silver_eligibility.csv`:** 4,773 pairs for the 29
   narrators with an identity description (`silver_identity.csv`), in the layout of `raw/miro_assembled.csv`. The
   eligibility decisions come from an automated judge (`scripts/auto_eligibility.py`), not a person.
 - **The `silver` split:** `--split silver` in `run_exp1.py`, `build_combinations.py`, `extract_experiment_activations.py`,
