@@ -78,3 +78,30 @@ def test_a_pink_note_never_survives_unchanged():
                                              cluster="Career/Work", strict_age=False)])
     out, _ = A.decide(r, fix, CONTEXT, QUOTE, pink=True)
     assert [n["note"] for n in out] == ["I became a nurse because when I was 13 years old"]
+
+
+def test_drop_overlaps_keeps_the_longer_note_of_a_narrator():
+    df = pd.DataFrame(dict(narrator=["A", "A", "B", "A"],
+                           note=["I dreaded school.", "I dreaded school every day, straight through junior high.",
+                                 "I dreaded school.", "I went [to the] school"]))
+    out, n = A.drop_overlaps(df)
+    assert n == 1 and list(out.index) == [1, 2, 3]
+
+
+def test_drop_overlaps_compares_bracket_words_and_handles_no_rows():
+    df = pd.DataFrame(dict(narrator=["A", "A"], note=["I read it [Mira's zine]", "I read it [Nevada] when it came out."]))
+    assert A.drop_overlaps(df)[1] == 0
+    df = pd.DataFrame(dict(narrator=["A", "A"], note=["I took the class", "I took the class [at Emerson]"]))
+    out, n = A.drop_overlaps(df)
+    assert n == 1 and list(out.index) == [1]
+    empty = df.iloc[0:0]
+    assert list(A.drop_overlaps(empty)[0].columns) == list(df.columns)
+
+
+def test_human_edits_drop_and_replace_and_tolerate_a_state_already_reached():
+    import build_expansion as BE
+    notes = pd.DataFrame(dict(narrator=["A", "A", "A"], cluster=["X", "X", "X"],
+                              note=["gone", "old [b]", "fine"]))
+    ed = pd.DataFrame(dict(narrator=["A", "A", "A"], cluster=["X"] * 3, old_note=["gone", "old [b]", "never"],
+                           new_note=["", "old", ""]))
+    assert list(BE.apply_human_edits(notes, ed)["note"]) == ["old", "fine"]

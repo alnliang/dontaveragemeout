@@ -309,6 +309,17 @@ person checks. No pipeline is selected under section 6.
   combinations. Check: 0 of 98 pink rows survive unchanged (61 did after the first pass). Bracket share is 44% (gold
   3.5%), and 11 narrators have no Age note. Cost about $16 (validation $1.1, full audit $12.46, eligibility $2.86).
 
+  *Second pass (2026-11-13).* Alan reviewed the sheet in his own copy and said it was still not strict enough: he
+  deleted a duplicate ("I dreaded school." next to "I dreaded school every day, ..."), a split half that means nothing
+  alone ("I was ready to graduate technically") and removed a misleading bracket ("I had never been to art school
+  before [Bard]"). These edits are final (`data/expansion/silver_human_edits.csv`, applied last by
+  `build_expansion.py`). Three rules were added. (1) Code drops a note whose words sit inside a longer note of the
+  same narrator (30 notes; bracket words count, so "I read it [Mira's zine]" is not a duplicate of "I read it [Nevada] ..."). (2) `audit_notes.py run --pass2` (prompt `system2`/`task2`) shows the model all of a
+  narrator's notes: drop duplicates, drop split halves that are not clear alone, remove brackets that are not needed or
+  that mislead. It kept 3,522 of 4,391 notes, fixed 225, dropped 643 (474 duplicate, 139 unclear, 29 no fact, 1 age). A pass-2 fix that restores a pink row's text is dropped. Result: 3,733 notes, 3,424 pairs, 4,350 reviewed combinations. The three
+  edits are examples in the prompt, so reproducing them is a sanity check, not held-out proof. Cost about $16 (checks
+  $1.4, pass 2 $10.7 including a re-run after the overlap fix, eligibility $3.4). Pass 1 outputs: `audited_notes.csv`; pass 2: `audited_notes_pass2.csv`.
+
 - *One fact per note (2026-11-12):* the team's affinity-diagram rule is that every note holds one fact and is clear
   without the interview. `scripts/atomize_notes.py` (prompt in `configs/atomize_prompt.yaml`, outside the frozen
   prompts) turns each silver quote into notes in the team's style. It cuts each quote to one fact, resolves references

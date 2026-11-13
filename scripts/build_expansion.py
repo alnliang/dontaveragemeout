@@ -28,8 +28,9 @@ from averagemeout.data import OUTPUTS, ROOT, file_sha256, read_csv_exact
 sys.path.insert(0, str(Path(__file__).parent))
 import atomize_notes as AT  # noqa: E402
 
-PICKS = OUTPUTS / "expansion" / "audited_notes.csv"  # P6 atomized, then audited (scripts/audit_notes.py)
+PICKS = OUTPUTS / "expansion" / "audited_notes_pass2.csv"  # P6 atomized, audited, then audited again (--pass2)
 OUT = C.EXP / "silver_notes.csv"
+HUMAN_EDITS = C.EXP / "silver_human_edits.csv"  # Alan's edits of the silver sheet: final, applied last
 RAW = ROOT / "data" / "raw"
 
 
@@ -48,6 +49,24 @@ def turn_label(narrator, start, end):
 
 
 EXCLUDED = C.EXP / "silver_excluded.csv"  # notes a person judged unclear alone or not a fact about the narrator
+
+
+def apply_human_edits(notes, edits):
+    """Alan's edits of the sheet are final: each old note is dropped (new_note empty) or replaced by new_note. An old
+    note that is not found is an error, so the edits cannot silently stop applying."""
+    notes = notes.copy()
+    for e in edits.fillna("").to_dict("records"):
+        hit = (notes["narrator"] == e["narrator"]) & (notes["cluster"] == e["cluster"]) & (notes["note"] == e["old_note"])
+        done = (notes["narrator"] == e["narrator"]) & (notes["note"] == e["new_note"]) if e["new_note"] else ~hit
+        if hit.sum() == 0 and done.any() or hit.sum() == 0 and not e["new_note"]:
+            continue  # the audit already reached the state Alan chose
+        if hit.sum() != 1:
+            raise SystemExit(f"human edit not applicable ({int(hit.sum())} matches): {e['narrator']}: {e['old_note']}")
+        if e["new_note"]:
+            notes.loc[hit, "note"] = e["new_note"]
+        else:
+            notes = notes[~hit]
+    return notes.reset_index(drop=True)
 
 
 def drop_unusable(notes):
@@ -168,6 +187,7 @@ def main():
     picks = read_csv_exact(args.picks)
     check_narrators(picks)
     notes = drop_unusable(silver(picks))
+    notes = apply_human_edits(notes, pd.read_csv(HUMAN_EDITS))
     write(notes, args.out)
     print(f"wrote {len(notes)} silver notes for {notes['narrator'].nunique()} narrators to {args.out}")
     write_standard(notes, args.out.parent)

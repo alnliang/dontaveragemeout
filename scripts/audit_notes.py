@@ -35,11 +35,14 @@ PROMPT = ROOT / "configs" / "audit_prompt.yaml"
 NOTES = OUTPUTS / "expansion" / "atomic_notes.csv"
 OUT = OUTPUTS / "expansion" / "audited_notes.csv"
 DECISIONS = OUTPUTS / "expansion" / "audited_decisions.csv"
+OUT2 = OUTPUTS / "expansion" / "audited_notes_pass2.csv"
+DECISIONS2 = OUTPUTS / "expansion" / "audited_decisions_pass2.csv"
 PINK = ROOT / "data" / "expansion" / "silver_pink_rows.csv"
 GOLD = ROOT / "data" / "raw" / "sheet1.csv"
 WIDTH = 400  # characters of conversation on each side of a quote
 DECISION = ["keep", "split", "fix", "recluster", "drop"]
 CATEGORY = ["none", "multi_fact", "unclear", "age", "other_person", "no_fact"]
+CATEGORY2 = CATEGORY + ["duplicate"]  # the second pass may also drop a duplicate
 # Pink rows of these narrators are shown to the model as examples (see the prompt); the rest are held out.
 # The prompt's examples also show this held-out note, so it is left out of the held-out score.
 SHOWN_IN_PROMPT = {("Bernie Wagenblast", "I'm a grandparent."), ("Dean Spade", "[as] a lawyer"),
@@ -56,14 +59,14 @@ def prompt():
     return yaml.safe_load(PROMPT.read_text(encoding="utf-8"))
 
 
-def schema():
+def schema(second=False):
     note = {"type": "object", "additionalProperties": False, "required": ["text", "cluster", "strict_age"],
             "properties": {"text": {"type": "string"}, "cluster": {"type": "string", "enum": list(C.CLUSTERS)},
                            "strict_age": {"type": "boolean"}}}
     item = {"type": "object", "additionalProperties": False,
             "required": ["id", "decision", "category", "reason", "notes"],
             "properties": {"id": {"type": "string"}, "decision": {"type": "string", "enum": DECISION},
-                           "category": {"type": "string", "enum": CATEGORY}, "reason": {"type": "string"},
+                           "category": {"type": "string", "enum": CATEGORY2 if second else CATEGORY}, "reason": {"type": "string"},
                            "notes": {"type": "array", "items": note}}}
     return {"type": "object", "additionalProperties": False, "required": ["audit"],
             "properties": {"audit": {"type": "array", "items": item}}}
@@ -88,7 +91,7 @@ def pink_keys():
     return set(zip(pink["narrator"], pink["note"].str.strip().str.strip('"')))
 
 
-def request(narrator, notes, model, hint=True):
+def request(narrator, notes, model, hint=True, second=False):
     """One request holding every note of `narrator` in `notes` (with_ids), grouped by source quote. With `hint`,
     Katie's pink rows are marked as flagged by a reviewer."""
     p = prompt()
@@ -100,9 +103,10 @@ def request(narrator, notes, model, hint=True):
                           + (" [FLAGGED by a reviewer: split, fix or drop it]" if (narrator, r.note) in flagged else "")
                           for r in g.itertuples())
         blocks.append(f"{C.passage(narrator, int(start), int(end), WIDTH)}\n{lines}")
-    task = p["task"].format(clusters=clusters_text(), narrator=narrator, items="\n\n".join(blocks))
-    req = dict(pipeline="audit", narrator=narrator, group="all", sample=0, model=model, system=p["system"],
-               transcript="", task=task, schema=schema())
+    task = p["task2" if second else "task"].format(clusters=clusters_text(), narrator=narrator, items="\n\n".join(blocks))
+    req = dict(pipeline="audit2" if second else "audit", narrator=narrator, group="all", sample=0, model=model,
+               system=p["system2" if second else "system"],
+               transcript="", task=task, schema=schema(second))
     return dict(req, id=C.request_id(req))
 
 
@@ -170,14 +174,40 @@ def one_age_note(df):
     return df[~gone].drop(columns="strict_age"), int(gone.sum())
 
 
-def build(notes, responses, hint=True):
+def words(note):
+    """Lower-case word tokens of a note, bracket words included (a bracket names what the note is about) and "..." cuts
+    left out."""
+    return re.findall(r"[\w']+", note.replace("...", " ").lower())
+
+
+def drop_overlaps(df):
+    """Within a narrator, drop a note whose words (brackets included; 3 or more, in a row) sit inside another note: the fact is stated
+    twice and the longer note says more. Of two notes with the same words the earlier is kept."""
+    toks = [words(n) for n in df["note"]]
+    gone = []
+    for i, (narr, t) in enumerate(zip(df["narrator"], toks)):
+        hit = False
+        if len(t) >= 3:
+            for j in df.index[df["narrator"] == narr]:
+                j = df.index.get_loc(j)
+                u = toks[j]
+                if j != i and len(u) >= len(t) and (len(u) > len(t) or j < i) and any(
+                        u[k:k + len(t)] == t for k in range(len(u) - len(t) + 1)):
+                    hit = True
+                    break
+        gone.append(hit)
+    gone = pd.Series(gone, index=df.index, dtype=bool)
+    return df[~gone], int(gone.sum())
+
+
+def build(notes, responses, hint=True, second=False):
     """(final notes, one row per source note with its decision, counts)."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     final, log, unanswered = [], [], 0
     pink = pink_keys()
     for narrator in sorted(notes["narrator"].unique()):
-        req = request(narrator, notes, model, hint)
+        req = request(narrator, notes, model, hint, second)
         ans = answers(narrator, req, by_id)
         context = C.transcript(narrator)[0]
         for r in notes[notes["narrator"] == narrator].sort_values("start", kind="stable").itertuples():
@@ -203,12 +233,16 @@ def build(notes, responses, hint=True):
     if out.empty:
         return out, pd.DataFrame(log), dict(unanswered=unanswered)
     out, age_dropped = one_age_note(out)
+    out, overlap_dropped = drop_overlaps(out)
+    if second:  # a pass-2 fix that removes a bracket can restore a pink row's original text: drop it, as in pass 1
+        back = pd.Series([k in pink for k in zip(out["narrator"], out["note"])], index=out.index)
+        out = out[~back]
     left = [k for k in zip(out["narrator"], out["note"]) if k in pink]
     assert not left, f"pink rows survived unchanged: {left}"
     out = out.drop(columns="nid").drop_duplicates(["narrator", "note"]).reset_index(drop=True)
     decisions = pd.DataFrame(log)
     return out, decisions, dict(source_notes=len(notes), final_notes=len(out), unanswered=unanswered,
-                                age_dropped=age_dropped, **decisions["decision"].value_counts().to_dict())
+                                age_dropped=age_dropped, overlap_dropped=overlap_dropped, **decisions["decision"].value_counts().to_dict())
 
 
 def pink_split():
@@ -266,8 +300,14 @@ def main():
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-hint", action="store_true", help="do not mark pink rows as flagged (held-out validation)")
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--pass2", action="store_true",
+                    help="second pass over the first pass's final notes (duplicates, dependent halves, brackets)")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if args.pass2:
+        args.notes = args.notes if args.notes != str(NOTES) else str(OUT)
+    args.out = args.out or str(OUT2 if args.pass2 else OUT)
+    decisions_path = DECISIONS2 if args.pass2 else DECISIONS
     cfg = load_config("configs/expansion.yaml")
     model = dict(cfg["models"]["opus"], alias="opus")
     if args.action == "gold":
@@ -280,11 +320,11 @@ def main():
         if args.only_pink:
             notes = pilot_notes(notes)
         if args.action == "build":
-            out, decisions, counts = build(notes, llm.load_responses("opus"), not args.no_hint)
+            out, decisions, counts = build(notes, llm.load_responses("opus"), not args.no_hint and not args.pass2, args.pass2)
             if counts["unanswered"]:
                 raise SystemExit(f"{counts['unanswered']} notes have no answer yet: run the audit first ({counts})")
             out.to_csv(args.out, index=False)
-            decisions.to_csv(DECISIONS, index=False)
+            decisions.to_csv(decisions_path, index=False)
             print(f"wrote {args.out}: {counts}")
             return
         if args.action == "score":
@@ -297,7 +337,7 @@ def main():
             pink.assign(flagged=flagged).to_csv(OUTPUTS / "expansion" / "audit_pink_check.csv", index=False)
             g[~kept].to_csv(OUTPUTS / "expansion" / "audit_gold_flagged.csv", index=False)
             return
-        reqs = [request(n, notes, model, not args.no_hint) for n in sorted(notes["narrator"].unique())]
+        reqs = [request(n, notes, model, not args.no_hint and not args.pass2, args.pass2) for n in sorted(notes["narrator"].unique())]
     todo = llm.pending(reqs, "opus")
     chars = sum(len(r["system"]) + len(r["task"]) for r in todo)
     print(f"{len(reqs)} requests, {len(todo)} to run, about {chars / 3.5 / 1e6:.2f}M input tokens")

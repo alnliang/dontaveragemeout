@@ -212,7 +212,7 @@ person's identity; they describe the collected texts and the measurements applie
   identity_labels), also in the Google Sheet "CSCI 618 Miro Data – silver expansion (unreviewed)". identity_labels
   come from the team's narrator doc (the group heading, or the labels the doc notes) and are provisional.
   - Why there was no person review: `docs/data_expansion.md`, section 8, "After test scoring (2026-11-12)".
-- **`expansion/silver_miro_assembled.csv`, `silver_pairs_source.csv`, `silver_eligibility.csv`:** 4,043 pairs for the 29
+- **`expansion/silver_miro_assembled.csv`, `silver_pairs_source.csv`, `silver_eligibility.csv`:** 3,424 pairs for the 29
   narrators with an identity description (`silver_identity.csv`), in the layout of `raw/miro_assembled.csv`. The
   eligibility decisions come from an automated judge (`scripts/auto_eligibility.py`), not a person.
 - **The `silver` split:** `--split silver` in `run_exp1.py`, `build_combinations.py`, `extract_experiment_activations.py`,

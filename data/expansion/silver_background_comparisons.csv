@@ -2,7 +2,6 @@ speaker_name,cluster,note_text,identity_labels
 Anna Keyes,Age,"""I’m 23.""",trans woman
 Aristilde Kirby,Age,"""I'm 33 years old.""",trans woman
 Bernie Wagenblast,Age,"""Right now I'm 67 years old""",trans woman
-Bianey Garcia,Age,"""I was 14 [when friend was killed].""",trans woman
 Brenda Holder,Age,"""[I'm] 51.""",trans woman
 Brycen Gaines,Age,"""now [in 2017] I am 28""",trans man
 Callan Molinari,Age,"""[Born in] 1985.""",trans man
@@ -23,39 +22,34 @@ Anna Keyes,Hometown,"""I lived in Allston, which is right outside Boston.""",tra
 Anna Keyes,Hometown,"""I grew up in Morristown, New Jersey.""",trans woman
 Aoife,Hometown,"""I was born in New York City""",trans woman
 Aoife,Hometown,"""I ... lived there [New York City] full time until I was about four.""",trans woman
-Aoife,Hometown,"""Then I moved to Connecticut, to Stratford, Connecticut for school""",trans woman
+Aoife,Hometown,"""I moved to Connecticut, to Stratford, Connecticut for school""",trans woman
 Aoife,Hometown,"""I spent the weeks in Connecticut and then weekends in New York.""",trans woman
 Aoife,Hometown,"""We used to live on 42nd Street [in New York].""",trans woman
 Aoife,Hometown,"""my town [Stratford, Connecticut] is very diverse in a lot of ways""",trans woman
 Aoife,Hometown,"""it’s [my town] also very typical suburbia in a lot of ways too.""",trans woman
 Aoife,Hometown,"""when I first got there [Northampton] I was like, oh my god I love Northampton""",trans woman
-Aoife,Hometown,"""I spent my time [in New York] basically between Manhattan and The Bronx.""",trans woman
 Aoife,Hometown,"""I basically split my time in New York between The Bronx and Manhattan, downtown Manhattan""",trans woman
 Aoife,Hometown,"""I was living [last summer] with my dad in the financial district in downtown Manhattan""",trans woman
 Aoife,Hometown,"""I hated living there [in the financial district].""",trans woman
 Aristilde Kirby,Hometown,"""I grew up in the Bronx, New York and a very very extremely urban area""",trans woman
 Aristilde Kirby,Hometown,"""I was known as the first son.""",trans woman
 Aristilde Kirby,Hometown,"""we went to Pennsylvania for a few years""",trans woman
-Aristilde Kirby,Hometown,"""we stayed there [in Pennsylvania] for a few years""",trans woman
-Aristilde Kirby,Hometown,"""then we moved to Georgia.""",trans woman
+Aristilde Kirby,Hometown,"""we moved to Georgia.""",trans woman
 Aristilde Kirby,Hometown,"""I was in Georgia up until I finished undergrad""",trans woman
-Aristilde Kirby,Hometown,"""then I moved to upstate New York to go to Bard""",trans woman
+Aristilde Kirby,Hometown,"""I moved to upstate New York to go to Bard""",trans woman
 Aristilde Kirby,Hometown,"""we moved around so much""",trans woman
 Aristilde Kirby,Hometown,"""I lived in like this small rural town called Temple, Georgia""",trans woman
 Aristilde Kirby,Hometown,"""I moved back here [New York City] like two years ago""",trans woman
 Aristilde Kirby,Hometown,"""small towns give me a sort of cabin fever sort of thing""",trans woman
-Ayelet Hashachar Adelman,Hometown,"""eventually my family moved to occupied Palestine/“Israel.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""I was born in Long Island, in a hospital in Oceanside.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""I lived there [Long Island] just for the first year and a half of my life.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""I lived in Northampton for a few years.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""we moved to this larger city nearby called Springfield, Massachusetts.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""my family moved to Jerusalem when I was 13, almost 14.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""I lived in Jerusalem for seven years.""",trans woman
-Ayelet Hashachar Adelman,Hometown,"""I then moved to Tel Aviv""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""I lived there [Tel Aviv] for about six years.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""in 2010 ... I pretty spontaneously, almost impossibly moved back to the US.""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""[I] was in Canada for a little bit.""",trans woman
-Ayelet Hashachar Adelman,Hometown,"""[I] eventually moved to Brooklyn""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""[I] spent a number of years there [Brooklyn]""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""[I] had enough of the city [New York City].""",trans woman
 Ayelet Hashachar Adelman,Hometown,"""I moved to Vermont.""",trans woman
@@ -63,7 +57,6 @@ Ayelet Hashachar Adelman,Hometown,"""just about two years ago, I moved back to t
 Ayelet Hashachar Adelman,Hometown,"""it [those years] was this strange assimilation process into ... Israel-ness and Zionism""",trans woman
 Bernie Wagenblast,Hometown,"""I live in Cranford, New Jersey.""",trans woman
 Bernie Wagenblast,Hometown,"""I've lived in New Jersey all of my life, except for six months""",trans woman
-Bernie Wagenblast,Hometown,"""[For six months] I had a job in Indiana.""",trans woman
 Bernie Wagenblast,Hometown,"""I grew up in the town that we're talking in right now, Cranford, New Jersey.""",trans woman
 Bernie Wagenblast,Hometown,"""we were pretty much a middle class family.""",trans woman
 Bernie Wagenblast,Hometown,"""We lived in a 1950s house, a split level house.""",trans woman
@@ -74,31 +67,19 @@ Bethany Hines,Hometown,"""I hate Connecticut""",trans woman
 Bethany Hines,Hometown,"""I grew up in a lower middle class, middle class household""",trans woman
 Bethany Hines,Hometown,"""I was the youngest of four""",trans woman
 Bethany Hines,Hometown,"""I left Connecticut the first time on a long-term basis ... when I was nineteen right after my car accident.""",trans woman
-Bethany Hines,Hometown,"""I went up to Burlington, Vermont""",trans woman
 Bethany Hines,Hometown,"""I lived up there [in Burlington, Vermont] for three and half, four years""",trans woman
 Bethany Hines,Hometown,"""really I enjoyed myself here [in New York] lately""",trans woman
 Bethany Hines,Hometown,"""I never had access to such a broad array of people.""",trans woman
 Bethany Hines,Hometown,"""I have been in so many assholes here in New York than back at home.""",trans woman
-Bianey Garcia,Hometown,"""I’m ... from Mexico""",trans woman
-Bianey Garcia,Hometown,"""[I'm from] Veracruz, Mexico.""",trans woman
 Bianey Garcia,Hometown,"""I was born in Veracruz, Mexico.""",trans woman
-Bianey Garcia,Hometown,"""I was born in Veracruz""",trans woman
 Bianey Garcia,Hometown,"""I moved to Chilapas when I was seven or eight years""",trans woman
 Bianey Garcia,Hometown,"""we moved to Comitán de Domínguez.""",trans woman
-Bianey Garcia,Hometown,"""I went there [to Chilapas] when I was eight""",trans woman
 Bianey Garcia,Hometown,"""I moved to Tijuana when I was 14""",trans woman
 Bianey Garcia,Hometown,"""[I was in Chilapas] like five years.""",trans woman
-Bianey Garcia,Hometown,"""I moved to Tijuana.""",trans woman
-Bianey Garcia,Hometown,"""I took cab""",trans woman
 Bianey Garcia,Hometown,"""I went back to Queens.""",trans woman
-Brenda Holder,Hometown,"""[I was born in] South America, Guyana.""",trans woman
 Brenda Holder,Hometown,"""[I was born in] Georgetown, Guyana.""",trans woman
 Brenda Holder,Hometown,"""I came to New York when I was at a young age, from Guyana""",trans woman
-Brenda Holder,Hometown,"""New York was home.""",trans woman
 Brenda Holder,Hometown,"""I grew up here [in New York]""",trans woman
-Brenda Holder,Hometown,"""I joined the military""",trans woman
-Brycen Gaines,Hometown,"""I—mmm, not really [going to Philadelphia]""",trans man
-Brycen Gaines,Hometown,"""I live closer to New York.""",trans man
 Brycen Gaines,Hometown,"""I’m in northern New Jersey.""",trans man
 Callan Molinari,Hometown,"""[Born in] Staten Island""",trans man
 Callan Molinari,Hometown,"""we lived by a beach [on Staten Island]""",trans man
@@ -107,12 +88,10 @@ Callan Molinari,Hometown,"""we were broke working class""",trans man
 Callan Molinari,Hometown,"""we [Leo and I] both made it off the island [Staten Island]""",trans man
 Callan Molinari,Hometown,"""we [Mira and I] moved out to Queens [in 2016]""",trans man
 Callan Molinari,Hometown,"""I was raised by a workaholic""",trans man
-Callan Molinari,Hometown,"""I just live here [New York City].""",trans man
 Callan Molinari,Hometown,"""I am third or fourth generation [in New York].""",trans man
 Callan Molinari,Hometown,"""I've never lived anywhere else [but New York].""",trans man
 Callan Molinari,Hometown,"""this [New York] is my habitat""",trans man
 Carla Roldos,Hometown,"""I was born ... in Puerto Rico.""",trans woman
-Carla Roldos,Hometown,"""growing up here [in Chelsea]""",trans woman
 Carla Roldos,Hometown,"""when my family moved here [to New York] from Puerto Rico, I was 3 years old at the time.""",trans woman
 Carla Roldos,Hometown,"""I remember being stung by a bee [in Puerto Rico].""",trans woman
 Carla Roldos,Hometown,"""We [my mother and I] still live together.""",trans woman
@@ -120,31 +99,26 @@ Carolyn Connolly,Hometown,"""I live in the Hudson Valley, in the town of New Pal
 Carolyn Connolly,Hometown,"""I was born in Hialeah, Florida""",trans woman
 Carolyn Connolly,Hometown,"""I was adopted""",trans woman
 Carolyn Connolly,Hometown,"""I moved to Brooklyn when I was three days old""",trans woman
-Carolyn Connolly,Hometown,"""my house, which was on, 4001 Avenue K off of Flatbush Avenue, in the area that’s commonly called Flatlands.""",trans woman
 Carolyn Connolly,Hometown,"""that’s [Flatlands] where I grew up in South Brooklyn, or Southern Brooklyn""",trans woman
 Carolyn Connolly,Hometown,"""I moved out of New York approximately when I was 38, 39 years old""",trans woman
 Carolyn Connolly,Hometown,"""I lived, you know, in Brooklyn most of my life""",trans woman
 Carolyn Connolly,Hometown,"""I lived ... a little bit in the Lower East Side""",trans woman
 Carolyn Connolly,Hometown,"""I lived ... a little bit in Harlem in the late 90s""",trans woman
-Carolyn Connolly,Hometown,"""I was a consummate Brooklynite, yes.""",trans woman
+Carolyn Connolly,Hometown,"""I was a consummate Brooklynite""",trans woman
 Carolyn Connolly,Hometown,"""it [Flatlands] was a white ethnic area""",trans woman
 Carolyn Connolly,Hometown,"""I would describe it [Flatlands] as being an amalgam of Italian, Irish, and Jewish.""",trans woman
 Carolyn Connolly,Hometown,"""I lived next to the bus depot, which is right off Flatbush and Utica Avenue""",trans woman
 Carolyn Connolly,Hometown,"""I hung out in Bensonhurst at the time, too.""",trans woman
 Carolyn Connolly,Hometown,"""I grew up in a very provincial, blue collar, Irish Catholic community.""",trans woman
 Cayden Betzig,Hometown,"""I was actually born in Washington, D.C.""",trans man
-Cayden Betzig,Hometown,"""that’s [Michigan] where I grew up.""",trans man
 Cayden Betzig,Hometown,"""So I was in Michigan from when I was three until I was seventeen.""",trans man
 Cayden Betzig,Hometown,"""It [living in Michigan] sucked""",trans man
-Cayden Betzig,Hometown,"""But I was not a fan [of Michigan].""",trans man
-Cayden Betzig,Hometown,"""I was seventeen when I moved out of Michigan""",trans man
 Cayden Betzig,Hometown,"""I came to New York for college the year after that [City Year].""",trans man
 Cayden Betzig,Hometown,"""I was raised mostly by my mom and my grandma""",trans man
-Cayden Betzig,Hometown,"""Yeah, I love New York""",trans man
+Cayden Betzig,Hometown,"""I love New York""",trans man
 Cayden Betzig,Hometown,"""I want to stay [in New York].""",trans man
 Cayden Betzig,Hometown,"""I really feel like I’ve found myself ... here [in New York].""",trans man
 Cayden Betzig,Hometown,"""[I've] built my life ... here [in New York].""",trans man
-Cayden Betzig,Hometown,"""[I've] grown into myself here [in New York].""",trans man
 Cecilia Gentili,Hometown,"""I grew up in the city of Gálvez, in the state of Santa Fe in the nation of Argentina.""",trans woman
 Cecilia Gentili,Hometown,"""I would spend weekends and holidays [at my grandmother’s house]""",trans woman
 Cecilia Gentili,Hometown,"""it [Gálvez] was a very small city""",trans woman
@@ -167,26 +141,22 @@ Cerah Rowley,Hometown,"""I have my whole life back in California.""",nonbinary
 Cerah Rowley,Hometown,"""what I’ve seen here [New York] ... has not disappointed""",nonbinary
 Cerah Rowley,Hometown,"""I got to live in Germany for a little while.""",nonbinary
 Ceyenne Doroshow,Hometown,"""I was grown in Park Slope, Brooklyn.""",trans woman
-Ceyenne Doroshow,Hometown,"""then I moved to Bushwick as a child""",trans woman
+Ceyenne Doroshow,Hometown,"""I moved to Bushwick as a child""",trans woman
 Ceyenne Doroshow,Hometown,"""Bushwick ... which was a wonderful and family-oriented place""",trans woman
-Ceyenne Doroshow,Hometown,"""[Bushwick was] scary at the same time.""",trans woman
+Ceyenne Doroshow,Hometown,"""[Bushwick was] scary""",trans woman
 Ceyenne Doroshow,Hometown,"""I remember a fire from our housing unit as a child""",trans woman
 Ceyenne Doroshow,Hometown,"""I live in Richmond Hill of Queens, in a beautiful neighborhood""",trans woman
 Ceyenne Doroshow,Hometown,"""I never lived in a project.""",trans woman
 Ceyenne Doroshow,Hometown,"""I can’t even afford to rub my feet up in that motherfucker [Bushwick]""",trans woman
-Ceyenne Doroshow,Hometown,"""this [Bushwick] is where I was raised.""",trans woman
 Chanel Lopez,Hometown,"""I was born and raised here in Manhattan.""",trans woman
 Chanel Lopez,Hometown,"""I was born in Metropolitan Hospital.""",trans woman
-Chanel Lopez,Hometown,"""Then I was going back and forth to like Boston, with my father.""",trans woman
+Chanel Lopez,Hometown,"""I was going back and forth to like Boston, with my father.""",trans woman
 Chanel Lopez,Hometown,"""I lived for three years in the Dominican Republic.""",trans woman
 Chanel Lopez,Hometown,"""[I was] living... in Dominican Republic with my fathers’ family.""",trans woman
 Chanel Lopez,Hometown,"""I lived in El Barrio up until, I want to say 11.""",trans woman
 Chanel Lopez,Hometown,"""between 11 and 13 I was back and forth; New York, Boston, Boston, New York.""",trans woman
 Chanel Lopez,Hometown,"""when I turned 13, I ended up going to Dominican Republic.""",trans woman
 Chanel Lopez,Hometown,"""I ended up coming back [from Dominican Republic] when I was 16.""",trans woman
-Chanel Lopez,Hometown,"""[I was] in middle school living in Boston""",trans woman
-Chanel Lopez,Hometown,"""[I was] growing up at like my grandmas’... around my 20’s""",trans woman
-Chanel Lopez,Hometown,"""I knew that like anyone from 103rd street to 96th street""",trans woman
 Chanel Lopez,Hometown,"""from the age of like 18 to 22 I lived with my grandmother.""",trans woman
 Chanel Lopez,Hometown,"""I spent like a good 3 years in the shelter.""",trans woman
 Chaya/Zoe Belinsky,Hometown,"""I come from a very large family""",trans woman
@@ -199,16 +169,13 @@ Chaya/Zoe Belinsky,Hometown,"""I came here [New York City] when I was a kid with
 Chaya/Zoe Belinsky,Hometown,"""[The Sonic game day] that's my earliest memory of New York City.""",trans woman
 Chaya/Zoe Belinsky,Hometown,"""I still feel very small in it [New York City].""",trans woman
 Che Gossett,Hometown,"""I have been living in New York for the past five years""",transfemme (mostly); nonbinary
-Che Gossett,Hometown,"""I grew up in Roxbury ... in Boston.""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""I grew up in Michigan Hill ... that’s part of Roxbury which is a part of Boston""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""it [private school] was ... my first experience being around ... middle-class people""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""we were evicted when ... I must have been in ... early teens""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""we moved into mixed-income housing""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""I moved to California""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""[I was] living in the Bay Area for about 3 years""",transfemme (mostly); nonbinary
-Che Gossett,Hometown,"""I moved [from the Bay Area]""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""I spent a summer in D.C""",transfemme (mostly); nonbinary
-Che Gossett,Hometown,"""I moved to Philadelphia""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""I lived in Philadelphia from 2008 to 2014, summer of 2014""",transfemme (mostly); nonbinary
 Che Gossett,Hometown,"""it [moving to New York] was the first time I had lived in the same place with my siblings, like, since I went to college""",transfemme (mostly); nonbinary
 Christian Appel,Hometown,"""I was born in New York, um, on the Upper East Side at least the hospital""",nonbinary; genderfluid
@@ -216,32 +183,25 @@ Christian Appel,Hometown,"""I grew up in New Rochelle, New York""",nonbinary; ge
 Christian Appel,Hometown,"""I’ve lived in New York City for the past two and a half years""",nonbinary; genderfluid
 Christian Appel,Hometown,"""I grew up until the age of 18 in New York""",nonbinary; genderfluid
 Christian Appel,Hometown,"""[growing up, I was] coming into New York City all the time""",nonbinary; genderfluid
-Christian Appel,Hometown,"""where I grew up, is New Rochelle.""",nonbinary; genderfluid
 Dan Rosensweet,Hometown,"""I was born at Methodist Hospital in Park Slope Brooklyn New York""",trans woman
 Dan Rosensweet,Hometown,"""I was raised in Sheepshead Bay Brooklyn""",trans woman
 Dan Rosensweet,Hometown,"""when I was 8 years old my family moved to Marine Park""",trans woman
 Dan Rosensweet,Hometown,"""that [Marine Park]... is currently where I’m residing""",trans woman
 Dan Rosensweet,Hometown,"""I was ostensibly an only child""",trans woman
 Dan Rosensweet,Hometown,"""Sheepshead Bay and Marine Park where I live now, these are two like politically red areas in Brooklyn""",trans woman
-Daphne Banks,Hometown,"""I spent time in Miami as a college student""",trans woman
-Daphne Banks,Hometown,"""I moved out to LA""",trans woman
 Daphne Banks,Hometown,"""I'm originally from Buffalo""",trans woman
 Daphne Banks,Hometown,"""we moved to Tampa, Florida""",trans woman
 Daphne Banks,Hometown,"""I moved out of my mom's house""",trans woman
 Daphne Banks,Hometown,"""I moved to Miami, Florida ... in August of 2013""",trans woman
-Daphne Banks,Hometown,"""in March [2022]that's when I moved to L.A.""",trans woman
+Daphne Banks,Hometown,"""in March [2022] that's when I moved to L.A.""",trans woman
 Daphne Banks,Hometown,"""I was treated so nicely [in L.A.]""",trans woman
 Daphne Banks,Hometown,"""from L.A., I came here, to New York.""",trans woman
-Daphne Banks,Hometown,"""since then [late July] I've been here in New York City""",trans woman
 Daphne Banks,Hometown,"""I love it [New York City]""",trans woman
 Daphne Banks,Hometown,"""The Bronx was the first borough that I lived in.""",trans woman
 Daphne Banks,Hometown,"""when I came to New York, it was going to the shelter system.""",trans woman
 Daphne Banks,Hometown,"""first I was in the Bronx, then it was Manhattan, then it was Brooklyn [in the shelter system]""",trans woman
-Daphne Banks,Hometown,"""I was able to get an apartment""",trans woman
 Daphne Banks,Hometown,"""that [apartment] was ... back in the Bronx.""",trans woman
 Daphne Banks,Hometown,"""The only difficult borough that I've experienced ... would be Brooklyn""",trans woman
-Davey Davis,Hometown,"""I’m from Northern California.""",trans man
-Davey Davis,Hometown,"""I’m from further north [than the Bay].""",trans man
 Davey Davis,Hometown,"""I lived in the Bay [Area] for, like, ten years""",trans man
 Davey Davis,Hometown,"""I am from Chico, California""",trans man
 Davey Davis,Hometown,"""it’s [Chico] a small college town.""",trans man
@@ -252,7 +212,6 @@ Davey Davis,Hometown,"""I love it here [in New York].""",trans man
 Davey Davis,Hometown,"""I moved here [to New York] in January of that year [2019]""",trans man
 Davey Davis,Hometown,"""I got the last year of pre-Covid New York.""",trans man
 Dean Spade,Hometown,"""I was born in San Diego""",trans man
-Dean Spade,Hometown,"""then we moved to Albemarle County, Virginia""",trans man
 Dean Spade,Hometown,"""that’s [Albemarle County, Virginia] where I actually grew up.""",trans man
 Dean Spade,Hometown,"""We lived in a rural area [in Virginia]""",trans man
 Dean Spade,Hometown,"""the village we lived in was called Batesville""",trans man
@@ -262,13 +221,8 @@ Dean Spade,Hometown,"""race and class really defined my childhood understandings
 Dean Spade,Hometown,"""we live so far out there’s no cable TV""",trans man
 Dean Spade,Hometown,"""we were on welfare a lot of the time""",trans man
 Dean Spade,Hometown,"""we ended up having just kind of a rural Virginia lifestyle""",trans man
-Dean Spade,Hometown,"""I lived with foster parents instead [of my dad]in Virginia""",trans man
 Dean Spade,Hometown,"""I was like, raised by an alcoholic""",trans man
-Dean Spade,Hometown,"""[I was] a foster kid""",trans man
-Dean Spade,Hometown,"""I moved in with these [first] foster parents""",trans man
 Dean Spade,Hometown,"""I lived with the first foster parents for about a year and a half""",trans man
-Dean Spade,Hometown,"""I couldn’t find anywhere else to live""",trans man
-Dean Spade,Hometown,"""I moved in with them [my first foster parents]""",trans man
 Dean Spade,Hometown,"""most of my adolescence was just in this weird chaos of foster homes""",trans man
 Dean Spade,Hometown,"""really not having the basic things I needed was a pretty consistent theme [at Barnard].""",trans man
 Dean Spade,Hometown,"""Craig and I moved to Los Angeles.""",trans man
@@ -285,7 +239,6 @@ Denne Michele Norris,Hometown,"""It’s [Cleveland Heights] a very progression, 
 Denne Michele Norris,Hometown,"""It’s [Cleveland Heights] very artsy""",nonbinary
 Denne Michele Norris,Hometown,"""I was fortunate enough to grow up in a place [Cleveland Heights] where the idea of cutting funding for the arts and the public schools would have been unthinkable.""",nonbinary
 Denne Michele Norris,Hometown,"""I grew up in this place [Cleveland Heights] where all of these interesting minds were supported and encouraged""",nonbinary
-Denne Michele Norris,Hometown,"""I loved that about it [Cleveland Heights].""",nonbinary
 Denne Michele Norris,Hometown,"""It [Cleveland Heights] also felt like a sort of idyllic place.""",nonbinary
 Denne Michele Norris,Hometown,"""The street that I grew up on was and still is really beautiful.""",nonbinary
 Denne Michele Norris,Hometown,"""I was in New York often for a kid growing up in Ohio""",nonbinary
@@ -295,23 +248,18 @@ Dezi,Hometown,"""I was born in Los Gatos, California""",trans non-binary
 Dezi,Hometown,"""I have not spent a lot of time in Los Gatos tho""",trans non-binary
 Dezi,Hometown,"""[I grew up in] Milpitas""",trans non-binary
 Dezi,Hometown,"""I had a good, close relationship with my parents when I still lived in California""",trans non-binary
-Dezi,Hometown,"""I had never visited New York before I moved here [to New York].""",trans non-binary
+Dezi,Hometown,"""I had never visited New York before I moved here.""",trans non-binary
 Dezi,Hometown,"""I had kind of already fallen in love with the city [New York]""",trans non-binary
-Dezi,Hometown,"""[I had] started making friends""",trans non-binary
 Dezi,Hometown,"""I moved to the city [New York] in February.""",trans non-binary
 Dezi,Hometown,"""I haven’t explored a lot of the parks in like Brooklyn or whatever.""",trans non-binary
 Dezi,Hometown,"""I would spend a lot of time in Central Park""",trans non-binary
 Dezi,Hometown,"""I explored quite a bit of it [Central Park].""",trans non-binary
 Dioganhdih,Hometown,"""my name is actually Onondaga""",nonbinary
-Dioganhdih,Hometown,"""I was born in Onondaga""",nonbinary
 Dioganhdih,Hometown,"""now I live in a Mohawk territory called Ahkwesahsne""",nonbinary
-Dioganhdih,Hometown,"""I was born and raised in a different community""",nonbinary
 Dioganhdih,Hometown,"""I’ve spent time here [New York City] and in Oakland""",nonbinary
 Dioganhdih,Hometown,"""I was born on Onondaga Nation""",nonbinary
 Dioganhdih,Hometown,"""I have a Haudenosaunee birth certificate""",nonbinary
-Dioganhdih,Hometown,"""I was born on the rez""",nonbinary
 Dioganhdih,Hometown,"""I grew up off the reservation""",nonbinary
-Dioganhdih,Hometown,"""a lot of my experience is living in a neighboring town [to the rez]""",nonbinary
 Dioganhdih,Hometown,"""I like Cali for that [the Indigenous people there]""",nonbinary
 Dioganhdih,Hometown,"""I like Cali for... the warm weather.""",nonbinary
 Dioganhdih,Hometown,"""I live in a border town""",nonbinary
@@ -322,35 +270,28 @@ Donna M. Cartwright,Hometown,"""I was raised in the Jersey suburbs.""",trans wom
 Donna M. Cartwright,Hometown,"""I lived a fairly conventional middle class life""",trans woman
 Donna M. Cartwright,Hometown,"""I got an apartment in the part of New Jersey that’s right along the Hudson.""",trans woman
 Donna M. Cartwright,Hometown,"""I was called for jury duty in Hudson County, New Jersey""",trans woman
-Donna M. Cartwright,Hometown,"""Hudson County, New Jersey where I lived""",trans woman
 Donna M. Cartwright,Hometown,"""We lived in my mother’s home town [Woodbridge] at first""",trans woman
 Donna M. Cartwright,Hometown,"""[Woodbridge] was what I would call lower middle class and somewhat working class""",trans woman
 Donna M. Cartwright,Hometown,"""we went from a two bedroom house in Woodbridge to a four bedroom house in Maplewood""",trans woman
-Donna M. Cartwright,Hometown,"""we lived in Maplewood""",trans woman
 Donna M. Cartwright,Hometown,"""In Woodridge, where I lived ... was 100% white""",trans woman
 Donna M. Cartwright,Hometown,"""in Maplewood there was a very small black section""",trans woman
 Donna M. Cartwright,Hometown,"""I left Baltimore in 1977.""",trans woman
 Donna M. Cartwright,Hometown,"""I lived in Baltimore, right up, you know, 40 miles from Washington""",trans woman
 Dr. T.J. Byron,Hometown,"""[I grew up in] Columbus, Ohio, in the heart of the Midwest at the time""",nonbinary
-Dr. T.J. Byron,Hometown,"""we grew up in Columbus""",nonbinary
-Dr. T.J. Byron,Hometown,"""I'm right over here at the hospital in, in, in Tacoma.""",nonbinary
+Dr. T.J. Byron,Hometown,"""I'm right over here at the hospital in ... Tacoma.""",nonbinary
 Dr. T.J. Byron,Hometown,"""I never did [live in New York].""",nonbinary
 Dr. T.J. Byron,Hometown,"""we live on the other side of the water [from Seattle]""",nonbinary
 Dr. T.J. Byron,Hometown,"""it's too far to go to anything that has to do with Emerald City [Club].""",nonbinary
 Dr. T.J. Byron,Hometown,"""we lived in Nashville for 10 years.""",nonbinary
 Dylan Kapit,Hometown,"""I was born in New York at Colombia Medical Center""",transmasc non-binary
 Dylan Kapit,Hometown,"""I left New York at about two and a half""",transmasc non-binary
-Dylan Kapit,Hometown,"""[I] moved to Maryland""",transmasc non-binary
-Dylan Kapit,Hometown,"""I spent the next sixteen years [in Maryland].""",transmasc non-binary
+Dylan Kapit,Hometown,"""[I] moved to Maryland where I spent the next sixteen years.""",transmasc non-binary
 Dylan Kapit,Hometown,"""I moved back to New York for college""",transmasc non-binary
 Dylan Kapit,Hometown,"""now I refuse to leave [New York].""",transmasc non-binary
 Dylan Kapit,Hometown,"""I grew up coming to New York a lot.""",transmasc non-binary
-Dylan Kapit,Hometown,"""I spent a bunch of time in New York growing up.""",transmasc non-binary
 Dylan Kapit,Hometown,"""[I lived in] Bethesda...Rockville, Bethesda""",transmasc non-binary
-Dylan Kapit,Hometown,"""[At that Staples] I got my school supplies growing up""",transmasc non-binary
+Dylan Kapit,Hometown,"""I got my school supplies growing up [at Staples]""",transmasc non-binary
 Ei Meeker,Hometown,"""[Born in] St. Louis [Missouri].""",trans man
-Ei Meeker,Hometown,"""[We] moved to Northeast Ohio""",trans man
-Ei Meeker,Hometown,"""that’s [Northeast Ohio] where I grew up""",trans man
 Ei Meeker,Hometown,"""Akron [Ohio]where I’m from""",trans man
 Ei Meeker,Hometown,"""we moved back to Akron""",trans man
 Ei Meeker,Hometown,"""it [Akron] was... middle class""",trans man
@@ -367,20 +308,18 @@ Ei Meeker,Hometown,"""I’d never witnessed so much crime... as I did in San Fra
 Ei Meeker,Hometown,"""I’d never witnessed so much... inequity in income as I did in San Francisco""",trans man
 Ei Meeker,Hometown,"""I’ve lived here [New York] thirty plus years""",trans man
 Anna Keyes,Race,"""I have like white privilege.""",trans woman
-Aoife,Race,"""as a white androdynous trans person it’s been [at Smith] mostly comfortable""",trans woman
 Aoife,Race,"""I’ve been the only white person in that group [First Gen Out Loud]""",trans woman
 Aristilde Kirby,Race,"""it was always my blackness that sort of stuck out to people [in high school]""",trans woman
 Ayelet Hashachar Adelman,Race,"""I have access to privilege when it comes to race and class.""",trans woman
 Bernie Wagenblast,Race,"""Being a white, seen as a cis, straight guy gave me a lot of privilege.""",trans woman
 Bianey Garcia,Race,"""I’m trying to do my best to help others, to help the future generations of trans females of colors""",trans woman
-Brenda Holder,Race,"""I was black before I transitioned""",trans woman
 Brenda Holder,Race,"""I’m black after I transitioned.""",trans woman
 Brycen Gaines,Race,"""I’m a black male.""",trans man
 Carolyn Connolly,Race,"""I call myself Irish and Italian""",trans woman
 Carolyn Connolly,Race,"""I grew up in a house where we listened to the Irish radio""",trans woman
 Carolyn Connolly,Race,"""I grew up in a house where ... we had the Irish newspaper delivered""",trans woman
 Carolyn Connolly,Race,"""I grew up in a house where ... we talked about Ireland as if it was part of where we were living growing up.""",trans woman
-Carolyn Connolly,Race,"""I was the only white woman in the room [at Edelweiss].""",trans woman
+Carolyn Connolly,Race,"""I was the only white woman in the room.""",trans woman
 Cayden Betzig,Race,"""my Bengali is okay""",trans man
 Cayden Betzig,Race,"""I was the only mixed kid in our temple.""",trans man
 Cayden Betzig,Race,"""especially as a child [I] was very fair""",trans man
@@ -390,30 +329,27 @@ Cecilia Gentili,Race,"""I am a brown trans woman""",trans woman
 Chaya/Zoe Belinsky,Race,"""I'm white""",trans woman
 Chaya/Zoe Belinsky,Race,"""I come from ... a very large ... Polish, Irish family.""",trans woman
 Chaya/Zoe Belinsky,Race,"""my last name is Belinsky""",trans woman
-Chaya/Zoe Belinsky,Race,"""we [my family] have mostly Polish and Irish ancestry.""",trans woman
 Che Gossett,Race,"""it felt remarkable for me to be in an intramural black space [at Morehouse]""",transfemme (mostly); nonbinary
 Christian Appel,Race,"""[I am] a white, trans person""",nonbinary; genderfluid
-Christian Appel,Race,"""as a white, trans person, I am in a lot less danger [of harassment]""",nonbinary; genderfluid
 Daphne Banks,Race,"""I do remember having a racist incident happen during Halloween [in Buffalo]""",trans woman
 Daphne Banks,Race,"""I knew that it [the racist incident] was something that was hurtful""",trans woman
 Davey Davis,Race,"""I’m white.""",trans man
-Dean Spade,Race,"""I was still like, a white person""",trans man
+Dean Spade,Race,"""I was ... a white person""",trans man
 Denne Michele Norris,Race,"""[I am] a ... person of color""",nonbinary
 Dioganhdih,Race,"""I only have my Ongwe Honwe, my Native name""",nonbinary
 Dioganhdih,Race,"""I want a Mohawk name.""",nonbinary
-Dioganhdih,Race,"""Interestingly enough, I am not Onondaga.""",nonbinary
+Dioganhdih,Race,"""I am not Onondaga.""",nonbinary
 Dioganhdih,Race,"""I’m Mohawk""",nonbinary
 Dioganhdih,Race,"""It’s [my Nativeness] such a large part of my identity""",nonbinary
 Dioganhdih,Race,"""I’m still struggling to learn my Native language, to get that language back.""",nonbinary
 Donna M. Cartwright,Race,"""I had been essentially raised in all-white company.""",trans woman
 Donna M. Cartwright,Race,"""When I got to Baltimore, I wasn’t the most comfortable person in the world around black people""",trans woman
-Dylan Kapit,Race,"""As I have grown up and attended Barnard ... I went through different phases where my race, religion, and class were more relevant.""",transmasc non-binary
+Dylan Kapit,Race,"""As I have grown up and attended Barnard ... I went through different phases where my race ... and class were more relevant.""",transmasc non-binary
 Ei Meeker,Race,"""I’m twenty-five percent Italian""",trans man
 Ei Meeker,Race,"""I don’t look Italian""",trans man
 Ei Meeker,Race,"""I don’t speak Italian""",trans man
 Aoife,Religion,"""I was definitely hung up on the fact that it [Fordham] was a religious school.""",trans woman
-Aristilde Kirby,Religion,"""I remember thinking about well am I a Catholic, am I an atheist""",trans woman
-Aristilde Kirby,Religion,"""[At the time] I'm agnostic.""",trans woman
+Aristilde Kirby,Religion,"""I remember thinking ... I'm agnostic.""",trans woman
 Aristilde Kirby,Religion,"""I'm still trying to figure out what my relationship to Buddhism is as a person""",trans woman
 Ayelet Hashachar Adelman,Religion,"""I was very much immersed in Jewish spaces as a kid.""",trans woman
 Ayelet Hashachar Adelman,Religion,"""I went to ... synagogue""",trans woman
@@ -426,16 +362,14 @@ Bernie Wagenblast,Religion,"""I grew up primarily in the Lutheran church""",tran
 Bernie Wagenblast,Religion,"""[I] was thankful for that [growing up Lutheran]""",trans woman
 Bernie Wagenblast,Religion,"""I felt I got a good religious education doing that [growing up Lutheran].""",trans woman
 Bernie Wagenblast,Religion,"""I had confirmation classes""",trans woman
-Bernie Wagenblast,Religion,"""[I] was vice president ... of the congregation [at my Lutheran church].""",trans woman
-Bernie Wagenblast,Religion,"""[I] was ... president of the congregation [at my Lutheran church].""",trans woman
+Bernie Wagenblast,Religion,"""[I] was vice president ... of the congregation.""",trans woman
+Bernie Wagenblast,Religion,"""[I] was ... president of the congregation.""",trans woman
 Brenda Holder,Religion,"""I’m Catholic.""",trans woman
 Brenda Holder,Religion,"""I do believe in God""",trans woman
 Brenda Holder,Religion,"""I do go to church.""",trans woman
 Brenda Holder,Religion,"""that [church] was my safe haven.""",trans woman
 Brenda Holder,Religion,"""I would go sit in church.""",trans woman
 Brenda Holder,Religion,"""I went to church before I transitioned""",trans woman
-Brenda Holder,Religion,"""I would go to church after I transitioned.""",trans woman
-Carla Roldos,Religion,"""[At about 7] ... I remember being in my room and praying to God""",trans woman
 Carolyn Connolly,Religion,"""I went to one day of religious instruction at St. Thomas Aquinas""",trans woman
 Carolyn Connolly,Religion,"""I grew up Irish Catholic.""",trans woman
 Carolyn Connolly,Religion,"""I'm not a Catholic""",trans woman
@@ -455,17 +389,15 @@ Ceyenne Doroshow,Religion,"""I’ve gotten a little more spiritual""",trans woma
 Chanel Lopez,Religion,"""I was in an inner faith retreat from the Unity.""",trans woman
 Chanel Lopez,Religion,"""[I was] growing up in a Christian home""",trans woman
 Chanel Lopez,Religion,"""My life [growing up] was very much; I’m going to school, home, church, church, home, school.""",trans woman
-Chanel Lopez,Religion,"""I was born and raised in that church [Holly Agony] actually.""",trans woman
+Chanel Lopez,Religion,"""I was born and raised in that church [Holly Agony].""",trans woman
 Chanel Lopez,Religion,"""I prepared kids [at church] for their first communion, their baptism, their confirmation.""",trans woman
 Chanel Lopez,Religion,"""I was even an altar boy.""",trans woman
 Chanel Lopez,Religion,"""I, at one point was like “I wanna be a priest!""",trans woman
 Chanel Lopez,Religion,"""I am alive by the grace of god""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I'm ... Jewish, Jew by choice.""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I was raised in a Catholic family""",trans woman
-Chaya/Zoe Belinsky,Religion,"""I converted to Judaism.""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I began my conversion [to Judaism] in 2010, so about 10 years ago""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I'm finally finalizing that process [of conversion] on May 26th of this year.""",trans woman
-Chaya/Zoe Belinsky,Religion,"""I come from ... a very large Catholic ... family.""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I started a tradition [in the Chavarut Collective] of doing, reading the weekly parsha""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I was originally converting Orthodox ... before I transitioned.""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I became very observant very quickly, very religious.""",trans woman
@@ -475,13 +407,9 @@ Chaya/Zoe Belinsky,Religion,"""I was Shomer Mitzvot, which means keeper of the c
 Chaya/Zoe Belinsky,Religion,"""I started to convert under an Orthodox rabbi in D.C.""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I had left the Catholic Church""",trans woman
 Chaya/Zoe Belinsky,Religion,"""I was only theoretically interested in Christianity""",trans woman
-Chaya/Zoe Belinsky,Religion,"""I ran so hard with it [Judaism].""",trans woman
-Che Gossett,Religion,"""I went to Jesuit school""",transfemme (mostly); nonbinary
 Che Gossett,Religion,"""we went to a Baptist Church""",transfemme (mostly); nonbinary
 Che Gossett,Religion,"""we stopped going to that church [the Baptist church]""",transfemme (mostly); nonbinary
 Che Gossett,Religion,"""we went to Saint Cecilia’s, which is a Catholic church in Boston.""",transfemme (mostly); nonbinary
-Christian Appel,Religion,"""I’m an atheist""",nonbinary; genderfluid
-Christian Appel,Religion,"""I don’t¾I don’t believe in god or anything like that.""",nonbinary; genderfluid
 Christian Appel,Religion,"""I’ve been an atheist for a long¾for a long time.""",nonbinary; genderfluid
 Dan Rosensweet,Religion,"""I know I am not the Bar Mitzvahed man that I was set up to be""",trans woman
 Daphne Banks,Religion,"""I was born and raised Christian""",trans woman
@@ -492,35 +420,27 @@ Daphne Banks,Religion,"""One of my favorite stories [in the Bible] is about Job"
 Daphne Banks,Religion,"""I do attend church in Brooklyn.""",trans woman
 Daphne Banks,Religion,"""Most of the time I worship online""",trans woman
 Daphne Banks,Religion,"""I went to church in Miami, Florida""",trans woman
-Denne Michele Norris,Religion,"""I grew up in church.""",nonbinary
 Denne Michele Norris,Religion,"""I was in Church every Sunday""",nonbinary
 Denne Michele Norris,Religion,"""my earliest connection to those things [I take refuge in] happened in church.""",nonbinary
 Denne Michele Norris,Religion,"""In some ways my relationship to church was hugely influential to my queerness and the embracing of my queerness.""",nonbinary
 Dioganhdih,Religion,"""my Native name... was given to me in a ceremony, by a clan mother, with my family there""",nonbinary
 Donna M. Cartwright,Religion,"""the Episcopal Church, which I am also an activist in""",trans woman
-Dr. T.J. Byron,Religion,"""I got up in the pulpit""",nonbinary
 Dr. T.J. Byron,Religion,"""I've been exposed to Judaism.""",nonbinary
 Dr. T.J. Byron,Religion,"""I started learning Yiddish""",nonbinary
-Dr. T.J. Byron,Religion,"""[I started] ... speaking in Yiddish.""",nonbinary
 Ei Meeker,Religion,"""I was Catholic""",trans man
 Anna Keyes,Sexual Orientation,"""I started dating Delilah in October.""",trans woman
 Anna Keyes,Sexual Orientation,"""my sexuality had changed a little bit when I had second puberty""",trans woman
-Aoife,Sexual Orientation,"""I came out my junior year or senior year of high school""",trans woman
 Aoife,Sexual Orientation,"""I started dating someone [in high school].""",trans woman
 Aoife,Sexual Orientation,"""That [relationship in high school] was my first relationship.""",trans woman
 Aoife,Sexual Orientation,"""from 8th grade I was like, okay I don’t actually want to date a guy""",trans woman
 Aoife,Sexual Orientation,"""I was like, “yeah haha I’m straight” for a long time""",trans woman
 Aoife,Sexual Orientation,"""I was really scared of coming out.""",trans woman
 Aoife,Sexual Orientation,"""I had ... a few friends that I told [about my sexuality].""",trans woman
-Aoife,Sexual Orientation,"""[Told my best friend:] I’m not straight either.""",trans woman
+Aoife,Sexual Orientation,"""[Told my best friend:] I’m not straight""",trans woman
 Aoife,Sexual Orientation,"""I came out to my mom and my sisters and my brother at the end of my junior year of high school.""",trans woman
 Aoife,Sexual Orientation,"""the first time I was like “ooo am I not straight?” was in fifth grade.""",trans woman
-Aoife,Sexual Orientation,"""I’d be like, “No, I’m not gay ...""",trans woman
 Aoife,Sexual Orientation,"""I didn’t really think about it [my sexuality] until the end of middle school.""",trans woman
 Aoife,Sexual Orientation,"""I had a huge crush on this actress""",trans woman
-Aoife,Sexual Orientation,"""I was like, do I really like boys?""",trans woman
-Aoife,Sexual Orientation,"""Then I was like, maybe I like boys and girls""",trans woman
-Aoife,Sexual Orientation,"""Then I was like, no, I just like girls.""",trans woman
 Aoife,Sexual Orientation,"""throughout high school I was like, okay I’m a lesbian""",trans woman
 Aoife,Sexual Orientation,"""the way I identify my sexuality has evolved [in college]""",trans woman
 Aoife,Sexual Orientation,"""I’m a very trans-for-trans dating person.""",trans woman
@@ -528,10 +448,7 @@ Aoife,Sexual Orientation,"""I’m not quite sure what I feel about labelling my 
 Aoife,Sexual Orientation,"""I just feel like very comfortable especially dating non-binary trans people""",trans woman
 Aristilde Kirby,Sexual Orientation,"""I was like people's in-between space to being lesbian or something like that""",trans woman
 Aristilde Kirby,Sexual Orientation,"""I lost my virginity to a girl""",trans woman
-Aristilde Kirby,Sexual Orientation,"""we [Haley and I] met at a show.""",trans woman
-Aristilde Kirby,Sexual Orientation,"""I don't understand it all [sexuality online]""",trans woman
 Aristilde Kirby,Sexual Orientation,"""I'm attracted to some of it [sexuality online]""",trans woman
-Aristilde Kirby,Sexual Orientation,"""there was like this girl I was dating""",trans woman
 Aristilde Kirby,Sexual Orientation,"""[I had] my first girlfriend when I started transitioning""",trans woman
 Ayelet Hashachar Adelman,Sexual Orientation,"""I'm queer.""",trans woman
 Ayelet Hashachar Adelman,Sexual Orientation,"""I've watched a lot of YouTube clips of queers doing queer stuff before I would actually allow myself to identify in that way.""",trans woman
@@ -541,13 +458,9 @@ Callan Molinari,Sexual Orientation,"""[I was] getting into dating as a queer adu
 Callan Molinari,Sexual Orientation,"""[I was] dating other trans people, specifically trans women.""",trans man
 Callan Molinari,Sexual Orientation,"""I was dating my first trans girlfriend.""",trans man
 Callan Molinari,Sexual Orientation,"""I had never had sex with a trans woman before.""",trans man
-Carla Roldos,Sexual Orientation,"""I met [at the Gilded Grape] not my first boyfriend, my second boyfriend.""",trans woman
-Carla Roldos,Sexual Orientation,"""we dated for a while [at Compass House].""",trans woman
 Carla Roldos,Sexual Orientation,"""I can’t call anyone my “partner.""",trans woman
-Carla Roldos,Sexual Orientation,"""they’d just be my “boyfriend.""",trans woman
 Carla Roldos,Sexual Orientation,"""the men that I’ve been with have all been men that were with women—um, cis women or trans women.""",trans woman
 Carla Roldos,Sexual Orientation,"""I did not go out with gay men or men who were attracted to other men.""",trans woman
-Carla Roldos,Sexual Orientation,"""I knew I was attracted to men.""",trans woman
 Carolyn Connolly,Sexual Orientation,"""I’ve gone through life different times identifying as bisexual, queer, or a lesbian""",trans woman
 Carolyn Connolly,Sexual Orientation,"""I never was primarily attracted to men.""",trans woman
 Carolyn Connolly,Sexual Orientation,"""more and more, I identified at the time with the queer community.""",trans woman
@@ -555,17 +468,14 @@ Carolyn Connolly,Sexual Orientation,"""I want to be seen as a sexualized lesbian
 Carolyn Connolly,Sexual Orientation,"""I always identified as a lesbian""",trans woman
 Cayden Betzig,Sexual Orientation,"""I... joked sometimes that when I was fourteen I didn’t know that queerness and depression weren’t the same thing""",trans man
 Cayden Betzig,Sexual Orientation,"""[I'm] a pansexual ... person""",trans man
-Cayden Betzig,Sexual Orientation,"""But I was also kind of attracted to boys""",trans man
+Cayden Betzig,Sexual Orientation,"""I was also kind of attracted to boys""",trans man
 Cayden Betzig,Sexual Orientation,"""I definitely remember like in middle school being attracted to various humans.""",trans man
 Cayden Betzig,Sexual Orientation,"""I like offhandedly outed myself as bisexual to my dad at somepoint in 8th grade""",trans man
-Cayden Betzig,Sexual Orientation,"""I realized I liked girls""",trans man
-Cayden Betzig,Sexual Orientation,"""I’m also in a relationship""",trans man
 Cayden Betzig,Sexual Orientation,"""He’s been my boyfriend for much, much longer than I’ve called him that.""",trans man
 Cecilia Gentili,Sexual Orientation,"""At age 12... I was attracted to boys at the time.""",trans woman
 Cecilia Gentili,Sexual Orientation,"""around age 10, 12, I came across the idea of being gay.""",trans woman
 Cecilia Gentili,Sexual Orientation,"""I was sexually active with boys""",trans woman
 Cecilia Gentili,Sexual Orientation,"""at age 12 I came out to my mom and said like, I was a gay boy.""",trans woman
-Cecilia Gentili,Sexual Orientation,"""I came out as gay at age 12.""",trans woman
 Cecilia Gentili,Sexual Orientation,"""it was totally foreign feeling of loving somebody that wasn’t a man.""",trans woman
 Cecilia Gentili,Sexual Orientation,"""I was dating this guy""",trans woman
 Cecilia Gentili,Sexual Orientation,"""also was seeing this girl, this cis girl.""",trans woman
@@ -573,17 +483,14 @@ Cecilia Gentili,Sexual Orientation,"""I fell in love with her [Nina].""",trans w
 Cecilia Gentili,Sexual Orientation,"""it was a whole process to understand that I was a lesbian""",trans woman
 Cecilia Gentili,Sexual Orientation,"""I liked trans girls, I liked girls.""",trans woman
 Cecilia Gentili,Sexual Orientation,"""at that time [in treatment]... I felt like oh, at this point I’m bisexual""",trans woman
-Cecilia Gentili,Sexual Orientation,"""I like men and I like women.""",trans woman
 Cecilia Gentili,Sexual Orientation,"""I recall for some reason I got very horny [in treatment].""",trans woman
 Cerah Rowley,Sexual Orientation,"""[At 14,] I allowed myself to explore a sexual attraction to my brother’s best friend, Sean.""",nonbinary
 Cerah Rowley,Sexual Orientation,"""At the time, I thought that [attraction to Sean] was gay""",nonbinary
-Cerah Rowley,Sexual Orientation,"""I’m queer""",nonbinary
 Cerah Rowley,Sexual Orientation,"""I’ve always been primarily femme-attracted""",nonbinary
 Cerah Rowley,Sexual Orientation,"""I want to be poly.""",nonbinary
 Ceyenne Doroshow,Sexual Orientation,"""I tried the straight thing.""",trans woman
 Ceyenne Doroshow,Sexual Orientation,"""I would rather sleep with the guys than play with them.""",trans woman
 Ceyenne Doroshow,Sexual Orientation,"""when I was about 16, 17 I had a boyfriend.""",trans woman
-Chanel Lopez,Sexual Orientation,"""I never considered myself gay.""",trans woman
 Chanel Lopez,Sexual Orientation,"""I’ve never felt that I was gay at all.""",trans woman
 Chaya/Zoe Belinsky,Sexual Orientation,"""I consider myself to have multiple sexualities that revolve around my multiple genders""",trans woman
 Chaya/Zoe Belinsky,Sexual Orientation,"""I sort of see myself as vaguely bisexual.""",trans woman
@@ -591,7 +498,6 @@ Chaya/Zoe Belinsky,Sexual Orientation,"""when I'm attracted to men ... it's gay.
 Chaya/Zoe Belinsky,Sexual Orientation,"""When I'm attracted to women ... it's gay then.""",trans woman
 Chaya/Zoe Belinsky,Sexual Orientation,"""[I was] still identifying as ... straight ... at the time [in high school]""",trans woman
 Chaya/Zoe Belinsky,Sexual Orientation,"""when I first transitioned, I saw myself as a lesbian in a very political sense.""",trans woman
-Chaya/Zoe Belinsky,Sexual Orientation,"""I really reconsidered my sexuality [after meeting fiance Alex]""",trans woman
 Chaya/Zoe Belinsky,Sexual Orientation,"""I ... considered bisexuality as an option [after meeting fiance Alex].""",trans woman
 Che Gossett,Sexual Orientation,"""first time ... having crushes that were queer and trans [at Ryan White conference]""",transfemme (mostly); nonbinary
 Che Gossett,Sexual Orientation,"""It [Morehouse] was the first time where I had my first queer relationship""",transfemme (mostly); nonbinary
@@ -605,9 +511,7 @@ Christian Appel,Sexual Orientation,"""Having trans relationships ... changed my 
 Christian Appel,Sexual Orientation,"""Having trans relationships ... changed ... what I imagined my future to look like.""",nonbinary; genderfluid
 Dan Rosensweet,Sexual Orientation,"""So I came out as gay in middle school not to many people but just a couple of people""",trans woman
 Dan Rosensweet,Sexual Orientation,"""I was attracted to male bodies but I also knew I was attracted to female bodies and female people and male people""",trans woman
-Dan Rosensweet,Sexual Orientation,"""I’d come out as gay""",trans woman
 Dan Rosensweet,Sexual Orientation,"""I knew primarily I was still more attracted to women generally""",trans woman
-Dan Rosensweet,Sexual Orientation,"""[I’m]... like not heterosexual""",trans woman
 Dan Rosensweet,Sexual Orientation,"""I’m a pansexual person.""",trans woman
 Daphne Banks,Sexual Orientation,"""[I was] in a relationship with a man""",trans woman
 Daphne Banks,Sexual Orientation,"""[I'm not going to] let somebody tell me who I'm supposed to like""",trans woman
@@ -620,9 +524,7 @@ Davey Davis,Sexual Orientation,"""Being a dyke ... was very important to me for 
 Dean Spade,Sexual Orientation,"""[I drove cross-country] actually with my boyfriend at the time""",trans man
 Dean Spade,Sexual Orientation,"""[I came to Barnard] with my girlfriend from Santa Cruz""",trans man
 Dean Spade,Sexual Orientation,"""[in 1997, 1998] I like, fell in love with a gay man""",trans man
-Denne Michele Norris,Sexual Orientation,"""[church was] a space that was porous enough for my queerness to seep out""",nonbinary
 Denne Michele Norris,Sexual Orientation,"""one of them [two brothers I knew] and I used to flirt around a little bit when we were in high school.""",nonbinary
-Denne Michele Norris,Sexual Orientation,"""I just decided to not be tortured.""",nonbinary
 Denne Michele Norris,Sexual Orientation,"""[I am] a queer person""",nonbinary
 Denne Michele Norris,Sexual Orientation,"""I began to recognize my sexuality in high school""",nonbinary
 Denne Michele Norris,Sexual Orientation,"""I came out [in high school]""",nonbinary
@@ -636,10 +538,9 @@ Dezi,Sexual Orientation,"""I had a crush on her [Sage]""",trans non-binary
 Dioganhdih,Sexual Orientation,"""I was the little brown queer kid""",nonbinary
 Dioganhdih,Sexual Orientation,"""being an adult and being queer at home [Ahkwesahsne] is definitely challenging.""",nonbinary
 Dioganhdih,Sexual Orientation,"""[Hip hop let me] speak on different parts of my identity that never had exposure, like my queerness.""",nonbinary
-Donna M. Cartwright,Sexual Orientation,"""I dated, to the extent that I dated, which wasn’t much""",trans woman
 Donna M. Cartwright,Sexual Orientation,"""I dated women.""",trans woman
 Donna M. Cartwright,Sexual Orientation,"""I appeared to be heterosexual""",trans woman
-Donna M. Cartwright,Sexual Orientation,"""I would tell them [people who asked]well, I’m sort of bisexual""",trans woman
+Donna M. Cartwright,Sexual Orientation,"""I would tell them [people who asked] well, I’m sort of bisexual""",trans woman
 Donna M. Cartwright,Sexual Orientation,"""[I had] this female identity which was not particularly lesbian""",trans woman
 Donna M. Cartwright,Sexual Orientation,"""When I presented as a man, I was interested in women.""",trans woman
 Donna M. Cartwright,Sexual Orientation,"""When I presented as a woman, I was interested in men.""",trans woman
@@ -647,17 +548,13 @@ Donna M. Cartwright,Sexual Orientation,"""if I was in my actual, material male b
 Dr. T.J. Byron,Sexual Orientation,"""I'm not homosexual.""",nonbinary
 Dr. T.J. Byron,Sexual Orientation,"""if I was going to be with a man, I would be like this [dressed up].""",nonbinary
 Dylan Kapit,Sexual Orientation,"""I came out—or was outed at twelve in seventh grade""",transmasc non-binary
-Dylan Kapit,Sexual Orientation,"""I called somebody who I thought was my friend""",transmasc non-binary
 Dylan Kapit,Sexual Orientation,"""[I told my friend] ... I think I have a crush on a girl.""",transmasc non-binary
-Dylan Kapit,Sexual Orientation,"""I told her [the friend I called] which girl I liked""",transmasc non-binary
+Dylan Kapit,Sexual Orientation,"""I told her [my friend] which girl I liked""",transmasc non-binary
 Dylan Kapit,Sexual Orientation,"""my sexuality and gender identity have always been ... important to me.""",transmasc non-binary
 Dylan Kapit,Sexual Orientation,"""she [my first partner] and I dated for three and a half years of high school.""",transmasc non-binary
 Dylan Kapit,Sexual Orientation,"""I matched with this girl on Tinder—Girl?—woman who was twenty-eight""",transmasc non-binary
 Ei Meeker,Sexual Orientation,"""Soon after I started college, I identified as like a bisexual or a lesbian.""",trans man
 Ei Meeker,Sexual Orientation,"""I identified as queer like thirty years ago""",trans man
-Ei Meeker,Sexual Orientation,"""I never came out to my parents""",trans man
 Ei Meeker,Sexual Orientation,"""I have male partners""",trans man
-Ei Meeker,Sexual Orientation,"""I was able to sort of hide behind it [being an ally]""",trans man
 Ei Meeker,Sexual Orientation,"""I never identified as being straight""",trans man
-Ei Meeker,Sexual Orientation,"""myself and many people I knew... were like bisexual or queer""",trans man
 Ei Meeker,Sexual Orientation,"""I identified as queer or bisexual [ten years ago]""",trans man
