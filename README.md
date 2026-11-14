@@ -31,7 +31,7 @@ reviewed and approved** (commit `53cc243`, 2026-11-12; train 42 / val 21 / test 
 included yet. Test fixtures only check the software.
 
 Experiments run on the CARC `debug` partition in resumable chunks (`jobs/debug.sbatch`, `jobs/chain.sh`,
-`--time-budget`); the order is in `docs/evaluation_plan.md`, and `bash jobs/pipeline.sh` queues all of it. The behavioral `run_exp1.py` stays an optional supporting run.
+`--time-budget`); the order is in `docs/evaluation_plan.md`, and `sbatch --export=ALL jobs/driver.sbatch` runs all of it. The behavioral `run_exp1.py` stays an optional supporting run.
 
 ## Layout
 ```

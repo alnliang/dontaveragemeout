@@ -71,8 +71,10 @@ exit at once. From the repo root on CARC (`HF_HOME` set):
    Experiment 2). Then `scripts/compare_sets.py` (per group, sets never pooled; silver also reweighted to the gold mix).
 
 **Decision (Alan, 2026-11-13, replaces the manual freeze and the per-submission go-ahead for this pipeline):** the rest
-runs by itself. `bash jobs/pipeline.sh` (CARC, `HF_HOME` set) queues the held-out and silver GPU chains and a CPU job
-`jobs/finalize.sbatch` that starts when every chain has ended. It checks that each run is complete (resubmitting
-missing work, at most 3 rounds), fits the axes (settings chosen on val by the code; `val_report.json` is kept for later
+runs by itself. `sbatch --export=ALL jobs/driver.sbatch [ids of jobs queued by hand]` (CARC, `HF_HOME` set) starts a CPU driver on
+`oneweek` (the `debug` QOS allows only 5 submitted jobs per user, so everything cannot be queued at once). Every 5 min it
+submits one resumable debug chunk for each incomplete run with no active job (held-out, silver, then anything missing
+for axis/dev; at most 8 chunks per run, else `FAILED.txt`). When all runs are complete it fits the axes (settings chosen
+on val by the code; `val_report.json` is kept for later
 review), scores test once, scores every set, runs the analyses and `compare_sets.py`, and writes
 `outputs/pipeline/DONE.txt` or `FAILED.txt`. Sets are never pooled. Each API batch still needs Alan's go-ahead.
