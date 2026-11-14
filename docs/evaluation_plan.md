@@ -77,4 +77,4 @@ submits one resumable debug chunk for each incomplete run with no active job (he
 for axis/dev; at most 8 chunks per run, else `FAILED.txt`). When all runs are complete it fits the axes (settings chosen
 on val by the code; `val_report.json` is kept for later
 review), scores test once, scores every set, runs the analyses and `compare_sets.py`, and writes
-`outputs/pipeline/DONE.txt` or `FAILED.txt`. Sets are never pooled. Each API batch still needs Alan's go-ahead.
+`outputs/pipeline/DONE.txt` or `FAILED.txt`. Sets are never pooled. API runs (batch or streamed) are approved automatically by a budget guard in `averagemeout/llm.py` (Alan, 2026-11-13): the cost is estimated before submit and the run is refused if it is over $25, or if today's submitted estimates would pass $50 (`outputs/collection/spend_ledger.jsonl`). Over a cap, ask Alan.

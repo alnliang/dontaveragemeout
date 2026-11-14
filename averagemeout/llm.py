@@ -1,4 +1,5 @@
 """Model calls for the data-expansion scripts: a response cache keyed by request id, and the API runner (laptop only)."""
+import datetime
 import json
 import time
 from pathlib import Path
@@ -6,6 +7,8 @@ from pathlib import Path
 from averagemeout.data import OUTPUTS
 
 RESPONSES = OUTPUTS / "collection" / "responses"
+LEDGER = OUTPUTS / "collection" / "spend_ledger.jsonl"
+PER_RUN_USD, PER_DAY_USD = 25.0, 50.0   # Alan, 2026-11-13: API runs are approved automatically under these caps
 KEYS = Path.home() / ".config" / "averagemeout" / "api_keys.env"
 
 
@@ -72,9 +75,49 @@ def _stream(reqs, batch):
             print(f"  {res.custom_id}: {res.result.type}")
 
 
+def estimate_usd(reqs, batch, chars_per_token=3.5, out_fraction=0.25):
+    """Upper-ish estimate before submitting: input tokens from characters (a transcript shared by several requests is
+    one cache write plus cache reads), output = out_fraction of max_tokens; batch is half price."""
+    total, seen = 0.0, set()
+    for r in reqs:
+        pr = r["model"].get("usd_per_mtok")
+        if not pr:
+            raise SystemExit(f"no usd_per_mtok for model {r['model'].get('id')}: cannot estimate cost, so not submitting")
+        tr = r.get("transcript") or ""
+        rest = len(r["system"]) + len(r["task"]) + len(json.dumps(r["schema"]))
+        tok = rest / chars_per_token
+        tr_tok = len(tr) / chars_per_token
+        usd = tok * pr["input"] + r["model"]["max_tokens"] * out_fraction * pr["output"]
+        usd += tr_tok * (pr["cache_read"] if tr in seen else pr["cache_write"])
+        seen.add(tr)
+        total += usd / 1e6
+    return total / 2 if batch else total
+
+
+def check_budget(reqs, alias, batch):
+    """Refuse a run whose estimate exceeds PER_RUN_USD, or that would take today's submitted total over PER_DAY_USD.
+    The estimate is logged to the ledger before anything is sent."""
+    est = estimate_usd(reqs, batch)
+    today = datetime.date.today().isoformat()
+    spent = 0.0
+    if LEDGER.exists():
+        spent = sum(r["est_usd"] for r in map(json.loads, LEDGER.read_text().splitlines()) if r["date"] == today)
+    print(f"estimated cost before submit: ${est:.2f} (cap ${PER_RUN_USD:.0f} per run; ${spent:.2f} of ${PER_DAY_USD:.0f} used today)")
+    if est > PER_RUN_USD:
+        raise SystemExit(f"estimate ${est:.2f} is over the ${PER_RUN_USD:.0f} per-run cap; not submitting (needs Alan)")
+    if spent + est > PER_DAY_USD:
+        raise SystemExit(f"estimate ${est:.2f} plus ${spent:.2f} already submitted today is over the ${PER_DAY_USD:.0f} daily cap; not submitting")
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(dict(date=today, alias=alias, n=len(reqs), batch=bool(batch), est_usd=round(est, 2))) + "\n")
+
+
 def run_api(reqs, alias, batch=False):
     """Run requests through the API (one streamed call each, or one half-price Message Batch), appending each
-    response to outputs/collection/responses/<alias>.jsonl as it arrives. Returns the new rows."""
+    response to outputs/collection/responses/<alias>.jsonl as it arrives. Returns the new rows. Runs over the
+    budget caps (check_budget) are refused."""
+    if reqs:
+        check_budget(reqs, alias, batch)
     RESPONSES.mkdir(parents=True, exist_ok=True)
     new = []
     with (RESPONSES / f"{alias}.jsonl").open("a", encoding="utf-8") as f:
