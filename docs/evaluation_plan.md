@@ -9,7 +9,7 @@ diagnostic*, not Experiment 1.
 under this plan. Qwen3-8B is frozen and the probes are fit on the calibration statements, so the narrator data are
 evaluation inputs, never training data.
 
-## Sets and roles (never pooled)
+## Sets and roles (reported separately, plus a joint table)
 
 | Set | Narrators | Role |
 |---|---|---|
@@ -17,8 +17,10 @@ evaluation inputs, never training data.
 | Gold held-out | 6 | Confirmatory. Scored once with the frozen choices. This is the headline result. |
 | Silver | 29 other narrators | Replication. Scored once, after the held-out run, with the same frozen choices. |
 
-Silver is never pooled with gold and never used to change a choice. If silver disagrees with gold, the disagreement
-is reported.
+Silver is never used to fit the axes or change a choice. Every set is reported separately. Alan (2026-11-13) also asked
+for a joint evaluation: `compare_sets.py` adds the set `pooled_gold_silver` (dev, held-out and silver speakers as one
+dataset, a speaker in two sets counted once per set), with the fit still gold-only. A joint number is not a gold
+estimate. If silver disagrees with gold, the disagreement is reported.
 
 ## Why not pool
 
@@ -40,7 +42,7 @@ combinations per speaker, the seed (618), and the statistics below. To be filled
 - 95% intervals: percentile cluster bootstrap over speakers (`collection_eval.bootstrap_ci`, seed 618) on
   per-speaker means.
 - Results are reported per identity group. Silver also gets a figure reweighted to gold's group mix.
-- Held-out has 6 speakers, so its intervals will be wide. They are reported as they are, not pooled.
+- Held-out has 6 speakers, so its intervals will be wide. They are reported as they are; only the joint table pools.
 - Silver's group imbalance (17 of 29 trans women) means silver supports per-group description, not a confirmatory
   group comparison.
 
@@ -68,7 +70,7 @@ exit at once. From the repo root on CARC (`HF_HOME` set):
 3. Freeze the choices above and commit this file (Alan).
 4. **After the freeze:** `analyze_identity_axes.py --score-test` once; **gold held-out, once:** the same commands with
    `--split heldout` (reviewed inputs: 414 cases, 935 texts); **silver, once:** `--split silver` (about 2 jobs for
-   Experiment 2). Then `scripts/compare_sets.py` (per group, sets never pooled; silver also reweighted to the gold mix).
+   Experiment 2). Then `scripts/compare_sets.py` (per group, each set separate plus a joint `pooled_gold_silver` table; silver also reweighted to the gold mix).
 
 **Decision (Alan, 2026-11-13, replaces the manual freeze and the per-submission go-ahead for this pipeline):** the rest
 runs by itself. `sbatch --export=ALL jobs/driver.sbatch [ids of jobs queued by hand]` (CARC, `HF_HOME` set) starts a CPU driver on
@@ -77,4 +79,4 @@ submits one resumable debug chunk for each incomplete run with no active job (he
 for axis/dev; at most 8 chunks per run, else `FAILED.txt`). When all runs are complete it fits the axes (settings chosen
 on val by the code; `val_report.json` is kept for later
 review), scores test once, scores every set, runs the analyses and `compare_sets.py`, and writes
-`outputs/pipeline/DONE.txt` or `FAILED.txt`. Sets are never pooled. API runs (batch or streamed) are approved automatically by a budget guard in `averagemeout/llm.py` (Alan, 2026-11-13): the cost is estimated before submit and the run is refused if it is over $25, or if today's submitted estimates would pass $50 (`outputs/collection/spend_ledger.jsonl`). Over a cap, ask Alan.
+`outputs/pipeline/DONE.txt` or `FAILED.txt`. Sets are reported separately and jointly. API runs (batch or streamed) are approved automatically by a budget guard in `averagemeout/llm.py` (Alan, 2026-11-13): the cost is estimated before submit and the run is refused if it is over $25, or if today's submitted estimates would pass $50 (`outputs/collection/spend_ledger.jsonl`). Over a cap, ask Alan.

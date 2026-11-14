@@ -1,4 +1,4 @@
-"""compare_sets: per-group intervals, silver reweighting to the gold group mix, sets never pooled."""
+"""compare_sets: per-group intervals, silver reweighting to the gold group mix, each set separate plus a joint table."""
 import sys
 import unittest
 from pathlib import Path
@@ -39,6 +39,12 @@ class CompareSetsTests(unittest.TestCase):
         row = r[r.measure == "exp1:axis_manhood_logit:mean_delta"].iloc[0]
         self.assertAlmostEqual(row["mean"], 0.75 * 1.0 + 0.25 * ((3 + 10 + 20) / 3))
         self.assertEqual(row["set"], "silver_reweighted_to_gold")
+
+    def test_pooled_counts_every_set_speaker_once_per_set(self):
+        long = mod.exp1_long(self.exp1)
+        t = mod.pooled({"dev": long, "silver": long}, {"dev": self.groups, "silver": self.groups})
+        row = t[(t.group == "X") & (t.measure == "exp1:axis_manhood_logit:mean_delta")].iloc[0]
+        self.assertEqual((row["set"], row.n_speakers, row["mean"]), ("pooled_gold_silver", 4, 2.0))
 
 
 if __name__ == "__main__":

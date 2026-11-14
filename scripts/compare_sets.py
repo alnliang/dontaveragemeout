@@ -1,4 +1,7 @@
-"""Compare gold dev, gold held-out and silver per identity group (CPU only). Sets are never pooled.
+"""Compare gold dev, gold held-out and silver per identity group (CPU only).
+
+Every set is reported separately, plus a joint table (set "pooled_gold_silver", Alan 2026-11-13) in which dev, held-out and
+silver speakers form one dataset; a speaker present in two sets counts once per set. Axes are fitted on gold only.
 
 Reads per-speaker effects of Experiment 1 (axis scores of I vs I+detail) and Experiment 2 (detail combinations).
 For each set x identity group x measure: n speakers, mean, 95% speaker bootstrap interval. Silver is also
@@ -65,6 +68,14 @@ def reweighted(long, groups, gold_mix, set_name, n=10_000, seed=618, level=0.95)
     return pd.DataFrame(rows)
 
 
+def pooled(longs, groups_by_set, name="pooled_gold_silver"):
+    """One dataset from several sets: speakers keyed by set:name so nobody is merged or dropped."""
+    long = pd.concat([l.assign(speaker_name=s + ":" + l["speaker_name"]) for s, l in longs.items()], ignore_index=True)
+    groups = pd.concat([g.assign(speaker_name=s + ":" + g["speaker_name"]) for s, g in groups_by_set.items()],
+                       ignore_index=True)
+    return group_table(long, groups, name)
+
+
 def load_set(split):
     exp1 = OUTPUTS / "identity_axes" / f"pairs_{split}_speaker_effects.csv"
     exp2 = OUTPUTS / "combinations" / split / "analysis_axes" / "speaker_effects.csv"
@@ -81,7 +92,7 @@ def main():
     ap.add_argument("--sets", nargs="+", default=["dev", "heldout", "silver"], choices=("dev", "heldout", "silver"))
     ap.add_argument("--out", type=Path, default=OUTPUTS / "compare_sets")
     args = ap.parse_args()
-    tables, longs = [], {}
+    tables, longs, groups_by_set = [], {}, {}
     for split in args.sets:
         long = load_set(split)
         if long is None:
@@ -89,7 +100,10 @@ def main():
             continue
         longs[split] = long
         groups = load_splits(source(split))[["speaker_name", "group"]]
+        groups_by_set[split] = groups
         tables.append(group_table(long, groups, split))
+    if len(longs) > 1:
+        tables.append(pooled(longs, groups_by_set))
     if not tables:
         raise SystemExit("no sets with effects files")
     result = pd.concat(tables, ignore_index=True)
