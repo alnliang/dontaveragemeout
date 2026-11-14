@@ -105,3 +105,51 @@ def test_human_edits_drop_and_replace_and_tolerate_a_state_already_reached():
     ed = pd.DataFrame(dict(narrator=["A", "A", "A"], cluster=["X"] * 3, old_note=["gone", "old [b]", "never"],
                            new_note=["", "old", ""]))
     assert list(BE.apply_human_edits(notes, ed)["note"]) == ["old", "fine"]
+
+
+def test_first_person_floor():
+    for bad in ("being super unmotivated by online school", "barely being able to finish the semester [online]",
+                "an oral history class that took Spring of the first year", "it [Gálvez] was a very small city",
+                "My pronouns are she/hers.".replace("My", "The")):
+        assert not A.FIRST_PERSON.search(bad), bad
+    for good in ("we moved to Comitán de Domínguez.", "[I was] super unmotivated by online school",
+                 "an oral history class I took", "My name is Bernie"):
+        assert A.FIRST_PERSON.search(good), good
+
+
+def test_bracket_limit_is_four_words_unless_raised():
+    quote = "But I'm deciding to go back to school because of my scholarships"
+    note = "[I'm going back to school now] because of my scholarships"
+    assert "four words" in AT.exact(note, quote, quote + " going now")[1]
+    assert AT.exact(note, quote, quote + " going now", 6)[1] is None
+
+
+MODEL = dict(__import__("averagemeout.data", fromlist=["x"]).load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
+
+
+def _third_notes():
+    return pd.DataFrame([dict(narrator="Aoife", start=0, end=20, note="It was a small town.", note_cluster="Hometown",
+                              quote="It was a small town.", nid="0-20#0")])
+
+
+def test_pass3_floor_that_removes_every_note_keeps_the_columns():
+    r = [dict(id=A.request("Aoife", _third_notes(), MODEL, False, False, True)["id"],
+              parsed=dict(audit=[dict(id="0-20#0", decision="keep", category="none", reason="", notes=[])]))]
+    out, _, counts = A.build(_third_notes(), r, False, False, True)
+    assert out.empty and "narrator" in out.columns and counts["floor_dropped"] == 1
+
+
+def test_pass3_does_not_publish_a_narrator_without_an_answer():
+    out, _, counts = A.build(_third_notes(), [], False, False, True)
+    assert counts["unanswered"] == 1 and counts["skipped_ok"] == 0
+
+
+def test_list_screen_flags_lists_and_character_notes_include_all_personality_notes():
+    notes = pd.DataFrame(dict(narrator=["N"] * 4, note=["I'm anti-state, anti-borders, anti-police.", "I'm shy.",
+                                                        "I like tea.", "I'm Jewish, white, and queer."],
+                              note_cluster=["Personality/Characteristics", "Personality/Characteristics", "Hobbies/Affinities",
+                                            "Religion"]))
+    got = A.character_notes(notes)
+    assert list(got["note"]) == ["I'm anti-state, anti-borders, anti-police.", "I'm shy."]  # identity clusters are not read
+    assert A.LIST_SCREEN.search("I collaborate with A, B, and C")
+    assert not A.LIST_SCREEN.search("I like tea.")

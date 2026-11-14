@@ -11,6 +11,7 @@ build [--picks P] [--out O]: reads the cached answers and keeps a note only if c
 """
 import argparse
 import functools
+import difflib
 import re
 
 import pandas as pd
@@ -73,11 +74,11 @@ IDENTITY = re.compile(r"\b(\w*gender\w*|trans\w*|non[\s-]?binary|enby|cis\w*|que
 TOKEN = re.compile(r"[a-z0-9]+(?:['’][a-z]+)?")
 
 
-def bracket_problem(content, transcript):
-    """Why a bracket is not allowed: over four words, identity words or gendered pronouns, or words that are not
-    whole words of the interview."""
-    if len(content.split()) > 4:
-        return "longer than four words"
+def bracket_problem(content, transcript, max_words=4):
+    """Why a bracket is not allowed: over `max_words` (four) words, identity words or gendered pronouns, or words that
+    are not whole words of the interview."""
+    if len(content.split()) > max_words:
+        return "longer than four words" if max_words == 4 else f"longer than {max_words} words"
     if IDENTITY.search(content):
         return "identity words or gendered pronouns"
     hay = T.fold_with_map(transcript)[0]
@@ -86,14 +87,14 @@ def bracket_problem(content, transcript):
     return f"not in the interview: {missing}" if missing else None
 
 
-def check_note(note, quote, context):
+def check_note(note, quote, context, max_bracket=4):
     """None if `note` only cuts words from `quote` (at its ends, or in the middle where a "..." or a bracket marks the
     cut, never removing a negation) and inserts short [bracketed] references (bracket_problem) whose words appear in
     `context` (the narrator's whole transcript); else why it fails."""
-    return exact(note, quote, context)[1]
+    return exact(note, quote, context, max_bracket)[1]
 
 
-def exact(note, quote, context):
+def exact(note, quote, context, max_bracket=4):
     """(the note rebuilt with the quote's own characters for every cut-out piece, or None; why it fails, or None)."""
     text = note.strip().strip('"“”').strip()
     parts = re.split(r"(\[[^\[\]]*\]|\.\.\.|…)", text)
@@ -106,7 +107,7 @@ def exact(note, quote, context):
             out.append(part)
             continue
         if part.startswith("["):
-            why = bracket_problem(part[1:-1], context)
+            why = bracket_problem(part[1:-1], context, max_bracket)
             if why:
                 return None, f"bracket {part}: {why}"
             out.append(part)
@@ -128,6 +129,73 @@ def exact(note, quote, context):
         pos = i + len(chunk)
         found = found or bool(TOKEN.search(chunk))  # punctuation alone is not a note
     return ("".join(out).strip(), None) if found else (None, "no words from the quote")
+
+
+FILLER_RUN = re.compile(r"(?:um+|uh+|erm?|ah|like|you know|i mean|i guess|yeah|yep|okay|ok|well|so|and|but)(?: (?:um+|uh+|erm?|ah|like|you know|i mean|i guess|yeah|yep|okay|ok|well|so|and|but))*")
+LEADING_ONLY = {"well", "so", "and", "but"}  # a conjunction is a filler only at the start of the note
+ALWAYS_VERB = {"not", "look", "looks", "looked", "sound", "sounds", "seem", "seems", "feel", "feels", "something", "anything",
+               "nothing", "everything", "exactly", "kind", "sort"}  # "like" after these is a comparison
+AUX = {"i", "you", "we", "they", "he", "she", "who", "people", "would", "do", "did", "does", "will", "don't", "didn't"}
+OBJECT = {"to", "the", "a", "an", "my", "your", "his", "her", "their", "our", "it", "that", "this", "these", "those", "them",
+          "him", "me", "you", "being", "when", "how", "what", "when", "having", "doing", "going"}  # "I like to ..." is a verb
+FILLER_WORDS = {"um", "uh", "er", "erm", "ah", "like", "you", "know", "i", "mean", "guess", "yeah", "yep", "okay", "ok", "well", "so", "and", "but"}
+FILLER_ANY = re.compile(r"\b(?:um+|uh+|erm?|ah|like|you know|i mean|i guess|yeah|yep|okay|ok|well|so|and|but)\b")
+FILLER_TOKEN = re.compile(r"\[[^\[\]]*\]|\.\.\.|…|[\w]+(?:['’][\w]+)?")
+
+
+def filler_cut(before, after):
+    """None if `after` is `before` with only core fillers cut (um, uh, filler "like", you know, I mean, I guess, yeah,
+    okay, a repeated word, and a leading and/so/but/well); else why not. A "like" right after a pronoun, "to", "not",
+    "do/did/would" and the like is a verb, so it stays. Brackets and every other word must stay as they were."""
+    a = [t.replace("’", "'") for t in FILLER_TOKEN.findall(before)]
+    b = [t.replace("’", "'") for t in FILLER_TOKEN.findall(after)]
+    if not any(re.match(r"\w", t) for t in b):
+        return "no words left"
+    sm = difflib.SequenceMatcher(None, [t.lower() for t in a], [t.lower() for t in b], autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            if any(x != y for k, (x, y) in enumerate(zip(a[i1:i2], b[j1:j2])) if not (j1 + k == 0)):
+                return "a kept word changed case"
+            continue
+        if op != "delete":
+            return f"changed or added words: {' '.join(a[i1:i2])} -> {' '.join(b[j1:j2])}"
+        run = [t.lower() for t in a[i1:i2]]
+        rest = FILLER_ANY.sub(" ", " ".join(run)).split()  # words that are not fillers: only a repeat may remain
+        if rest:
+            n = len(rest)
+            repeat = [t.lower() for t in a[max(0, i1 - n):i1]] == rest or [t.lower() for t in a[i2:i2 + n]] == rest
+            if not repeat or any(t.startswith("[") or t == "..." for t in rest):
+                return f"not a filler: {' '.join(run)}"
+        fillers = [t for t in run if t in FILLER_WORDS]
+        if i1 > 0 and set(fillers) & LEADING_ONLY:
+            return f"conjunction cut in the middle: {' '.join(run)}"
+        if "like" in run:
+            prev = a[i1 - 1].lower() if i1 else ""
+            nxt = a[i2].lower() if i2 < len(a) else ""
+            if prev in ALWAYS_VERB or prev.endswith("n't") or ((prev in AUX or prev.endswith("'d") or prev.endswith("'ll")) and nxt in OBJECT):
+                return f"'like' after {prev!r} is a verb or comparison"
+    return None
+
+
+def silent_cut(before, after):
+    """None if `after` is `before` with words deleted and nothing else changed (the first word may change case; a
+    bracket stays whole; no negation is deleted), as the team trimmed the hand-picked notes; else why not."""
+    a = [t.replace("’", "'") for t in FILLER_TOKEN.findall(before)]
+    b = [t.replace("’", "'") for t in FILLER_TOKEN.findall(after)]
+    if not any(re.match(r"\w", t) for t in b):
+        return "no words left"
+    sm = difflib.SequenceMatcher(None, [t.lower() for t in a], [t.lower() for t in b], autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            if any(x != y for k, (x, y) in enumerate(zip(a[i1:i2], b[j1:j2])) if j1 + k != 0):
+                return "a kept word changed case"
+        elif op != "delete":
+            return f"changed or added words: {' '.join(a[i1:i2])} -> {' '.join(b[j1:j2])}"
+        elif NEGATION.search(" ".join(a[i1:i2])):
+            return f"a cut removes a negation: {' '.join(a[i1:i2])}"
+        elif any(t.startswith("[") for t in a[i1:i2]):
+            return "a cut removes a bracket"
+    return None
 
 
 def build(picks, responses):

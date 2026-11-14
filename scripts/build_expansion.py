@@ -28,7 +28,7 @@ from averagemeout.data import OUTPUTS, ROOT, file_sha256, read_csv_exact
 sys.path.insert(0, str(Path(__file__).parent))
 import atomize_notes as AT  # noqa: E402
 
-PICKS = OUTPUTS / "expansion" / "audited_notes_pass2.csv"  # P6 atomized, audited, then audited again (--pass2)
+PICKS = OUTPUTS / "expansion" / "audited_notes_pass6.csv"  # P6 atomized, audited, again (--pass2, --pass3), fillers removed (--fillers), identity clusters trimmed (--identity), character and list notes (--character)
 OUT = C.EXP / "silver_notes.csv"
 HUMAN_EDITS = C.EXP / "silver_human_edits.csv"  # Alan's edits of the silver sheet: final, applied last
 RAW = ROOT / "data" / "raw"
@@ -82,6 +82,10 @@ def drop_unusable(notes):
     return notes[~gone & ~hit].reset_index(drop=True)
 
 
+def note_text(r):
+    return (r.get("note") or r["quote"]).strip().strip('"“”').strip()
+
+
 def silver(picks):
     """The silver notes for gated picks (all columns as strings, as read_csv_exact reads them)."""
     manifest = read_csv_exact(C.TDIR / "manifest.csv").set_index("narrator")
@@ -94,9 +98,23 @@ def silver(picks):
             raise ValueError(f"{r['narrator']} {start}-{end}: not an exact narrator-turn quote in a known cluster")
         note = r.get("note") or r["quote"]  # one-fact note from atomize_notes.py, else the whole quote
         if note != r["quote"]:
-            note, why = AT.exact(note, r["quote"], C.transcript(r["narrator"])[0])
+            before = r.get("note_before_fillers") or note  # pass 4 deletes spoken fillers from the checked note
+            checked, why = AT.exact(before, r["quote"], C.transcript(r["narrator"])[0], 6)  # pass 3 allows six-word brackets
             if why:
                 raise ValueError(f"{r['narrator']} {start}-{end}: note fails atomize_notes.check_note: {why}")
+            note = checked
+            final = note_text(r)
+            trimmed = (r.get("note_before_trim") or final).strip().strip('"“”').strip()  # pass 5 trims after pass 4 cleans
+            if before != trimmed:
+                why = AT.filler_cut(checked, trimmed)
+                if why:
+                    raise ValueError(f"{r['narrator']} {start}-{end}: filler removal fails filler_cut: {why}")
+                note = trimmed
+            if trimmed != final:
+                why = AT.silent_cut(trimmed, final)
+                if why:
+                    raise ValueError(f"{r['narrator']} {start}-{end}: identity trim fails silent_cut: {why}")
+                note = final
         cluster = r.get("note_cluster") or r["cluster"]
         if cluster not in C.CLUSTERS:
             raise ValueError(f"{r['narrator']} {start}-{end}: unknown cluster {cluster!r}")

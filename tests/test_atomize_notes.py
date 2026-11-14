@@ -57,3 +57,19 @@ def test_the_gate_never_finds_a_quote_inside_a_longer_word(monkeypatch):
     monkeypatch.setattr(C, "narrator_turns", lambda n: ((7, len(text)),))
     start = C.locate("I am a man", "N", narrator_only=True)[0]
     assert text[start:start + 11] == "I am a man."  # the second, whole-word occurrence
+
+
+def test_filler_cut_allows_fillers_and_refuses_a_verb_like_or_a_new_word():
+    import atomize_notes as AT2
+    assert AT2.filler_cut("I was, um, really tired", "I was really tired") is None
+    assert AT2.filler_cut("I was like really tired", "I was really tired") is None
+    assert AT2.filler_cut("I look like a girl", "I look a girl")  # verb "like" stays
+    assert AT2.filler_cut("I was tired", "I was exhausted")  # a changed word
+
+
+def test_silent_cut_allows_deletions_only():
+    import atomize_notes as AT2
+    assert AT2.silent_cut("I'm a brown trans woman.", "I'm brown.") is None
+    assert AT2.silent_cut("I'm a brown trans woman.", "I'm black")  # a word changed
+    assert AT2.silent_cut("I don't like it", "I like it")  # a negation cut
+    assert AT2.silent_cut("[I was] gay and trans", "gay and trans")  # a bracket cut

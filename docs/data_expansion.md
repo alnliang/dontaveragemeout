@@ -320,6 +320,20 @@ person checks. No pipeline is selected under section 6.
   edits are examples in the prompt, so reproducing them is a sanity check, not held-out proof. Cost about $16 (checks
   $1.4, pass 2 $10.7 including a re-run after the overlap fix, eligibility $3.4). Pass 1 outputs: `audited_notes.csv`; pass 2: `audited_notes_pass2.csv`.
 
+- *Passes 3 to 6 (2026-11-13, machine passes after Alan's sheet review; Alan's and Katie's sheet edits are in `silver_human_edits.csv` and apply last):*
+  (3) `audit_notes.py run --pass3`: every note first person, clear alone, brackets up to six words. (4) `--fillers`:
+  spoken fillers (um, uh, filler "like", you know, I mean, I guess, yeah/okay, stutters, a leading And/So/But/Well)
+  are deleted as the hand-picked notes did; `atomize_notes.filler_cut` allows only those deletions (528 screened, 281
+  changed, $1.1). (5) `--identity`: Race, Religion, Sexual Orientation, Pronouns and Identity Self-Description hold one
+  note per narrator (more only for a distinct value), trimmed to the relevant words by silent cuts
+  (`atomize_notes.silent_cut`: deletions only, no negation or bracket cut); extra notes move to a fitting cluster or are
+  dropped (22 trimmed, 133 moved, 111 dropped). (6) `--character`: Personality/Characteristics keeps character
+  (personality, beliefs, how the narrator treats people), not raw facts like health or body (moved or dropped), and list
+  notes become one note per item ("I'm anti-state, anti-borders, ..." becomes five notes); moves into the identity
+  clusters are refused. Prompts `system3` to `system6` in `configs/audit_prompt.yaml`. Result: 3,395 notes, 3,162 pairs,
+  4,350 reviewed combinations. Outputs `audited_notes_pass3.csv` to `audited_notes_pass6.csv` and their decisions files;
+  `build_expansion.py` re-checks every note against the transcript through the whole chain.
+
 - *One fact per note (2026-11-12):* the team's affinity-diagram rule is that every note holds one fact and is clear
   without the interview. `scripts/atomize_notes.py` (prompt in `configs/atomize_prompt.yaml`, outside the frozen
   prompts) turns each silver quote into notes in the team's style. It cuts each quote to one fact, resolves references
