@@ -13,7 +13,7 @@ import pandas as pd
 from averagemeout import model as M
 from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache
-from averagemeout.checkpoint import Partial, is_complete, mark_complete, run_with_budget
+from averagemeout.checkpoint import Partial, check_cache_owned, is_complete, mark_complete, run_with_budget
 from averagemeout.behavior import parse_task_a, pronoun_counts
 from averagemeout.data import (OUTPUTS, build_calibration, load_config, load_pairs, load_prompts,
                                load_splits, select_experimental_pairs, sheet_row, source, text_id, write_env, file_sha256)
@@ -129,6 +129,8 @@ def main():
         log.write("".join(r.pop("_generations") for r in rows))
     frame = pd.DataFrame(rows)
     frame.to_csv(out / "texts.csv", index=False)
+    if resuming and not args.overwrite:
+        check_cache_owned(cache, frame.text_id, args.split, "pairs", args.limit)
     save_activation_cache(cache, frame[["text_id", "text", "n_tokens"]], vectors, cfg, site,
                           overwrite=args.overwrite or resuming, extra={"source": "pairs", "split": args.split,
                           "site_sha256": file_sha256(OUTPUTS / "probes" / "site.json"),

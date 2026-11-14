@@ -9,7 +9,7 @@ import pandas as pd
 
 from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache, cache_metadata
-from averagemeout.checkpoint import Partial, is_complete, mark_complete, run_with_budget
+from averagemeout.checkpoint import Partial, check_cache_owned, is_complete, mark_complete, run_with_budget
 from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_exact, text_id, write_env
 from averagemeout.experimental_inputs import paired_conditions, unique_texts
 
@@ -85,6 +85,8 @@ def run(args):
     rows, states = partial.load(list(index.text_id))
     n_tokens = [r["n_tokens"] for r in rows]
     index["n_tokens"] = n_tokens
+    if resuming and not args.overwrite:
+        check_cache_owned(cache, index.text_id, args.split, args.source, args.limit)
     save_activation_cache(cache, index, states, cfg, site, overwrite=args.overwrite or resuming,
                           extra={"source": args.source, "split": args.split,
                                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,

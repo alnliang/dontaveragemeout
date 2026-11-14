@@ -26,9 +26,12 @@ The two-dimensional hypothesis is now an explicit comparison, described in
 communicated identification with manhood and womanhood. They are not assigned gender strengths, and unspecified
 information is not treated as an explicit statement of neither. The axes are not forced to be orthogonal.
 
-These additions are implementation, not experimental findings. The new calibration file contains **84
-assistant-drafted calibration statements with review pending**; it must be reviewed before fitting or interpreting the new
-measurements. No new LLM runs or representation findings are included. Test fixtures only check the software.
+These additions are implementation, not experimental findings. The calibration file contains **84 statements, all
+reviewed and approved** (commit `53cc243`, 2026-11-12; train 42 / val 21 / test 21). No representation findings are
+included yet. Test fixtures only check the software.
+
+Experiments run on the CARC `debug` partition in resumable chunks (`jobs/debug.sbatch`, `jobs/chain.sh`,
+`--time-budget`); the order is in `docs/evaluation_plan.md`. The behavioral `run_exp1.py` stays an optional supporting run.
 
 ## Layout
 ```

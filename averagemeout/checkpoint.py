@@ -117,3 +117,23 @@ def run_with_budget(items, partial, compute, time_budget, started, flush_every=2
             print(f"Done {n_done}/{len(items)} {label}", flush=True)
     flush()
     return True
+
+
+def check_cache_owned(cache, expected_text_ids, split, source, limit):
+    """Before a resumed run rewrites `cache`: a non-empty cache must belong to this run (same split, source,
+    smoke limit and text ids), else FileExistsError. A cache left by a kill mid-write has no manifest; its index
+    must still match."""
+    cache = Path(cache)
+    if not cache.exists() or not any(cache.iterdir()):
+        return
+    manifest = cache / "manifest.json"
+    if manifest.exists():
+        m = json.loads(manifest.read_text())
+        if (m.get("split"), m.get("source"), m.get("smoke_limit")) != (split, source, limit):
+            raise FileExistsError(f"{cache} was written by another run ({m.get('split')}/{m.get('source')}/"
+                                  f"limit {m.get('smoke_limit')}); use another --cache-dir or --overwrite")
+    index = cache / "index.csv"
+    if index.exists():
+        import pandas as pd
+        if list(pd.read_csv(index)["text_id"]) != list(expected_text_ids):
+            raise FileExistsError(f"{cache} holds different texts than this run; use another --cache-dir or --overwrite")

@@ -14,7 +14,7 @@ import numpy as np
 
 import averagemeout
 from averagemeout import data as D, probes
-from averagemeout.checkpoint import Partial, run_with_budget
+from averagemeout.checkpoint import Partial, check_cache_owned, run_with_budget
 from test_experiment_runner import load_script
 
 
@@ -117,6 +117,28 @@ class ResumeEqualsOneRunTests(unittest.TestCase):
                 self.assertTrue((root / "three" / "complete.json").exists())
                 self.assertFalse((root / "three" / "partial").exists())
                 self.assertEqual((root / "one" / "scores.csv").read_bytes(), (root / "three" / "scores.csv").read_bytes())
+
+
+class CacheOwnershipTests(unittest.TestCase):
+    def test_foreign_cache_blocks_resume(self):
+        import pandas as pd
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "c"
+            check_cache_owned(cache, ["a"], "dev", "pairs", None)  # missing/empty: fine
+            cache.mkdir()
+            check_cache_owned(cache, ["a"], "dev", "pairs", None)
+            (cache / "manifest.json").write_text(json.dumps({"split": "dev", "source": "pairs", "smoke_limit": None}))
+            pd.DataFrame({"text_id": ["a", "b"]}).to_csv(cache / "index.csv", index=False)
+            check_cache_owned(cache, ["a", "b"], "dev", "pairs", None)  # ours
+            for bad in (("a", "b"), ["b", "a"]):
+                if bad == ("a", "b"):
+                    with self.assertRaises(FileExistsError):
+                        check_cache_owned(cache, bad, "heldout", "pairs", None)  # other split
+                    with self.assertRaises(FileExistsError):
+                        check_cache_owned(cache, bad, "dev", "pairs", 3)  # other limit
+                else:
+                    with self.assertRaises(FileExistsError):
+                        check_cache_owned(cache, bad, "dev", "pairs", None)  # other texts
 
 
 def _first_npy(path):

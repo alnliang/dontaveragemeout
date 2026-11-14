@@ -1,5 +1,10 @@
 # Evaluation plan: how gold and silver data feed Experiments 1 and 2
 
+Experiment names follow the README. **Experiment 1** is the representation comparison (the two-coordinate
+manhood/womanhood hypothesis against the binary line and full activations). **Experiment 2** is the detail combination
+(I / A / B / AB / BA). The behavioral run `run_exp1.py` (generations and choice probabilities) is a *supporting
+diagnostic*, not Experiment 1.
+
 **Status:** draft written 2026-11-12, before any held-out or silver scoring. No experiment has been run
 under this plan. Qwen3-8B is frozen and the probes are fit on the calibration statements, so the narrator data are
 evaluation inputs, never training data.
@@ -44,16 +49,25 @@ combinations per speaker, the seed (618), and the statistics below. To be filled
 Decision (Alan, 2026-11-13): no bridge set. The 17 gold narrators use their hand-picked gold notes only; silver covers
 the 29 other narrators.
 
-All runs go to the CARC `debug` partition (limit 1 h) as chains of resumable jobs: each job stops at 3000 s with partial
-results in `<out>/partial/` and the next job in the chain resumes; a finished run makes the remaining jobs exit at once.
-From the repo root on CARC (`HF_HOME` set):
+All runs go to the CARC `debug` partition (limit 1 h). Extraction runs are resumable: each job stops at 3000 s with
+partial results in `<out>/partial/`, the next job in the chain resumes, and a finished run makes the remaining jobs
+exit at once. From the repo root on CARC (`HF_HOME` set):
 
-1. Gold dev (submitted 2026-11-13): `bash jobs/chain.sh 3 scripts/run_exp1.py --split dev` and
-   `bash jobs/chain.sh 2 scripts/run_combinations.py --split dev`. Then `analyze_exp1.py` and
-   `analyze_combinations.py --split dev`. Freeze the choices above and commit this file.
-2. Gold held-out, once: `bash jobs/chain.sh 2 scripts/run_exp1.py --split heldout` and
-   `bash jobs/chain.sh 2 scripts/run_combinations.py --split heldout`.
-3. Silver, once: `bash jobs/chain.sh N scripts/run_exp1.py --split silver` (N from the measured time per text; about 13
-   at 17 s per text) and `bash jobs/chain.sh 2 scripts/run_combinations.py --split silver`. Then `scripts/compare_sets.py`.
+0. **Axis calibration (the review is done: commit `53cc243`).** GPU: `extract_axis_calibration.py` (84 texts, minutes).
+   CPU: `analyze_identity_axes.py` (fit on train, choose settings on val; read `outputs/identity_axes/val_report.json`).
+   Test is not touched until the freeze.
+1. **Gold dev, GPU (submit together):** `bash jobs/chain.sh 1 scripts/extract_experiment_activations.py --source pairs --split dev`
+   (213 texts) and `bash jobs/chain.sh 2 scripts/run_combinations.py --split dev` (2,490 texts; 1,152 reviewed cases,
+   at most 150 per speaker).
+2. **Gold dev, CPU:** `analyze_identity_axes.py --activation-cache outputs/activations/experiments/dev --conditions
+   outputs/experiments/dev/conditions.csv --scores-out outputs/identity_axes/pairs_dev.csv` (Experiment 1); the same
+   on `outputs/activations/combinations/dev` without `--conditions` → `outputs/identity_axes/combinations_dev.csv`;
+   then `analyze_combinations.py --split dev --input-dir outputs/combinations/dev --scores
+   outputs/identity_axes/combinations_dev.csv --out outputs/combinations/dev/analysis_axes` (axes) and
+   `analyze_combinations.py --split dev` (probe scores). The behavioral run is skipped.
+3. Freeze the choices above and commit this file (Alan).
+4. **After the freeze:** `analyze_identity_axes.py --score-test` once; **gold held-out, once:** the same commands with
+   `--split heldout` (reviewed inputs: 414 cases, 935 texts); **silver, once:** `--split silver` (about 2 jobs for
+   Experiment 2). Then `scripts/compare_sets.py` (per group, sets never pooled; silver also reweighted to the gold mix).
 
 Held-out and silver are submitted only after the freeze. Each CARC submission and each API batch needs Alan's go-ahead.
