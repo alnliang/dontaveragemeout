@@ -185,6 +185,7 @@ the self-description (I), the self-description plus the pronoun note (IA), and t
 and I→IA shift to `outputs/identity_axes/pronouns_<s>_readout.csv`. A pronoun is not a gender (she/her is not
 "woman"; he/they is not "both"), a pronoun note alone is outside the calibration wording, and n is small, so the
 result is descriptive and does not change Experiments 1 and 2.
+A possible detail-only extension is described in [docs/detail_only_option.md](docs/detail_only_option.md) (not scheduled).
 
 ### Optional Experiment 1 diagnostic: the original binary/residual/full comparison
 
