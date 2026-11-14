@@ -42,6 +42,42 @@ def pronoun_conditions(split):
     return pd.DataFrame(rows)
 
 
+NEUTRAL_PREFIXES = ("I bike to the farmers market on Saturdays", '"My sibling and I share a streaming account."',
+                    "I'm terrible at remembering birthdays.")  # first three test-split fillers in calibration.csv
+
+
+def detail_only_conditions(split, root=None, limit=None):
+    """Detail-only inputs for every unique Exp 2 detail: A0 (detail alone), N<k>A (neutral sentence k + detail),
+    and N<k> (the neutral sentence alone, once per split). Details come from the combination cases; I and I+A
+    already exist in the Exp 2 conditions."""
+    from pathlib import Path
+    root = Path(root) if root else Path(__file__).resolve().parents[1] / "data" / "derived" / "combinations" / split
+    cases = pd.read_csv(root / "cases.csv", dtype=str, keep_default_na=False)
+    det = pd.concat([cases[["a_detail_id", "a_text", "speaker_name"]].set_axis(["detail_id", "detail", "speaker_name"], axis=1),
+                     cases[["b_detail_id", "b_text", "speaker_name"]].set_axis(["detail_id", "detail", "speaker_name"], axis=1)])
+    det = det.drop_duplicates(["detail_id", "speaker_name"])
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("limit must be positive")
+        det = det.head(limit)
+    if det.groupby("detail_id")["detail"].nunique().max() > 1:
+        raise ValueError("One detail id maps to different texts")
+    rows = []
+
+    def add(group, speaker, condition, detail_id, text):
+        rows.append({"group_id": group, "speaker_name": speaker, "split": split, "condition": condition,
+                     "text_id": text_id(text), "text": text, "detail_id": detail_id})
+
+    for d in det.to_dict("records"):
+        g = f"det_{d['detail_id']}"
+        add(g, d["speaker_name"], "A0", d["detail_id"], d["detail"])
+        for k, n in enumerate(NEUTRAL_PREFIXES, 1):
+            add(g, d["speaker_name"], f"N{k}A", d["detail_id"], f"{n}\n\n{d['detail']}")
+    for k, n in enumerate(NEUTRAL_PREFIXES, 1):
+        add(f"neutral_{k}", "", f"N{k}", "", n)
+    return pd.DataFrame(rows)
+
+
 def unique_texts(conditions):
     needed = {"text_id", "text", "speaker_name", "split", "condition", "group_id"}
     if not needed.issubset(conditions.columns) or conditions.empty:

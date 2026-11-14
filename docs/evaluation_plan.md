@@ -86,3 +86,10 @@ review), scores test once, scores every set, runs the analyses and `compare_sets
 Identity = self-description; pronouns support it. After the main runs, `pronouns_<split>` (I, IA, P for narrators
 with a Pronouns note) is scored with the same frozen gold-only axes and reported per narrator, not pooled, not
 tested. See README "Supporting condition: pronouns".
+
+## Detail decomposition run (queued 2026-11-14)
+
+`detailonly_<split>` (A0, N<k>A, N<k> for every unique Exp 2 detail) and `scripts/analyze_cancel_vs_dimension.py`
+use the frozen gold-only axes and the Exp 2 caches. Gold and silver are separate sets plus the joint table. The
+bland-detail (filler) calibration texts remain the null for "little change". Run order: after the main pipeline,
+via `jobs/extras_driver.sbatch`. See `docs/detail_only_option.md`.

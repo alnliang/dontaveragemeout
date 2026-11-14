@@ -185,7 +185,21 @@ the self-description (I), the self-description plus the pronoun note (IA), and t
 and I→IA shift to `outputs/identity_axes/pronouns_<s>_readout.csv`. A pronoun is not a gender (she/her is not
 "woman"; he/they is not "both"), a pronoun note alone is outside the calibration wording, and n is small, so the
 result is descriptive and does not change Experiments 1 and 2.
-A possible detail-only extension is described in [docs/detail_only_option.md](docs/detail_only_option.md) (not scheduled).
+### Core question: do details cancel the gender representation, or add something separate?
+
+For "I'm a woman. I play football." the question is whether the detail moves the gender coordinates (cancels or
+strengthens them), adds a change in other directions while the identity stays, or is represented differently
+because the identity is there. This is about how specific details change the representation, not about
+stereotypes. `--source detailonly` scores each unique Exp 2 detail alone (A0), after one of three neutral
+sentences (N1A..N3A) and the neutral sentences alone (N1..N3); `scripts/analyze_cancel_vs_dimension.py` then
+reports per speaker and set (dev, held-out, silver separate, plus the joint table in `compare_sets`):
+`kappa` (share of the identity's displacement from neutral that the detail removes: 1 cancels, 0 none, <0
+strengthens), `share_gender` (share of the change inside the manhood/womanhood/binary directions, against
+`null_share_random`), `retained_semantic_2d`/`retained_full` (same predicted target after the detail), and
+`cos_with_without` / `interaction_ratio` (does the identity change what the detail does; noise floor
+`noise_cos`, mismatch null `cos_mismatch`). Details in [docs/detail_only_option.md](docs/detail_only_option.md).
+`jobs/extras_driver.sbatch` queues these runs and the pronoun run after the main pipeline and writes
+`outputs/pipeline/EXTRAS_DONE.txt`.
 
 ### Optional Experiment 1 diagnostic: the original binary/residual/full comparison
 

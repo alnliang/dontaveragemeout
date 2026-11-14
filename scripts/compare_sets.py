@@ -38,6 +38,13 @@ def exp2_long(speaker):
     return pd.concat(out, ignore_index=True)
 
 
+def exp3_long(speaker):
+    """Detail decomposition (scripts/analyze_cancel_vs_dimension.py): one measure per column."""
+    cols = [c for c in speaker.columns if c != "speaker_name"]
+    return pd.concat([pd.DataFrame({"speaker_name": speaker["speaker_name"], "measure": "exp3:" + c,
+                                    "value": speaker[c]}).dropna() for c in cols], ignore_index=True)
+
+
 def group_table(long, groups, set_name):
     """set x group x measure: n speakers, mean, 95% speaker bootstrap interval."""
     df = long.merge(groups, on="speaker_name", validate="many_to_one")
@@ -84,6 +91,9 @@ def load_set(split):
         parts.append(exp1_long(pd.read_csv(exp1)))
     if exp2.exists():
         parts.append(exp2_long(pd.read_csv(exp2)))
+    exp3 = OUTPUTS / "decomposition" / split / "speaker_effects.csv"
+    if exp3.exists():
+        parts.append(exp3_long(pd.read_csv(exp3)))
     return pd.concat(parts, ignore_index=True) if parts else None
 
 

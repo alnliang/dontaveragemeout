@@ -23,6 +23,12 @@ class CompareSetsTests(unittest.TestCase):
         self.assertIn("exp1:axis_manhood_logit:mean_delta", set(mod.exp1_long(self.exp1)["measure"]))
         self.assertIn("exp2:s:interaction_ab", set(mod.exp2_long(self.exp2)["measure"]))
 
+    def test_exp3_long_names_measures(self):
+        sp = pd.DataFrame({"speaker_name": list("ab"), "kappa": [0.5, float("nan")], "share_gender": [0.1, 0.2]})
+        t = mod.exp3_long(sp)
+        self.assertEqual(set(t["measure"]), {"exp3:kappa", "exp3:share_gender"})
+        self.assertEqual(len(t), 3)
+
     def test_group_table_counts_and_means(self):
         t = mod.group_table(mod.exp1_long(self.exp1), self.groups, "dev")
         row = t[(t.group == "X") & (t.measure == "exp1:axis_manhood_logit:mean_delta")].iloc[0]
