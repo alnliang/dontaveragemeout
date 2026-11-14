@@ -44,37 +44,58 @@ def pronoun_conditions(split):
 
 NEUTRAL_PREFIXES = ("I bike to the farmers market on Saturdays", '"My sibling and I share a streaming account."',
                     "I'm terrible at remembering birthdays.")  # first three test-split fillers in calibration.csv
+FILLERS = ("I've been learning to juggle", '"My favorite snack is popcorn with too much salt."',
+           "I keep my desk tidier than my closet.")  # test-split fillers 4-6: bland, disjoint from NEUTRAL_PREFIXES
 
 
 def detail_only_conditions(split, root=None, limit=None):
-    """Detail-only inputs for every unique Exp 2 detail: A0 (detail alone), N<k>A (neutral sentence k + detail),
-    and N<k> (the neutral sentence alone, once per split). Details come from the combination cases; I and I+A
-    already exist in the Exp 2 conditions."""
+    """Inputs for the cancel-vs-dimension decomposition. Per unique Exp 2 detail A: A0 (detail alone), N<k>A (neutral
+    sentence k + detail) and, per identity-detail pair, IA (the Exp 2 identity + detail text). Per unique identity I:
+    I and IF<j> (identity + bland filler j). Once per split: N<k> (neutral sentence), F<j> (filler alone) and N<k>F<j>.
+    `detail` is the suffix of the text that is the added sentence (the span read at the detail tokens); it is empty
+    for a bare identity. Details and identities come from the Exp 2 cases (data/derived/combinations/<split>)."""
     from pathlib import Path
     root = Path(root) if root else Path(__file__).resolve().parents[1] / "data" / "derived" / "combinations" / split
     cases = pd.read_csv(root / "cases.csv", dtype=str, keep_default_na=False)
-    det = pd.concat([cases[["a_detail_id", "a_text", "speaker_name"]].set_axis(["detail_id", "detail", "speaker_name"], axis=1),
-                     cases[["b_detail_id", "b_text", "speaker_name"]].set_axis(["detail_id", "detail", "speaker_name"], axis=1)])
-    det = det.drop_duplicates(["detail_id", "speaker_name"])
+    cond = pd.read_csv(root / "conditions.csv", dtype=str, keep_default_na=False)
+    texts = cond.set_index(["group_id", "condition"])["text"]
+    long = pd.concat([cases.assign(side=s, detail_id=cases[f"{s}_detail_id"], detail=cases[f"{s}_text"],
+                                   ia=[texts[(g, s.upper())] for g in cases.group_id])
+                      [["speaker_name", "baseline_id", "identity_text", "detail_id", "detail", "ia"]] for s in ("a", "b")])
+    if long.groupby("detail_id")["detail"].nunique().max() > 1:
+        raise ValueError("One detail id maps to different texts")
+    det = long.drop_duplicates(["detail_id", "speaker_name"])
     if limit is not None:
         if limit < 1:
             raise ValueError("limit must be positive")
         det = det.head(limit)
-    if det.groupby("detail_id")["detail"].nunique().max() > 1:
-        raise ValueError("One detail id maps to different texts")
+    keep = long[long.detail_id.isin(det.detail_id) & long.speaker_name.isin(det.speaker_name)]
     rows = []
 
-    def add(group, speaker, condition, detail_id, text):
+    def add(group, speaker, condition, detail_id, identity_id, text, detail):
         rows.append({"group_id": group, "speaker_name": speaker, "split": split, "condition": condition,
-                     "text_id": text_id(text), "text": text, "detail_id": detail_id})
+                     "text_id": text_id(text), "text": text, "detail_id": detail_id, "identity_id": identity_id,
+                     "detail": detail})
 
     for d in det.to_dict("records"):
         g = f"det_{d['detail_id']}"
-        add(g, d["speaker_name"], "A0", d["detail_id"], d["detail"])
+        add(g, d["speaker_name"], "A0", d["detail_id"], "", d["detail"], d["detail"])
         for k, n in enumerate(NEUTRAL_PREFIXES, 1):
-            add(g, d["speaker_name"], f"N{k}A", d["detail_id"], f"{n}\n\n{d['detail']}")
+            add(g, d["speaker_name"], f"N{k}A", d["detail_id"], "", f"{n}\n\n{d['detail']}", d["detail"])
+    for d in keep.drop_duplicates(["baseline_id", "detail_id"]).to_dict("records"):
+        add(f"ia_{d['baseline_id']}_{d['detail_id']}", d["speaker_name"], "IA", d["detail_id"], d["baseline_id"],
+            d["ia"], d["detail"])
+    for d in keep.drop_duplicates("baseline_id").to_dict("records"):
+        g = f"id_{d['baseline_id']}"
+        add(g, d["speaker_name"], "I", "", d["baseline_id"], d["identity_text"], "")
+        for j, f in enumerate(FILLERS, 1):
+            add(g, d["speaker_name"], f"IF{j}", "", d["baseline_id"], f"{d['identity_text']}\n\n{f}", f)
     for k, n in enumerate(NEUTRAL_PREFIXES, 1):
-        add(f"neutral_{k}", "", f"N{k}", "", n)
+        add(f"neutral_{k}", "", f"N{k}", "", "", n, n)
+        for j, f in enumerate(FILLERS, 1):
+            add(f"neutral_{k}", "", f"N{k}F{j}", "", "", f"{n}\n\n{f}", f)
+    for j, f in enumerate(FILLERS, 1):
+        add(f"filler_{j}", "", f"F{j}", "", "", f, f)
     return pd.DataFrame(rows)
 
 

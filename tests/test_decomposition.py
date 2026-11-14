@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from averagemeout.decomposition import detail_effects, random_share_null
-from averagemeout.experimental_inputs import NEUTRAL_PREFIXES, detail_only_conditions, unique_texts
+from averagemeout.decomposition import detail_effects, random_share_null, token_effects
+from averagemeout.experimental_inputs import FILLERS, NEUTRAL_PREFIXES, detail_only_conditions, unique_texts
 
 D = 20
 BASIS = np.eye(D)[:3]
@@ -64,19 +64,49 @@ class BasisTests(unittest.TestCase):
 
 
 class DetailOnlyInputTests(unittest.TestCase):
-    def test_limit_keeps_neutral_controls(self):
+    def test_limit_keeps_controls(self):
         c = detail_only_conditions("dev", limit=2)
-        self.assertEqual(len(c), 4 * 2 + 3)
+        self.assertEqual(set(c.condition[c.condition.isin(["A0", "IA"])].value_counts()), {2})
+        self.assertEqual(len(c[c.group_id.str.startswith(("neutral_", "filler_"))]), 3 + 9 + 3)
 
     def test_real_counts_and_structure(self):
-        for split, n_details in (("dev", 178), ("heldout", 102)):
+        for split, n_details, n_ident in (("dev", 178, 8), ("heldout", 102, 5)):
             c = detail_only_conditions(split)
-            self.assertEqual(len(c), 4 * n_details + 3)
+            self.assertEqual(len(c), 5 * n_details + 4 * n_ident + 15)
             self.assertEqual(len(unique_texts(c)), len(c))
-            g = c[c.group_id == c.group_id.iloc[0]].set_index("condition").text
+            self.assertEqual(c.condition.value_counts()["I"], n_ident)
+            g = c[c.group_id.str.startswith("det_")]
+            g = g[g.group_id == g.group_id.iloc[0]].set_index("condition").text
             for k, n in enumerate(NEUTRAL_PREFIXES, 1):
                 self.assertEqual(g[f"N{k}A"], f"{n}\n\n{g['A0']}")
-            self.assertEqual(set(c.condition), {"A0", "N1A", "N2A", "N3A", "N1", "N2", "N3"})
+            f = c[c.condition == "IF1"].iloc[0]
+            self.assertTrue(f.text.endswith("\n\n" + f.detail))
+            self.assertEqual(f.text, c[(c.condition == "I") & (c.identity_id == f.identity_id)].text.iloc[0] + "\n\n" + f.detail)
+
+    def test_fillers_are_disjoint_from_neutral_and_details(self):
+        self.assertFalse(set(FILLERS) & set(NEUTRAL_PREFIXES))
+        c = detail_only_conditions("dev")
+        self.assertFalse(set(FILLERS) & set(c[c.condition == "A0"].text))
+
+
+class DetailTokenTests(unittest.TestCase):
+    def test_token_effect_and_noise(self):
+        m_NA = np.zeros((1, 3, D)); m_NA[:, :, 5] = 1.0
+        m_IA = np.zeros((1, D)); m_IA[0, 5] = 1.0; m_IA[0, 0] = 1.0
+        r = token_effects(m_IA, m_NA, BASIS)
+        self.assertAlmostEqual(r["tok_identity_effect"][0], 1.0)
+        self.assertAlmostEqual(r["tok_noise"][0], 0.0)
+        self.assertAlmostEqual(r["tok_gender_share"][0], 1.0)
+
+    def test_detail_positions_cover_the_suffix(self):
+        from averagemeout.model import detail_positions
+        # message "ab cd" starts at char 3 of the rendered text; tokens: "<s>"(0-3) "ab"(3-5) " cd"(5-8)
+        offs = [(0, 3), (3, 5), (5, 8), (8, 9)]
+        self.assertEqual(detail_positions(offs, 3, 8, "cd"), [2])
+        self.assertEqual(detail_positions(offs, 3, 8, "ab cd"), [1, 2])
+        self.assertEqual(detail_positions(offs, 3, 8, ""), [])
+        with self.assertRaises(ValueError):
+            detail_positions(offs, 3, 8, "xxxxxxxx")
 
 
 if __name__ == "__main__":

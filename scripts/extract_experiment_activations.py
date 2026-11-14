@@ -5,6 +5,7 @@ import shutil
 import time
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from averagemeout import probes
@@ -52,8 +53,9 @@ def run(args):
     if not args.overwrite and args.time_budget is not None and is_complete(out, signature):
         print(f"ALREADY COMPLETE: {out}")
         return
+    tdir = cache.with_name(cache.name + "_detailtok") if args.source == "detailonly" else None
     if not args.overwrite and not resuming and (
-            (cache.exists() and any(cache.iterdir())) or (out.exists() and any(p.name != "partial" for p in out.iterdir()))):
+            (cache.exists() and any(cache.iterdir())) or (tdir is not None and tdir.exists() and any(tdir.iterdir())) or (out.exists() and any(p.name != "partial" for p in out.iterdir()))):
         raise FileExistsError("Extraction outputs exist; choose new --cache-dir/--out or pass --overwrite")
     if not site.get("validated"):
         print("NOT VALIDATED: extraction is exploratory; probe interpretations have not passed validation")
@@ -78,22 +80,48 @@ def run(args):
     out.mkdir(parents=True, exist_ok=True)
     partial = Partial(out, signature)
 
+    detail_of = {}
+    if args.source == "detailonly":
+        detail_of = {t: d for t, d in zip(conditions.text_id, conditions.detail)}
+        if conditions.groupby("text_id")["detail"].nunique().max() > 1:
+            raise ValueError("One text maps to different detail spans")
+
     def compute(tid, text):
         r = M.render(tok, M.BARE, text, cfg)
-        return ({"text_id": tid, "n_tokens": len(r["ids"])},
-                M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0, 0])
+        if args.source != "detailonly":
+            return ({"text_id": tid, "n_tokens": len(r["ids"])},
+                    M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0, 0])
+        pos = M.detail_positions(r["offsets"], r["message_start"], r["message_stop"], detail_of[tid])
+        st = M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]] + pos)[0]
+        # prompt_end state followed by the mean over the detail tokens (the prompt_end state again when no detail)
+        return ({"text_id": tid, "n_tokens": len(r["ids"]), "n_detail_tokens": len(pos)},
+                np.concatenate([st[0], st[1:].mean(axis=0) if pos else st[0]]))
 
     if not run_with_budget(list(zip(index.text_id, index.text)), partial, compute, args.time_budget, started):
         return
     rows, states = partial.load(list(index.text_id))
     n_tokens = [r["n_tokens"] for r in rows]
     index["n_tokens"] = n_tokens
+    tok_states = None
+    if args.source == "detailonly":
+        d = states.shape[1] // 2
+        states, tok_states = states[:, :d], states[:, d:]
+        index["n_detail_tokens"] = [r["n_detail_tokens"] for r in rows]
     if resuming and not args.overwrite:
         check_cache_owned(cache, index.text_id, args.split, args.source, args.limit)
+        if tdir is not None and tdir.exists() and any(tdir.iterdir()):
+            check_cache_owned(tdir, index.text_id, args.split, args.source, args.limit)
     save_activation_cache(cache, index, states, cfg, site, overwrite=args.overwrite or resuming,
                           extra={"source": args.source, "split": args.split,
                                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
                                  "smoke_limit": args.limit})
+    if tok_states is not None:
+        # Detail-token mean states: a separate cache whose position label keeps it away from the prompt_end-fitted axes.
+        save_activation_cache(tdir, index, tok_states, cfg, site, overwrite=args.overwrite or resuming,
+                              extra={"source": args.source, "split": args.split, "smoke_limit": args.limit})
+        mf = tdir / "manifest.json"
+        m = json.loads(mf.read_text())
+        mf.write_text(json.dumps(m | {"position": "detail_mean"}, indent=2) + "\n")
     conditions.to_csv(out / "conditions.csv", index=False)
     scores = index[["text_id", "n_tokens"]].copy()
     scores["s"] = probes.binary_score(pb, states)

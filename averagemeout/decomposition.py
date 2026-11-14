@@ -87,3 +87,16 @@ def detail_effects(h_I, h_IA, h_A0, h_NA, h_N, basis, coords, targets=None, part
     for view, f in (targets or {}).items():
         res[f"retained_{view}"] = (f(h_I) == f(h_IA)).astype(float)
     return res
+
+
+def token_effects(m_IA, m_NA, basis):
+    """Exploratory readout at the detail's own tokens (mean states over the detail span, geometry only, no axis logits).
+    m_IA: (n, d); m_NA: (n, K, d) the same detail after each neutral sentence. identity effect = how far the identity
+    moves the detail-token state, relative to the norm of the neutral-context state; tok_noise = the spread of the
+    detail-token state across the K neutral sentences, the floor to read the effect against."""
+    ref = m_NA.mean(axis=1)
+    scale = np.maximum(np.linalg.norm(ref, axis=1), 1e-12)
+    diff = m_IA - ref
+    return {"tok_identity_effect": np.linalg.norm(diff, axis=1) / scale,
+            "tok_noise": np.linalg.norm(m_NA - ref[:, None], axis=2).mean(axis=1) / scale,
+            "tok_gender_share": _share(diff, basis)}

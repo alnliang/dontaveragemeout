@@ -34,7 +34,18 @@ def render(tok, template, message, cfg):
     end = start + len(message)
     enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
     inside = [i for i, (a, b) in enumerate(enc["offset_mapping"]) if a < end and b > start]
-    return dict(text=text, ids=enc["input_ids"], prompt_end=len(enc["input_ids"]) - 1, message_end=inside[-1])
+    return dict(text=text, ids=enc["input_ids"], prompt_end=len(enc["input_ids"]) - 1, message_end=inside[-1],
+                offsets=enc["offset_mapping"], message_start=start, message_stop=end)
+
+
+def detail_positions(offsets, message_start, message_stop, detail):
+    """Token indices overlapping the last len(detail) characters of the message (the added sentence)."""
+    if not detail:
+        return []
+    a = message_stop - len(detail)
+    if a < message_start:
+        raise ValueError("detail is longer than the message")
+    return [i for i, (x, y) in enumerate(offsets) if x < message_stop and y > a]
 
 
 def _hidden(output):

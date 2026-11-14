@@ -152,13 +152,6 @@ literally averages identity vectors. A changed coordinate does not establish a s
 incorrect response. Detail eligibility and joint context still require review. Length, added content, and
 prompt context remain alternative explanations without matched controls.
 
-**Detail decomposition (queued, `docs/detail_only_option.md`).** Exp 2 shows how scores shift. To tell cancelling
-from adding a separate dimension, the same states are decomposed: the change `h(I+A)-h(I)` is split into the part
-inside the gender directions and the rest, compared with the detail's own change after neutral prefixes. A large
-off-axis part is not by itself "a separate dimension": a detail always adds content, so the claim needs identity
-retention and a small gender share against the random-subspace null. Cosines and norms are anisotropic and are
-read against the noise-floor and mismatch nulls.
-
 **Experiment 3** is not implemented. After validating useful measurements, keep the full input fixed and
 intervene on selected activation components, then evaluate the effect on generated responses. Nonorthogonal
 semantic probe directions require an explicit joint basis or constrained intervention; changing one logit

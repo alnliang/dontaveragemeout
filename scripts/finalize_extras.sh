@@ -1,5 +1,5 @@
 #!/bin/bash
-# CPU stage of the extras: pronoun readouts, detail-only axis scores, the cancel-vs-dimension analysis, compare_sets.
+# CPU stage of the extras: pronoun readouts, detail-only axis scores, compare_sets.
 # Needs the main pipeline's fitted axes (outputs/identity_axes). Idempotent. Run by scripts/extras_driver.sh.
 set -euo pipefail
 P=outputs/pipeline; mkdir -p $P
@@ -13,8 +13,6 @@ for s in dev heldout silver; do
   STEP=detailonly_scores_$s
   [ -f outputs/identity_axes/detailonly_${s}.csv ] || python scripts/analyze_identity_axes.py \
     --activation-cache outputs/activations/experiments/detailonly_$s --scores-out outputs/identity_axes/detailonly_${s}.csv
-  STEP=decomposition_$s
-  python scripts/analyze_cancel_vs_dimension.py --split $s
   log "extras done: $s"
 done
 STEP=compare_sets
