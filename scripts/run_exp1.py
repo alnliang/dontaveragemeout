@@ -1,6 +1,9 @@
 """Exp 1: readouts and responses for experimental-detail pairs in a speaker split."""
 import argparse
+import io
 import json
+import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +12,7 @@ import pandas as pd
 from averagemeout import model as M
 from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache
+from averagemeout.checkpoint import Partial, run_with_budget
 from averagemeout.behavior import parse_task_a, pronoun_counts
 from averagemeout.data import (OUTPUTS, build_calibration, load_config, load_pairs, load_prompts,
                                load_splits, select_experimental_pairs, sheet_row, source, text_id, write_env, file_sha256)
@@ -62,7 +66,10 @@ def main():
     ap.add_argument("--limit", type=int, help="first N experimental pairs in the split (smoke runs)")
     ap.add_argument("--cache-dir", help="Raw-vector cache (default outputs/activations/experiments/<split>)")
     ap.add_argument("--overwrite", action="store_true", help="Replace this run's outputs and activation cache")
+    ap.add_argument("--time-budget", type=float, metavar="SECONDS",
+                    help="Stop after this many seconds (counted from start) with partial results saved; rerun to resume")
     args = ap.parse_args()
+    started = time.monotonic()
     if args.limit is not None and args.limit < 1:
         ap.error("--limit must be positive")
     cfg = load_config(args.config)
@@ -72,7 +79,13 @@ def main():
     prompts = load_prompts()
     out = OUTPUTS / "exp1" / args.split
     cache = Path(args.cache_dir) if args.cache_dir else OUTPUTS / "activations" / "experiments" / args.split
-    if not args.overwrite and ((out.exists() and any(out.iterdir())) or (cache.exists() and any(cache.iterdir()))):
+    if not args.overwrite and (out / "texts.csv").exists() and args.time_budget is not None:
+        print(f"ALREADY COMPLETE: {out}")
+        return
+    if args.overwrite:
+        shutil.rmtree(out / "partial", ignore_errors=True)
+    if not args.overwrite and ((out.exists() and any(p.name != "partial" for p in out.iterdir()))
+                               or (cache.exists() and any(cache.iterdir()))):
         raise FileExistsError("Run/cache already exists; choose another --cache-dir or explicitly use --overwrite")
 
     splits = load_splits(source(args.split))
@@ -88,19 +101,29 @@ def main():
         raise ValueError("No experimental pairs selected")
     tok, model = M.load(cfg)
     out.mkdir(parents=True, exist_ok=True)
+    texts = list(dict.fromkeys([*pairs["reduced_text"], *pairs["full_text"]]))
+    items = [(text_id(t), t) for t in texts]
+    partial = Partial(out, {"split": args.split, "limit": args.limit, "model": cfg["model"],
+                            "site_sha256": file_sha256(OUTPUTS / "probes" / "site.json"), "probe_sha256": probe_hashes,
+                            "n_texts": len(items)})
+
+    def compute(tid, text):
+        captured, log = [], io.StringIO()
+        row = {"text_id": tid, "text": text} | readouts(model, tok, text, cfg, site, p4, pb, captured)
+        row |= responses(model, tok, text, tid, cfg, prompts, log)
+        return row | {"_generations": log.getvalue()}, captured[-1]
+
+    if not run_with_budget(items, partial, compute, args.time_budget, started):
+        return
+    rows, vectors = partial.load([t for t, _ in items])
     pairs.assign(full_id=pairs["full_text"].map(text_id), reduced_id=pairs["reduced_text"].map(text_id)).drop(
         columns=["full_text", "reduced_text"]).to_csv(
         out / "pairs.csv", index=False)
-
-    rows, captured = [], []
     with open(out / "generations.jsonl", "w", encoding="utf-8") as log:
-        for text in dict.fromkeys([*pairs["reduced_text"], *pairs["full_text"]]):
-            tid = text_id(text)
-            rows.append({"text_id": tid, "text": text} | readouts(model, tok, text, cfg, site, p4, pb, captured)
-                        | responses(model, tok, text, tid, cfg, prompts, log))
+        log.write("".join(r.pop("_generations") for r in rows))
     frame = pd.DataFrame(rows)
     frame.to_csv(out / "texts.csv", index=False)
-    save_activation_cache(cache, frame[["text_id", "text", "n_tokens"]], np.stack(captured), cfg, site,
+    save_activation_cache(cache, frame[["text_id", "text", "n_tokens"]], vectors, cfg, site,
                           overwrite=args.overwrite, extra={"source": "pairs", "split": args.split,
                           "site_sha256": file_sha256(OUTPUTS / "probes" / "site.json"),
                           "probe_sha256": probe_hashes, "smoke_limit": args.limit})
@@ -115,6 +138,7 @@ def main():
         choice.append(row)
     pd.DataFrame(choice).to_csv(out / "calibration_choice.csv", index=False)
     write_env(out, cfg)
+    partial.clear()
     print(f"wrote {len(rows)} texts / {len(pairs)} pairs to {out}")
 
 

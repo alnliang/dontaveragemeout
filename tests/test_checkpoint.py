@@ -1,0 +1,105 @@
+"""Resumable runs: a budget-limited run plus a resume gives the same files as one uninterrupted run."""
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import time
+import types
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+
+import averagemeout
+from averagemeout import data as D, probes
+from averagemeout.checkpoint import Partial, run_with_budget
+from test_experiment_runner import load_script
+
+
+class PartialTests(unittest.TestCase):
+    def test_budget_stops_resumes_and_orders_by_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sig = {"split": "dev"}
+            items = [(f"t{i}", f"x{i}") for i in range(7)]
+            seen = []
+
+            def compute(tid, text):
+                seen.append(tid)
+                return {"text_id": tid}, np.full(3, float(tid[1:]))
+
+            p = Partial(tmp, sig)
+            now = time.monotonic()
+            # Budget already spent after 3 texts: fake clock via started in the past once 3 are done.
+            calls = {"n": 0}
+
+            def limited(tid, text):
+                calls["n"] += 1
+                return compute(tid, text)
+
+            with patch("averagemeout.checkpoint.time.monotonic", side_effect=lambda: now + (100 if calls["n"] >= 3 else 0)):
+                with contextlib.redirect_stdout(io.StringIO()) as buf:
+                    self.assertFalse(run_with_budget(items, p, limited, 50, now))
+            self.assertIn("INCOMPLETE 3/7", buf.getvalue())
+            self.assertEqual(p.done_ids(), {"t0", "t1", "t2"})
+            seen.clear()
+            self.assertTrue(run_with_budget(items, Partial(tmp, sig), compute, None, now))
+            self.assertEqual(seen, ["t3", "t4", "t5", "t6"])
+            rows, vecs = p.load(["t6", "t0", "t3"])
+            self.assertEqual([r["text_id"] for r in rows], ["t6", "t0", "t3"])
+            self.assertEqual(vecs[:, 0].tolist(), [6., 0., 3.])
+            with self.assertRaises(ValueError):
+                Partial(tmp, {"split": "heldout"})
+            p.clear()
+            self.assertFalse((Path(tmp) / "partial").exists())
+
+
+class ResumeEqualsOneRunTests(unittest.TestCase):
+    def test_extraction_split_run_equals_single_run(self):
+        fake = types.ModuleType("averagemeout.model")
+        fake.BARE = "{message}"
+        fake.load = lambda cfg: (None, None)
+        fake.render = lambda tok, t, text, cfg: {"ids": [len(text), sum(map(ord, text)) % 97, 2], "prompt_end": 2, "text": text}
+        fake.layer_states = lambda m, ids, layers, pos: np.array(ids, dtype=np.float32)[None, None, :]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = D.load_config()
+            cfg["model"] = {"name": "fixture", "revision": "test"}
+            site = {"layer": 0, "position": "prompt_end", "validated": False, "calibration_sha256": "fixture"}
+            probe_dir = root / "outputs" / "probes"
+            probe_dir.mkdir(parents=True)
+            (probe_dir / "site.json").write_text(json.dumps(site))
+            base = dict(mean=np.zeros(3), scale=np.ones(3))
+            probes.save(probe_dir / "binary.npz", base | dict(coef=np.array([[1., 0., 0.]]), intercept=np.zeros(1),
+                        classes=np.array(["man", "woman"]), s_center=0., s_scale=1.))
+            probes.save(probe_dir / "four_class.npz", base | dict(coef=np.arange(12).reshape(4, 3) / 100,
+                        intercept=np.zeros(4), classes=np.array(D.CLASSES)))
+            with patch.object(D, "OUTPUTS", root / "outputs"), patch.object(D, "load_config", return_value=cfg):
+                mod = load_script(D.ROOT / "scripts" / "extract_experiment_activations.py", "extract_resume")
+            with patch.dict(sys.modules, {"averagemeout.model": fake}), \
+                    patch.object(averagemeout, "model", fake, create=True), contextlib.redirect_stdout(io.StringIO()):
+                one = ["--source", "pairs", "--limit", "3", "--out", str(root / "one"), "--cache-dir", str(root / "c1")]
+                two = ["--source", "pairs", "--limit", "3", "--out", str(root / "two"), "--cache-dir", str(root / "c2")]
+                mod.run(mod.parser().parse_args(one))
+                mod.run(mod.parser().parse_args(two + ["--time-budget", "0"]))  # nothing done yet, stops at once
+                self.assertTrue((root / "two" / "partial").exists())
+                self.assertFalse((root / "two" / "scores.csv").exists())
+                with patch.object(mod.time, "monotonic", side_effect=[0, 0, 0, 5, 5, 5, 5]):  # one text, then over budget
+                    mod.run(mod.parser().parse_args(two + ["--time-budget", "1"]))
+                self.assertFalse((root / "two" / "scores.csv").exists())
+                mod.run(mod.parser().parse_args(two + ["--time-budget", "1000"]))
+                self.assertFalse((root / "two" / "partial").exists())
+                for name in ("scores.csv", "conditions.csv"):
+                    self.assertEqual((root / "one" / name).read_bytes(), (root / "two" / name).read_bytes(), name)
+                np.testing.assert_array_equal(np.load(root / "c1" / "vectors.npy") if (root / "c1" / "vectors.npy").exists()
+                                              else _first_npy(root / "c1"), _first_npy(root / "c2"))
+                mod.run(mod.parser().parse_args(two + ["--time-budget", "1000"]))  # complete: exits quietly
+
+
+def _first_npy(path):
+    return np.load(sorted(Path(path).glob("*.npy"))[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

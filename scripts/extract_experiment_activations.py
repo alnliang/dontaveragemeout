@@ -1,18 +1,21 @@
 """Save raw activations and affine readouts, without generating behavioral answers."""
 import argparse
 import json
+import shutil
+import time
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache, cache_metadata
+from averagemeout.checkpoint import Partial, run_with_budget
 from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_exact, write_env
 from averagemeout.experimental_inputs import paired_conditions, unique_texts
 
 
 def run(args):
+    started = time.monotonic()
     cfg = load_config(args.config)
     site_file = OUTPUTS / "probes" / "site.json"
     site = json.loads(site_file.read_text())
@@ -35,7 +38,13 @@ def run(args):
     kind = "experiments" if args.source == "pairs" else "combinations"
     cache = Path(args.cache_dir) if args.cache_dir else OUTPUTS / "activations" / kind / args.split
     out = Path(args.out) if args.out else OUTPUTS / kind / args.split
-    if not args.overwrite and ((cache.exists() and any(cache.iterdir())) or (out.exists() and any(out.iterdir()))):
+    if not args.overwrite and (out / "scores.csv").exists() and args.time_budget is not None:
+        print(f"ALREADY COMPLETE: {out}")
+        return
+    if args.overwrite:
+        shutil.rmtree(out / "partial", ignore_errors=True)
+    if not args.overwrite and ((cache.exists() and any(cache.iterdir()))
+                               or (out.exists() and any(p.name != "partial" for p in out.iterdir()))):
         raise FileExistsError("Extraction outputs exist; choose new --cache-dir/--out or pass --overwrite")
     if not site.get("validated"):
         print("NOT VALIDATED: extraction is exploratory; probe interpretations have not passed validation")
@@ -57,20 +66,25 @@ def run(args):
     # Lazy import keeps CPU-only input/analysis workflows independent of torch.
     from averagemeout import model as M
     tok, model = M.load(cfg)
-    vectors, n_tokens = [], []
-    for n, text in enumerate(index.text, 1):
+    out.mkdir(parents=True, exist_ok=True)
+    partial = Partial(out, {"split": args.split, "source": args.source, "limit": args.limit, "model": cfg["model"],
+                            "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
+                            "n_texts": len(index)})
+
+    def compute(tid, text):
         r = M.render(tok, M.BARE, text, cfg)
-        vectors.append(M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0, 0])
-        n_tokens.append(len(r["ids"]))
-        if n % 25 == 0:
-            print(f"Extracted {n}/{len(index)} texts", flush=True)
-    states = np.stack(vectors)
+        return ({"text_id": tid, "n_tokens": len(r["ids"])},
+                M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0, 0])
+
+    if not run_with_budget(list(zip(index.text_id, index.text)), partial, compute, args.time_budget, started):
+        return
+    rows, states = partial.load(list(index.text_id))
+    n_tokens = [r["n_tokens"] for r in rows]
     index["n_tokens"] = n_tokens
     save_activation_cache(cache, index, states, cfg, site, overwrite=args.overwrite,
                           extra={"source": args.source, "split": args.split,
                                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
                                  "smoke_limit": args.limit})
-    out.mkdir(parents=True, exist_ok=True)
     conditions.to_csv(out / "conditions.csv", index=False)
     scores = index[["text_id", "n_tokens"]].copy()
     scores["s"] = probes.binary_score(pb, states)
@@ -91,6 +105,7 @@ def run(args):
         "representation_models": bundle["metadata"]["frozen_file_sha256"] if bundle and args.representation_bundle else None,
         "axis_models": bundle["metadata"]["frozen_file_sha256"] if bundle and args.axis_bundle else None}, indent=2) + "\n")
     write_env(out, cfg)
+    partial.clear()
     print(f"Saved {len(index)} unique vectors to {cache}; affine scores and mappings to {out}")
 
 
@@ -107,6 +122,8 @@ def parser():
     measurements.add_argument("--representation-bundle", help="Optional original frozen same-target readout directory")
     measurements.add_argument("--axis-bundle", help="Optional frozen semantic-axis comparison directory")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--time-budget", type=float, metavar="SECONDS",
+                    help="Stop after this many seconds (counted from start) with partial results saved; rerun to resume")
     return ap
 
 
