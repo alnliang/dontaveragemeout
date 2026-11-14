@@ -80,3 +80,9 @@ for axis/dev; at most 8 chunks per run, else `FAILED.txt`). When all runs are co
 on val by the code; `val_report.json` is kept for later
 review), scores test once, scores every set, runs the analyses and `compare_sets.py`, and writes
 `outputs/pipeline/DONE.txt` or `FAILED.txt`. Sets are reported separately and jointly. API runs (batch or streamed) are approved automatically by a budget guard in `averagemeout/llm.py` (Alan, 2026-11-13): the cost is estimated before submit and the run is refused if it is over $25, or if today's submitted estimates would pass $50 (`outputs/collection/spend_ledger.jsonl`). Over a cap, ask Alan.
+
+## Supporting pronoun run
+
+Identity = self-description; pronouns support it. After the main runs, `pronouns_<split>` (I, IA, P for narrators
+with a Pronouns note) is scored with the same frozen gold-only axes and reported per narrator, not pooled, not
+tested. See README "Supporting condition: pronouns".

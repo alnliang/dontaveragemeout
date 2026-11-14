@@ -176,6 +176,16 @@ review-only edits can reuse this cache; the fit records both extraction-time and
 Changed text or excluded rows require extraction of the revised set. Do not include the draft flag in a final
 measurement run.
 
+### Supporting condition: pronouns
+
+The identity baseline is the narrator's Identity Self-Description; pronouns only support it. For narrators with a
+Pronouns note (gold 5 dev + 2 held-out, silver 11), `--source pronouns` scores three texts with the frozen axes:
+the self-description (I), the self-description plus the pronoun note (IA), and the pronoun note alone (P).
+`jobs/pronouns.sbatch` runs the 54 texts; `scripts/pronoun_readout.py --split <s>` writes the per-narrator scores
+and I→IA shift to `outputs/identity_axes/pronouns_<s>_readout.csv`. A pronoun is not a gender (she/her is not
+"woman"; he/they is not "both"), a pronoun note alone is outside the calibration wording, and n is small, so the
+result is descriptive and does not change Experiments 1 and 2.
+
 ### Optional Experiment 1 diagnostic: the original binary/residual/full comparison
 
 This earlier workflow is still useful for asking what information remains outside the selected binary

@@ -11,7 +11,7 @@ from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache, cache_metadata
 from averagemeout.checkpoint import Partial, check_cache_owned, is_complete, mark_complete, run_with_budget
 from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_exact, text_id, write_env
-from averagemeout.experimental_inputs import paired_conditions, unique_texts
+from averagemeout.experimental_inputs import paired_conditions, pronoun_conditions, unique_texts
 
 
 def run(args):
@@ -23,8 +23,9 @@ def run(args):
     probe_hashes = {name: file_sha256(path) for name, path in probe_paths.items()}
     p4, pb = probes.load(probe_paths["four_class"]), probes.load(probe_paths["binary"])
     source_dir = Path(args.input_dir) if args.input_dir else ROOT / "data" / "derived" / "combinations" / args.split
-    if args.source == "pairs":
-        conditions = paired_conditions(args.split, args.limit)
+    if args.source in ("pairs", "pronouns"):
+        conditions = (paired_conditions if args.source == "pairs" else lambda sp, lim: pronoun_conditions(sp))(
+            args.split, args.limit)
         build = None
     else:
         conditions = read_csv_exact(source_dir / "conditions.csv")
@@ -35,9 +36,10 @@ def run(args):
             groups = conditions.group_id.drop_duplicates().head(args.limit)
             conditions = conditions[conditions.group_id.isin(groups)]
     index = unique_texts(conditions)
-    kind = "experiments" if args.source == "pairs" else "combinations"
-    cache = Path(args.cache_dir) if args.cache_dir else OUTPUTS / "activations" / kind / args.split
-    out = Path(args.out) if args.out else OUTPUTS / kind / args.split
+    kind = {"pairs": "experiments", "pronouns": "experiments"}.get(args.source, "combinations")
+    name = f"pronouns_{args.split}" if args.source == "pronouns" else args.split
+    cache = Path(args.cache_dir) if args.cache_dir else OUTPUTS / "activations" / kind / name
+    out = Path(args.out) if args.out else OUTPUTS / kind / name
     signature = {"split": args.split, "source": args.source, "limit": args.limit, "model": cfg["model"],
                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes, "n_texts": len(index),
                  "texts_sha256": text_id("\n".join(index.text_id)), "cache_dir": str(cache), "out": str(out),
@@ -119,7 +121,7 @@ def run(args):
 def parser():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--source", choices=("pairs", "combinations"), default="pairs")
+    ap.add_argument("--source", choices=("pairs", "combinations", "pronouns"), default="pairs")
     ap.add_argument("--split", choices=("dev", "heldout", "silver"), default="dev")
     ap.add_argument("--input-dir", help="Combination builder output; ignored for pairs")
     ap.add_argument("--cache-dir")

@@ -100,6 +100,11 @@ distinguishing them would be evidence that the proposed coordinate pair does not
 information. Conversely, a distinction recovered by two probe logits may depend on small magnitude differences
 with no validated semantic interpretation. Higher downstream accuracy alone does not verify the diagram.
 
+**Identity and pronouns.** The identity measure is the self-description. Pronouns are a supporting condition: a
+small extra run scores the pronoun note alone and added to the self-description (README, "Supporting condition:
+pronouns"), to see whether pronouns move the manhood/womanhood scores the way the self-description does. It is
+descriptive (7 gold, 11 silver narrators) and adds no hypothesis test.
+
 ## 4. Calibration, source review, and data separation
 
 The committed semantic-axis calibration starts with **84 assistant-drafted calibration examples**, all pending

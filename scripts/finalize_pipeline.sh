@@ -41,6 +41,16 @@ for s in $SPLITS; do
   log "analyses done: $s"
 done
 
+# Supporting pronoun run (optional: only splits whose job finished)
+for s in $SPLITS; do
+  STEP=pronouns_$s
+  if [ -f outputs/experiments/pronouns_$s/complete.json ]; then
+    [ -f outputs/identity_axes/pronouns_${s}.csv ] || python scripts/analyze_identity_axes.py \
+      --activation-cache outputs/activations/experiments/pronouns_$s --scores-out outputs/identity_axes/pronouns_${s}.csv
+    python scripts/pronoun_readout.py --split $s
+  else log "pronouns_$s not finished: skipped"; fi
+done
+
 STEP=compare_sets
 python scripts/compare_sets.py
 STEP=done
