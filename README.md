@@ -33,6 +33,50 @@ included yet. Test fixtures only check the software.
 Experiments run on the CARC `debug` partition in resumable chunks (`jobs/debug.sbatch`, `jobs/chain.sh`,
 `--time-budget`); the order is in `docs/evaluation_plan.md`, and `sbatch --export=ALL jobs/pipeline_driver.sbatch` runs all of it. The behavioral `exp1_behavior_run.py` stays an optional supporting run.
 
+## Files by experiment
+
+Scripts are in `scripts/`, library code in `averagemeout/`, CARC wrappers in `jobs/`. Output folders are under `outputs/`.
+
+**Shared by both experiments**
+- Probe site (layer and token position): `site_check_model.py`, `site_extract_calibration.py`, `site_train_probes.py`;
+  `averagemeout/model.py`, `probes.py`, `activation_cache.py`, `checkpoint.py`; `configs/default.yaml`;
+  `data/calibration/calibration.csv`. Outputs: `outputs/check_model/`, `outputs/probes/`.
+- Narrator inputs: `make_splits.py`, `build_silver_pairs.py`; `averagemeout/data.py`, `experimental_inputs.py`;
+  `data/splits/speakers.csv`, `data/raw/` (gold), `data/expansion/` (silver).
+- Running the model: `extract_experiment_activations.py`, `jobs/debug.sbatch`, `jobs/chain.sh`.
+- Automation: `pipeline_driver.sh`, `pipeline_finalize.sh`, `jobs/pipeline_driver.sbatch`. Outputs: `outputs/pipeline/`.
+- Comparing dev, held-out and silver: `compare_sets.py` (bootstrap intervals from `averagemeout/collection_eval.py`).
+  Output: `outputs/compare_sets/`.
+
+**Experiment 1: representation comparison**
+- Calibration statements: `review_tables.py`; `data/calibration/identity_axes_draft.csv` (transfer draft:
+  `identity_axes_transfer_draft.csv`, notes in `identity_axes_README.md`); `averagemeout/exp1_axis_data.py`.
+- Calibration activations: `exp1_extract_axis_calibration.py`, `jobs/exp1_axis_calibration.sbatch`.
+- Fitting the two axes and scoring narrators: `exp1_analyze_identity_axes.py`; `averagemeout/exp1_identity_axes.py`,
+  `exp1_axis_workflow.py`, `exp1_representations.py`. Output: `outputs/identity_axes/`.
+- Design: `docs/exp1_representation_hypotheses.md`, `docs/evaluation_plan.md`.
+- Tests: `test_exp1_axis_data.py`, `test_exp1_axis_workflow.py`, `test_exp1_identity_axes.py`,
+  `test_exp1_representations.py`, `test_calibration.py`, `test_site_train_probes.py`.
+- Supporting pronoun run: `exp1_pronoun_readout.py`, `jobs/exp1_pronouns.sbatch` (`--source pronouns`);
+  test `test_exp1_pronouns.py`.
+- Not in the main run: `exp1_analyze_representations.py` (binary/residual/full diagnostic), `exp1_behavior_run.py`,
+  `exp1_behavior_analyze.py` (behavioral run, skipped 2026-11-13), `exp1_draft_transfer_statements.py`,
+  `exp1_prepare_annotation_templates.py`.
+
+**Experiment 2: detail combinations**
+- Which details can be combined: `review_tables.py`, `auto_eligibility.py`; `configs/eligibility_prompt.yaml`;
+  `data/annotations/detail_eligibility_dev.csv`, `detail_eligibility_heldout.csv`.
+- Building the I / A / B / AB / BA inputs: `exp2_build_combinations.py`; `averagemeout/exp2_composition.py`.
+  Output: `data/derived/combinations/` (ignored by git).
+- Running the model: `exp2_run_combinations.py` (uses `extract_experiment_activations.py`, `jobs/debug.sbatch`).
+- Scoring: the same axes as Experiment 1 (`exp1_analyze_identity_axes.py`).
+- Interaction and order effects: `exp2_analyze_combinations.py`; `averagemeout/exp2_composition.py`.
+  Output: `outputs/combinations/`.
+- Tests: `test_exp2_composition.py`, `test_compare_sets.py`.
+
+**Related runs that reuse these outputs** (not part of Experiment 1 or 2 themselves): the detail-only and pronoun runs
+(`extras_driver.sh`, `extras_finalize.sh`, `jobs/extras_driver.sbatch`).
+
 ## Layout
 ```
 configs/               model, calibration, validation, speakers, and behavioral prompts
