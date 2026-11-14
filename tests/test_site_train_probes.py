@@ -10,7 +10,7 @@ from averagemeout.data import CALIBRATION, CLASSES, ROOT, build_calibration, fil
 
 
 def load_script():
-    spec = importlib.util.spec_from_file_location("train_probes", ROOT / "scripts" / "train_probes.py")
+    spec = importlib.util.spec_from_file_location("site_train_probes", ROOT / "scripts" / "site_train_probes.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -34,13 +34,13 @@ def test_val_pass_leaves_test_unscored_until_asked(tmp_path, monkeypatch):
     monkeypatch.setattr(tp, "ACT", act)
     monkeypatch.setattr(tp, "OUT", out)
 
-    monkeypatch.setattr(sys, "argv", ["train_probes", "--config", str(tmp_path / "cfg.yaml")])
+    monkeypatch.setattr(sys, "argv", ["site_train_probes", "--config", str(tmp_path / "cfg.yaml")])
     tp.main()
     report = json.loads((out / "val_report.json").read_text())
     assert report["layer"] == 1 and set(report["val_metrics"]) == set(report["thresholds"])
     assert not (out / "site.json").exists() and not (out / "test_predictions.csv").exists()
 
-    monkeypatch.setattr(sys, "argv", ["train_probes", "--config", str(tmp_path / "cfg.yaml"), "--score-test"])
+    monkeypatch.setattr(sys, "argv", ["site_train_probes", "--config", str(tmp_path / "cfg.yaml"), "--score-test"])
     tp.main()
     site = json.loads((out / "site.json").read_text())
     assert site["layer"] == 1 and set(site["metrics"]) == set(site["val_metrics"]) and isinstance(site["validated"], bool)

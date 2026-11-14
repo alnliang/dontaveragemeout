@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from averagemeout.composition import analyze_combinations
+from averagemeout.exp2_composition import analyze_combinations
 from averagemeout.data import OUTPUTS, RAW, ROOT, file_sha256, read_csv_exact
 
 

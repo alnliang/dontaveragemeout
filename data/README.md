@@ -125,8 +125,8 @@ See `calibration/README.md`.
   experiments. Use `decision=include` only with `preserves_identity_meaning=true`; leave uncertain cases pending
   or exclude them. Detail-specific review is needed before treating removal/addition as preserving identity
   meaning. This review does not separately certify every joint A/B combination.
-- `scripts/prepare_annotation_templates.py --out <new-directory>` can also create a calibration target template
-  for the expanded calibration texts. Targets start blank. `analyze_representations.py --targets <reviewed.csv>`
+- `scripts/exp1_prepare_annotation_templates.py --out <new-directory>` can also create a calibration target template
+  for the expanded calibration texts. Targets start blank. `exp1_analyze_representations.py --targets <reviewed.csv>`
   uses its `text_id,target` columns, without automatic propagation to other phrasings or speakers.
 
 The default calibration readouts still use man / woman / nonbinary / insufficient; the nonbinary class pools
@@ -135,7 +135,7 @@ and reviewed targets in each split. More specific metadata alone does not make a
 
 ## Derived combination inputs
 
-`scripts/build_combinations.py` writes reproducible files under `derived/combinations/<split>/`, leaving `raw/`
+`scripts/exp2_build_combinations.py` writes reproducible files under `derived/combinations/<split>/`, leaving `raw/`
 untouched. `derived/` is ignored by git. Every case uses the same speaker and exact baseline, with five conditions:
 identity alone, identity+A, identity+B, identity+A+B, and identity+B+A. The joins use a blank line; the source
 strings, including quotation marks, are not rewritten. Quoted and paraphrased types remain in the case metadata.
@@ -215,9 +215,9 @@ person's identity; they describe the collected texts and the measurements applie
 - **`expansion/silver_miro_assembled.csv`, `silver_pairs_source.csv`, `silver_eligibility.csv`:** 2,568 pairs for the 29
   narrators with an identity description (`silver_identity.csv`), in the layout of `raw/miro_assembled.csv`. The
   eligibility decisions come from an automated judge (`scripts/auto_eligibility.py`), not a person.
-- **The `silver` split:** `--split silver` in `run_exp1.py`, `build_combinations.py`, `extract_experiment_activations.py`,
-  `analyze_exp1.py` and `analyze_combinations.py` reads these files instead of `raw/`. All 29 narrators are one
-  untouched evaluation group, and `build_combinations.py` needs `--max-cases-per-speaker` (150 was chosen). Report
+- **The `silver` split:** `--split silver` in `exp1_behavior_run.py`, `exp2_build_combinations.py`, `extract_experiment_activations.py`,
+  `exp1_behavior_analyze.py` and `exp2_analyze_combinations.py` reads these files instead of `raw/`. All 29 narrators are one
+  untouched evaluation group, and `exp2_build_combinations.py` needs `--max-cases-per-speaker` (150 was chosen). Report
   silver results beside gold and never pool them.
 
 ## Privacy

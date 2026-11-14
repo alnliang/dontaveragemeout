@@ -257,7 +257,7 @@ def transfer_update(export):
 
 
 def apply_calibration(export):
-    from averagemeout import axis_data as A
+    from averagemeout import exp1_axis_data as A
     tab = read_tab(export, next(s for s in pd.ExcelFile(export).sheet_names if s.startswith("Calibration (")))
     c = read_csv_exact(CAL)
     transfer = transfer_update(export)  # both tabs are checked before either file is written

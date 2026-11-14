@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-from averagemeout import identity_axes as A
+from averagemeout import exp1_identity_axes as A
 from averagemeout import probes
 
 

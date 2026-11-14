@@ -6,7 +6,7 @@ import sys
 import pandas as pd
 import pytest
 
-from averagemeout import composition as K
+from averagemeout import exp2_composition as K
 from averagemeout import data as D
 from averagemeout.experimental_inputs import paired_conditions
 
@@ -14,7 +14,7 @@ from averagemeout.experimental_inputs import paired_conditions
 @pytest.fixture(scope="module")
 def silver_build(tmp_path_factory):
     out = tmp_path_factory.mktemp("silver")
-    subprocess.run([sys.executable, str(D.ROOT / "scripts" / "build_combinations.py"), "--split", "silver",
+    subprocess.run([sys.executable, str(D.ROOT / "scripts" / "exp2_build_combinations.py"), "--split", "silver",
                     "--max-cases-per-speaker", "150", "--out", str(out), "--overwrite"], check=True, cwd=D.ROOT)
     return out
 

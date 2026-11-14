@@ -6,7 +6,7 @@
 #SBATCH --mem=48G
 #SBATCH --time=00:59:00
 #SBATCH --output=slurm-%j.out
-# One chunk (<1 h) of a resumable run. Usage (repo root): sbatch jobs/debug.sbatch scripts/run_exp1.py --split dev
+# One chunk (<1 h) of a resumable run. Usage (repo root): sbatch jobs/debug.sbatch scripts/exp1_behavior_run.py --split dev
 # --time-budget is added here: the script saves partial results and exits at 3000 s; the next chained job resumes.
 # A run that is already complete exits at once ("ALREADY COMPLETE").
 set -euo pipefail

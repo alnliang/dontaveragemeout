@@ -15,7 +15,7 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score
 
 from averagemeout import probes
-from averagemeout import representations as R
+from averagemeout import exp1_representations as R
 
 AXES = ("manhood", "womanhood")
 VIEWS = ("binary_only", "semantic_difference", "semantic_2d", "generic_1d", "generic_2d", "full")

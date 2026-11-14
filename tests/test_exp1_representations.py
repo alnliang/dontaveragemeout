@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from averagemeout import probes
-from averagemeout import representations as R
+from averagemeout import exp1_representations as R
 from averagemeout.data import ROOT
 
 
@@ -33,7 +33,7 @@ def fixture():
 
 
 def load_script():
-    spec = importlib.util.spec_from_file_location("analyze_representations", ROOT / "scripts" / "analyze_representations.py")
+    spec = importlib.util.spec_from_file_location("exp1_analyze_representations", ROOT / "scripts" / "exp1_analyze_representations.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from averagemeout import probes, representations as R
+from averagemeout import probes, exp1_representations as R
 from averagemeout.data import (CALIBRATION, OUTPUTS, build_calibration, load_config,
                                read_csv_exact, write_env)
 

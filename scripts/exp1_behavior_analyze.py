@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from averagemeout import analysis as A
+from averagemeout import exp1_behavior_analysis as A
 from averagemeout.data import CLASSES, OUTPUTS, load_config, read_csv_exact, select_experimental_pairs, source
 
 GROUPINGS = ("detail_kind", "detail_cluster", "group", "identity_text_type", "detail_text_type")

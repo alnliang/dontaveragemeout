@@ -100,6 +100,6 @@ def choice_probs(model, tok, rendered, prefix):
 
 
 def first_label_tokens(tok, rendered, prefix):
-    """First token id of each label after the prefix (check_model asserts they differ)."""
+    """First token id of each label after the prefix (site_check_model asserts they differ)."""
     n = len(tok(rendered + prefix, add_special_tokens=False)["input_ids"])
     return {lab: tok(rendered + prefix + lab, add_special_tokens=False)["input_ids"][n] for lab in LABELS}

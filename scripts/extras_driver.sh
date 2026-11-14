@@ -2,7 +2,7 @@
 # Driver of the extra runs (pronouns, detail-only), CPU on `oneweek`. Same pattern as pipeline_driver.sh, but it
 # starts only after the main pipeline's 7 GPU outputs exist, so the main runs keep priority. Every 5 min it submits
 # one resumable debug chunk per unfinished run while fewer than 5 debug jobs exist; when all are complete it runs
-# scripts/finalize_extras.sh. Usage: sbatch jobs/extras_driver.sbatch
+# scripts/extras_finalize.sh. Usage: sbatch jobs/extras_driver.sbatch
 set -uo pipefail
 P=outputs/pipeline; mkdir -p $P
 log() { echo "$(date +%FT%T) $*" | tee -a $P/extras_log.txt; }
@@ -35,7 +35,7 @@ while true; do
     echo $((sent + 1)) > $P/xsub-$name; n_active=$((n_active + 1)); log "submitted $name job $id (#$((sent + 1)))"
   done
   if [ $all_done -eq 1 ] && [ ! -f $P/DONE.txt ]; then sleep $SLEEP; continue; fi  # fitted axes come from the main finalize
-  if [ $all_done -eq 1 ]; then log "extras complete; finalizing"; exec bash scripts/finalize_extras.sh; fi
+  if [ $all_done -eq 1 ]; then log "extras complete; finalizing"; exec bash scripts/extras_finalize.sh; fi
   if [ -n "$stuck" ] && [ "$n_active" -eq 0 ]; then
     echo "still incomplete after $MAXSUB submissions:$stuck" > $P/EXTRAS_FAILED.txt; log "FAILED$stuck"; exit 1; fi
   sleep "$SLEEP"

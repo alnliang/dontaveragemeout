@@ -15,7 +15,7 @@ import numpy as np
 import averagemeout
 from averagemeout import data as D, probes
 from averagemeout.activation_cache import load_activation_cache
-from averagemeout.composition import build_combinations, analyze_combinations
+from averagemeout.exp2_composition import build_combinations, analyze_combinations
 
 
 def load_script(path, name):

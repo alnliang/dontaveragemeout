@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from test_experiment_runner import load_script
 from averagemeout.experimental_inputs import pronoun_conditions, unique_texts
 
-mod = load_script(Path(__file__).parents[1] / "scripts" / "pronoun_readout.py", "pronoun_readout")
+mod = load_script(Path(__file__).parents[1] / "scripts" / "exp1_pronoun_readout.py", "exp1_pronoun_readout")
 
 
 class PronounTests(unittest.TestCase):

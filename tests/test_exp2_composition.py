@@ -11,7 +11,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from averagemeout import composition as C
+from averagemeout import exp2_composition as C
 from averagemeout import data as D
 
 
@@ -166,20 +166,20 @@ class CompositionTests(unittest.TestCase):
     def test_cli_build_analyze_and_overwrite_guard(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            with patch("sys.argv", ["build_combinations.py", "--out", str(base / "inputs"), "--max-cases-per-speaker", "1"]), contextlib.redirect_stdout(io.StringIO()):
-                runpy.run_path(str(D.ROOT / "scripts" / "build_combinations.py"), run_name="__main__")
+            with patch("sys.argv", ["exp2_build_combinations.py", "--out", str(base / "inputs"), "--max-cases-per-speaker", "1"]), contextlib.redirect_stdout(io.StringIO()):
+                runpy.run_path(str(D.ROOT / "scripts" / "exp2_build_combinations.py"), run_name="__main__")
             conditions = D.read_csv_exact(base / "inputs" / "conditions.csv")
             self.assertFalse(conditions.empty)
             unique = conditions[["text_id"]].drop_duplicates().copy()
             unique["s"] = np.arange(len(unique), dtype=float)
             unique.to_csv(base / "scores.csv", index=False)
-            with patch("sys.argv", ["analyze_combinations.py", "--input-dir", str(base / "inputs"), "--scores", str(base / "scores.csv"), "--out", str(base / "analysis")]), contextlib.redirect_stdout(io.StringIO()):
-                runpy.run_path(str(D.ROOT / "scripts" / "analyze_combinations.py"), run_name="__main__")
+            with patch("sys.argv", ["exp2_analyze_combinations.py", "--input-dir", str(base / "inputs"), "--scores", str(base / "scores.csv"), "--out", str(base / "analysis")]), contextlib.redirect_stdout(io.StringIO()):
+                runpy.run_path(str(D.ROOT / "scripts" / "exp2_analyze_combinations.py"), run_name="__main__")
             self.assertIn("have not been approved", (base / "analysis" / "report.md").read_text())
             self.assertTrue(json.loads((base / "inputs" / "build_manifest.json").read_text())["input_sha256"])
-            with patch("sys.argv", ["build_combinations.py", "--out", str(base / "inputs")]), contextlib.redirect_stderr(io.StringIO()):
+            with patch("sys.argv", ["exp2_build_combinations.py", "--out", str(base / "inputs")]), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
-                    runpy.run_path(str(D.ROOT / "scripts" / "build_combinations.py"), run_name="__main__")
+                    runpy.run_path(str(D.ROOT / "scripts" / "exp2_build_combinations.py"), run_name="__main__")
 
 
 if __name__ == "__main__":

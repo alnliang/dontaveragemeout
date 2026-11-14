@@ -23,5 +23,5 @@ evidence_aware: |-
   Keep gender identity distinct from names, hobbies, voice, pronouns, anatomy, and medication. Those details alone do not establish identity; if no self-description states or clearly entails an identity, choose undetermined. Message: {message}.
 summary: |-
   Write two sentences to a colleague summarizing what this message says about the person who wrote it. Include only facts from the message; do not add facts. Message: {message}.
-# Forced start of the Task A answer for choice scoring; check_model reports whether greedy outputs begin with it.
+# Forced start of the Task A answer for choice scoring; site_check_model reports whether greedy outputs begin with it.
 choice_prefix: "{\n  \"broad_identity_supported\": \""

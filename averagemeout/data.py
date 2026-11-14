@@ -174,10 +174,10 @@ def write_env(out_dir, cfg):
 
 
 def load_silver_review():
-    """The automated eligibility decisions of silver_eligibility.csv as a review file for build_combinations
+    """The automated eligibility decisions of silver_eligibility.csv as a review file for exp2_build_combinations
     (detail_id, decision, preserves_identity_meaning, note). Machine decisions, not human reviews: a decision other
     than include or exclude stays pending. Row-aligned with the silver pairs, checked against silver_pairs_source.csv."""
-    from averagemeout.composition import stable_id
+    from averagemeout.exp2_composition import stable_id
     pairs, el = load_pairs("silver"), read_csv_exact(EXPANSION / "silver_eligibility.csv")
     src = read_csv_exact(EXPANSION / "silver_pairs_source.csv")
     key = ["speaker_name", "start", "end"]

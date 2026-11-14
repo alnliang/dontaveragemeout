@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from averagemeout.axis_data import source_identity_rows
+from averagemeout.exp1_axis_data import source_identity_rows
 from averagemeout.data import ROOT, build_calibration, load_config, load_pairs
 
 

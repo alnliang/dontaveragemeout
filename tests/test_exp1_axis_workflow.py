@@ -14,9 +14,9 @@ import pytest
 import yaml
 
 import averagemeout
-from averagemeout import data as D, identity_axes as A, probes
+from averagemeout import data as D, exp1_identity_axes as A, probes
 from averagemeout.activation_cache import load_activation_cache, save_activation_cache
-from averagemeout.axis_data import AXIS_TARGETS, RELATIONS_BY_TARGET
+from averagemeout.exp1_axis_data import AXIS_TARGETS, RELATIONS_BY_TARGET
 
 
 def script(name):
@@ -84,7 +84,7 @@ def make_fixture(root, monkeypatch):
     fake.layer_states = layer_states
     monkeypatch.setitem(sys.modules, "averagemeout.model", fake)
     monkeypatch.setattr(averagemeout, "model", fake, raising=False)
-    extract, analysis = script("extract_axis_calibration"), script("analyze_identity_axes")
+    extract, analysis = script("exp1_extract_axis_calibration"), script("exp1_analyze_identity_axes")
     # Environment capture is unrelated to these invariants and would run pip.
     monkeypatch.setattr(extract, "write_env", lambda *args: None)
     monkeypatch.setattr(analysis, "write_env", lambda *args: None)
@@ -197,8 +197,8 @@ def test_draft_review_frozen_test_and_experimental_cli_flow(tmp_path, monkeypatc
     inputs.mkdir()
     conditions.to_csv(inputs / "conditions.csv", index=False)
     combination_out = tmp_path / "combination_analysis"
-    combine = script("analyze_combinations")
-    monkeypatch.setattr(sys, "argv", ["analyze_combinations", "--input-dir", str(inputs),
+    combine = script("exp2_analyze_combinations")
+    monkeypatch.setattr(sys, "argv", ["exp2_analyze_combinations", "--input-dir", str(inputs),
         "--scores", str(scores_file), "--out", str(combination_out)])
     combine.main()
     effects = pd.read_csv(combination_out / "case_effects.csv")

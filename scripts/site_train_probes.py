@@ -39,7 +39,7 @@ def main():
     cfg = load_config(args.config)
     cal = build_calibration(cfg)
     index = read_csv_exact(ACT / "index.csv")
-    assert index["text_id"].tolist() == cal["text_id"].tolist(), "activations are stale: re-run extract_activations.py"
+    assert index["text_id"].tolist() == cal["text_id"].tolist(), "activations are stale: re-run site_extract_calibration.py"
     X = {pos: np.load(ACT / f"{pos}.npy", mmap_mode="r") for pos in ("prompt_end", "message_end")}
     y, split, kind, family, shape = (cal[c].to_numpy() for c in ("class", "split", "kind", "family", "shape"))
     labeled, binary = np.isin(y, CLASSES), np.isin(y, ("man", "woman"))

@@ -64,11 +64,11 @@ def run(args):
     bundle = None
     bundle_path = args.representation_bundle or args.axis_bundle
     if bundle_path:
-        from averagemeout.representations import check_cache_compatibility
+        from averagemeout.exp1_representations import check_cache_compatibility
         if args.axis_bundle:
-            from averagemeout.identity_axes import load_bundle, score_vectors
+            from averagemeout.exp1_identity_axes import load_bundle, score_vectors
         else:
-            from averagemeout.representations import load_bundle, score_vectors
+            from averagemeout.exp1_representations import load_bundle, score_vectors
         bundle = load_bundle(Path(bundle_path))
         check_cache_compatibility(bundle, cache_metadata(cfg, site) | {"site_sha256": file_sha256(site_file)})
         if bundle["metadata"]["source_sha256"]["binary_probe"] != probe_hashes["binary"]:

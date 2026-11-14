@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from averagemeout import analysis as A
+from averagemeout import exp1_behavior_analysis as A
 from averagemeout import data as D
 
 
@@ -83,9 +83,9 @@ class ExperimentScopeTests(unittest.TestCase):
             old_report.write_text("Old mixed analysis")
             with patch.object(D, "OUTPUTS", outputs), patch.object(D, "load_config", return_value=cfg), \
                     patch.object(A, "identity_labels", return_value=pd.Series({"Example": "example"})), \
-                    patch("sys.argv", ["analyze_exp1.py", "--split", "dev"]), \
+                    patch("sys.argv", ["exp1_behavior_analyze.py", "--split", "dev"]), \
                     contextlib.redirect_stdout(io.StringIO()):
-                runpy.run_path(str(D.ROOT / "scripts" / "analyze_exp1.py"), run_name="__main__")
+                runpy.run_path(str(D.ROOT / "scripts" / "exp1_behavior_analyze.py"), run_name="__main__")
             out = run / "analysis" / "experimental"
             for name in ("pair_deltas.csv", "case_table.csv"):
                 result = pd.read_csv(out / name)

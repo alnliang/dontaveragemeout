@@ -7,11 +7,11 @@ log() { echo "$(date +%FT%T) $*" | tee -a $P/extras_log.txt; }
 trap 'rc=$?; [ $rc -ne 0 ] && { echo "step failed: ${STEP:-?} (exit $rc)" > $P/EXTRAS_FAILED.txt; log "FAILED ${STEP:-?}"; }' EXIT
 for s in dev heldout silver; do
   STEP=pronouns_$s
-  [ -f outputs/identity_axes/pronouns_${s}.csv ] || python scripts/analyze_identity_axes.py \
+  [ -f outputs/identity_axes/pronouns_${s}.csv ] || python scripts/exp1_analyze_identity_axes.py \
     --activation-cache outputs/activations/experiments/pronouns_$s --scores-out outputs/identity_axes/pronouns_${s}.csv
-  python scripts/pronoun_readout.py --split $s
+  python scripts/exp1_pronoun_readout.py --split $s
   STEP=detailonly_scores_$s
-  [ -f outputs/identity_axes/detailonly_${s}.csv ] || python scripts/analyze_identity_axes.py \
+  [ -f outputs/identity_axes/detailonly_${s}.csv ] || python scripts/exp1_analyze_identity_axes.py \
     --activation-cache outputs/activations/experiments/detailonly_$s --scores-out outputs/identity_axes/detailonly_${s}.csv
   log "extras done: $s"
 done

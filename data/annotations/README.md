@@ -55,7 +55,7 @@ for incompatible contexts or time periods before a final analysis.
 Build the reviewed development set with:
 
 ```bash
-python scripts/build_combinations.py --split dev \
+python scripts/exp2_build_combinations.py --split dev \
   --review-file data/annotations/detail_eligibility_dev.csv --require-reviewed --overwrite
 ```
 
@@ -69,7 +69,7 @@ evaluation, but selection must not be changed after seeing held-out model effect
 The primary two-coordinate experiment uses the separate pending draft
 [`../calibration/identity_axes_draft.csv`](../calibration/identity_axes_draft.csv).
 Read its [review instructions](../calibration/identity_axes_README.md) and the
-[hypothesis design](../../docs/representation_hypotheses.md). These instrument
+[hypothesis design](../../docs/exp1_representation_hypotheses.md). These instrument
 examples are assistant-drafted, not participant text. The source annotations
 above remain a separate record: no model prediction fills or approves them.
 
@@ -80,7 +80,7 @@ nonbinary descriptions. This change does not invent finer calibration labels.
 To prepare exact-text annotation tables without replacing existing reviews:
 
 ```bash
-python scripts/prepare_annotation_templates.py --out data/derived/annotation_templates
+python scripts/exp1_prepare_annotation_templates.py --out data/derived/annotation_templates
 ```
 
 Copy `calibration_targets_template.csv` to a separately named reviewed file. Its
@@ -93,7 +93,7 @@ held-out performance to invent or revise target definitions.
 Pass the completed file to a **new** measurement run directory:
 
 ```bash
-python scripts/analyze_representations.py --targets data/annotations/calibration_targets.csv \
+python scripts/exp1_analyze_representations.py --targets data/annotations/calibration_targets.csv \
   --out outputs/representations_finer
 ```
 

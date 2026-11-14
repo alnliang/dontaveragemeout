@@ -1,6 +1,6 @@
 #!/bin/bash
 # Submit N chained copies of jobs/debug.sbatch; each starts after the previous one ends (any exit state).
-# Usage (repo root): bash jobs/chain.sh N scripts/run_exp1.py --split dev
+# Usage (repo root): bash jobs/chain.sh N scripts/exp1_behavior_run.py --split dev
 set -euo pipefail
 n=$1; shift
 prev=""

@@ -53,7 +53,7 @@ def main():
     )
     report["ok"] = (hook_diff == 0 and report["deterministic"] and report["no_think_text"]
                     and report["distinct_first_label_tokens"])
-    out_dir = OUTPUTS / "check_model"
+    out_dir = OUTPUTS / "site_check_model"
     write_env(out_dir, cfg)
     (out_dir / "check_model.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=float))
     print(json.dumps({k: v for k, v in report.items() if k not in ("task_a", "model")}, indent=2, default=float))

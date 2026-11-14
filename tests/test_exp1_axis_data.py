@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from averagemeout.axis_data import (
+from averagemeout.exp1_axis_data import (
     AXIS_CALIBRATION, AXIS_RELATIONS, AXIS_TARGETS, SOURCE_ANNOTATION_COLUMNS,
     load_axis_calibration, source_identity_rows, validate_axis_annotations,
     validate_source_annotations,

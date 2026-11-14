@@ -7,7 +7,7 @@
 #SBATCH -J pl-driver
 #SBATCH --output=slurm-%j.out
 # Driver + CPU finalize of the automatic pipeline (see scripts/pipeline_driver.sh).
-# Usage (repo root, HF_HOME exported): sbatch --export=ALL jobs/driver.sbatch [LEGACY_JOB_ID ...]
+# Usage (repo root, HF_HOME exported): sbatch --export=ALL jobs/pipeline_driver.sbatch [LEGACY_JOB_ID ...]
 set -uo pipefail
 export HF_HOME="${HF_HOME:-/project2/vsharan_1986/aqliang/hf}"
 cd "${SLURM_SUBMIT_DIR}"

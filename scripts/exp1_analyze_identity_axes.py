@@ -10,10 +10,10 @@ from pathlib import Path
 
 import numpy as np
 
-from averagemeout import identity_axes as A, representations as R
+from averagemeout import exp1_identity_axes as A, exp1_representations as R
 from averagemeout.activation_cache import load_activation_cache, check_compatible
-from averagemeout.axis_data import AXIS_CALIBRATION, load_axis_calibration
-from averagemeout.axis_workflow import frozen_site
+from averagemeout.exp1_axis_data import AXIS_CALIBRATION, load_axis_calibration
+from averagemeout.exp1_axis_workflow import frozen_site
 from averagemeout.data import OUTPUTS, file_sha256, load_config, read_csv_exact, write_env
 
 

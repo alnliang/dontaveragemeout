@@ -49,7 +49,7 @@ FILLERS = ("I've been learning to juggle", '"My favorite snack is popcorn with t
 
 
 def detail_only_conditions(split, root=None, limit=None):
-    """Inputs for the cancel-vs-dimension decomposition. Per unique Exp 2 detail A: A0 (detail alone), N<k>A (neutral
+    """Inputs for the detail-only run. Per unique Exp 2 detail A: A0 (detail alone), N<k>A (neutral
     sentence k + detail) and, per identity-detail pair, IA (the Exp 2 identity + detail text). Per unique identity I:
     I and IF<j> (identity + bland filler j). Once per split: N<k> (neutral sentence), F<j> (filler alone) and N<k>F<j>.
     `detail` is the suffix of the text that is the added sentence (the span read at the detail tokens); it is empty

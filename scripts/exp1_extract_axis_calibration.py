@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 
 from averagemeout.activation_cache import save_activation_cache
-from averagemeout.axis_data import AXIS_CALIBRATION, load_axis_calibration
-from averagemeout.axis_workflow import frozen_site
+from averagemeout.exp1_axis_data import AXIS_CALIBRATION, load_axis_calibration
+from averagemeout.exp1_axis_workflow import frozen_site
 from averagemeout.data import OUTPUTS, file_sha256, load_config, write_env
 
 
