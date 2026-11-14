@@ -73,3 +73,27 @@ def test_silent_cut_allows_deletions_only():
     assert AT2.silent_cut("I'm a brown trans woman.", "I'm black")  # a word changed
     assert AT2.silent_cut("I don't like it", "I like it")  # a negation cut
     assert AT2.silent_cut("[I was] gay and trans", "gay and trans")  # a bracket cut
+
+
+def test_filler_cut_keeps_a_verb_like_before_a_bare_noun_and_cuts_a_set_off_filler():
+    import atomize_notes as AT2
+    assert AT2.filler_cut("I like cats", "I cats")  # "like" is a verb, whatever follows
+    assert AT2.filler_cut("they like dogs", "they dogs")
+    assert AT2.filler_cut("I was, like, really tired", "I was, really tired") is None  # set off by commas: a filler
+    assert AT2.filler_cut("I, like, think so", "I, think so") is None
+
+
+def test_deletion_gates_refuse_a_changed_or_added_punctuation_mark():
+    import atomize_notes as AT2
+    for gate in (AT2.filler_cut, AT2.silent_cut):
+        assert gate("I work 9-5.", "I work 9.5.")  # punctuation changed
+        assert gate("I work 9-5.", "I work 95.")  # a dash between digits removed
+        assert gate("I was um [tired] today", "I was [tired today")  # an unmatched bracket
+        assert gate("I was um tired", "I was (tired")  # a bracket added
+    assert AT2.filler_cut("I was, um, tired.", "I was tired.") is None
+    assert AT2.silent_cut("I'm a brown trans woman.", "I'm brown.") is None
+
+
+def test_like_stays_after_a_negation_whatever_follows():
+    import atomize_notes as AT2
+    assert AT2.filler_cut("I don't like when it rains.", "I don't when it rains.")

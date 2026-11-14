@@ -334,6 +334,25 @@ person checks. No pipeline is selected under section 6.
   4,350 reviewed combinations. Outputs `audited_notes_pass3.csv` to `audited_notes_pass6.csv` and their decisions files;
   `build_expansion.py` re-checks every note against the transcript through the whole chain.
 
+- *Cluster clean-up, duplicates, Gender Expression (2026-11-14):* Alan's and Katie's sheet edits led to three more
+  passes on the P6 set. (7) `--clusters`: Identity Self-Description keeps gender identity only, Hometown keeps at most
+  two notes saying where the narrator is from (born, grew up), Hobbies/Affinities keeps hobbies and interests (chores
+  like "I mowed the lawn" go); other notes move to a fitting cluster or are dropped, and moves into the three
+  clusters or Age are refused. (8) `--dedupe`: one request per narrator finds notes of one cluster that state the same
+  fact (Byron's two "dressed up on weekends" notes); only deletions, invalid groups are ignored (28 dropped).
+  (9) `--expression`: Gender Expression keeps what the narrator does or how they present; a plain statement of
+  identity ("I am a girl") moves to Identity Self-Description (19 moved, 11 dropped). Names are not Gender
+  Expression unless the quote speaks of the name in a gendered way: nine such notes were deleted in
+  `data/expansion/silver_human_edits.csv` (editor Alan). Katie's 11 new sheet edits are in the same file. Codex review
+  fixes: filler/silent cuts also compare punctuation and keep "like" as a verb, two-item lists are screened, and
+  `build --character` no longer crashes when every note is dropped. Two more passes: `--community` (pass 10: Community
+  only for belonging to a group; 230 kept, 96 dropped, 58 moved) and `--career` (pass 11: one Career/Work note per
+  field or occupation, more only for a career switch or distinct aspects; 283 kept, 199 dropped, 9 moved). Alan's
+  three later sheet edits (two Dezi deletions, one Appel trim) are in the edits file. Result: 2,768 notes, 2,568
+  pairs, 4,305 reviewed combinations (prompts `system7` to `system11`; outputs `audited_notes_pass7.csv` to
+  `audited_notes_pass11.csv`). Known judgement calls: Che Gossett's "I went to Palestine in 2014" ended in
+  Community (pass 10 moved it to Career/Work, pass 11 moved it back).
+
 - *One fact per note (2026-11-12):* the team's affinity-diagram rule is that every note holds one fact and is clear
   without the interview. `scripts/atomize_notes.py` (prompt in `configs/atomize_prompt.yaml`, outside the frozen
   prompts) turns each silver quote into notes in the team's style. It cuts each quote to one fact, resolves references

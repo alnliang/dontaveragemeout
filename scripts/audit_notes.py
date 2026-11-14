@@ -50,9 +50,30 @@ IDENTITY_CLUSTERS = ["Race", "Religion", "Sexual Orientation", "Pronouns", "Iden
 OUT6 = OUTPUTS / "expansion" / "audited_notes_pass6.csv"  # pass 6: Personality/Characteristics by character, list notes split (--character)
 DECISIONS6 = OUTPUTS / "expansion" / "audited_decisions_pass6.csv"
 LIST_SCREEN = re.compile(r"(?:,|;|\band\b|\bor\b)(?=[^,;]*(?:,|;|\band\b|\bor\b))|\b(?:anti|non|pro)-\w+.*\b(?:anti|non|pro)-\w+", re.I)
+TWO_NAMES = re.compile(r"\b[A-Z][\w'’.-]*(?: [A-Z][\w'’.-]*)* (?:and|or) (?:[Tt]he )?(?!I\b)[A-Z]")  # "Majestic and The Basement"
+
 MAX_BRACKET3 = 6  # pass 3 may restate a missing subject in full, like "[I'm going back to school]"
 # A note is first person when it holds one of these anywhere (brackets included); "we" counts when it includes the narrator.
 FIRST_PERSON = re.compile(r"\b(?:i|i['’](?:m|ve|d|ll)|me|my|mine|myself|we|we['’](?:re|ve|d|ll)|us|our|ours|ourselves)\b", re.I)
+OUT7 = OUTPUTS / "expansion" / "audited_notes_pass7.csv"  # pass 7: Identity Self-Description by gender, Hometown by origin, Hobbies (--clusters)
+DECISIONS7 = OUTPUTS / "expansion" / "audited_decisions_pass7.csv"
+OUT8 = OUTPUTS / "expansion" / "audited_notes_pass8.csv"  # pass 8: duplicates inside a narrator and cluster (--dedupe)
+DECISIONS8 = OUTPUTS / "expansion" / "audited_decisions_pass8.csv"
+OUT9 = OUTPUTS / "expansion" / "audited_notes_pass9.csv"  # pass 9: Gender Expression is what the narrator does or how they present, not a statement of identity (--expression)
+DECISIONS9 = OUTPUTS / "expansion" / "audited_decisions_pass9.csv"
+EXPRESSION = ["Gender Expression/Social Experiments"]
+OUT10 = OUTPUTS / "expansion" / "audited_notes_pass10.csv"  # pass 10: Community is strictly belonging to a group (--community)
+DECISIONS10 = OUTPUTS / "expansion" / "audited_decisions_pass10.csv"
+COMMUNITY = ["Community"]
+OUT11 = OUTPUTS / "expansion" / "audited_notes_pass11.csv"  # pass 11: Career/Work holds one note per field, more only for a switch or a distinct aspect (--career)
+DECISIONS11 = OUTPUTS / "expansion" / "audited_decisions_pass11.csv"
+CAREER = ["Career/Work"]
+# mode -> (clusters read, clusters a move may not go to, prompt number)
+MODES = {None: (None, None, 7), "expression": (EXPRESSION, EXPRESSION + ["Age", "Hometown", "Hobbies/Affinities"], 9),
+         "community": (COMMUNITY, COMMUNITY + ["Age", "Hometown", "Hobbies/Affinities"], 10),
+         "career": (CAREER, CAREER + ["Age", "Hometown", "Hobbies/Affinities"], 11)}
+PASS7_CLUSTERS = ["Identity Self-Description", "Hometown", "Hobbies/Affinities"]
+MAX_HOMETOWN = 2
 PINK = ROOT / "data" / "expansion" / "silver_pink_rows.csv"
 GOLD = ROOT / "data" / "raw" / "sheet1.csv"
 WIDTH = 400  # characters of conversation on each side of a quote
@@ -424,7 +445,7 @@ def build_identity(notes, responses):
 
 def character_notes(notes):
     """The notes pass 6 reads: all of Personality/Characteristics, plus list-shaped notes of any cluster."""
-    shaped = notes["note"].map(lambda n: bool(LIST_SCREEN.search(n))) & ~notes["note_cluster"].isin(["Age"] + IDENTITY_CLUSTERS)
+    shaped = notes["note"].map(lambda n: bool(LIST_SCREEN.search(n) or TWO_NAMES.search(n))) & ~notes["note_cluster"].isin(["Age"] + IDENTITY_CLUSTERS)
     return notes[(notes["note_cluster"] == "Personality/Characteristics") | shaped]
 
 
@@ -501,7 +522,7 @@ def build_character(notes, responses):
             rows.append(base)
         log.append(dict(narrator=r.narrator, nid=r.nid, cluster=r.note_cluster, before=r.note, decision=d,
                         after=" || ".join(t for t, _ in parts), why=why))
-    out = pd.DataFrame(rows).drop(columns="nid")
+    out = pd.DataFrame(rows, columns=[c for c in notes.columns if c != "nid"])
     out = out.drop_duplicates(["narrator", "note"]).reset_index(drop=True)
     out, overlap_dropped = drop_overlaps(out)
     back = pd.Series([k in pink for k in zip(out["narrator"], out["note"])], index=out.index, dtype=bool)
@@ -509,6 +530,161 @@ def build_character(notes, responses):
     decisions = pd.DataFrame(log)
     return out, decisions, dict(unanswered=unanswered, split_refused=split_failed, overlap_dropped=overlap_dropped,
                                 **{k: v for k, v in decisions["decision"].value_counts().to_dict().items() if k != "unanswered"}, final_notes=len(out))
+
+
+def cluster_notes(notes, clusters=PASS7_CLUSTERS):
+    return notes[notes["note_cluster"].isin(clusters)]
+
+
+def expression_notes(notes):
+    return cluster_notes(notes, EXPRESSION)
+
+
+def community_notes(notes):
+    return cluster_notes(notes, COMMUNITY)
+
+
+def cluster_request(narrator, notes, model, expr=None):
+    """One request holding `narrator`'s Identity Self-Description, Hometown and Hobbies/Affinities notes (with_ids)."""
+    p = prompt()
+    rows = cluster_notes(notes[notes["narrator"] == narrator], MODES[expr][0] or PASS7_CLUSTERS).sort_values(["start", "nid"], kind="stable")
+    blocks = []
+    for (start, end), g in rows.groupby(["start", "end"], sort=True):
+        lines = "\n".join(f'  note {r.nid} (cluster: {r.note_cluster}): "{r.note}"' for r in g.itertuples())
+        blocks.append(f"{C.passage(narrator, int(start), int(end), WIDTH)}\n{lines}")
+    others = "\n".join(f"- {c}: {C.prompts()['clusters'][c]}" for c in C.CLUSTERS if c not in (MODES[expr][0] or PASS7_CLUSTERS + ["Age"]))
+    item = {"type": "object", "additionalProperties": False, "required": ["id", "decision", "cluster", "reason"],
+            "properties": {"id": {"type": "string"}, "decision": {"type": "string", "enum": ["keep", "move", "drop"]},
+                           "cluster": {"type": "string"}, "reason": {"type": "string"}}}
+    req = dict(pipeline=f"audit{MODES[expr][2]}", narrator=narrator, group="all", sample=0, model=model, system=p[f"system{MODES[expr][2]}"],
+               transcript="", task=p[f"task{MODES[expr][2]}"].format(clusters=others, narrator=narrator, items="\n\n".join(blocks)),
+               schema={"type": "object", "additionalProperties": False, "required": ["audit"],
+                       "properties": {"audit": {"type": "array", "items": item}}})
+    return dict(req, id=C.request_id(req))
+
+
+def build_clusters(notes, responses, expr=None):
+    """(final notes, one row per note read with its decision, counts). A move must go outside the three clusters and
+    Age (else the note stays), and not into a Race/Religion/Sexual Orientation/Pronouns cluster the narrator already
+    has a note in (then it is dropped); a narrator keeps at most MAX_HOMETOWN Hometown notes (the earliest kept)."""
+    by_id = {r["id"]: r for r in responses}
+    model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
+    pink = pink_keys()
+    log, drop_idx, new_cluster, unanswered = [], set(), {}, 0
+    one_each = [c for c in IDENTITY_CLUSTERS if c != "Identity Self-Description"]
+    taken = {(r.narrator, r.note_cluster) for r in notes.itertuples() if r.note_cluster in one_each}
+    hometown = {}
+    read = cluster_notes(notes, MODES[expr][0] or PASS7_CLUSTERS)
+    for narrator in sorted(read["narrator"].unique()):
+        ans = answers(narrator, cluster_request(narrator, notes, model, expr), by_id)
+        for r in read[read["narrator"] == narrator].sort_values(["start", "nid"], kind="stable").itertuples():
+            a = ans.get(r.nid)
+            if a is None:
+                unanswered += not ans
+                d, why, target = "skipped", "model skipped it; kept", r.note_cluster
+            else:
+                d, why, target = a["decision"], a["reason"], r.note_cluster
+                if d == "move":
+                    c = a["cluster"]
+                    if c not in C.CLUSTERS or c in (MODES[expr][1] or PASS7_CLUSTERS) or c == "Age":
+                        d, why = "keep", f"invalid move target {c!r}; kept"
+                    elif c in one_each and (narrator, c) in taken:
+                        d, why = "drop", f"{c} already has a note of this narrator"
+                    else:
+                        target, why = c, f"moved to {c}"
+                        taken.add((narrator, c))
+            if d != "drop" and target == "Hometown":
+                hometown[narrator] = hometown.get(narrator, 0) + 1
+                if hometown[narrator] > MAX_HOMETOWN:
+                    d, why, target = "drop", f"more than {MAX_HOMETOWN} Hometown notes", r.note_cluster
+            if d == "drop":
+                drop_idx.add(r.Index)
+            elif target != r.note_cluster:
+                new_cluster[r.Index] = target
+            log.append(dict(narrator=narrator, nid=r.nid, cluster=r.note_cluster, before=r.note, decision=d, after=target, why=why))
+    out = notes.drop(index=list(drop_idx))
+    out = out.assign(note_cluster=[new_cluster.get(i, c) for i, c in zip(out.index, out["note_cluster"])]).drop(columns="nid")
+    before = len(out)
+    out = out.drop_duplicates(["narrator", "note"]).reset_index(drop=True)
+    out, overlap_dropped = drop_overlaps(out)
+    back = pd.Series([k in pink for k in zip(out["narrator"], out["note"])], index=out.index, dtype=bool)
+    out = out[~back].reset_index(drop=True)
+    decisions = pd.DataFrame(log, columns=["narrator", "nid", "cluster", "before", "decision", "after", "why"])
+    return out, decisions, dict(unanswered=unanswered, overlap_dropped=overlap_dropped,
+                                **{k: v for k, v in decisions["decision"].value_counts().to_dict().items()}, final_notes=len(out))
+
+
+def build_expression(notes, responses):
+    return build_clusters(notes, responses, expr="expression")
+
+
+def expression_request(narrator, notes, model):
+    return cluster_request(narrator, notes, model, expr="expression")
+
+
+def career_notes(notes):
+    return cluster_notes(notes, CAREER)
+
+
+def build_career(notes, responses):
+    return build_clusters(notes, responses, expr="career")
+
+
+def career_request(narrator, notes, model):
+    return cluster_request(narrator, notes, model, expr="career")
+
+
+def build_community(notes, responses):
+    return build_clusters(notes, responses, expr="community")
+
+
+def community_request(narrator, notes, model):
+    return cluster_request(narrator, notes, model, expr="community")
+
+
+def dedupe_request(narrator, notes, model):
+    """One request with every note of `narrator` (with_ids), grouped by cluster."""
+    p = prompt()
+    rows = notes[notes["narrator"] == narrator].sort_values(["note_cluster", "start", "nid"], kind="stable")
+    blocks = ["\n".join([f"{c}:"] + [f'  note {r.nid}: "{r.note}"' for r in g.itertuples()]) for c, g in rows.groupby("note_cluster", sort=True)]
+    item = {"type": "object", "additionalProperties": False, "required": ["keep", "drop", "reason"],
+            "properties": {"keep": {"type": "string"}, "drop": {"type": "array", "items": {"type": "string"}}, "reason": {"type": "string"}}}
+    req = dict(pipeline="audit8", narrator=narrator, group="all", sample=0, model=model, system=p["system8"],
+               transcript="", task=p["task8"].format(narrator=narrator, items="\n\n".join(blocks)),
+               schema={"type": "object", "additionalProperties": False, "required": ["groups"],
+                       "properties": {"groups": {"type": "array", "items": item}}})
+    return dict(req, id=C.request_id(req))
+
+
+def build_dedupe(notes, responses):
+    """(final notes, one row per dropped note, counts). Only deletions: a group is valid when its kept note and every
+    dropped note are notes of this narrator in one cluster; an invalid group is ignored. A note is dropped once."""
+    by_id = {r["id"]: r for r in responses}
+    model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
+    log, drop_idx, unanswered, ignored = [], set(), 0, 0
+    for narrator in sorted(notes["narrator"].unique()):
+        req = dedupe_request(narrator, notes, model)
+        resp = (by_id.get(req["id"]) or {}).get("parsed")
+        if resp is None:
+            unanswered += 1
+            continue
+        mine = notes[notes["narrator"] == narrator].set_index("nid")
+        for g in resp.get("groups", []):
+            ids = [g["keep"]] + list(g["drop"])
+            if (not g["drop"] or g["keep"] in g["drop"] or any(i not in mine.index for i in ids)
+                    or mine.loc[ids, "note_cluster"].nunique() != 1):
+                ignored += 1
+                log.append(dict(narrator=narrator, keep=g["keep"], dropped="", cluster="", kept_note="", dropped_note="", why=f"ignored invalid group: {g['reason']}"))
+                continue
+            for i in g["drop"]:
+                if (narrator, i) in drop_idx or i == g["keep"] or (narrator, g["keep"]) in drop_idx:
+                    continue
+                drop_idx.add((narrator, i))
+                log.append(dict(narrator=narrator, keep=g["keep"], dropped=i, cluster=mine.at[i, "note_cluster"],
+                                kept_note=mine.at[g["keep"], "note"], dropped_note=mine.at[i, "note"], why=g["reason"]))
+    out = notes[[(a, b) not in drop_idx for a, b in zip(notes["narrator"], notes["nid"])]].drop(columns="nid").reset_index(drop=True)
+    return out, pd.DataFrame(log, columns=["narrator", "keep", "dropped", "cluster", "kept_note", "dropped_note", "why"]), dict(
+        unanswered=unanswered, dropped=len(drop_idx), groups_ignored=ignored, final_notes=len(out))
 
 
 def pink_split():
@@ -576,10 +752,48 @@ def main():
                     help="pass 5: one note per narrator in Race, Religion, Sexual Orientation, Pronouns, Identity Self-Description")
     ap.add_argument("--character", action="store_true",
                     help="pass 6: Personality/Characteristics holds character; list notes are split one per item")
+    ap.add_argument("--clusters", action="store_true",
+                    help="pass 7: Identity Self-Description holds gender identity, Hometown where the narrator is from, Hobbies hobbies")
+    ap.add_argument("--dedupe", action="store_true",
+                    help="pass 8: drop notes that repeat another note of the same narrator and cluster")
+    ap.add_argument("--expression", action="store_true",
+                    help="pass 9: Gender Expression holds what the narrator does or how they present; plain identity statements move to Identity Self-Description")
+    ap.add_argument("--community", action="store_true",
+                    help="pass 10: Community holds only belonging to a group (a congregation, team, club, online or friend group)")
+    ap.add_argument("--career", action="store_true",
+                    help="pass 11: Career/Work holds one note per field or occupation (more for a switch or a distinct aspect)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     if args.pass2 and args.pass3:
         raise SystemExit("choose --pass2 or --pass3")
+    for flag, name, src, dst, dec, builder, requester, keycols in (
+            ("clusters", "pass 7", OUT6, OUT7, DECISIONS7, build_clusters, cluster_request, cluster_notes),
+            ("dedupe", "pass 8", OUT7, OUT8, DECISIONS8, build_dedupe, dedupe_request, None),
+            ("expression", "pass 9", OUT8, OUT9, DECISIONS9, build_expression, expression_request, expression_notes),
+            ("community", "pass 10", OUT9, OUT10, DECISIONS10, build_community, community_request, community_notes),
+            ("career", "pass 11", OUT10, OUT11, DECISIONS11, build_career, career_request, career_notes)):
+        if not getattr(args, flag):
+            continue
+        if any([args.pass2, args.pass3, args.fillers, args.identity, args.character]) or args.action not in ("run", "build") or sum(
+                bool(getattr(args, f)) for f in ("clusters", "dedupe", "expression", "community", "career")) > 1:
+            raise SystemExit(f"--{flag} is {name}: only run or build, without the other pass flags")
+        args.notes = args.notes if args.notes != str(NOTES) else str(src)
+        args.out = args.out or str(dst)
+        notes = with_ids(pd.read_csv(args.notes))
+        if args.narrators:
+            notes = notes[notes["narrator"].isin(args.narrators)]
+        cfg = load_config("configs/expansion.yaml")
+        model = dict(cfg["models"]["opus"], alias="opus")
+        if args.action == "build":
+            out, decisions, counts = builder(notes, llm.load_responses("opus"))
+            if counts["unanswered"]:
+                raise SystemExit(f"{counts['unanswered']} narrators have no answer yet: run first ({counts})")
+            out.to_csv(args.out, index=False)
+            decisions.to_csv(dec if not args.narrators else str(args.out) + ".decisions.csv", index=False)
+            return print(f"wrote {args.out}: {counts}")
+        sel = keycols(notes) if keycols else notes
+        reqs = [requester(n, notes, model) for n in sorted(sel["narrator"].unique())]
+        return run_requests(reqs, cfg, args)
     if args.character:
         if args.pass2 or args.pass3 or args.fillers or args.identity or args.action not in ("run", "build"):
             raise SystemExit("--character is pass 6: only run or build, without the other pass flags")

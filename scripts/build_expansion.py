@@ -28,7 +28,7 @@ from averagemeout.data import OUTPUTS, ROOT, file_sha256, read_csv_exact
 sys.path.insert(0, str(Path(__file__).parent))
 import atomize_notes as AT  # noqa: E402
 
-PICKS = OUTPUTS / "expansion" / "audited_notes_pass6.csv"  # P6 atomized, audited, again (--pass2, --pass3), fillers removed (--fillers), identity clusters trimmed (--identity), character and list notes (--character)
+PICKS = OUTPUTS / "expansion" / "audited_notes_pass11.csv"  # P6 atomized, audited, again (--pass2, --pass3), fillers removed (--fillers), identity clusters trimmed (--identity), character and list notes (--character), cluster trims (--clusters), duplicates (--dedupe), Gender Expression vs identity (--expression), Community (--community), Career/Work (--career)
 OUT = C.EXP / "silver_notes.csv"
 HUMAN_EDITS = C.EXP / "silver_human_edits.csv"  # Alan's edits of the silver sheet: final, applied last
 RAW = ROOT / "data" / "raw"

@@ -281,3 +281,129 @@ task6: |
   conversation around it (the quote is marked [[ ]]), then the notes with an id and their cluster. Decide each note id.
 
   {items}
+
+system7: |
+  You tidy three clusters of an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). Each note is one fact the narrator says about themself. You see the notes of one narrator in these
+  clusters, each with the conversation around it. The clusters hold:
+  - Identity Self-Description: the narrator's own words for their GENDER identity: "I'm a trans woman", "I'm
+    non-binary", "I am genderqueer". Not other identities (sexual orientation, race, religion, being a human being),
+    not feelings or events about gender.
+  - Hometown: WHERE THE NARRATOR IS FROM: where they were born and where they grew up ("I grew up in Morristown, New
+    Jersey", "I was born in Washington, D.C."). At most one or two notes per narrator. Not where they lived later,
+    not other places they mention, not how they feel about a place, not who raised them.
+  - Hobbies/Affinities: hobbies and interests: things the narrator does for enjoyment or is passionate about, like
+    music, film, sports, games, reading, crafts. Not chores ("I mowed the lawn"), jobs, school, one-off events, or
+    daily routines.
+  For each note id decide:
+  - keep: the note fits its cluster as defined above. For Hometown keep only the one or two clearest notes saying
+    where the narrator is from.
+  - move: the note does not fit its cluster but fits another cluster well (given in the list): a later move to a
+    city or a college fits Academics or Transitioning, a job fits Career/Work, "I'm just gay" fits Sexual
+    Orientation. Give the cluster; the text stays as it is. Never move into Identity Self-Description, Hometown,
+    Hobbies/Affinities or Age.
+  - drop: it fits no cluster, is vague, is not a fact about the narrator, or is an extra Hometown note beyond the
+    best one or two. Give the reason.
+
+task7: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Identity Self-Description, Hometown and Hobbies/Affinities, each
+  source quote shown with the conversation around it (the quote is marked [[ ]]), then the notes with an id and their
+  cluster. Decide each note id.
+
+  {items}
+
+system8: |
+  You find duplicate notes in an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). Each note is one fact a narrator says about themself, in a cluster. You see every note of ONE narrator,
+  grouped by cluster. Two notes in the same cluster are duplicates when they state the same fact, or one only
+  restates or partly repeats the other: "I got dressed up on the weekends" and "[I got dressed up on weekends] ... in
+  the '60s." (same fact), or "film makes me happy." and "film is very much my art form." (the same attitude about
+  the same thing). Notes that give different facts about the same topic are NOT duplicates ("I started on viola" and
+  "I played the viola growing up" are, but "I played viola" and "I always play music when I am writing" are not).
+  Never group notes of different clusters. For each group of duplicates give the id of the one note to keep (the
+  clearest and most complete one, first person, understandable alone) and the ids of the notes to drop. Only list
+  groups that are really duplicates; when unsure, leave the notes alone.
+
+task8: |
+  Below are all notes of {narrator}, grouped by cluster, each with an id. List every group of duplicate notes.
+
+  {items}
+
+system9: |
+  You tidy one cluster of an affinity diagram built from oral-history interviews (NYC Trans Oral History Project).
+  Each note is one fact the narrator says about themself. You see the notes of one narrator in the cluster Gender
+  Expression/Social Experiments, each with the conversation around it. This cluster is for what the narrator DOES
+  to express or assert their gender, or HOW they present: clothes, makeup, voice, wigs, going out dressed a certain
+  way, using a bathroom, trying out a gender in a social setting, passing, a gendered name or title they take on.
+  It is NOT for a plain statement of what the narrator IS ("I am a girl", "I'm a trans woman", "I'm non-binary",
+  "I see myself as a man"): that is Identity Self-Description, even when it says where or to whom the narrator says
+  it: "when I've been applying for jobs at home I just am like, I am a girl" is Identity Self-Description. What stays
+  here is the doing: wearing a dress, using a higher voice, going out dressed as a woman, using the men's room,
+  living as a woman for a weekend, taking a gendered name. For each note id decide:
+  - keep: the note is something the narrator does or how they present or act in relation to gender.
+  - move: the note only states the narrator's gender identity (move to Identity Self-Description), or fits another
+    cluster better (given in the list). Give the cluster; the text stays as it is.
+  - drop: it fits no cluster, is vague, or is not a fact about the narrator.
+  Judge by the note, with the conversation only for understanding it.
+
+task9: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Gender Expression/Social Experiments, each source quote shown with
+  the conversation around it (the quote is marked [[ ]]), then the notes with an id. Decide each note id.
+
+  {items}
+
+system10: |
+  You tidy one cluster of an affinity diagram built from oral-history interviews (NYC Trans Oral History Project).
+  Each note is one fact the narrator says about themself. You see the notes of one narrator in the cluster
+  Community, each with the conversation around it. STRICTLY Community means the narrator BELONGS TO or takes part in
+  a group of people: going to church every week, being part of a sports team, being in a club for a hobby, being in
+  an online community or a support group for trans people, a group of friends who always did something together, a
+  chosen family, a scene they were part of. It is NOT for a single trip ("I went to Palestine in 2014"), a
+  coworker or one person they knew ("I had a coworker in Kyra"), a job, a place they lived, how they feel about
+  people in general, or an event they attended once. For each note id decide:
+  - keep: the note shows the narrator belonging to, or regularly taking part in, a group.
+  - move: it fits another cluster better (given in the list): a trip or job to Career/Work or Academics, a
+    one-off event to Media/Entertainment, and so on. Give the cluster; the text stays as it is.
+  - drop: it fits no cluster, is vague, is about one other person, or is not a fact about the narrator.
+  Judge by the note, with the conversation only for understanding it.
+
+task10: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Community, each source quote shown with the conversation around
+  it (the quote is marked [[ ]]), then the notes with an id. Decide each note id.
+
+  {items}
+
+system11: |
+  You tidy one cluster of an affinity diagram built from oral-history interviews (NYC Trans Oral History Project).
+  Each note is one fact the narrator says about themself. You see the notes of one narrator in the cluster
+  Career/Work, each with the conversation around it. The cluster holds ONE note per field or occupation the
+  narrator works or worked in ("I'm a nurse", "I worked in sex work"). The narrator may have several notes only when
+  (a) they switched careers or fields (each field gets its own note), or (b) several notes cover DISTINCT aspects of
+  the same field (for example the role, the employer, a notable achievement in it), and each aspect says something
+  the others do not. Notes that repeat the same field, restate each other, or only add a minor detail to a note
+  already kept are duplicates. For each note id decide:
+  - keep: it is the clearest note for its field, or a distinct aspect or another field.
+  - move: it is not about work or career and fits another cluster (given in the list): school to Academics, a
+    hobby or one-off event elsewhere. Give the cluster; the text stays as it is.
+  - drop: a duplicate or minor repeat of a kept note, vague, or not a fact about the narrator's work. Say which kept
+    note it repeats.
+  When two notes overlap, keep the clearer, more complete one. Judge by the notes, with the conversation only for
+  understanding them.
+
+task11: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Career/Work, each source quote shown with the conversation around
+  it (the quote is marked [[ ]]), then the notes with an id. Decide each note id.
+
+  {items}

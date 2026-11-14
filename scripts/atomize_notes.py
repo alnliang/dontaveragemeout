@@ -136,19 +136,46 @@ LEADING_ONLY = {"well", "so", "and", "but"}  # a conjunction is a filler only at
 ALWAYS_VERB = {"not", "look", "looks", "looked", "sound", "sounds", "seem", "seems", "feel", "feels", "something", "anything",
                "nothing", "everything", "exactly", "kind", "sort"}  # "like" after these is a comparison
 AUX = {"i", "you", "we", "they", "he", "she", "who", "people", "would", "do", "did", "does", "will", "don't", "didn't"}
-OBJECT = {"to", "the", "a", "an", "my", "your", "his", "her", "their", "our", "it", "that", "this", "these", "those", "them",
-          "him", "me", "you", "being", "when", "how", "what", "when", "having", "doing", "going"}  # "I like to ..." is a verb
+FILLER_BEFORE = {"maybe", "just", "really", "actually", "so", "very", "pretty", "totally", "literally", "basically", "probably",
+                 "definitely", "kind", "sort", "get", "go", "went", "felt", "feel", "grew", "got", "was", "were", "had", "have",
+                 "said", "saw", "see", "know", "knew", "think", "thought", "made", "make", "took", "take", "came", "come",
+                 "dress", "present", "do", "did", "would", "could", "can", "will", "all", "also", "still", "never", "always",
+                 "sometimes", "often", "only", "even", "now", "then", "there", "here", "in", "on", "at", "for", "when", "if"}  # "I like went": a filler
 FILLER_WORDS = {"um", "uh", "er", "erm", "ah", "like", "you", "know", "i", "mean", "guess", "yeah", "yep", "okay", "ok", "well", "so", "and", "but"}
 FILLER_ANY = re.compile(r"\b(?:um+|uh+|erm?|ah|like|you know|i mean|i guess|yeah|yep|okay|ok|well|so|and|but)\b")
 FILLER_TOKEN = re.compile(r"\[[^\[\]]*\]|\.\.\.|…|[\w]+(?:['’][\w]+)?")
+PUNCT_TOKEN = re.compile(r"\[[^\[\]]*\]|\.\.\.|…|[\w]+(?:['’][\w]+)?|[^\w\s]")  # every mark is a token of its own
+CUTTABLE = {",", ";", ":", ".", "-", "–", "—", "...", "…", '"', "“", "”", "‘", "’", "'"}  # marks that may go with a cut word
+
+
+def tokens(text):
+    return [t.replace("’", "'") for t in PUNCT_TOKEN.findall(text)]
+
+
+def is_word(t):
+    return bool(re.match(r"\w", t)) or t.startswith("[")
+
+
+def punct_cut(a, i1, i2):
+    """Why deleting a[i1:i2] changes more than words: a mark that is not an ordinary one, or one between two digits."""
+    for k in range(i1, i2):
+        t = a[k]
+        if is_word(t):
+            continue
+        if t not in CUTTABLE:
+            return f"a cut removes {t!r}"
+        before, after = a[k - 1] if k else "", a[k + 1] if k + 1 < len(a) else ""
+        if before[:1].isdigit() and after[:1].isdigit():
+            return f"a cut joins digits: {before}{t}{after}"
+    return None
 
 
 def filler_cut(before, after):
     """None if `after` is `before` with only core fillers cut (um, uh, filler "like", you know, I mean, I guess, yeah,
     okay, a repeated word, and a leading and/so/but/well); else why not. A "like" right after a pronoun, "to", "not",
-    "do/did/would" and the like is a verb, so it stays. Brackets and every other word must stay as they were."""
-    a = [t.replace("’", "'") for t in FILLER_TOKEN.findall(before)]
-    b = [t.replace("’", "'") for t in FILLER_TOKEN.findall(after)]
+    "do/did/would" and the like is a verb, so it stays; one set off by commas is a filler. Brackets and every other
+    word and mark must stay as they were (only commas, dashes and the like may go with a cut word)."""
+    a, b = tokens(before), tokens(after)
     if not any(re.match(r"\w", t) for t in b):
         return "no words left"
     sm = difflib.SequenceMatcher(None, [t.lower() for t in a], [t.lower() for t in b], autojunk=False)
@@ -159,29 +186,43 @@ def filler_cut(before, after):
             continue
         if op != "delete":
             return f"changed or added words: {' '.join(a[i1:i2])} -> {' '.join(b[j1:j2])}"
-        run = [t.lower() for t in a[i1:i2]]
+        why = punct_cut(a, i1, i2)
+        if why:
+            return why
+        run = [t.lower() for t in a[i1:i2] if is_word(t)]
         rest = FILLER_ANY.sub(" ", " ".join(run)).split()  # words that are not fillers: only a repeat may remain
         if rest:
             n = len(rest)
-            repeat = [t.lower() for t in a[max(0, i1 - n):i1]] == rest or [t.lower() for t in a[i2:i2 + n]] == rest
+            words = [t.lower() for t in a if is_word(t)]
+            w1 = sum(is_word(t) for t in a[:i1])
+            repeat = words[max(0, w1 - n):w1] == rest or words[w1 + len(run):w1 + len(run) + n] == rest
             if not repeat or any(t.startswith("[") or t == "..." for t in rest):
                 return f"not a filler: {' '.join(run)}"
         fillers = [t for t in run if t in FILLER_WORDS]
         if i1 > 0 and set(fillers) & LEADING_ONLY:
             return f"conjunction cut in the middle: {' '.join(run)}"
-        if "like" in run:
-            prev = a[i1 - 1].lower() if i1 else ""
-            nxt = a[i2].lower() if i2 < len(a) else ""
-            if prev in ALWAYS_VERB or prev.endswith("n't") or ((prev in AUX or prev.endswith("'d") or prev.endswith("'ll")) and nxt in OBJECT):
-                return f"'like' after {prev!r} is a verb or comparison"
+        for k in range(i1, i2):
+            if a[k].lower() == "like":
+                prev = a[k - 1].lower() if k else ""  # a mark before or after means "like" is set off: a filler
+                nxt = a[k + 1].lower() if k + 1 < len(a) else ""
+                if prev in ALWAYS_VERB:
+                    return f"'like' after {prev!r} is a comparison"
+                if (prev in AUX or prev.endswith("n't") or prev.endswith("'d") or prev.endswith("'ll")) and not (
+                        nxt == "," or nxt.endswith(("ly", "ed", "...")) or (nxt in FILLER_BEFORE and not DO_SUPPORT(prev))):  # else "like" is the verb: "I like cats"
+                    return f"'like' after {prev!r} is a verb"
     return None
+
+
+def DO_SUPPORT(w):
+    """After a negation, do-support or a modal, "like" is the verb whatever word follows ("I don't like when it rains")."""
+    return w in {"do", "did", "does", "would", "will", "don't", "didn't"} or w.endswith(("n't", "'d", "'ll"))
 
 
 def silent_cut(before, after):
     """None if `after` is `before` with words deleted and nothing else changed (the first word may change case; a
-    bracket stays whole; no negation is deleted), as the team trimmed the hand-picked notes; else why not."""
-    a = [t.replace("’", "'") for t in FILLER_TOKEN.findall(before)]
-    b = [t.replace("’", "'") for t in FILLER_TOKEN.findall(after)]
+    bracket stays whole; no negation is deleted; only ordinary marks go with a cut word), as the team trimmed the
+    hand-picked notes; else why not."""
+    a, b = tokens(before), tokens(after)
     if not any(re.match(r"\w", t) for t in b):
         return "no words left"
     sm = difflib.SequenceMatcher(None, [t.lower() for t in a], [t.lower() for t in b], autojunk=False)
@@ -195,6 +236,10 @@ def silent_cut(before, after):
             return f"a cut removes a negation: {' '.join(a[i1:i2])}"
         elif any(t.startswith("[") for t in a[i1:i2]):
             return "a cut removes a bracket"
+        else:
+            why = punct_cut(a, i1, i2)
+            if why:
+                return why
     return None
 
 

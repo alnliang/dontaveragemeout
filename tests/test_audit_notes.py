@@ -153,3 +153,62 @@ def test_list_screen_flags_lists_and_character_notes_include_all_personality_not
     assert list(got["note"]) == ["I'm anti-state, anti-borders, anti-police.", "I'm shy."]  # identity clusters are not read
     assert A.LIST_SCREEN.search("I collaborate with A, B, and C")
     assert not A.LIST_SCREEN.search("I like tea.")
+
+
+def test_list_screen_flags_a_two_item_list():
+    import audit_notes as AU
+    assert AU.TWO_NAMES.search("[We'd go to] mostly Majestic and The Basement in Northampton") and not AU.TWO_NAMES.search('Craig and I moved to Los Angeles.')
+
+
+def _n(nid, note, cluster, narrator="N", start=0):
+    return dict(narrator=narrator, nid=nid, note=note, note_cluster=cluster, start=start, end=start + 1, quote=note)
+
+
+def _answer(monkeypatch, name, parsed):
+    monkeypatch.setattr(A, name, lambda narrator, notes, model, *a: {"id": "r"})
+    return [dict(id="r", parsed=parsed)]
+
+
+def test_pass6_build_with_every_note_dropped_keeps_the_columns(monkeypatch):
+    notes = pd.DataFrame([_n("0-1#0", "I'm anti-state, anti-borders.", "Personality/Characteristics")])
+    r = _answer(monkeypatch, "character_request", dict(audit=[dict(id="0-1#0", decision="drop", category="none", reason="x", cluster="", notes=[])]))
+    out, _, _ = A.build_character(notes, r)
+    assert out.empty and "narrator" in out.columns
+
+
+def test_pass7_moves_caps_and_invalid_targets(monkeypatch):
+    notes = pd.DataFrame([_n("0-1#0", "I grew up in Ohio.", "Hometown", start=0), _n("1-2#0", "I was born in Ohio.", "Hometown", start=1),
+                          _n("2-3#0", "I live in Ohio now.", "Hometown", start=2), _n("3-4#0", "I'm just gay.", "Identity Self-Description", start=3),
+                          _n("4-5#0", "I'm queer.", "Identity Self-Description", start=4), _n("5-6#0", "I mowed the lawn.", "Hobbies/Affinities", start=5),
+                          _n("6-7#0", "I like tea.", "Hobbies/Affinities", start=6), _n("7-8#0", "I'm a lesbian.", "Sexual Orientation", start=7)])
+
+    def a(i, d, c="", why="x"):
+        return dict(id=i, decision=d, cluster=c, reason=why)
+    r = _answer(monkeypatch, "cluster_request", dict(audit=[a("0-1#0", "keep"), a("1-2#0", "keep"), a("2-3#0", "keep"),
+                                                            a("3-4#0", "move", "Sexual Orientation"), a("4-5#0", "move", "Hobbies/Affinities"),
+                                                            a("5-6#0", "drop"), a("6-7#0", "keep")]))
+    out, dec, _ = A.build_clusters(notes, r)
+    got = dict(zip(out["note"], out["note_cluster"]))
+    assert "I live in Ohio now." not in got  # a third Hometown note is dropped
+    assert "I'm just gay." not in got  # the narrator already has a Sexual Orientation note
+    assert got["I'm queer."] == "Identity Self-Description"  # a move into Hobbies is invalid: kept where it was
+    assert "I mowed the lawn." not in got and got["I like tea."] == "Hobbies/Affinities"
+
+
+def test_pass8_applies_only_valid_same_cluster_groups(monkeypatch):
+    notes = pd.DataFrame([_n("0-1#0", "I dressed up on weekends.", "Hobbies/Affinities"), _n("1-2#0", "[I dressed up on weekends] in the 60s.", "Hobbies/Affinities", start=1),
+                          _n("2-3#0", "I like tea.", "Hobbies/Affinities", start=2), _n("3-4#0", "I am from Ohio.", "Hometown", start=3)])
+    r = _answer(monkeypatch, "dedupe_request", dict(groups=[dict(keep="0-1#0", drop=["1-2#0"], reason="same fact"),
+                                                           dict(keep="2-3#0", drop=["3-4#0"], reason="different clusters")]))
+    out, dec, counts = A.build_dedupe(notes, r)
+    assert set(out["note"]) == {"I dressed up on weekends.", "I like tea.", "I am from Ohio."}
+    assert counts["dropped"] == 1 and counts["groups_ignored"] == 1
+
+
+def test_pass8_does_not_drop_another_narrators_note_with_the_same_id(monkeypatch):
+    notes = pd.DataFrame([_n("0-1#0", "I like tea.", "Hobbies/Affinities", narrator="A"), _n("1-2#0", "I drink tea.", "Hobbies/Affinities", narrator="A", start=1),
+                          _n("1-2#0", "I like jazz.", "Hobbies/Affinities", narrator="B", start=1)])
+    monkeypatch.setattr(A, "dedupe_request", lambda narrator, notes, model: {"id": narrator})
+    r = [dict(id="A", parsed=dict(groups=[dict(keep="0-1#0", drop=["1-2#0"], reason="same")])), dict(id="B", parsed=dict(groups=[]))]
+    out, _, counts = A.build_dedupe(notes, r)
+    assert set(out["note"]) == {"I like tea.", "I like jazz."} and counts["dropped"] == 1
