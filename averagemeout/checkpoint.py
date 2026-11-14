@@ -67,6 +67,26 @@ class Partial:
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
+def _norm(signature):
+    return json.loads(json.dumps(signature, sort_keys=True))
+
+
+def is_complete(out, signature):
+    """True if `out` holds a finished run made with this signature; ValueError if it is a different run."""
+    marker = Path(out) / "complete.json"
+    if not marker.exists():
+        return False
+    if json.loads(marker.read_text()) != _norm(signature):
+        raise ValueError(f"{out} holds a finished run with different settings (smoke limit, split, model, probes, "
+                         "prompts or inputs); use another --out or --overwrite")
+    return True
+
+
+def mark_complete(out, signature):
+    """Written after every final output; its presence is what 'complete' means."""
+    Partial._write(Path(out) / "complete.json", json.dumps(_norm(signature), indent=2))
+
+
 def run_with_budget(items, partial, compute, time_budget, started, flush_every=25, label="texts"):
     """Compute `compute(text_id, text) -> (row, vector)` for items (list of (text_id, text)) not yet in `partial`.
 

@@ -9,8 +9,8 @@ import pandas as pd
 
 from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache, cache_metadata
-from averagemeout.checkpoint import Partial, run_with_budget
-from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_exact, write_env
+from averagemeout.checkpoint import Partial, is_complete, mark_complete, run_with_budget
+from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_exact, text_id, write_env
 from averagemeout.experimental_inputs import paired_conditions, unique_texts
 
 
@@ -38,13 +38,19 @@ def run(args):
     kind = "experiments" if args.source == "pairs" else "combinations"
     cache = Path(args.cache_dir) if args.cache_dir else OUTPUTS / "activations" / kind / args.split
     out = Path(args.out) if args.out else OUTPUTS / kind / args.split
-    if not args.overwrite and (out / "scores.csv").exists() and args.time_budget is not None:
-        print(f"ALREADY COMPLETE: {out}")
-        return
+    signature = {"split": args.split, "source": args.source, "limit": args.limit, "model": cfg["model"],
+                 "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes, "n_texts": len(index),
+                 "texts_sha256": text_id("\n".join(index.text_id)), "cache_dir": str(cache), "out": str(out),
+                 "bundle": args.representation_bundle or args.axis_bundle}
     if args.overwrite:
         shutil.rmtree(out / "partial", ignore_errors=True)
-    if not args.overwrite and ((cache.exists() and any(cache.iterdir()))
-                               or (out.exists() and any(p.name != "partial" for p in out.iterdir()))):
+    # An unfinished finalization (partial/ without complete.json) is resumed and its files are rewritten.
+    resuming = (out / "partial").exists() and not (out / "complete.json").exists()
+    if not args.overwrite and args.time_budget is not None and is_complete(out, signature):
+        print(f"ALREADY COMPLETE: {out}")
+        return
+    if not args.overwrite and not resuming and (
+            (cache.exists() and any(cache.iterdir())) or (out.exists() and any(p.name != "partial" for p in out.iterdir()))):
         raise FileExistsError("Extraction outputs exist; choose new --cache-dir/--out or pass --overwrite")
     if not site.get("validated"):
         print("NOT VALIDATED: extraction is exploratory; probe interpretations have not passed validation")
@@ -67,9 +73,7 @@ def run(args):
     from averagemeout import model as M
     tok, model = M.load(cfg)
     out.mkdir(parents=True, exist_ok=True)
-    partial = Partial(out, {"split": args.split, "source": args.source, "limit": args.limit, "model": cfg["model"],
-                            "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
-                            "n_texts": len(index)})
+    partial = Partial(out, signature)
 
     def compute(tid, text):
         r = M.render(tok, M.BARE, text, cfg)
@@ -81,7 +85,7 @@ def run(args):
     rows, states = partial.load(list(index.text_id))
     n_tokens = [r["n_tokens"] for r in rows]
     index["n_tokens"] = n_tokens
-    save_activation_cache(cache, index, states, cfg, site, overwrite=args.overwrite,
+    save_activation_cache(cache, index, states, cfg, site, overwrite=args.overwrite or resuming,
                           extra={"source": args.source, "split": args.split,
                                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
                                  "smoke_limit": args.limit})
@@ -105,6 +109,7 @@ def run(args):
         "representation_models": bundle["metadata"]["frozen_file_sha256"] if bundle and args.representation_bundle else None,
         "axis_models": bundle["metadata"]["frozen_file_sha256"] if bundle and args.axis_bundle else None}, indent=2) + "\n")
     write_env(out, cfg)
+    mark_complete(out, signature)
     partial.clear()
     print(f"Saved {len(index)} unique vectors to {cache}; affine scores and mappings to {out}")
 

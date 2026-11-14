@@ -94,7 +94,29 @@ class ResumeEqualsOneRunTests(unittest.TestCase):
                     self.assertEqual((root / "one" / name).read_bytes(), (root / "two" / name).read_bytes(), name)
                 np.testing.assert_array_equal(np.load(root / "c1" / "vectors.npy") if (root / "c1" / "vectors.npy").exists()
                                               else _first_npy(root / "c1"), _first_npy(root / "c2"))
-                mod.run(mod.parser().parse_args(two + ["--time-budget", "1000"]))  # complete: exits quietly
+                with contextlib.redirect_stdout(io.StringIO()) as buf:
+                    mod.run(mod.parser().parse_args(two + ["--time-budget", "1000"]))
+                self.assertIn("ALREADY COMPLETE", buf.getvalue())
+                # A finished smoke run must not satisfy a different (full) run.
+                full = ["--source", "pairs", "--out", str(root / "two"), "--cache-dir", str(root / "c2")]
+                with self.assertRaises(ValueError):
+                    mod.run(mod.parser().parse_args(full + ["--time-budget", "1000"]))
+                # Killed after some outputs but before the completion marker: the next job redoes the finalization.
+                (root / "two" / "complete.json").unlink()
+                (root / "two" / "partial").mkdir()
+                Partial(root / "two", {"x": 1})  # a partial left by a different run
+                with self.assertRaises(ValueError):
+                    mod.run(mod.parser().parse_args(two + ["--time-budget", "1000"]))
+                three = ["--source", "pairs", "--limit", "3", "--out", str(root / "three"), "--cache-dir", str(root / "c3")]
+                with patch.object(mod, "mark_complete", side_effect=RuntimeError("killed")):
+                    with self.assertRaises(RuntimeError):
+                        mod.run(mod.parser().parse_args(three + ["--time-budget", "1000"]))
+                self.assertTrue((root / "three" / "scores.csv").exists())
+                self.assertFalse((root / "three" / "complete.json").exists())
+                mod.run(mod.parser().parse_args(three + ["--time-budget", "1000"]))  # redoes the finalization
+                self.assertTrue((root / "three" / "complete.json").exists())
+                self.assertFalse((root / "three" / "partial").exists())
+                self.assertEqual((root / "one" / "scores.csv").read_bytes(), (root / "three" / "scores.csv").read_bytes())
 
 
 def _first_npy(path):
