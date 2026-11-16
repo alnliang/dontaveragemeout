@@ -55,6 +55,8 @@ Scripts are in `scripts/`, library code in `averagemeout/`, CARC wrappers in `jo
 - Fitting the two axes and scoring narrators: `exp1_analyze_identity_axes.py`; `averagemeout/exp1_identity_axes.py`,
   `exp1_axis_workflow.py`, `exp1_representations.py`. Output: `outputs/identity_axes/`.
 - Design: `docs/exp1_representation_hypotheses.md`, `docs/evaluation_plan.md`.
+- Optional display with a training genderless reference at `(0, 0)`:
+  `scripts/exp1_plot_identity_axes.py`; see [axis display](docs/identity_axis_display.md).
 - Tests: `test_exp1_axis_data.py`, `test_exp1_axis_workflow.py`, `test_exp1_identity_axes.py`,
   `test_exp1_representations.py`, `test_calibration.py`, `test_site_train_probes.py`.
 - Supporting pronoun run: `exp1_pronoun_readout.py`, `jobs/exp1_pronouns.sbatch` (`--source pronouns`);
@@ -233,6 +235,12 @@ fall in their predicted sign regions. It also reports errors and coordinates. Un
 are excluded from supervised axis fitting and axis accuracy; their scores remain available for diagnostics.
 Their location alone cannot establish genderless identity. A two-dimensional scatter plot or higher
 classification accuracy, by itself, is not evidence for this specific semantic arrangement.
+
+For an optional plot with womanhood on x, manhood on y, and the training genderless
+mean at `(0, 0)`, see [axis display](docs/identity_axis_display.md). This translates
+the display only; raw logits and their decision boundaries remain available.
+The origin is a chosen reference, not an identity classifier. Nonbinary-unspecified
+examples are not assigned to the upper-right corner or to the origin.
 
 For a plumbing check before review, `exp1_extract_axis_calibration.py --draft --calibration
 data/calibration/identity_axes_draft.csv` allows extraction from the pending file. Those cached vectors are not

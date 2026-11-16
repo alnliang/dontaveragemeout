@@ -1,5 +1,6 @@
 outputs/activations/
 outputs/exp3/
+outputs/identity_axis_display/
 data/derived/
 .venv/
 __pycache__/
