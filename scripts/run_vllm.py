@@ -10,22 +10,22 @@ from averagemeout import llm
 from averagemeout.data import load_config
 
 
+# Takes:
+#     req_id: the request id.
+#     out: the vLLM output for one request.
+#     model_id: the model id string.
+# Returns:
+#     A response dict in the API runner's format: id, model, stop_reason, usage, text, parsed, batch.
+# Purpose:
+#     Converts a vLLM output into a cache row. Output that stops early (finish_reason "length") is not parsed.
+# Errors:
+#     A json.JSONDecodeError from the model text is caught and turned into parsed = None.
+# Variables:
+#     gen: the first generated answer.
+#     stop: the stop reason, with "stop" renamed "end_turn".
+#     parsed: the answer as JSON, or None.
+#     usage: input and output token counts.
 def record(req_id, out, model_id):
-    """Takes:
-        req_id: the request id.
-        out: the vLLM output for one request.
-        model_id: the model id string.
-    Returns:
-        A response dict in the API runner's format: id, model, stop_reason, usage, text, parsed, batch.
-    Purpose:
-        Converts a vLLM output into a cache row. Output that stops early (finish_reason "length") is not parsed.
-    Errors:
-        A json.JSONDecodeError from the model text is caught and turned into parsed = None.
-    Variables:
-        gen: the first generated answer.
-        stop: the stop reason, with "stop" renamed "end_turn".
-        parsed: the answer as JSON, or None.
-        usage: input and output token counts."""
     gen = out.outputs[0]
     stop = "end_turn" if gen.finish_reason == "stop" else gen.finish_reason
     try:
@@ -36,55 +36,55 @@ def record(req_id, out, model_id):
     return dict(id=req_id, model=model_id, stop_reason=stop, usage=usage, text=gen.text, parsed=parsed, batch=None)
 
 
+# Takes:
+#     tok: the model's tokenizer.
+#     chat: the list of chat messages.
+#     m: the model's config entry.
+# Returns:
+#     The number of tokens in the chat as an int.
+# Purpose:
+#     Counts tokens once the model's chat template is applied, as vLLM applies it.
+# Variables:
+#     ids: the token ids, or a dict that holds them.
 def prompt_tokens(tok, chat, m):
-    """Takes:
-        tok: the model's tokenizer.
-        chat: the list of chat messages.
-        m: the model's config entry.
-    Returns:
-        The number of tokens in the chat as an int.
-    Purpose:
-        Counts tokens once the model's chat template is applied, as vLLM applies it.
-    Variables:
-        ids: the token ids, or a dict that holds them."""
     ids = tok.apply_chat_template(chat, tokenize=True, add_generation_prompt=True,
                                   **(m.get("chat_template_kwargs") or {}))
     return len(ids["input_ids"] if hasattr(ids, "keys") else ids)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Reads the command line, builds the pending requests and runs them in chunks of narrators, saving each chunk's answers before the next starts.
+# Errors:
+#     Stops with SystemExit when the chosen model is not a vLLM model.
+# Variables:
+#     ap: the argument parser.
+#     cfg: the expansion config.
+#     m: the chosen model's config entry.
+#     reqs: all requests.
+#     todo: requests with no cached answer.
+#     engine: the vLLM engine.
+#     tok: the tokenizer.
+#     names: the narrators that have pending requests.
+#     step: how many narrators per chunk.
+#     i: the start of a chunk in names.
+#     part: the requests of the chunk.
+#     chats: the chat messages of the chunk.
+#     c: one chat.
+#     room: the tokens left for the answer in each chat.
+#     r: one request.
+#     left: the room left for one request.
+#     keep: indexes of requests that have enough room.
+#     k: an index in keep.
+#     params: the sampling settings of each kept request.
+#     outs: the model outputs.
+#     f: the open cache file.
+#     out: one output.
+#     row: the cache row to write.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Reads the command line, builds the pending requests and runs them in chunks of narrators, saving each chunk's answers before the next starts.
-    Errors:
-        Stops with SystemExit when the chosen model is not a vLLM model.
-    Variables:
-        ap: the argument parser.
-        cfg: the expansion config.
-        m: the chosen model's config entry.
-        reqs: all requests.
-        todo: requests with no cached answer.
-        engine: the vLLM engine.
-        tok: the tokenizer.
-        names: the narrators that have pending requests.
-        step: how many narrators per chunk.
-        i: the start of a chunk in names.
-        part: the requests of the chunk.
-        chats: the chat messages of the chunk.
-        c: one chat.
-        room: the tokens left for the answer in each chat.
-        r: one request.
-        left: the room left for one request.
-        keep: indexes of requests that have enough room.
-        k: an index in keep.
-        params: the sampling settings of each kept request.
-        outs: the model outputs.
-        f: the open cache file.
-        out: one output.
-        row: the cache row to write."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pipeline", choices=["P0", "P1"], required=True)
     ap.add_argument("--model", required=True, help="a vllm entry of models in configs/expansion.yaml")

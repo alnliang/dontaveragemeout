@@ -20,16 +20,16 @@ EXP = ROOT / "data" / "expansion"
 GOLD_COLS = list(pd.read_csv(ROOT / "data" / "raw" / "miro_assembled.csv", nrows=0).columns)
 
 
+# Checks that decisions are taken from the first answer for each detail and that requests with no parsed answer are skipped.
 def test_decisions_takes_the_first_answer_and_skips_unanswered():
-    """Checks that decisions are taken from the first answer for each detail and that requests with no parsed answer are skipped."""
     reqs = [{"id": "a"}, {"id": "b"}]
     resp = [{"id": "a", "parsed": {"details": [{"id": "k1", "decision": "include", "reason": "r"}]}},
             {"id": "b", "parsed": None}]
     assert AE.decisions(reqs, resp) == {"k1": ("include", "r")}
 
 
+# Checks that silver pairs have the hand-picked column layout, line up with the source file, are quoted, and contain no identity self-description.
 def test_silver_pairs_have_the_gold_layout_and_aligned_source():
-    """Checks that silver pairs have the hand-picked column layout, line up with the source file, are quoted, and contain no identity self-description."""
     pairs = pd.read_csv(EXP / "silver_miro_assembled.csv")
     src = pd.read_csv(EXP / "silver_pairs_source.csv")
     assert list(pairs.columns) == GOLD_COLS
@@ -39,8 +39,8 @@ def test_silver_pairs_have_the_gold_layout_and_aligned_source():
     assert not (pairs["detail_cluster"] == "Identity Self-Description").any()
 
 
+# Checks that eligibility covers every pair, rule decisions are all excludes, and identity-related clusters are never included.
 def test_eligibility_covers_every_pair_and_excludes_identity_clusters():
-    """Checks that eligibility covers every pair, rule decisions are all excludes, and identity-related clusters are never included."""
     src = pd.read_csv(EXP / "silver_pairs_source.csv")
     pairs = pd.read_csv(EXP / "silver_miro_assembled.csv")
     el = pd.read_csv(EXP / "silver_eligibility.csv")

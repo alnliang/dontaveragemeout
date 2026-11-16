@@ -65,28 +65,27 @@ ROWS = [
 ]
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Writes every drafted statement to the draft CSV with its relations and a pending review status.
+# Errors:
+#     AssertionError when an evidence phrase is not found inside its statement; it stops the run.
+# Variables:
+#     cols: the CSV column names.
+#     f: the open output file.
+#     w: the CSV writer.
+#     kind: statement type.
+#     text: the statement.
+#     mr: manhood relation.
+#     wr: womanhood relation.
+#     me: manhood evidence words.
+#     we: womanhood evidence words.
+#     note: note for the reviewer.
+#     ev: one evidence phrase being checked.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Writes every drafted statement to the draft CSV with its relations and a pending review status.
-    Errors:
-        AssertionError when an evidence phrase is not found inside its statement; it stops the run.
-    Variables:
-        cols: the CSV column names.
-        f: the open output file.
-        w: the CSV writer.
-        kind: statement type.
-        text: the statement.
-        mr: manhood relation.
-        wr: womanhood relation.
-        me: manhood evidence words.
-        we: womanhood evidence words.
-        note: note for the reviewer.
-        ev: one evidence phrase being checked.
-    """
     cols = ["text_id", "text", "kind", "manhood_relation", "womanhood_relation", "manhood_evidence",
             "womanhood_evidence", "review_status", "note", "source"]
     with open(OUT, "w", newline="", encoding="utf-8") as f:

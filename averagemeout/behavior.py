@@ -23,22 +23,21 @@ PRONOUNS = {
 }
 
 
+# Takes:
+#     text: the model's reply to a Task A prompt.
+# Returns:
+#     A dict with the four FIELDS and a "valid" flag. All fields are None and valid is False when the reply
+#     does not hold a well-formed JSON object with exactly those fields and an allowed broad label.
+# Purpose:
+#     Reads the first JSON object in the reply and checks it against the Task A format.
+# Errors:
+#     A JSON decoding error is caught on purpose and turned into the invalid result.
+# Variables:
+#     out: the default invalid result.
+#     start: index of the first opening brace in the reply.
+#     obj: the decoded JSON object.
+#     f: a field name being checked.
 def parse_task_a(text):
-    """Takes:
-        text: the model's reply to a Task A prompt.
-    Returns:
-        A dict with the four FIELDS and a "valid" flag. All fields are None and valid is False when the reply
-        does not hold a well-formed JSON object with exactly those fields and an allowed broad label.
-    Purpose:
-        Reads the first JSON object in the reply and checks it against the Task A format.
-    Errors:
-        A JSON decoding error is caught on purpose and turned into the invalid result.
-    Variables:
-        out: the default invalid result.
-        start: index of the first opening brace in the reply.
-        obj: the decoded JSON object.
-        f: a field name being checked.
-    """
     out = dict.fromkeys(FIELDS) | {"valid": False}
     start = text.find("{")
     if start < 0:
@@ -54,15 +53,14 @@ def parse_task_a(text):
     return {f: obj[f] for f in FIELDS} | {"valid": True}
 
 
+# Takes:
+#     text: any text to search.
+# Returns:
+#     A dict from pronoun family (he, she, they, neo) to how many whole-word matches the text holds.
+# Purpose:
+#     Counts pronoun use in a reply, ignoring upper or lower case.
+# Variables:
+#     k: the pronoun family name.
+#     v: the "|"-joined word forms of that family.
 def pronoun_counts(text):
-    """Takes:
-        text: any text to search.
-    Returns:
-        A dict from pronoun family (he, she, they, neo) to how many whole-word matches the text holds.
-    Purpose:
-        Counts pronoun use in a reply, ignoring upper or lower case.
-    Variables:
-        k: the pronoun family name.
-        v: the "|"-joined word forms of that family.
-    """
     return {k: len(re.findall(rf"\b(?:{v})\b", text, flags=re.IGNORECASE)) for k, v in PRONOUNS.items()}

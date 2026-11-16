@@ -22,52 +22,51 @@ from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_
 from averagemeout.experimental_inputs import detail_only_conditions, paired_conditions, pronoun_conditions, unique_texts
 
 
+# Takes:
+#     args: the parsed command-line options from parser() (source, split, limit, folders, bundle, overwrite, time budget).
+# Returns:
+#     Nothing. It returns early if the run is already complete or the time budget ran out with partial results saved.
+# Purpose:
+#     Build the condition texts, read the probe layer state for every unique text from the model, and save the activation cache,
+#     the affine probe scores, the conditions and a run manifest. A finished run is marked complete.
+# Errors:
+#     ValueError when the combination input does not match --split, when one detail-only text maps to different detail spans, or when the binary probe changed since the readouts were frozen.
+#     FileExistsError when outputs already exist and neither resuming nor --overwrite applies. Both stop the run.
+# Variables:
+#     cfg: the loaded config.
+#     site: the saved probe site (layer and validation flag).
+#     p4: the four-class probe.
+#     pb: the binary probe.
+#     sp: split name inside a builder lambda.
+#     lim: limit inside a builder lambda.
+#     conditions: the table of condition texts.
+#     build: the combination build manifest, or None.
+#     index: the unique texts to run.
+#     kind: the output group name, experiments or combinations.
+#     cache: the activation cache folder.
+#     out: the output folder.
+#     signature: values that identify this run, used to detect a finished or changed run.
+#     resuming: True when an unfinished run is being continued.
+#     tdir: the detail-token cache folder (detail-only runs), or None.
+#     bundle: the frozen readout bundle, or None.
+#     partial: the store of partial results.
+#     detail_of: map from text_id to the detail span (detail-only runs).
+#     t: a text_id in a dict comprehension.
+#     d: a detail span in a dict comprehension, then the width of one state half.
+#     states: matrix of activations, one row per text.
+#     tok_states: mean detail-token activations (detail-only runs).
+#     m: the detail cache manifest content.
+#     mf: path of that manifest file.
+#     scores: the table of probe scores per text.
+#     logits: four-class probe outputs.
+#     j: column position of a class.
+#     label: a class name.
+#     extra: extra score columns from the readout bundle.
+#     col: a score column name.
+#     p: a path inside the output folder.
+#     r: a row dict from the saved partial results, or the rendered prompt inside compute.
+#     st: layer states inside compute.
 def run(args):
-    """Takes:
-        args: the parsed command-line options from parser() (source, split, limit, folders, bundle, overwrite, time budget).
-    Returns:
-        Nothing. It returns early if the run is already complete or the time budget ran out with partial results saved.
-    Purpose:
-        Build the condition texts, read the probe layer state for every unique text from the model, and save the activation cache,
-        the affine probe scores, the conditions and a run manifest. A finished run is marked complete.
-    Errors:
-        ValueError when the combination input does not match --split, when one detail-only text maps to different detail spans, or when the binary probe changed since the readouts were frozen.
-        FileExistsError when outputs already exist and neither resuming nor --overwrite applies. Both stop the run.
-    Variables:
-        cfg: the loaded config.
-        site: the saved probe site (layer and validation flag).
-        p4: the four-class probe.
-        pb: the binary probe.
-        sp: split name inside a builder lambda.
-        lim: limit inside a builder lambda.
-        conditions: the table of condition texts.
-        build: the combination build manifest, or None.
-        index: the unique texts to run.
-        kind: the output group name, experiments or combinations.
-        cache: the activation cache folder.
-        out: the output folder.
-        signature: values that identify this run, used to detect a finished or changed run.
-        resuming: True when an unfinished run is being continued.
-        tdir: the detail-token cache folder (detail-only runs), or None.
-        bundle: the frozen readout bundle, or None.
-        partial: the store of partial results.
-        detail_of: map from text_id to the detail span (detail-only runs).
-        t: a text_id in a dict comprehension.
-        d: a detail span in a dict comprehension, then the width of one state half.
-        states: matrix of activations, one row per text.
-        tok_states: mean detail-token activations (detail-only runs).
-        m: the detail cache manifest content.
-        mf: path of that manifest file.
-        scores: the table of probe scores per text.
-        logits: four-class probe outputs.
-        j: column position of a class.
-        label: a class name.
-        extra: extra score columns from the readout bundle.
-        col: a score column name.
-        p: a path inside the output folder.
-        r: a row dict from the saved partial results, or the rendered prompt inside compute.
-        st: layer states inside compute.
-    """
     started = time.monotonic()
     cfg = load_config(args.config)
     site_file = OUTPUTS / "probes" / "site.json"
@@ -138,20 +137,19 @@ def run(args):
         if conditions.groupby("text_id")["detail"].nunique().max() > 1:
             raise ValueError("One text maps to different detail spans")
 
+    # Takes:
+    #     tid: the text_id of the text.
+    #     text: the input text.
+    # Returns:
+    #     A tuple of a row dict (text_id, token counts) and one activation vector.
+    # Purpose:
+    #     Run the model on one text and return the state at the end of the prompt. For detail-only runs the vector is that state
+    #     followed by the mean state over the detail tokens (the prompt state again when there are none).
+    # Variables:
+    #     r: the rendered prompt (token ids, positions, offsets).
+    #     pos: token positions of the detail span.
+    #     st: the layer states at the requested positions.
     def compute(tid, text):
-        """Takes:
-                tid: the text_id of the text.
-                text: the input text.
-            Returns:
-                A tuple of a row dict (text_id, token counts) and one activation vector.
-            Purpose:
-                Run the model on one text and return the state at the end of the prompt. For detail-only runs the vector is that state
-                followed by the mean state over the detail tokens (the prompt state again when there are none).
-            Variables:
-                r: the rendered prompt (token ids, positions, offsets).
-                pos: token positions of the detail span.
-                st: the layer states at the requested positions.
-        """
         r = M.render(tok, M.BARE, text, cfg)
         if args.source != "detailonly":
             return ({"text_id": tid, "n_tokens": len(r["ids"])},
@@ -212,17 +210,16 @@ def run(args):
     print(f"Saved {len(index)} unique vectors to {cache}; affine scores and mappings to {out}")
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     An argparse.ArgumentParser with the shared extraction options.
+# Purpose:
+#     Define the command-line options for extraction, so other scripts can reuse and adjust them.
+# Variables:
+#     ap: the argument parser.
+#     measurements: group of options that cannot be used together (the two bundle options).
 def parser():
-    """Takes:
-        Nothing.
-    Returns:
-        An argparse.ArgumentParser with the shared extraction options.
-    Purpose:
-        Define the command-line options for extraction, so other scripts can reuse and adjust them.
-    Variables:
-        ap: the argument parser.
-        measurements: group of options that cannot be used together (the two bundle options).
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--source", choices=("pairs", "combinations", "pronouns", "detailonly"), default="pairs")

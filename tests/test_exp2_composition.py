@@ -23,24 +23,23 @@ from averagemeout import data as D
 
 
 class CompositionTests(unittest.TestCase):
+    # Takes:
+    #     Nothing.
+    # Returns:
+    #     A tuple of pairs, notes and splits tables built from seven invented rows for three speakers.
+    # Purpose:
+    #     Gives tests a case where one identity string is shared by several people, so a pairing
+    #     across people must never be allowed.
+    # Variables:
+    #     rows: pair rows being built.
+    #     speaker: speaker name of a row.
+    #     baseline: identity text of a row.
+    #     detail: detail text of a row.
+    #     cluster: detail cluster of a row.
+    #     pairs: the pair table.
+    #     notes: the unique detail notes taken from pairs.
+    #     splits: maps each speaker to dev or heldout.
     def fixture(self):
-        """Takes:
-            Nothing.
-        Returns:
-            A tuple of pairs, notes and splits tables built from seven invented rows for three speakers.
-        Purpose:
-            Gives tests a case where one identity string is shared by several people, so a pairing
-            across people must never be allowed.
-        Variables:
-            rows: pair rows being built.
-            speaker: speaker name of a row.
-            baseline: identity text of a row.
-            detail: detail text of a row.
-            cluster: detail cluster of a row.
-            pairs: the pair table.
-            notes: the unique detail notes taken from pairs.
-            splits: maps each speaker to dev or heldout.
-        """
         # Same identity string across people must never permit a cross-person pairing.
         rows = []
         for speaker, baseline, detail, cluster in [
@@ -61,8 +60,8 @@ class CompositionTests(unittest.TestCase):
         splits = pd.DataFrame({"speaker_name": ["One", "Two", "Three"], "split": ["dev", "dev", "heldout"]})
         return pairs, notes, splits
 
+    # Checks that conditions are assembled exactly, shared baselines are deduplicated, the input is not changed and each split keeps only its own speakers.
     def test_exact_assembly_dedup_mapping_and_split_isolation(self):
-        """Checks that conditions are assembled exactly, shared baselines are deduplicated, the input is not changed and each split keeps only its own speakers."""
         pairs, notes, splits = self.fixture()
         before = pairs.copy(deep=True)
         conditions, texts, cases, excluded, review, manifest = C.build_combinations(pairs, notes, splits)
@@ -83,16 +82,16 @@ class CompositionTests(unittest.TestCase):
         heldout = C.build_combinations(pairs, notes, splits, split="heldout")
         self.assertEqual(set(heldout[2].speaker_name), {"Three"})
 
+    # Checks that a baseline differing only in whitespace is not combined with the others.
     def test_whitespace_baselines_never_combined(self):
-        """Checks that a baseline differing only in whitespace is not combined with the others."""
         pairs, notes, splits = self.fixture()
         pairs.loc[1, "reduced_text"] = '"I  have no gender."'
         pairs.loc[1, "full_text"] = pairs.loc[1, "reduced_text"] + "\n\n" + pairs.loc[1, "removed_detail"]
         cases = C.build_combinations(pairs, notes, splits)[2]
         self.assertEqual(set(cases.speaker_name), {"Two"})
 
+    # Checks that only reviewed and approved cases pass the review gate, pending ones are excluded, and an invalid include decision raises ValueError.
     def test_explicit_review_gate_and_exclusions(self):
-        """Checks that only reviewed and approved cases pass the review gate, pending ones are excluded, and an invalid include decision raises ValueError."""
         pairs, notes, splits = self.fixture()
         template = C.build_combinations(pairs, notes, splits)[4]
         template.loc[template.speaker_name == "One", "decision"] = "include"
@@ -105,8 +104,8 @@ class CompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "include requires"):
             C.build_combinations(pairs, notes, splits, review=template)
 
+    # Checks that multi-note blocks, edited excerpts, non-experimental details and overlapping details are excluded with the right reasons.
     def test_composite_edited_excerpt_background_and_containment_excluded(self):
-        """Checks that multi-note blocks, edited excerpts, non-experimental details and overlapping details are excluded with the right reasons."""
         pairs, notes, splits = self.fixture()
         extra = []
         for detail, cluster in [("I paint\n\nI sculpt", "Hobbies/Affinities"), ("An edited excerpt", "Academics"),
@@ -120,8 +119,8 @@ class CompositionTests(unittest.TestCase):
         self.assertTrue(C.details_overlap('"I play drums."', "I play drums in a band"))
         self.assertFalse(C.details_overlap("I like music", "I like painting"))
 
+    # Checks that the per-speaker case cap is repeatable for a seed and that the raw CSV files are not modified.
     def test_seeded_cap_and_raw_files_unchanged(self):
-        """Checks that the per-speaker case cap is repeatable for a seed and that the raw CSV files are not modified."""
         paths = sorted(D.RAW.glob("*.csv"))
         before = {str(p): D.file_sha256(p) for p in paths}
         args = (D.load_pairs(), D.load_notes(), D.load_splits())
@@ -131,23 +130,22 @@ class CompositionTests(unittest.TestCase):
         self.assertTrue((first[2].groupby("speaker_name").size() <= 2).all())
         self.assertEqual(before, {str(p): D.file_sha256(p) for p in paths})
 
+    # Takes:
+    #     conditions: table of conditions with speaker, condition and text id.
+    #     assignments: maps each speaker to a value for each condition.
+    # Returns:
+    #     A DataFrame with one row per unique text id and several score columns.
+    # Purpose:
+    #     Makes invented scores, where logit columns are affine in the base value and probability columns are not.
+    # Errors:
+    #     Fails the test if one text id is given two different values.
+    # Variables:
+    #     values: maps each text id to its value.
+    #     row: one condition row.
+    #     value: the value assigned to that row.
+    #     tid: a text id in the final loop.
+    #     v: the value for that text id.
     def scores(self, conditions, assignments):
-        """Takes:
-            conditions: table of conditions with speaker, condition and text id.
-            assignments: maps each speaker to a value for each condition.
-        Returns:
-            A DataFrame with one row per unique text id and several score columns.
-        Purpose:
-            Makes invented scores, where logit columns are affine in the base value and probability columns are not.
-        Errors:
-            Fails the test if one text id is given two different values.
-        Variables:
-            values: maps each text id to its value.
-            row: one condition row.
-            value: the value assigned to that row.
-            tid: a text id in the final loop.
-            v: the value for that text id.
-        """
         values = {}
         for row in conditions.itertuples():
             value = assignments[row.speaker_name][row.condition]
@@ -158,8 +156,8 @@ class CompositionTests(unittest.TestCase):
                                   repr_residual_logit_genderless=0.5 * v - 9, p_nonbinary=0.5, lp_nonbinary=-0.7)
                              for tid, v in values.items()])
 
+    # Checks that interaction and order effects are computed correctly for additive, cancelling and non-additive speakers.
     def test_additivity_cancellation_interaction_and_order(self):
-        """Checks that interaction and order effects are computed correctly for additive, cancelling and non-additive speakers."""
         conditions = C.build_combinations(*self.fixture())[0]
         scores = self.scores(conditions, {"One": dict(I=1, A=1.6, B=0.5, AB=1.1, BA=1.1),
                                          "Two": dict(I=1, A=2, B=3, AB=5, BA=4)})
@@ -178,8 +176,8 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(out.n_unreviewed, 2)
         self.assertAlmostEqual(cases[(cases.speaker_name == "Two") & (cases.metric == "logit_nonbinary")].iloc[0].interaction_ab, 2)
 
+    # Checks that analysis raises ValueError for missing scores, non-finite values, non-affine metrics and malformed or cross-speaker conditions.
     def test_fail_closed_missing_nonfinite_nonlinear_or_malformed_conditions(self):
-        """Checks that analysis raises ValueError for missing scores, non-finite values, non-affine metrics and malformed or cross-speaker conditions."""
         conditions = C.build_combinations(*self.fixture())[0]
         scores = self.scores(conditions, {s: dict(I=0, A=1, B=2, AB=3, BA=3) for s in ["One", "Two"]})
         with self.assertRaisesRegex(ValueError, "missing scores"):
@@ -198,8 +196,8 @@ class CompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cross speakers"):
             C.analyze_combinations(bad_conditions, scores)
 
+    # Checks that the summary weights speakers equally, not cases, and also reports absolute effects.
     def test_speaker_weighting_not_case_weighting_and_case_absolute_effects(self):
-        """Checks that the summary weights speakers equally, not cases, and also reports absolute effects."""
         conditions = C.build_combinations(*self.fixture())[0]
         scores = self.scores(conditions, {"One": dict(I=0, A=1, B=2, AB=3, BA=3),
                                          "Two": dict(I=0, A=1, B=2, AB=7, BA=3)})
@@ -211,8 +209,8 @@ class CompositionTests(unittest.TestCase):
         self.assertAlmostEqual(summary.iloc[0].abs_interaction_ab, 2)
         self.assertEqual(summary.iloc[0].n_cases, 3)
 
+    # Checks that the build and analysis scripts run end to end, mark unreviewed results in the report, and refuse to overwrite an existing output folder.
     def test_cli_build_analyze_and_overwrite_guard(self):
-        """Checks that the build and analysis scripts run end to end, mark unreviewed results in the report, and refuse to overwrite an existing output folder."""
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             with patch("sys.argv", ["exp2_build_combinations.py", "--out", str(base / "inputs"), "--max-cases-per-speaker", "1"]), contextlib.redirect_stdout(io.StringIO()):

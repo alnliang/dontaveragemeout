@@ -20,47 +20,45 @@ from averagemeout import collection as C
 KEY = ["narrator", "start", "end", "sheet_row"]
 
 
+# Takes:
+#     name: file stem of a script inside the repository scripts folder.
+# Returns:
+#     The loaded module object for that script.
+# Purpose:
+#     Loads a script by path so its functions can be called in tests.
+# Variables:
+#     spec: import spec built from the script path.
+#     module: the new module made from the spec and executed.
 def script(name):
-    """Takes:
-        name: file stem of a script inside the repository scripts folder.
-    Returns:
-        The loaded module object for that script.
-    Purpose:
-        Loads a script by path so its functions can be called in tests.
-    Variables:
-        spec: import spec built from the script path.
-        module: the new module made from the spec and executed.
-    """
     spec = importlib.util.spec_from_file_location(name, C.ROOT / "scripts" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
+# Takes:
+#     pairs: list of (narrator, start, end, sheet_row) tuples.
+#     answers: judge same_fact answers, one per pair.
+#     runs: list of (run, sample, pair) tuples saying which run holds which pair.
+# Returns:
+#     A pair of DataFrames: the judged table and the judge candidates table.
+# Purpose:
+#     Builds invented stand-ins for judged.csv and judge_candidates.csv.
+# Variables:
+#     p: one pair tuple.
+#     a: the judge answer for that pair.
+#     r: run name.
+#     s: sample number of the run.
+#     judged: the judged table.
+#     cands: the candidates table.
 def frames(pairs, answers, runs):
-    """Takes:
-        pairs: list of (narrator, start, end, sheet_row) tuples.
-        answers: judge same_fact answers, one per pair.
-        runs: list of (run, sample, pair) tuples saying which run holds which pair.
-    Returns:
-        A pair of DataFrames: the judged table and the judge candidates table.
-    Purpose:
-        Builds invented stand-ins for judged.csv and judge_candidates.csv.
-    Variables:
-        p: one pair tuple.
-        a: the judge answer for that pair.
-        r: run name.
-        s: sample number of the run.
-        judged: the judged table.
-        cands: the candidates table.
-    """
     judged = pd.DataFrame([dict(zip(KEY, p), same_fact=a) for p, a in zip(pairs, answers)])
     cands = pd.DataFrame([dict(run=r, sample=s, **dict(zip(KEY, p))) for r, s, p in runs])
     return judged, cands
 
 
+# Checks that the fallback sheet takes every accepted pair, adds rejected decoys, hides judge answers and run names, and is repeatable for a seed.
 def test_fallback_check_takes_every_accepted_pair_adds_decoys_and_hides_the_answers():
-    """Checks that the fallback sheet takes every accepted pair, adds rejected decoys, hides judge answers and run names, and is repeatable for a seed."""
     jc = script("judge_collection")
     p = [("N", 10 * i, 10 * i + 5, i) for i in range(8)]
     judged, cands = frames(p, [True, True, True, False, False, False, True, False],
@@ -75,8 +73,8 @@ def test_fallback_check_takes_every_accepted_pair_adds_decoys_and_hides_the_answ
     assert again.equals(pairs)
 
 
+# Checks that answers typed into the label cell are read for each item id.
 def test_answers_typed_into_the_label_cell_are_read(tmp_path):
-    """Checks that answers typed into the label cell are read for each item id."""
     rs = script("review_sheets")
     path = tmp_path / "export.csv"
     rows = [["ITEM 1 of 2", "N"], ["→ Same fact? y", ""], ["ID", "1 / 0 / 5"],
@@ -85,8 +83,8 @@ def test_answers_typed_into_the_label_cell_are_read(tmp_path):
     assert rs.answers(path) == {"1 / 0 / 5": {"same_fact": "y"}, "2 / 5 / 9": {"same_fact": "n"}}
 
 
+# Checks that person labels replace the judge's answers only for runs whose accepted pairs were all checked.
 def test_person_labels_replace_the_judge_only_for_fully_checked_runs(tmp_path):
-    """Checks that person labels replace the judge's answers only for runs whose accepted pairs were all checked."""
     ev = script("evaluate_collection")
     a, b, c, d = ("N", 0, 10, 1), ("N", 20, 30, 2), ("N", 40, 50, 3), ("T", 0, 10, 4)
     judged, cands = frames([a, b, c, d], [True, False, True, True],
@@ -105,8 +103,8 @@ def test_person_labels_replace_the_judge_only_for_fully_checked_runs(tmp_path):
         accepted_checked=1, accepted_confirmed=0, rejected_checked=1, rejected_but_same_fact=1)
 
 
+# Checks that a second labeler gets a blank shuffled copy, that answers go to that person's own file, and that the original is untouched.
 def test_a_second_labeler_gets_a_blank_shuffled_copy_and_answers_go_to_their_own_file(tmp_path, monkeypatch):
-    """Checks that a second labeler gets a blank shuffled copy, that answers go to that person's own file, and that the original is untouched."""
     rs = script("review_sheets")
     monkeypatch.setattr(rs, "EXP", tmp_path)
     base = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), note_text="x",
@@ -125,14 +123,14 @@ def test_a_second_labeler_gets_a_blank_shuffled_copy_and_answers_go_to_their_own
     assert pd.read_csv(tmp_path / "judge_check_3.csv", dtype=str, keep_default_na=False).equals(base)  # untouched
 
 
+# Checks that agreement and kappa between two people are computed correctly.
 def test_two_people_agreement_and_kappa():
-    """Checks that agreement and kappa between two people are computed correctly."""
     jc = script("judge_collection")
     assert jc.kappa([True, True, False, False], [True, False, False, False]) == (0.75, 0.5)
 
 
+# Checks that answers with the placeholder or a comment are read and that other answers or a bad labeler stop the run with SystemExit.
 def test_typed_answers_with_the_placeholder_or_a_comment_are_read_and_odd_answers_refused(tmp_path, monkeypatch):
-    """Checks that answers with the placeholder or a comment are read and that other answers or a bad labeler stop the run with SystemExit."""
     rs = script("review_sheets")
     monkeypatch.setattr(rs, "EXP", tmp_path)
     path = tmp_path / "export.csv"
@@ -150,8 +148,8 @@ def test_typed_answers_with_the_placeholder_or_a_comment_are_read_and_odd_answer
         rs.apply("link", path, labeler="katie")
 
 
+# Checks that an overlap copy is a blank sample and that its answers are not used in scoring.
 def test_a_fallback_overlap_copy_is_a_blank_sample_and_its_answers_stay_out_of_scoring(tmp_path, monkeypatch):
-    """Checks that an overlap copy is a blank sample and that its answers are not used in scoring."""
     rs, ev = script("review_sheets"), script("evaluate_collection")
     monkeypatch.setattr(rs, "EXP", tmp_path)
     base = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), note_text="x",
@@ -166,22 +164,21 @@ def test_a_fallback_overlap_copy_is_a_blank_sample_and_its_answers_stay_out_of_s
     assert len(labels) == 80 and set(labels.values()) == {True}
 
 
+# Takes:
+#     path: file to write the exported card sheet to.
+#     sheet: table of items, whose rows become cards in that order.
+#     answers: answer text typed into each card, one per row.
+# Returns:
+#     The path that was written.
+# Purpose:
+#     Writes a card sheet in the format of a downloaded export, with the answers in the answer cells.
+# Variables:
+#     rows: the CSV rows being written.
+#     i: card number, starting at 1.
+#     r: one row of the sheet.
+#     a: the answer for that row.
+#     row: one CSV row of a card.
 def card_export(path, sheet, answers):
-    """Takes:
-        path: file to write the exported card sheet to.
-        sheet: table of items, whose rows become cards in that order.
-        answers: answer text typed into each card, one per row.
-    Returns:
-        The path that was written.
-    Purpose:
-        Writes a card sheet in the format of a downloaded export, with the answers in the answer cells.
-    Variables:
-        rows: the CSV rows being written.
-        i: card number, starting at 1.
-        r: one row of the sheet.
-        a: the answer for that row.
-        row: one CSV row of a card.
-    """
     rows = [row for i, (r, a) in enumerate(zip(sheet.itertuples(), answers), start=1)
             for row in ([f"ITEM {i} of {len(sheet)}", r.narrator], ["→ Same fact? y/n", a],
                         ["ID", f"{r.sheet_row} / {r.start} / {r.end}"])]
@@ -189,8 +186,8 @@ def card_export(path, sheet, answers):
     return path
 
 
+# Checks that an export is applied only to the file its sheet came from, and that wrong, reordered or duplicated exports stop with SystemExit and change nothing.
 def test_an_export_is_applied_only_to_the_file_its_sheet_was_made_from(tmp_path, monkeypatch):
-    """Checks that an export is applied only to the file its sheet came from, and that wrong, reordered or duplicated exports stop with SystemExit and change nothing."""
     rs = script("review_sheets")
     monkeypatch.setattr(rs, "EXP", tmp_path)
     full = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), note_text="x",
@@ -213,8 +210,8 @@ def test_an_export_is_applied_only_to_the_file_its_sheet_was_made_from(tmp_path,
     assert set(pd.read_csv(copy_path, dtype=str)["same_fact"]) == {"n"}
 
 
+# Checks that applying an export reports which items were left unanswered.
 def test_apply_lists_the_items_left_unanswered(tmp_path, monkeypatch, capsys):
-    """Checks that applying an export reports which items were left unanswered."""
     rs = script("review_sheets")
     monkeypatch.setattr(rs, "EXP", tmp_path)
     sheet = pd.DataFrame([dict(narrator="N", start=str(10 * i), end=str(10 * i + 5), sheet_row=str(i), same_fact="")
@@ -226,8 +223,8 @@ def test_apply_lists_the_items_left_unanswered(tmp_path, monkeypatch, capsys):
     assert "unanswered" not in capsys.readouterr().out
 
 
+# Checks that the top test run and runs within 5 points are flagged until all their accepted pairs have person labels.
 def test_the_top_test_run_and_runs_within_5_points_are_flagged_until_all_their_accepted_pairs_are_labeled():
-    """Checks that the top test run and runs within 5 points are flagged until all their accepted pairs have person labels."""
     ev = script("evaluate_collection")
     comps = pd.DataFrame(dict(top="P5", run=["P1", "P0", "P2"], within_5_points=[True, False, True]))
     status = {"P5": (115, 115), "P1": (98, 60), "P0": (100, 0), "P2": (0, 0)}
@@ -241,8 +238,8 @@ def test_the_top_test_run_and_runs_within_5_points_are_flagged_until_all_their_a
     assert "P5 (top run): 0 of 3" in "\n".join(ev.person_check_flags({"P5": (3, 0)}, comps.iloc[:0], "test"))
 
 
+# Checks that the fallback command works from the files the judge run writes and stops with SystemExit when a note was reworded after judging.
 def test_fallback_runs_on_the_files_judge_run_writes_and_refuses_reworded_notes(tmp_path, monkeypatch):
-    """Checks that the fallback command works from the files the judge run writes and stops with SystemExit when a note was reworded after judging."""
     jc = script("judge_collection")
     cfg = jc.load_config("configs/expansion.yaml")
     model = dict(cfg["models"][cfg["judge"]], alias=cfg["judge"])

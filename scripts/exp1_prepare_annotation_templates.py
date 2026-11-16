@@ -12,24 +12,23 @@ from averagemeout.exp1_axis_data import source_identity_rows
 from averagemeout.data import ROOT, build_calibration, load_config, load_pairs
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Writes two blank annotation templates (speaker descriptions and calibration targets) for reviewers to fill in.
+# Errors:
+#     FileExistsError when either template already exists in the output folder; it stops the run so reviews are not overwritten.
+# Variables:
+#     ap: the argument parser.
+#     args: parsed options (config path and output folder).
+#     names: the two template file names.
+#     pairs: the source pairs.
+#     identities: speaker descriptions with the source wording.
+#     calibration: the built calibration statements.
+#     targets: the calibration rows with an empty target column.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Writes two blank annotation templates (speaker descriptions and calibration targets) for reviewers to fill in.
-    Errors:
-        FileExistsError when either template already exists in the output folder; it stops the run so reviews are not overwritten.
-    Variables:
-        ap: the argument parser.
-        args: parsed options (config path and output folder).
-        names: the two template file names.
-        pairs: the source pairs.
-        identities: speaker descriptions with the source wording.
-        calibration: the built calibration statements.
-        targets: the calibration rows with an empty target column.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "annotations")

@@ -17,16 +17,15 @@ from averagemeout.exp1_axis_workflow import frozen_site
 from averagemeout.data import OUTPUTS, file_sha256, load_config, write_env
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     argparse.ArgumentParser with the command-line options of this script.
+# Purpose:
+#     Defines the options for the calibration file, probe folder, cache folder, draft mode and overwrite.
+# Variables:
+#     ap: the argument parser being built.
 def parser():
-    """Takes:
-        Nothing.
-    Returns:
-        argparse.ArgumentParser with the command-line options of this script.
-    Purpose:
-        Defines the options for the calibration file, probe folder, cache folder, draft mode and overwrite.
-    Variables:
-        ap: the argument parser being built.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--calibration", type=Path, default=AXIS_CALIBRATION)
@@ -37,30 +36,29 @@ def parser():
     return ap
 
 
+# Takes:
+#     args: parsed command-line options from parser().
+# Returns:
+#     Nothing.
+# Purpose:
+#     Runs the model on every calibration statement, takes its state at the frozen layer, and saves the cache with its provenance.
+# Errors:
+#     FileExistsError when the cache folder is not empty and --overwrite is not set; it stops the run.
+# Variables:
+#     cal: table of calibration statements (text_id, text and labels).
+#     cfg: the loaded config dictionary.
+#     site: the frozen probe site (layer, position, validation flag).
+#     sources: file hashes of the site and binary probe, stored with the cache.
+#     M: the averagemeout.model module, imported late so it loads the model only when needed.
+#     tok: the tokenizer.
+#     model: the loaded language model.
+#     vectors: one activation vector per statement.
+#     n_tokens: token count of each rendered statement.
+#     n: running count of statements, from 1, used for progress messages.
+#     text: one statement.
+#     rendered: the statement turned into token ids with the end-of-prompt position.
+#     index: table of text_id, text and n_tokens saved next to the vectors.
 def run(args):
-    """Takes:
-        args: parsed command-line options from parser().
-    Returns:
-        Nothing.
-    Purpose:
-        Runs the model on every calibration statement, takes its state at the frozen layer, and saves the cache with its provenance.
-    Errors:
-        FileExistsError when the cache folder is not empty and --overwrite is not set; it stops the run.
-    Variables:
-        cal: table of calibration statements (text_id, text and labels).
-        cfg: the loaded config dictionary.
-        site: the frozen probe site (layer, position, validation flag).
-        sources: file hashes of the site and binary probe, stored with the cache.
-        M: the averagemeout.model module, imported late so it loads the model only when needed.
-        tok: the tokenizer.
-        model: the loaded language model.
-        vectors: one activation vector per statement.
-        n_tokens: token count of each rendered statement.
-        n: running count of statements, from 1, used for progress messages.
-        text: one statement.
-        rendered: the statement turned into token ids with the end-of-prompt position.
-        index: table of text_id, text and n_tokens saved next to the vectors.
-    """
     cal = load_axis_calibration(args.calibration, require_reviewed=not args.draft)
     cfg = load_config(args.config)
     site, _, sources = frozen_site(cfg, args.probe_dir)

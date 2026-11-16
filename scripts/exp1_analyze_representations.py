@@ -19,16 +19,15 @@ from averagemeout.data import (CALIBRATION, OUTPUTS, build_calibration, load_con
                                read_csv_exact, write_env)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     argparse.ArgumentParser with the command-line options of this script.
+# Purpose:
+#     Defines the options for the calibration cache, probe folder, output folder, targets, test scoring and scoring of an experimental cache.
+# Variables:
+#     ap: the argument parser being built.
 def parser():
-    """Takes:
-        Nothing.
-    Returns:
-        argparse.ArgumentParser with the command-line options of this script.
-    Purpose:
-        Defines the options for the calibration cache, probe folder, output folder, targets, test scoring and scoring of an experimental cache.
-    Variables:
-        ap: the argument parser being built.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--calibration-cache", type=Path, default=OUTPUTS / "activations" / "calibration")
@@ -42,34 +41,33 @@ def parser():
     return ap
 
 
+# Takes:
+#     args: parsed command-line options.
+#     cfg: the loaded config dictionary.
+# Returns:
+#     Tuple (cal, X, binary, labels, site, fingerprint): the calibration table, activations at the frozen layer, the binary probe, the target labels, the frozen site, and a dict of file hashes.
+# Purpose:
+#     Loads the calibration, its cache and the frozen site, and checks that they all belong together before any fitting.
+# Errors:
+#     ValueError when the site is not prompt_end, the cache is stale or reordered, the cache or probe folder lacks config.yaml, the probe, cache and request disagree on the model, the site and calibration differ, or the activation shape does not fit; each stops the run.
+# Variables:
+#     site_path: path of the frozen site file.
+#     site: the frozen probe site.
+#     cal: the calibration statements.
+#     index_path: path of the cache's text index.
+#     index: the cache's text table.
+#     cache_cfg_path: path of the config stored with the cache.
+#     probe_cfg_path: path of the config stored with the probes.
+#     probe_cfg: that probe config.
+#     cache_cfg: that cache config.
+#     states_path: path of the cached activations.
+#     states: activations for all layers, memory-mapped.
+#     layer: the frozen layer number.
+#     binary_path: path of the binary probe file.
+#     sources: files whose hashes are recorded.
+#     fingerprint: hash of each source file.
+#     labels: target labels attached to the calibration.
 def _calibration_inputs(args, cfg):
-    """Takes:
-        args: parsed command-line options.
-        cfg: the loaded config dictionary.
-    Returns:
-        Tuple (cal, X, binary, labels, site, fingerprint): the calibration table, activations at the frozen layer, the binary probe, the target labels, the frozen site, and a dict of file hashes.
-    Purpose:
-        Loads the calibration, its cache and the frozen site, and checks that they all belong together before any fitting.
-    Errors:
-        ValueError when the site is not prompt_end, the cache is stale or reordered, the cache or probe folder lacks config.yaml, the probe, cache and request disagree on the model, the site and calibration differ, or the activation shape does not fit; each stops the run.
-    Variables:
-        site_path: path of the frozen site file.
-        site: the frozen probe site.
-        cal: the calibration statements.
-        index_path: path of the cache's text index.
-        index: the cache's text table.
-        cache_cfg_path: path of the config stored with the cache.
-        probe_cfg_path: path of the config stored with the probes.
-        probe_cfg: that probe config.
-        cache_cfg: that cache config.
-        states_path: path of the cached activations.
-        states: activations for all layers, memory-mapped.
-        layer: the frozen layer number.
-        binary_path: path of the binary probe file.
-        sources: files whose hashes are recorded.
-        fingerprint: hash of each source file.
-        labels: target labels attached to the calibration.
-    """
     site_path = args.probe_dir / "site.json"
     site = json.loads(site_path.read_text(encoding="utf-8"))
     if site.get("position") != "prompt_end":
@@ -109,22 +107,21 @@ def _calibration_inputs(args, cfg):
     return cal, np.asarray(states[:, layer, :]), probes.load(binary_path), labels, site, fingerprint
 
 
+# Takes:
+#     out: folder where the result files are written.
+#     bundle: the frozen fitted readouts and their metadata.
+#     cal: the calibration table.
+#     X: activation matrix, one row per calibration text.
+#     part: the split to evaluate ("val" or "test").
+# Returns:
+#     Nothing.
+# Purpose:
+#     Evaluates the readouts on one split, writes metrics, predictions and a JSON report, and prints the overall scores.
+# Variables:
+#     metrics: table of scores per readout and grouping.
+#     predictions: table of per-text predictions.
+#     report: the summary dictionary saved as JSON.
 def _write_evaluation(out, bundle, cal, X, part):
-    """Takes:
-        out: folder where the result files are written.
-        bundle: the frozen fitted readouts and their metadata.
-        cal: the calibration table.
-        X: activation matrix, one row per calibration text.
-        part: the split to evaluate ("val" or "test").
-    Returns:
-        Nothing.
-    Purpose:
-        Evaluates the readouts on one split, writes metrics, predictions and a JSON report, and prints the overall scores.
-    Variables:
-        metrics: table of scores per readout and grouping.
-        predictions: table of per-text predictions.
-        report: the summary dictionary saved as JSON.
-    """
     metrics, predictions = R.evaluate(bundle, cal, X, part)
     metrics.to_csv(out / f"{part}_metrics.csv", index=False)
     predictions.to_csv(out / f"{part}_predictions.csv", index=False)
@@ -135,28 +132,27 @@ def _write_evaluation(out, bundle, cal, X, part):
     print(json.dumps(report["overall"], indent=2))
 
 
+# Takes:
+#     bundle: the frozen fitted readouts and their metadata.
+#     cache_dir: folder of the saved activation cache to score.
+#     scores_out: path of the scores CSV to write.
+#     conditions_path: optional CSV of exact I and IA conditions for paired effects; None skips them.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Scores the cached activations with the frozen readouts and writes the scores, a provenance file and, if conditions are given, paired effect tables.
+# Variables:
+#     index: the text table saved in the cache.
+#     states: the cached activation vectors.
+#     manifest: the cache's metadata record.
+#     scores: table of readout scores per text.
+#     column: an identifying column copied to the front of the scores.
+#     c: a candidate column name.
+#     effects: tuple of pair, speaker and summary effect tables, or None.
+#     path: the scores output path.
+#     suffix: the name of an effect table.
+#     frame: that effect table.
 def score_cache(bundle, cache_dir, scores_out, conditions_path=None):
-    """Takes:
-        bundle: the frozen fitted readouts and their metadata.
-        cache_dir: folder of the saved activation cache to score.
-        scores_out: path of the scores CSV to write.
-        conditions_path: optional CSV of exact I and IA conditions for paired effects; None skips them.
-    Returns:
-        Nothing.
-    Purpose:
-        Scores the cached activations with the frozen readouts and writes the scores, a provenance file and, if conditions are given, paired effect tables.
-    Variables:
-        index: the text table saved in the cache.
-        states: the cached activation vectors.
-        manifest: the cache's metadata record.
-        scores: table of readout scores per text.
-        column: an identifying column copied to the front of the scores.
-        c: a candidate column name.
-        effects: tuple of pair, speaker and summary effect tables, or None.
-        path: the scores output path.
-        suffix: the name of an effect table.
-        frame: that effect table.
-    """
     # Imported lazily so calibration-only analysis needs no inference dependencies.
     from averagemeout.activation_cache import load_activation_cache
     index, states, manifest = load_activation_cache(cache_dir)
@@ -182,31 +178,30 @@ def score_cache(bundle, cache_dir, scores_out, conditions_path=None):
     print(f"wrote linear representation scores for {len(scores)} texts to {path}")
 
 
+# Takes:
+#     argv: optional list of command-line arguments; None means use sys.argv.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Runs one mode: score an experimental cache, score the frozen readouts on test, or fit on train and evaluate on val.
+# Errors:
+#     ValueError when option combinations are invalid or when the calibration, targets, site or model changed since fitting; it stops the run.
+#     FileNotFoundError when --score-test is used before the readouts were fitted; it stops the run.
+#     FileExistsError when test outputs or fitted readouts already exist; it stops the run so frozen results are not overwritten.
+# Variables:
+#     args: parsed options.
+#     metadata_path: path of the fitted readouts' metadata file.
+#     destination: where the experimental scores are written.
+#     cfg: the loaded config dictionary.
+#     cal: the calibration table.
+#     X: calibration activation matrix.
+#     binary: the original binary probe.
+#     labels: target labels for the calibration.
+#     site: the frozen probe site.
+#     fingerprint: hashes of the input files.
+#     bundle: the fitted or loaded readouts with metadata.
+#     suffix: a test output file name part.
 def main(argv=None):
-    """Takes:
-        argv: optional list of command-line arguments; None means use sys.argv.
-    Returns:
-        Nothing.
-    Purpose:
-        Runs one mode: score an experimental cache, score the frozen readouts on test, or fit on train and evaluate on val.
-    Errors:
-        ValueError when option combinations are invalid or when the calibration, targets, site or model changed since fitting; it stops the run.
-        FileNotFoundError when --score-test is used before the readouts were fitted; it stops the run.
-        FileExistsError when test outputs or fitted readouts already exist; it stops the run so frozen results are not overwritten.
-    Variables:
-        args: parsed options.
-        metadata_path: path of the fitted readouts' metadata file.
-        destination: where the experimental scores are written.
-        cfg: the loaded config dictionary.
-        cal: the calibration table.
-        X: calibration activation matrix.
-        binary: the original binary probe.
-        labels: target labels for the calibration.
-        site: the frozen probe site.
-        fingerprint: hashes of the input files.
-        bundle: the fitted or loaded readouts with metadata.
-        suffix: a test output file name part.
-    """
     args = parser().parse_args(argv)
     metadata_path = args.out / "metadata.json"
     if args.conditions and not args.activation_cache:

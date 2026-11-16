@@ -23,25 +23,24 @@ PAIRS, SOURCE = C.EXP / "silver_miro_assembled.csv", C.EXP / "silver_pairs_sourc
 SKIP_CLUSTERS = {"Identity Self-Description"}
 
 
+# Takes:
+#     identity: DataFrame of narrator identity descriptions with an included flag and spans.
+#     notes: DataFrame of silver notes with narrator, span, cluster and text.
+# Returns:
+#     tuple (pairs, source) of DataFrames for the included narrators.
+# Purpose:
+#     Pairs each included narrator's identity description with each of their other notes.
+# Variables:
+#     rows: pair rows.
+#     src: source rows.
+#     kinds: detail kind per cluster.
+#     ident: one narrator's identity row.
+#     spans: identity span offsets.
+#     s: one span text.
+#     x: one offset text.
+#     n: one note row.
+#     detail: the quoted note.
 def build(identity, notes):
-    """Takes:
-        identity: DataFrame of narrator identity descriptions with an included flag and spans.
-        notes: DataFrame of silver notes with narrator, span, cluster and text.
-    Returns:
-        tuple (pairs, source) of DataFrames for the included narrators.
-    Purpose:
-        Pairs each included narrator's identity description with each of their other notes.
-    Variables:
-        rows: pair rows.
-        src: source rows.
-        kinds: detail kind per cluster.
-        ident: one narrator's identity row.
-        spans: identity span offsets.
-        s: one span text.
-        x: one offset text.
-        n: one note row.
-        detail: the quoted note.
-    """
     rows, src = [], []
     kinds = D.cluster_kinds()
     for ident in identity[identity["included"] == "yes"].itertuples():
@@ -59,21 +58,20 @@ def build(identity, notes):
     return pd.DataFrame(rows, columns=COLUMNS), pd.DataFrame(src)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Reads the inputs, builds the pairs and writes the two output files.
+# Errors:
+#     AssertionError if the output path is under data/raw; the run stops.
+# Variables:
+#     identity: identity descriptions.
+#     notes: silver notes.
+#     pairs: pairs table.
+#     src: source table.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Reads the inputs, builds the pairs and writes the two output files.
-    Errors:
-        AssertionError if the output path is under data/raw; the run stops.
-    Variables:
-        identity: identity descriptions.
-        notes: silver notes.
-        pairs: pairs table.
-        src: source table.
-    """
     identity = read_csv_exact(C.EXP / "silver_identity.csv")
     notes = read_csv_exact(C.EXP / "silver_notes.csv")
     pairs, src = build(identity, notes)

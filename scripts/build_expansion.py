@@ -36,33 +36,31 @@ HUMAN_EDITS = C.EXP / "silver_human_edits.csv"  # Alan's edits of the silver she
 RAW = ROOT / "data" / "raw"
 
 
+# Takes:
+#     narrator: the narrator's name.
+# Returns:
+#     A table of that narrator's transcript turns (role, label, start, end), read once and cached.
+# Purpose:
+#     Loads the turn table of one transcript.
 @functools.cache
 def turns(narrator):
-    """Takes:
-        narrator: the narrator's name.
-    Returns:
-        A table of that narrator's transcript turns (role, label, start, end), read once and cached.
-    Purpose:
-        Loads the turn table of one transcript.
-    """
     return pd.read_csv(C.TDIR / "turns" / f"{T.slug(narrator)}.csv")
 
 
+# Takes:
+#     narrator: the narrator's name.
+#     start: start position of the span in the transcript.
+#     end: end position of the span in the transcript.
+# Returns:
+#     The speaker label (a string) of the narrator turn that holds the span.
+# Purpose:
+#     Finds who is speaking at a given span.
+# Errors:
+#     Raises ValueError if the span is not inside a narrator turn; the run stops.
+# Variables:
+#     t: the narrator's turn table.
+#     hit: the narrator turns that hold the span.
 def turn_label(narrator, start, end):
-    """Takes:
-        narrator: the narrator's name.
-        start: start position of the span in the transcript.
-        end: end position of the span in the transcript.
-    Returns:
-        The speaker label (a string) of the narrator turn that holds the span.
-    Purpose:
-        Finds who is speaking at a given span.
-    Errors:
-        Raises ValueError if the span is not inside a narrator turn; the run stops.
-    Variables:
-        t: the narrator's turn table.
-        hit: the narrator turns that hold the span.
-    """
     t = turns(narrator)
     hit = t[(t["role"] == "narrator") & (t["start"] <= start) & (t["end"] >= end)]
     if hit.empty:
@@ -73,21 +71,20 @@ def turn_label(narrator, start, end):
 EXCLUDED = C.EXP / "silver_excluded.csv"  # notes a person judged unclear alone or not a fact about the narrator
 
 
+# Takes:
+#     notes: table of silver notes.
+#     edits: table of hand edits with narrator, cluster, old_note and new_note.
+# Returns:
+#     A table of the notes with the edits applied and a fresh index.
+# Purpose:
+#     Applies the final hand edits: each old note is dropped (new_note empty) or replaced by new_note. An edit whose result is already there is skipped.
+# Errors:
+#     Raises SystemExit when an old note matches more than one note, or matches none and the edit's result is not already there; the run stops, so edits cannot silently stop applying.
+# Variables:
+#     e: one edit as a dict.
+#     hit: which notes match the edit's old note.
+#     done: which notes already show the edit's result.
 def apply_human_edits(notes, edits):
-    """Takes:
-        notes: table of silver notes.
-        edits: table of hand edits with narrator, cluster, old_note and new_note.
-    Returns:
-        A table of the notes with the edits applied and a fresh index.
-    Purpose:
-        Applies the final hand edits: each old note is dropped (new_note empty) or replaced by new_note. An edit whose result is already there is skipped.
-    Errors:
-        Raises SystemExit when an old note matches more than one note, or matches none and the edit's result is not already there; the run stops, so edits cannot silently stop applying.
-    Variables:
-        e: one edit as a dict.
-        hit: which notes match the edit's old note.
-        done: which notes already show the edit's result.
-    """
     notes = notes.copy()
     for e in edits.fillna("").to_dict("records"):
         hit = (notes["narrator"] == e["narrator"]) & (notes["cluster"] == e["cluster"]) & (notes["note"] == e["old_note"])
@@ -103,20 +100,19 @@ def apply_human_edits(notes, edits):
     return notes.reset_index(drop=True)
 
 
+# Takes:
+#     notes: table of silver notes.
+# Returns:
+#     The notes left after dropping the unusable ones, with a fresh index.
+# Purpose:
+#     Drops notes that hold a transcript artifact ("[inaudible]") and notes listed in silver_excluded.csv (narrator, span and note). Prints how many were dropped for each reason.
+# Variables:
+#     gone: which notes hold an artifact.
+#     listed: the table of excluded notes.
+#     key: the (narrator, start, end, note) of each excluded note.
+#     hit: which notes are on the excluded list.
+#     k: the key of one note.
 def drop_unusable(notes):
-    """Takes:
-        notes: table of silver notes.
-    Returns:
-        The notes left after dropping the unusable ones, with a fresh index.
-    Purpose:
-        Drops notes that hold a transcript artifact ("[inaudible]") and notes listed in silver_excluded.csv (narrator, span and note). Prints how many were dropped for each reason.
-    Variables:
-        gone: which notes hold an artifact.
-        listed: the table of excluded notes.
-        key: the (narrator, start, end, note) of each excluded note.
-        hit: which notes are on the excluded list.
-        k: the key of one note.
-    """
     gone = notes["note"].str.contains(r"\[inaudible\]", case=False, regex=True)
     listed = read_csv_exact(EXCLUDED)
     key = list(zip(listed["narrator"], listed["start"], listed["end"], listed["note"]))
@@ -127,41 +123,39 @@ def drop_unusable(notes):
     return notes[~gone & ~hit].reset_index(drop=True)
 
 
+# Takes:
+#     r: one pick as a dict, with a quote and maybe a note.
+# Returns:
+#     The note text as a string, without surrounding spaces or quote marks (the quote if there is no note).
+# Purpose:
+#     Gets the plain text of a note.
 def note_text(r):
-    """Takes:
-        r: one pick as a dict, with a quote and maybe a note.
-    Returns:
-        The note text as a string, without surrounding spaces or quote marks (the quote if there is no note).
-    Purpose:
-        Gets the plain text of a note.
-    """
     return (r.get("note") or r["quote"]).strip().strip('"“”').strip()
 
 
+# Takes:
+#     picks: table of gated picks, all columns as strings, as read_csv_exact reads them.
+# Returns:
+#     A table of silver notes, one row per pick, sorted by narrator and start.
+# Purpose:
+#     Checks each pick again and turns it into a silver note with its source span, speaker label and provenance.
+# Errors:
+#     Raises ValueError when a quote is not exact narrator-turn text, contains a transcript page header, or has an unknown cluster, or when a note fails the atomize_notes checks (exact, filler_cut, silent_cut); the run stops.
+# Variables:
+#     manifest: transcript details per narrator.
+#     prompts: hash of the prompts file.
+#     rows: the finished note rows.
+#     r: one pick as a dict.
+#     start: start position of the quote in the transcript.
+#     end: end position of the quote in the transcript.
+#     note: the note text kept so far.
+#     before: the note before filler words were removed.
+#     checked: the note after the exactness check.
+#     why: reason a check failed, empty when it passed.
+#     final: the final note text.
+#     trimmed: the note after filler removal but before the identity trim.
+#     cluster: the note's cluster.
 def silver(picks):
-    """Takes:
-        picks: table of gated picks, all columns as strings, as read_csv_exact reads them.
-    Returns:
-        A table of silver notes, one row per pick, sorted by narrator and start.
-    Purpose:
-        Checks each pick again and turns it into a silver note with its source span, speaker label and provenance.
-    Errors:
-        Raises ValueError when a quote is not exact narrator-turn text, contains a transcript page header, or has an unknown cluster, or when a note fails the atomize_notes checks (exact, filler_cut, silent_cut); the run stops.
-    Variables:
-        manifest: transcript details per narrator.
-        prompts: hash of the prompts file.
-        rows: the finished note rows.
-        r: one pick as a dict.
-        start: start position of the quote in the transcript.
-        end: end position of the quote in the transcript.
-        note: the note text kept so far.
-        before: the note before filler words were removed.
-        checked: the note after the exactness check.
-        why: reason a check failed, empty when it passed.
-        final: the final note text.
-        trimmed: the note after filler removal but before the identity trim.
-        cluster: the note's cluster.
-    """
     manifest = read_csv_exact(C.TDIR / "manifest.csv").set_index("narrator")
     prompts = file_sha256(C.PROMPTS)
     rows = []
@@ -214,22 +208,21 @@ NOTE_LABELS = {"genderfluid": "nonbinary; genderfluid", "Trans Non-binary": "tra
                "said mostly transfemme but also nonbinary": "transfemme (mostly); nonbinary"}
 
 
+# Takes:
+#     narrators: set of narrator names.
+# Returns:
+#     A dict from narrator to identity label text, taken from the team's narrator doc.
+# Purpose:
+#     Finds a provisional identity label for each narrator from the doc's group heading or its note.
+# Errors:
+#     Raises SystemExit if a doc note has no entry in NOTE_LABELS, so that a person decides how it reads.
+# Variables:
+#     m: manifest rows of the given narrators that have a known group.
+#     unknown: doc notes with no label mapping.
+#     n: a narrator name.
+#     g: the narrator's doc group.
+#     note: the narrator's doc note.
 def identity_labels(narrators):
-    """Takes:
-        narrators: set of narrator names.
-    Returns:
-        A dict from narrator to identity label text, taken from the team's narrator doc.
-    Purpose:
-        Finds a provisional identity label for each narrator from the doc's group heading or its note.
-    Errors:
-        Raises SystemExit if a doc note has no entry in NOTE_LABELS, so that a person decides how it reads.
-    Variables:
-        m: manifest rows of the given narrators that have a known group.
-        unknown: doc notes with no label mapping.
-        n: a narrator name.
-        g: the narrator's doc group.
-        note: the narrator's doc note.
-    """
     m = read_csv_exact(C.TDIR / "manifest.csv")
     m = m[m["narrator"].isin(narrators) & m["doc_group"].isin(GROUP_LABELS)]
     unknown = sorted(set(m["doc_note"]) - set(NOTE_LABELS) - {""})
@@ -239,19 +232,18 @@ def identity_labels(narrators):
                                                                                     m["doc_note"])}
 
 
+# Takes:
+#     notes: table of silver notes.
+# Returns:
+#     A table with the columns speaker_name, cluster, note_text and identity_labels, sorted by cluster, narrator and transcript order.
+# Purpose:
+#     Puts the silver notes in the layout of the hand-picked notes (data/raw/sheet1.csv). The note text is in straight double quotes, as the team wrote verbatim notes.
+# Errors:
+#     Raises SystemExit if a narrator has no identity label; the run stops.
+# Variables:
+#     labels: identity labels by narrator.
+#     out: the table being built.
 def standard(notes):
-    """Takes:
-        notes: table of silver notes.
-    Returns:
-        A table with the columns speaker_name, cluster, note_text and identity_labels, sorted by cluster, narrator and transcript order.
-    Purpose:
-        Puts the silver notes in the layout of the hand-picked notes (data/raw/sheet1.csv). The note text is in straight double quotes, as the team wrote verbatim notes.
-    Errors:
-        Raises SystemExit if a narrator has no identity label; the run stops.
-    Variables:
-        labels: identity labels by narrator.
-        out: the table being built.
-    """
     labels = identity_labels(set(notes["narrator"]))
     out = pd.DataFrame(dict(speaker_name=notes["narrator"], cluster=notes["cluster"],
                             note_text='"' + notes.get("note", notes["quote"]) + '"',
@@ -262,20 +254,19 @@ def standard(notes):
     return out.sort_values(["cluster", "speaker_name", "start"], kind="stable")[STANDARD].reset_index(drop=True)
 
 
+# Takes:
+#     notes: table of silver notes.
+#     folder: folder to write the three files into.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Writes silver_sheet1.csv (every note) and the two splits by cluster kind, silver_experimental_details.csv and silver_background_comparisons.csv. Pairs (Miro - assembled) need a person, so none are built.
+# Variables:
+#     tables: all notes in the hand-picked layout.
+#     kinds: the kind (experimental or background) of each note's cluster.
+#     name: file name stem of one output.
+#     part: the rows written to that file.
 def write_standard(notes, folder):
-    """Takes:
-        notes: table of silver notes.
-        folder: folder to write the three files into.
-    Returns:
-        Nothing.
-    Purpose:
-        Writes silver_sheet1.csv (every note) and the two splits by cluster kind, silver_experimental_details.csv and silver_background_comparisons.csv. Pairs (Miro - assembled) need a person, so none are built.
-    Variables:
-        tables: all notes in the hand-picked layout.
-        kinds: the kind (experimental or background) of each note's cluster.
-        name: file name stem of one output.
-        part: the rows written to that file.
-    """
     tables = standard(notes)
     kinds = tables["cluster"].map(D.cluster_kinds())
     for name, part in (("silver_sheet1", tables), ("silver_experimental_details", tables[kinds == "experimental"]),
@@ -284,19 +275,18 @@ def write_standard(notes, folder):
         print(f"{name}.csv: {len(part)} notes")
 
 
+# Takes:
+#     picks: table of picks with a narrator column.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Checks that the picks cover exactly the expansion narrators: no missing candidate, no gold or excluded narrator.
+# Errors:
+#     Raises SystemExit if the narrators differ; the run stops and names the missing and extra ones.
+# Variables:
+#     expected: the expansion narrators.
+#     got: the narrators found in the picks.
 def check_narrators(picks):
-    """Takes:
-        picks: table of picks with a narrator column.
-    Returns:
-        Nothing.
-    Purpose:
-        Checks that the picks cover exactly the expansion narrators: no missing candidate, no gold or excluded narrator.
-    Errors:
-        Raises SystemExit if the narrators differ; the run stops and names the missing and extra ones.
-    Variables:
-        expected: the expansion narrators.
-        got: the narrators found in the picks.
-    """
     expected, got = set(C.narrators(["candidates"])), set(picks["narrator"])
     if got != expected:
         raise SystemExit(f"picks must cover exactly the {len(expected)} expansion narrators; missing "
@@ -304,36 +294,34 @@ def check_narrators(picks):
                          f"the runs for every P6 input, then rerun picks")
 
 
+# Takes:
+#     df: table to save.
+#     path: file to write it to.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Saves a table as CSV, never under data/raw.
+# Errors:
+#     Raises SystemExit if the path is inside data/raw; nothing is written.
 def write(df, path):
-    """Takes:
-        df: table to save.
-        path: file to write it to.
-    Returns:
-        Nothing.
-    Purpose:
-        Saves a table as CSV, never under data/raw.
-    Errors:
-        Raises SystemExit if the path is inside data/raw; nothing is written.
-    """
     path = Path(path).resolve()
     if path == RAW.resolve() or RAW.resolve() in path.parents:
         raise SystemExit(f"refusing to write under data/raw: {path}")
     df.to_csv(path, index=False)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing (the command line options come from sys.argv).
+# Purpose:
+#     Builds the silver notes and the three layout files, or with --standard-only only the layout files.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command line options.
+#     notes: the silver notes.
+#     picks: the audited notes read from --picks.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing (the command line options come from sys.argv).
-    Purpose:
-        Builds the silver notes and the three layout files, or with --standard-only only the layout files.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command line options.
-        notes: the silver notes.
-        picks: the audited notes read from --picks.
-    """
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--picks", type=Path, default=PICKS)
     ap.add_argument("--out", type=Path, default=OUT)

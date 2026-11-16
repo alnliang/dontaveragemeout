@@ -19,27 +19,26 @@ from averagemeout.data import OUTPUTS, read_csv_exact
 MEASURES = ("axis_manhood_logit", "axis_womanhood_logit", "axis_difference_logit")
 
 
+# Takes:
+#     conditions: table with one row per narrator and condition (group_id, condition, text_id, text, speaker_name, split).
+#     scores: table of axis scores per text_id, with the MEASURES columns.
+# Returns:
+#     pandas.DataFrame with one row per narrator: the pronoun note, the scores for I, IA and P, and the IA minus I shift.
+# Purpose:
+#     Puts the scores of the three conditions of each narrator side by side and computes the shift caused by the pronoun note.
+# Errors:
+#     A missing condition or text_id raises KeyError, which stops the run.
+# Variables:
+#     s: numeric scores indexed by text_id.
+#     rows: list of output rows, one per narrator.
+#     gid: group id of one narrator.
+#     g: the condition rows of that narrator.
+#     c: the same rows indexed by condition name.
+#     row: the output row being built.
+#     m: the name of one score column.
+#     v: scores of that column for I, IA and P.
+#     k: a condition name.
 def readout(conditions, scores):
-    """Takes:
-        conditions: table with one row per narrator and condition (group_id, condition, text_id, text, speaker_name, split).
-        scores: table of axis scores per text_id, with the MEASURES columns.
-    Returns:
-        pandas.DataFrame with one row per narrator: the pronoun note, the scores for I, IA and P, and the IA minus I shift.
-    Purpose:
-        Puts the scores of the three conditions of each narrator side by side and computes the shift caused by the pronoun note.
-    Errors:
-        A missing condition or text_id raises KeyError, which stops the run.
-    Variables:
-        s: numeric scores indexed by text_id.
-        rows: list of output rows, one per narrator.
-        gid: group id of one narrator.
-        g: the condition rows of that narrator.
-        c: the same rows indexed by condition name.
-        row: the output row being built.
-        m: the name of one score column.
-        v: scores of that column for I, IA and P.
-        k: a condition name.
-    """
     s = scores.set_index("text_id")[list(MEASURES)].apply(pd.to_numeric)
     rows = []
     for gid, g in conditions.groupby("group_id", sort=False):
@@ -52,21 +51,20 @@ def readout(conditions, scores):
     return pd.DataFrame(rows)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Reads the conditions and scores of one split, builds the readout table, and writes it as CSV.
+# Variables:
+#     ap: the argument parser.
+#     a: parsed options (the split name).
+#     cond: the conditions table.
+#     scores: the axis scores table.
+#     out: the readout table.
+#     path: the output CSV path.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Reads the conditions and scores of one split, builds the readout table, and writes it as CSV.
-    Variables:
-        ap: the argument parser.
-        a: parsed options (the split name).
-        cond: the conditions table.
-        scores: the axis scores table.
-        out: the readout table.
-        path: the output CSV path.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", required=True, choices=("dev", "heldout", "silver"))
     a = ap.parse_args()

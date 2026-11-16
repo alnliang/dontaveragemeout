@@ -47,19 +47,18 @@ PRESENT = re.compile(r"\b(am|is|are|have|has|do|does|now|still)\b|\b(i|we|you|th
 FIRST_PERSON = re.compile(r"\b(i|me|my|mine|myself|we|us|our|ours)\b|\bi'", re.I)
 
 
+# Takes:
+#     text: a detail text.
+# Returns:
+#     A string of flags separated by semicolons; empty if there are none.
+# Purpose:
+#     Gives a reviewer hints, not decisions: identity words, gendered pronouns, past tense only, no first person.
+# Variables:
+#     out: the flags found so far.
+#     words: the identity words found.
+#     m: one regex match.
+#     pronouns: the gendered pronouns found.
 def hints(text):
-    """Takes:
-        text: a detail text.
-    Returns:
-        A string of flags separated by semicolons; empty if there are none.
-    Purpose:
-        Gives a reviewer hints, not decisions: identity words, gendered pronouns, past tense only, no first person.
-    Variables:
-        out: the flags found so far.
-        words: the identity words found.
-        m: one regex match.
-        pronouns: the gendered pronouns found.
-    """
     out = []
     words = sorted({m.group(0).lower() for m in IDENTITY_WORDS.finditer(text)})
     if words:
@@ -74,41 +73,40 @@ def hints(text):
     return "; ".join(out)
 
 
+# Takes:
+#     path: file to write the workbook to.
+#     how_to: list of instruction lines for the first tab.
+#     tabs: dict from tab title to (table, editable columns, {column: choices}, {column: width}).
+#     lists: optional dict from list name to values, written on a Lists tab for dropdowns to use.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Writes an .xlsx with a "How to review" tab and one tab per entry in tabs. Editable columns are yellow, and choices become dropdowns that Google Sheets keeps on import.
+# Variables:
+#     wb: the workbook.
+#     ws: the sheet being filled.
+#     line: one instruction line.
+#     lw: the Lists sheet.
+#     j: column number, from 1.
+#     name: a list name.
+#     values: the values of a list.
+#     i: row number.
+#     v: one cell value.
+#     title: tab title.
+#     frame: the table of a tab.
+#     edit: names of the editable columns.
+#     choices: dropdown choices by column.
+#     widths: column widths by column.
+#     cols: the table's column names.
+#     row: one table row.
+#     yellow: the fill style of editable cells.
+#     letter: the column letter.
+#     col: the column name.
+#     cell: one cell.
+#     src: the choices of a column, as text.
+#     formula: the dropdown source.
+#     dv: the dropdown rule.
 def workbook(path, how_to, tabs, lists=None):
-    """Takes:
-        path: file to write the workbook to.
-        how_to: list of instruction lines for the first tab.
-        tabs: dict from tab title to (table, editable columns, {column: choices}, {column: width}).
-        lists: optional dict from list name to values, written on a Lists tab for dropdowns to use.
-    Returns:
-        Nothing.
-    Purpose:
-        Writes an .xlsx with a "How to review" tab and one tab per entry in tabs. Editable columns are yellow, and choices become dropdowns that Google Sheets keeps on import.
-    Variables:
-        wb: the workbook.
-        ws: the sheet being filled.
-        line: one instruction line.
-        lw: the Lists sheet.
-        j: column number, from 1.
-        name: a list name.
-        values: the values of a list.
-        i: row number.
-        v: one cell value.
-        title: tab title.
-        frame: the table of a tab.
-        edit: names of the editable columns.
-        choices: dropdown choices by column.
-        widths: column widths by column.
-        cols: the table's column names.
-        row: one table row.
-        yellow: the fill style of editable cells.
-        letter: the column letter.
-        col: the column name.
-        cell: one cell.
-        src: the choices of a column, as text.
-        formula: the dropdown source.
-        dv: the dropdown rule.
-    """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
@@ -155,17 +153,16 @@ def workbook(path, how_to, tabs, lists=None):
     wb.save(path)
 
 
+# Takes:
+#     path: a reviewed workbook.
+#     title: name of the tab to read.
+# Returns:
+#     A table of strings with surrounding spaces removed and no empty-cell conversion.
+# Purpose:
+#     Reads one tab of a reviewed workbook as plain text.
+# Variables:
+#     s: one column of the table.
 def read_tab(path, title):
-    """Takes:
-        path: a reviewed workbook.
-        title: name of the tab to read.
-    Returns:
-        A table of strings with surrounding spaces removed and no empty-cell conversion.
-    Purpose:
-        Reads one tab of a reviewed workbook as plain text.
-    Variables:
-        s: one column of the table.
-    """
     return pd.read_excel(path, sheet_name=title, dtype=str, keep_default_na=False).apply(lambda s: s.str.strip())
 
 
@@ -190,20 +187,19 @@ ELIG_HOW = [
 ]
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict from tab title (Dev or Held-out with a row count) to the tuple that workbook expects.
+# Purpose:
+#     Builds the detail eligibility review tabs for Experiment 2 from the two annotation files.
+# Variables:
+#     tabs: the tabs built so far.
+#     title: split name.
+#     path: that split's annotation file.
+#     d: the annotation table.
+#     frame: the table shown in the sheet, with hints added.
 def eligibility_tables():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict from tab title (Dev or Held-out with a row count) to the tuple that workbook expects.
-    Purpose:
-        Builds the detail eligibility review tabs for Experiment 2 from the two annotation files.
-    Variables:
-        tabs: the tabs built so far.
-        title: split name.
-        path: that split's annotation file.
-        d: the annotation table.
-        frame: the table shown in the sheet, with hints added.
-    """
     tabs = {}
     for title, path in ELIG.items():
         d = read_csv_exact(path)
@@ -220,28 +216,27 @@ def eligibility_tables():
     return tabs
 
 
+# Takes:
+#     export: the reviewed workbook.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Writes the reviewer's decisions back into the Dev and Held-out eligibility files. Both tabs are checked before either file is written.
+# Errors:
+#     Raises SystemExit if a tab's detail ids differ from the file's, a value is outside the dropdowns, or a detail is included without "preserves identity meaning" set to yes; nothing is written.
+# Variables:
+#     sheets: names of the workbook's tabs.
+#     updated: the new table for each file.
+#     title: split name.
+#     path: that split's file.
+#     tab: the reviewed tab.
+#     s: one tab name.
+#     d: the file's table.
+#     decision: the reviewer's decisions in lower case.
+#     keep: the "preserves identity meaning" answers in lower case.
+#     bad: values outside the dropdowns.
+#     unsure: included details that do not preserve identity meaning.
 def apply_eligibility(export):
-    """Takes:
-        export: the reviewed workbook.
-    Returns:
-        Nothing.
-    Purpose:
-        Writes the reviewer's decisions back into the Dev and Held-out eligibility files. Both tabs are checked before either file is written.
-    Errors:
-        Raises SystemExit if a tab's detail ids differ from the file's, a value is outside the dropdowns, or a detail is included without "preserves identity meaning" set to yes; nothing is written.
-    Variables:
-        sheets: names of the workbook's tabs.
-        updated: the new table for each file.
-        title: split name.
-        path: that split's file.
-        tab: the reviewed tab.
-        s: one tab name.
-        d: the file's table.
-        decision: the reviewer's decisions in lower case.
-        keep: the "preserves identity meaning" answers in lower case.
-        bad: values outside the dropdowns.
-        unsure: included details that do not preserve identity meaning.
-    """
     sheets = pd.ExcelFile(export).sheet_names
     updated = {}
     for title, path in ELIG.items():  # check both tabs before writing either
@@ -292,22 +287,21 @@ CAL_HOW = [
 ]
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict with a Calibration tab and a Transfer tab, each as the tuple that workbook expects.
+# Purpose:
+#     Builds the review tabs for Experiment 1's drafted calibration statements and the test-only transfer statements.
+# Variables:
+#     c: the calibration draft table.
+#     frame: the Calibration tab's table.
+#     edit: names of the editable columns.
+#     choices: dropdown choices by column.
+#     widths: column widths by column.
+#     t: the transfer draft table.
+#     tframe: the Transfer tab's table.
 def calibration_tables():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict with a Calibration tab and a Transfer tab, each as the tuple that workbook expects.
-    Purpose:
-        Builds the review tabs for Experiment 1's drafted calibration statements and the test-only transfer statements.
-    Variables:
-        c: the calibration draft table.
-        frame: the Calibration tab's table.
-        edit: names of the editable columns.
-        choices: dropdown choices by column.
-        widths: column widths by column.
-        t: the transfer draft table.
-        tframe: the Transfer tab's table.
-    """
     c = read_csv_exact(CAL)
     frame = pd.DataFrame({"id": c["text_id"], "split": c["split"], "family": c["family"], "target": c["target"],
                           "statement": c["text"], "manhood relation": c["manhood_relation"],
@@ -328,31 +322,30 @@ def calibration_tables():
             f"Transfer ({len(tframe)})": (tframe, edit, choices, widths)}
 
 
+# Takes:
+#     export: the reviewed workbook.
+# Returns:
+#     A table of the transfer file with the reviewer's answers, or None if the workbook has no Transfer tab.
+# Purpose:
+#     Merges and checks the reviewed Transfer tab. A reworded statement gets a new text id.
+# Errors:
+#     Raises SystemExit if the tab's ids differ from the file's, a value is outside the dropdowns, statements are duplicated, evidence is not exact text of the statement, or a relation other than unspecified has no evidence; nothing is written.
+# Variables:
+#     sheets: names of Transfer tabs in the workbook.
+#     s: one tab name.
+#     tab: the reviewed tab.
+#     t: the transfer file's table.
+#     out: the table with the answers.
+#     old: a text id before review.
+#     text: a statement before review.
+#     new: a statement after review.
+#     col: the file column being updated.
+#     src: the sheet column it is read from.
+#     r: one row of the new table.
+#     axis: manhood or womanhood.
+#     rel: that axis' relation.
+#     ev: that axis' evidence.
 def transfer_update(export):
-    """Takes:
-        export: the reviewed workbook.
-    Returns:
-        A table of the transfer file with the reviewer's answers, or None if the workbook has no Transfer tab.
-    Purpose:
-        Merges and checks the reviewed Transfer tab. A reworded statement gets a new text id.
-    Errors:
-        Raises SystemExit if the tab's ids differ from the file's, a value is outside the dropdowns, statements are duplicated, evidence is not exact text of the statement, or a relation other than unspecified has no evidence; nothing is written.
-    Variables:
-        sheets: names of Transfer tabs in the workbook.
-        s: one tab name.
-        tab: the reviewed tab.
-        t: the transfer file's table.
-        out: the table with the answers.
-        old: a text id before review.
-        text: a statement before review.
-        new: a statement after review.
-        col: the file column being updated.
-        src: the sheet column it is read from.
-        r: one row of the new table.
-        axis: manhood or womanhood.
-        rel: that axis' relation.
-        ev: that axis' evidence.
-    """
     sheets = [s for s in pd.ExcelFile(export).sheet_names if s.startswith("Transfer (")]
     if not sheets:
         return None
@@ -382,30 +375,29 @@ def transfer_update(export):
     return out
 
 
+# Takes:
+#     export: the reviewed workbook.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Writes the reviewed calibration statements back into identity_axes_draft.csv after the repo's own validator accepts them, and updates the transfer file too. Both tabs are checked before either file is written.
+# Errors:
+#     Raises SystemExit if the ids differ or a value is outside the dropdowns, and passes on transfer_update's SystemExit. A ValueError from validate_axis_annotations stops the run before any file is written. An error from load_axis_calibration is caught only to delete the temporary check file, then raised again. In every case the draft is left unchanged.
+# Variables:
+#     A: the module exp1_axis_data, which validates the statements.
+#     tab: the reviewed tab.
+#     s: one tab name.
+#     c: the calibration draft table.
+#     transfer: the checked transfer table, or None.
+#     bad: values outside the dropdowns.
+#     out: the table with the answers.
+#     old: a text id before review.
+#     text: a statement before review.
+#     new: a statement after review.
+#     col: the file column being updated.
+#     src: the sheet column it is read from.
+#     check: a temporary file for the validator.
 def apply_calibration(export):
-    """Takes:
-        export: the reviewed workbook.
-    Returns:
-        Nothing.
-    Purpose:
-        Writes the reviewed calibration statements back into identity_axes_draft.csv after the repo's own validator accepts them, and updates the transfer file too. Both tabs are checked before either file is written.
-    Errors:
-        Raises SystemExit if the ids differ or a value is outside the dropdowns, and passes on transfer_update's SystemExit. A ValueError from validate_axis_annotations stops the run before any file is written. An error from load_axis_calibration is caught only to delete the temporary check file, then raised again. In every case the draft is left unchanged.
-    Variables:
-        A: the module exp1_axis_data, which validates the statements.
-        tab: the reviewed tab.
-        s: one tab name.
-        c: the calibration draft table.
-        transfer: the checked transfer table, or None.
-        bad: values outside the dropdowns.
-        out: the table with the answers.
-        old: a text id before review.
-        text: a statement before review.
-        new: a statement after review.
-        col: the file column being updated.
-        src: the sheet column it is read from.
-        check: a temporary file for the validator.
-    """
     from averagemeout import exp1_axis_data as A
     tab = read_tab(export, next(s for s in pd.ExcelFile(export).sheet_names if s.startswith("Calibration (")))
     c = read_csv_exact(CAL)
@@ -459,26 +451,25 @@ IDENTITY_HOW = [
 ]
 
 
+# Takes:
+#     per: most candidates to list for each narrator.
+# Returns:
+#     A table with the columns narrator, option, quote, context, span and found_by; each narrator also gets an "other" row and a "none" row.
+# Purpose:
+#     Lists candidate identity statements per expansion narrator: Identity Self-Description picks from every gated run in outputs/expansion/picks, overlapping picks merged, ranked by how many runs and samples found them.
+# Variables:
+#     frames: one table of picks per run file.
+#     p: one picks file.
+#     picks: all identity picks together.
+#     rows: the candidate rows.
+#     narrator: the narrator being listed.
+#     groups: the merged picks of that narrator.
+#     r: one pick.
+#     g: one merged group (a span and the runs that found it).
+#     i: the option number, from 1.
+#     s: start position of the span.
+#     e: end position of the span.
 def identity_candidates(per=5):
-    """Takes:
-        per: most candidates to list for each narrator.
-    Returns:
-        A table with the columns narrator, option, quote, context, span and found_by; each narrator also gets an "other" row and a "none" row.
-    Purpose:
-        Lists candidate identity statements per expansion narrator: Identity Self-Description picks from every gated run in outputs/expansion/picks, overlapping picks merged, ranked by how many runs and samples found them.
-    Variables:
-        frames: one table of picks per run file.
-        p: one picks file.
-        picks: all identity picks together.
-        rows: the candidate rows.
-        narrator: the narrator being listed.
-        groups: the merged picks of that narrator.
-        r: one pick.
-        g: one merged group (a span and the runs that found it).
-        i: the option number, from 1.
-        s: start position of the span.
-        e: end position of the span.
-    """
     frames = [pd.read_csv(p).assign(run=p.stem) for p in sorted(PICKS.glob("*.csv")) if not p.stem.endswith("_dropped")]
     picks = pd.concat(frames, ignore_index=True)
     picks = picks[picks["cluster"] == "Identity Self-Description"]
@@ -503,21 +494,20 @@ def identity_candidates(per=5):
     return pd.DataFrame(rows)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict with one tab of identity statements, as the tuple that workbook expects.
+# Purpose:
+#     Builds the identity description review tab for the notes data expansion, with transcript links and empty choose, scope and note columns.
+# Variables:
+#     cands: the candidate table.
+#     labels: identity labels from the team's narrator doc, by narrator.
+#     urls: transcript link by narrator.
+#     n: a narrator name.
+#     o: an option.
+#     widths: column widths by column.
 def silver_identity_tables():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict with one tab of identity statements, as the tuple that workbook expects.
-    Purpose:
-        Builds the identity description review tab for the notes data expansion, with transcript links and empty choose, scope and note columns.
-    Variables:
-        cands: the candidate table.
-        labels: identity labels from the team's narrator doc, by narrator.
-        urls: transcript link by narrator.
-        n: a narrator name.
-        o: an option.
-        widths: column widths by column.
-    """
     cands = identity_candidates()
     labels = BE.identity_labels(set(cands["narrator"]))
     urls = read_csv_exact(C.TDIR / "manifest.csv").set_index("narrator")["url"]
@@ -532,33 +522,32 @@ def silver_identity_tables():
         {"choose": "yes", "comparison scope": "Lists!$A$2:$A$12"}, widths)}
 
 
+# Takes:
+#     export: the reviewed workbook.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Turns the reviewer's chosen quotes into one identity description per narrator and writes data/expansion/silver_identity.csv. Pasted quotes must be exact text from the narrator's own turns.
+# Errors:
+#     Raises SystemExit if a choose value is outside the dropdown, or if any narrator has a problem (nothing chosen, none chosen with a quote, an edited or inexact quote, or not exactly one valid scope); then nothing is written. A span that cannot be read is turned into None and reported as a problem.
+# Variables:
+#     tab: the reviewed tab.
+#     s: one tab name, or the start of a chosen span.
+#     bad: choose values outside the dropdown.
+#     manifest: transcript details per narrator.
+#     rows: the output rows.
+#     problems: the messages for rows that cannot be used.
+#     narrator: the narrator being read.
+#     part: the rows the reviewer chose for that narrator.
+#     spans: the chosen spans.
+#     text: the narrator's transcript text.
+#     r: one chosen row.
+#     span: the span of one chosen quote.
+#     x: one number of a span written as start-end.
+#     scopes: the comparison scopes set on the chosen rows.
+#     e: the end of a chosen span.
+#     out: the output table.
 def apply_silver_identity(export):
-    """Takes:
-        export: the reviewed workbook.
-    Returns:
-        Nothing.
-    Purpose:
-        Turns the reviewer's chosen quotes into one identity description per narrator and writes data/expansion/silver_identity.csv. Pasted quotes must be exact text from the narrator's own turns.
-    Errors:
-        Raises SystemExit if a choose value is outside the dropdown, or if any narrator has a problem (nothing chosen, none chosen with a quote, an edited or inexact quote, or not exactly one valid scope); then nothing is written. A span that cannot be read is turned into None and reported as a problem.
-    Variables:
-        tab: the reviewed tab.
-        s: one tab name, or the start of a chosen span.
-        bad: choose values outside the dropdown.
-        manifest: transcript details per narrator.
-        rows: the output rows.
-        problems: the messages for rows that cannot be used.
-        narrator: the narrator being read.
-        part: the rows the reviewer chose for that narrator.
-        spans: the chosen spans.
-        text: the narrator's transcript text.
-        r: one chosen row.
-        span: the span of one chosen quote.
-        x: one number of a span written as start-end.
-        scopes: the comparison scopes set on the chosen rows.
-        e: the end of a chosen span.
-        out: the output table.
-    """
     tab = read_tab(export, next(s for s in pd.ExcelFile(export).sheet_names if s.startswith("Identity statements (")))
     bad = sorted(set(tab["choose"].str.lower()) - {"yes", ""})
     if bad:
@@ -615,21 +604,20 @@ KINDS = {"eligibility": (ELIG_HOW, eligibility_tables, None, apply_eligibility),
          "silver-identity": (IDENTITY_HOW, silver_identity_tables, {"comparison scope": SCOPES}, apply_silver_identity)}
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing (the command line options come from sys.argv).
+# Purpose:
+#     Builds a review workbook or applies a reviewed one, for the chosen kind.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command line options.
+#     how: the kind's instruction lines.
+#     tables: the kind's function that builds the tabs.
+#     lists: the kind's dropdown lists, or None.
+#     apply: the kind's function that reads answers back.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing (the command line options come from sys.argv).
-    Purpose:
-        Builds a review workbook or applies a reviewed one, for the chosen kind.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command line options.
-        how: the kind's instruction lines.
-        tables: the kind's function that builds the tabs.
-        lists: the kind's dropdown lists, or None.
-        apply: the kind's function that reads answers back.
-    """
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["build", "apply"])
     ap.add_argument("kind", choices=list(KINDS))

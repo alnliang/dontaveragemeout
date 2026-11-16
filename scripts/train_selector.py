@@ -10,23 +10,22 @@ from averagemeout import transcripts as T
 from averagemeout.data import OUTPUTS
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Trains and scores the selector for each requested narrator and writes one CSV per narrator.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed arguments.
+#     out: output folder.
+#     everyone: names of the gold narrators.
+#     shared: model trained on all gold narrators, made on first need.
+#     n: one narrator name.
+#     df: sentence scores of that narrator.
+#     top: the highest-scoring sentences.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Trains and scores the selector for each requested narrator and writes one CSV per narrator.
-    Variables:
-        ap: the argument parser.
-        args: the parsed arguments.
-        out: output folder.
-        everyone: names of the gold narrators.
-        shared: model trained on all gold narrators, made on first need.
-        n: one narrator name.
-        df: sentence scores of that narrator.
-        top: the highest-scoring sentences.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--narrators", nargs="+", default=["dev"], help="dev, test, or narrator names")
     args = ap.parse_args()

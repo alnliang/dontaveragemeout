@@ -16,25 +16,24 @@ import yaml
 from averagemeout.data import CALIBRATION, CLASSES, ROOT, build_calibration, file_sha256, load_config
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     The loaded module object for the site probe training script.
+# Purpose:
+#     Loads the script by path so its main function can be called in tests.
+# Variables:
+#     spec: import spec built from the script path.
+#     module: the new module made from the spec and executed.
 def load_script():
-    """Takes:
-        Nothing.
-    Returns:
-        The loaded module object for the site probe training script.
-    Purpose:
-        Loads the script by path so its main function can be called in tests.
-    Variables:
-        spec: import spec built from the script path.
-        module: the new module made from the spec and executed.
-    """
     spec = importlib.util.spec_from_file_location("site_train_probes", ROOT / "scripts" / "site_train_probes.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
+# Checks that the validation pass writes a report and no site or test predictions, and that the test pass runs only when asked and then writes the site and test predictions.
 def test_val_pass_leaves_test_unscored_until_asked(tmp_path, monkeypatch):
-    """Checks that the validation pass writes a report and no site or test predictions, and that the test pass runs only when asked and then writes the site and test predictions."""
     cfg = load_config()
     cfg["calibration"]["approved_sha256"] = file_sha256(CALIBRATION)   # independent of the file's approval state
     (tmp_path / "cfg.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True))

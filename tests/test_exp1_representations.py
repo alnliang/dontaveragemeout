@@ -21,25 +21,24 @@ from averagemeout import exp1_representations as R
 from averagemeout.data import ROOT
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A tuple of the calibration table, a states array of shape (rows, 5) and a binary probe dict.
+# Purpose:
+#     Builds six invented statements per class and split, with states that peak in the column of their class.
+# Variables:
+#     rng: seeded random generator for the state noise.
+#     labels: the four class names.
+#     rows: calibration rows being built.
+#     states: state vectors being built.
+#     part: split name (train, val or test).
+#     cls: position of the class in the label list.
+#     label: class name.
+#     repeat: counter that makes each text and family unique.
+#     state: the state vector for one row.
+#     binary: parameters of the invented man-versus-woman probe.
 def fixture():
-    """Takes:
-        Nothing.
-    Returns:
-        A tuple of the calibration table, a states array of shape (rows, 5) and a binary probe dict.
-    Purpose:
-        Builds six invented statements per class and split, with states that peak in the column of their class.
-    Variables:
-        rng: seeded random generator for the state noise.
-        labels: the four class names.
-        rows: calibration rows being built.
-        states: state vectors being built.
-        part: split name (train, val or test).
-        cls: position of the class in the label list.
-        label: class name.
-        repeat: counter that makes each text and family unique.
-        state: the state vector for one row.
-        binary: parameters of the invented man-versus-woman probe.
-    """
     rng = np.random.default_rng(618)
     labels = ["insufficient", "man", "nonbinary", "woman"]
     rows, states = [], []
@@ -57,17 +56,16 @@ def fixture():
     return pd.DataFrame(rows), np.asarray(states), binary
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     The loaded module object for the representation analysis script.
+# Purpose:
+#     Loads the script by path so its main function can be called in tests.
+# Variables:
+#     spec: import spec built from the script path.
+#     module: the new module made from the spec and executed.
 def load_script():
-    """Takes:
-        Nothing.
-    Returns:
-        The loaded module object for the representation analysis script.
-    Purpose:
-        Loads the script by path so its main function can be called in tests.
-    Variables:
-        spec: import spec built from the script path.
-        module: the new module made from the spec and executed.
-    """
     spec = importlib.util.spec_from_file_location("exp1_analyze_representations", ROOT / "scripts" / "exp1_analyze_representations.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -75,8 +73,8 @@ def load_script():
 
 
 class RepresentationTests(unittest.TestCase):
+    # Checks that the raw-space binary direction splits each state into a coordinate and a residual and that the residual carries no binary probe variation.
     def test_raw_standardized_direction_decomposes_and_removes_binary_variation(self):
-        """Checks that the raw-space binary direction splits each state into a coordinate and a residual and that the residual carries no binary probe variation."""
         cal, X, binary = fixture()
         train = cal["split"].to_numpy() == "train"
         projection = R.fit_views(X[train], binary)
@@ -94,8 +92,8 @@ class RepresentationTests(unittest.TestCase):
         wrong_residual = X - (X @ wrong[:, None]) * wrong
         self.assertGreater(np.std(probes.decision(binary, wrong_residual)), .1)
 
+    # Checks that the centre, scalers and models are fitted on train rows only and that changing test data cannot alter them.
     def test_center_scalers_and_models_use_train_only_and_never_test(self):
-        """Checks that the centre, scalers and models are fitted on train rows only and that changing test data cannot alter them."""
         cal, X, binary = fixture()
         bundle = R.fit_readouts(cal, X, binary, [.01, .1], labels=sorted(cal["target"].unique()))
         train = cal["split"].to_numpy() == "train"
@@ -116,8 +114,8 @@ class RepresentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "absent from training"):
             R.evaluate(changed, changed_cal, changed_X, "test")
 
+    # Checks that custom targets are attached exactly, that duplicate or unknown ids raise ValueError, and that missing validation coverage fails.
     def test_exact_custom_targets_require_coverage_and_no_inferred_labels(self):
-        """Checks that custom targets are attached exactly, that duplicate or unknown ids raise ValueError, and that missing validation coverage fails."""
         cal, X, binary = fixture()
         targets = cal.loc[cal["class"].isin(["man", "woman"]), ["text_id", "target"]].copy()
         targets["target"] = targets["target"].map({"man": "communicated-a", "woman": "communicated-b"})
@@ -133,8 +131,8 @@ class RepresentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Every target class"):
             R.fit_readouts(annotated, X, binary, [.1], labels)
 
+    # Checks that scores have zero interaction for additive states, that a saved bundle reloads with the same scores, and that a modified file is detected.
     def test_linear_score_contrasts_and_frozen_bundle_integrity(self):
-        """Checks that scores have zero interaction for additive states, that a saved bundle reloads with the same scores, and that a modified file is detected."""
         cal, X, binary = fixture()
         bundle = R.fit_readouts(cal, X, binary, [.1])
         base, a, b = X[0], X[1] - X[0], X[2] - X[0]
@@ -152,8 +150,8 @@ class RepresentationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "modified"):
                 R.load_bundle(directory)
 
+    # Checks that cache compatibility raises ValueError when the layer or the site hash differs from the frozen one.
     def test_cache_provenance_rejects_other_site(self):
-        """Checks that cache compatibility raises ValueError when the layer or the site hash differs from the frozen one."""
         metadata = {"model": {"name": "test-model"}, "layer": 3, "position": "prompt_end", "prompt": "bare",
                     "source_sha256": {"site": "abc"}}
         manifest = {k: metadata[k] for k in ("model", "layer", "position", "prompt")} | {"site_sha256": "abc"}
@@ -163,8 +161,8 @@ class RepresentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different frozen"):
             R.check_cache_compatibility({"metadata": metadata}, manifest | {"site_sha256": "other"})
 
+    # Checks that the script scores a cache of experimental texts into the requested CSV and writes the provenance and effect files beside it.
     def test_cli_scores_experimental_cache_to_requested_small_csv(self):
-        """Checks that the script scores a cache of experimental texts into the requested CSV and writes the provenance and effect files beside it."""
         from averagemeout.activation_cache import save_activation_cache
         from averagemeout.data import text_id
         module = load_script()
@@ -194,8 +192,8 @@ class RepresentationTests(unittest.TestCase):
             self.assertTrue(destination.with_name("scores_speaker_effects.csv").exists())
             self.assertTrue(destination.with_name("scores_summary.csv").exists())
 
+    # Checks that paired effects average over speakers rather than pairs and raise ValueError for mismatched speaker, split, text type, missing scores or changed baseline.
     def test_paired_effects_weight_speakers_equally_and_validate_mapping(self):
-        """Checks that paired effects average over speakers rather than pairs and raise ValueError for mismatched speaker, split, text type, missing scores or changed baseline."""
         from averagemeout.data import text_id
         baseline = "I am agender."
         records = []
@@ -229,8 +227,8 @@ class RepresentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "identity baseline"):
             R.paired_effects(altered, changed_scores)
 
+    # Checks that test scoring needs validation first, uses the frozen models without refitting, and cannot be repeated or overwrite results.
     def test_cli_test_is_explicit_frozen_and_not_repeated(self):
-        """Checks that test scoring needs validation first, uses the frozen models without refitting, and cannot be repeated or overwrite results."""
         module = load_script()
         cal, X, binary = fixture()
         labels = sorted(cal["target"].unique())

@@ -30,27 +30,27 @@ STOP = {"the", "and", "was", "were", "has", "have", "had", "with", "from", "that
         "those", "some", "very", "just", "like"}
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict, the parsed contents of configs/atomize_prompt.yaml (system text and task template).
+# Purpose:
+#     Loads the prompt file once and keeps it in memory for later calls.
 @functools.cache
 def prompt():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict, the parsed contents of configs/atomize_prompt.yaml (system text and task template).
-    Purpose:
-        Loads the prompt file once and keeps it in memory for later calls."""
     return yaml.safe_load(PROMPT.read_text(encoding="utf-8"))
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict, the JSON schema that the model answer must follow: a list of quotes, each with an id and its notes (text and cluster).
+# Purpose:
+#     Describes the shape of the answer so the model returns data the code can read.
+# Variables:
+#     note: schema of one note (text and cluster).
+#     item: schema of one quote entry (id and its list of notes).
 def schema():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict, the JSON schema that the model answer must follow: a list of quotes, each with an id and its notes (text and cluster).
-    Purpose:
-        Describes the shape of the answer so the model returns data the code can read.
-    Variables:
-        note: schema of one note (text and cluster).
-        item: schema of one quote entry (id and its list of notes)."""
     note = {"type": "object", "additionalProperties": False, "required": ["text", "cluster"],
             "properties": {"text": {"type": "string"}, "cluster": {"type": "string", "enum": list(C.CLUSTERS)}}}
     item = {"type": "object", "additionalProperties": False, "required": ["id", "notes"],
@@ -59,35 +59,35 @@ def schema():
             "properties": {"quotes": {"type": "array", "items": item}}}
 
 
+# Takes:
+#     start: first character position of the quote in the transcript.
+#     end: last character position of the quote.
+# Returns:
+#     A string "start-end" that names the quote.
+# Purpose:
+#     Gives each quote a stable id used in the request and in the answer.
 def item_id(start, end):
-    """Takes:
-        start: first character position of the quote in the transcript.
-        end: last character position of the quote.
-    Returns:
-        A string "start-end" that names the quote.
-    Purpose:
-        Gives each quote a stable id used in the request and in the answer."""
     return f"{int(start)}-{int(end)}"
 
 
+# Takes:
+#     narrator: name of the narrator whose quotes are sent.
+#     picks: table of picked quotes (columns narrator, start, end, cluster).
+#     model: model settings dict put into the request.
+# Returns:
+#     A dict, one request with a cached-answer id, holding every quote of the narrator in transcript order.
+# Purpose:
+#     Builds the single request that asks the model to turn the narrator's quotes into notes.
+# Variables:
+#     p: the prompt dict.
+#     defs: definitions of each note cluster.
+#     rows: the narrator's picked quotes sorted by start.
+#     r: one quote row.
+#     c: one cluster name.
+#     quotes: text block with every quote and its surrounding conversation.
+#     task: the filled task text.
+#     req: the request before its id is added.
 def request(narrator, picks, model):
-    """Takes:
-        narrator: name of the narrator whose quotes are sent.
-        picks: table of picked quotes (columns narrator, start, end, cluster).
-        model: model settings dict put into the request.
-    Returns:
-        A dict, one request with a cached-answer id, holding every quote of the narrator in transcript order.
-    Purpose:
-        Builds the single request that asks the model to turn the narrator's quotes into notes.
-    Variables:
-        p: the prompt dict.
-        defs: definitions of each note cluster.
-        rows: the narrator's picked quotes sorted by start.
-        r: one quote row.
-        c: one cluster name.
-        quotes: text block with every quote and its surrounding conversation.
-        task: the filled task text.
-        req: the request before its id is added."""
     p, defs = prompt(), C.prompts()["clusters"]
     rows = picks[picks["narrator"] == narrator].sort_values("start")
     quotes = "\n\n".join(f"id {item_id(r.start, r.end)} (cluster: {r.cluster}):\n{C.passage(narrator, r.start, r.end, WIDTH)}"
@@ -107,20 +107,20 @@ IDENTITY = re.compile(r"\b(\w*gender\w*|trans\w*|non[\s-]?binary|enby|cis\w*|que
 TOKEN = re.compile(r"[a-z0-9]+(?:['’][a-z]+)?")
 
 
+# Takes:
+#     content: text found inside a bracket.
+#     transcript: the narrator's whole interview text.
+#     max_words: longest allowed bracket, in words.
+# Returns:
+#     A string saying why the bracket is not allowed, or None when it is fine.
+# Purpose:
+#     Checks that a bracket is short, has no identity words or gendered pronouns, and uses only words from the interview.
+# Variables:
+#     hay: the interview text in folded (plain, lower-case) form.
+#     words: the bracket's words, without small stop words.
+#     w: one such word.
+#     missing: bracket words not found in the interview.
 def bracket_problem(content, transcript, max_words=4):
-    """Takes:
-        content: text found inside a bracket.
-        transcript: the narrator's whole interview text.
-        max_words: longest allowed bracket, in words.
-    Returns:
-        A string saying why the bracket is not allowed, or None when it is fine.
-    Purpose:
-        Checks that a bracket is short, has no identity words or gendered pronouns, and uses only words from the interview.
-    Variables:
-        hay: the interview text in folded (plain, lower-case) form.
-        words: the bracket's words, without small stop words.
-        w: one such word.
-        missing: bracket words not found in the interview."""
     if len(content.split()) > max_words:
         return "longer than four words" if max_words == 4 else f"longer than {max_words} words"
     if IDENTITY.search(content):
@@ -131,45 +131,45 @@ def bracket_problem(content, transcript, max_words=4):
     return f"not in the interview: {missing}" if missing else None
 
 
+# Takes:
+#     note: the note written by the model.
+#     quote: the verbatim source quote.
+#     context: the narrator's whole transcript, where brackets must be found.
+#     max_bracket: longest allowed bracket, in words.
+# Returns:
+#     None if the note is allowed, else a string saying why it fails.
+# Purpose:
+#     Tells whether the note only cuts words from the quote and adds only short grounded brackets. A cut between two kept pieces may not remove a negation; cuts at the start or end of the quote are not checked for negations.
 def check_note(note, quote, context, max_bracket=4):
-    """Takes:
-        note: the note written by the model.
-        quote: the verbatim source quote.
-        context: the narrator's whole transcript, where brackets must be found.
-        max_bracket: longest allowed bracket, in words.
-    Returns:
-        None if the note is allowed, else a string saying why it fails.
-    Purpose:
-        Tells whether the note only cuts words from the quote and adds only short grounded brackets. A cut between two kept pieces may not remove a negation; cuts at the start or end of the quote are not checked for negations."""
     return exact(note, quote, context, max_bracket)[1]
 
 
+# Takes:
+#     note: the note written by the model.
+#     quote: the verbatim source quote.
+#     context: the narrator's whole transcript, where brackets must be found.
+#     max_bracket: longest allowed bracket, in words.
+# Returns:
+#     A pair (rebuilt note or None, reason it fails or None). The rebuilt note uses the quote's own characters for every kept piece.
+# Purpose:
+#     Does the real check behind check_note: finds each piece of the note inside the quote, in order, and rejects bad cuts or brackets.
+# Variables:
+#     text: the note without outer spaces and quote marks.
+#     parts: the note split into plain text, brackets and cut marks.
+#     p: one piece when testing for unbalanced brackets.
+#     folded: the quote in folded (plain, lower-case) form.
+#     index: maps each folded position back to the original quote.
+#     pos: position in the folded quote where the next piece must start.
+#     found: True once a piece with real words has matched.
+#     out: pieces of the rebuilt note.
+#     part: the piece being checked.
+#     why: reason a bracket fails.
+#     chunk: the piece in folded form.
+#     i: position where the chunk was found in the quote, or -1.
+#     gap: quote text skipped between two pieces.
+#     lead: spaces before the piece.
+#     trail: spaces after the piece.
 def exact(note, quote, context, max_bracket=4):
-    """Takes:
-        note: the note written by the model.
-        quote: the verbatim source quote.
-        context: the narrator's whole transcript, where brackets must be found.
-        max_bracket: longest allowed bracket, in words.
-    Returns:
-        A pair (rebuilt note or None, reason it fails or None). The rebuilt note uses the quote's own characters for every kept piece.
-    Purpose:
-        Does the real check behind check_note: finds each piece of the note inside the quote, in order, and rejects bad cuts or brackets.
-    Variables:
-        text: the note without outer spaces and quote marks.
-        parts: the note split into plain text, brackets and cut marks.
-        p: one piece when testing for unbalanced brackets.
-        folded: the quote in folded (plain, lower-case) form.
-        index: maps each folded position back to the original quote.
-        pos: position in the folded quote where the next piece must start.
-        found: True once a piece with real words has matched.
-        out: pieces of the rebuilt note.
-        part: the piece being checked.
-        why: reason a bracket fails.
-        chunk: the piece in folded form.
-        i: position where the chunk was found in the quote, or -1.
-        gap: quote text skipped between two pieces.
-        lead: spaces before the piece.
-        trail: spaces after the piece."""
     text = note.strip().strip('"“”').strip()
     parts = re.split(r"(\[[^\[\]]*\]|\.\.\.|…)", text)
     if any(("[" in p or "]" in p) and not (p.startswith("[") and p.endswith("]")) for p in parts):
@@ -222,42 +222,42 @@ PUNCT_TOKEN = re.compile(r"\[[^\[\]]*\]|\.\.\.|…|[\w]+(?:['’][\w]+)?|[^\w\s]
 CUTTABLE = {",", ";", ":", ".", "-", "–", "—", "...", "…", '"', "“", "”", "‘", "’", "'"}  # marks that may go with a cut word
 
 
+# Takes:
+#     text: any note text.
+# Returns:
+#     A list of strings: words, brackets, cut marks and single punctuation marks, with curly apostrophes made straight.
+# Purpose:
+#     Splits text into pieces so two notes can be compared piece by piece.
+# Variables:
+#     t: one token.
 def tokens(text):
-    """Takes:
-        text: any note text.
-    Returns:
-        A list of strings: words, brackets, cut marks and single punctuation marks, with curly apostrophes made straight.
-    Purpose:
-        Splits text into pieces so two notes can be compared piece by piece.
-    Variables:
-        t: one token."""
     return [t.replace("’", "'") for t in PUNCT_TOKEN.findall(text)]
 
 
+# Takes:
+#     t: one token from tokens.
+# Returns:
+#     True if the token is a word or a bracket, False if it is a punctuation mark.
+# Purpose:
+#     Separates real words from marks in the filler and cut checks.
 def is_word(t):
-    """Takes:
-        t: one token from tokens.
-    Returns:
-        True if the token is a word or a bracket, False if it is a punctuation mark.
-    Purpose:
-        Separates real words from marks in the filler and cut checks."""
     return bool(re.match(r"\w", t)) or t.startswith("[")
 
 
+# Takes:
+#     a: token list of the original note.
+#     i1: index where the deleted tokens start.
+#     i2: index just after the deleted tokens.
+# Returns:
+#     A string saying why the cut is not allowed, or None.
+# Purpose:
+#     Rejects a deletion that removes an unusual mark, or a mark between two digits.
+# Variables:
+#     k: index of the token being checked.
+#     t: that token.
+#     before: token just before it.
+#     after: token just after it.
 def punct_cut(a, i1, i2):
-    """Takes:
-        a: token list of the original note.
-        i1: index where the deleted tokens start.
-        i2: index just after the deleted tokens.
-    Returns:
-        A string saying why the cut is not allowed, or None.
-    Purpose:
-        Rejects a deletion that removes an unusual mark, or a mark between two digits.
-    Variables:
-        k: index of the token being checked.
-        t: that token.
-        before: token just before it.
-        after: token just after it."""
     for k in range(i1, i2):
         t = a[k]
         if is_word(t):
@@ -270,37 +270,37 @@ def punct_cut(a, i1, i2):
     return None
 
 
+# Takes:
+#     before: the note text before cleaning.
+#     after: the note text after the model removed fillers.
+# Returns:
+#     None if only core fillers were cut, else a string saying why not.
+# Purpose:
+#     Allows only these edits: cutting um, uh, filler "like", you know, I mean, I guess, yeah, okay, a repeated word, and a leading and, so, but or well. A "like" used as a verb or comparison, brackets and all other words must stay.
+# Variables:
+#     a: tokens of the text before.
+#     b: tokens of the text after.
+#     sm: matcher listing what was kept, deleted or changed.
+#     op: kind of edit (equal, delete, replace, insert).
+#     i1: start of the edit in a.
+#     i2: end of the edit in a.
+#     j1: start of the edit in b.
+#     j2: end of the edit in b.
+#     k: running index into a token list.
+#     x: token of a at that index.
+#     y: token of b at that index.
+#     why: reason a mark cut fails.
+#     run: lower-case words that were deleted.
+#     rest: deleted words that are not fillers (only a repeated word may be left).
+#     n: how many such words.
+#     words: all words of the text before, lower-case.
+#     w1: number of words before the deleted run.
+#     repeat: True if the leftover words repeat a neighbour.
+#     t: one token.
+#     fillers: deleted words that are filler words.
+#     prev: the token before a deleted "like".
+#     nxt: the token after it.
 def filler_cut(before, after):
-    """Takes:
-        before: the note text before cleaning.
-        after: the note text after the model removed fillers.
-    Returns:
-        None if only core fillers were cut, else a string saying why not.
-    Purpose:
-        Allows only these edits: cutting um, uh, filler "like", you know, I mean, I guess, yeah, okay, a repeated word, and a leading and, so, but or well. A "like" used as a verb or comparison, brackets and all other words must stay.
-    Variables:
-        a: tokens of the text before.
-        b: tokens of the text after.
-        sm: matcher listing what was kept, deleted or changed.
-        op: kind of edit (equal, delete, replace, insert).
-        i1: start of the edit in a.
-        i2: end of the edit in a.
-        j1: start of the edit in b.
-        j2: end of the edit in b.
-        k: running index into a token list.
-        x: token of a at that index.
-        y: token of b at that index.
-        why: reason a mark cut fails.
-        run: lower-case words that were deleted.
-        rest: deleted words that are not fillers (only a repeated word may be left).
-        n: how many such words.
-        words: all words of the text before, lower-case.
-        w1: number of words before the deleted run.
-        repeat: True if the leftover words repeat a neighbour.
-        t: one token.
-        fillers: deleted words that are filler words.
-        prev: the token before a deleted "like".
-        nxt: the token after it."""
     a, b = tokens(before), tokens(after)
     if not any(re.match(r"\w", t) for t in b):
         return "no words left"
@@ -339,38 +339,38 @@ def filler_cut(before, after):
     return None
 
 
+# Takes:
+#     w: the word before "like".
+# Returns:
+#     True if the word is a do-support or modal word or a negated or contracted form (do, did, would, don't, I'd and so on).
+# Purpose:
+#     After such a word "like" is the verb ("I don't like rain"), so it is not cut as a filler.
 def DO_SUPPORT(w):
-    """Takes:
-        w: the word before "like".
-    Returns:
-        True if the word is a do-support or modal word or a negated or contracted form (do, did, would, don't, I'd and so on).
-    Purpose:
-        After such a word "like" is the verb ("I don't like rain"), so it is not cut as a filler."""
     return w in {"do", "did", "does", "would", "will", "don't", "didn't"} or w.endswith(("n't", "'d", "'ll"))
 
 
+# Takes:
+#     before: the original note text.
+#     after: the trimmed note text.
+# Returns:
+#     None if the only change is deleted words, else a string saying why not.
+# Purpose:
+#     Checks a trim the way the team trimmed the hand-picked notes: no changed words, no deleted negation or bracket, and only ordinary marks removed with a cut word. The first word may change case.
+# Variables:
+#     a: tokens of the text before.
+#     b: tokens of the text after.
+#     sm: matcher listing what was kept, deleted or changed.
+#     op: kind of edit (equal, delete, replace, insert).
+#     i1: start of the edit in a.
+#     i2: end of the edit in a.
+#     j1: start of the edit in b.
+#     j2: end of the edit in b.
+#     k: running index into a token list.
+#     x: token of a at that index.
+#     y: token of b at that index.
+#     t: one token.
+#     why: reason a mark cut fails.
 def silent_cut(before, after):
-    """Takes:
-        before: the original note text.
-        after: the trimmed note text.
-    Returns:
-        None if the only change is deleted words, else a string saying why not.
-    Purpose:
-        Checks a trim the way the team trimmed the hand-picked notes: no changed words, no deleted negation or bracket, and only ordinary marks removed with a cut word. The first word may change case.
-    Variables:
-        a: tokens of the text before.
-        b: tokens of the text after.
-        sm: matcher listing what was kept, deleted or changed.
-        op: kind of edit (equal, delete, replace, insert).
-        i1: start of the edit in a.
-        i2: end of the edit in a.
-        j1: start of the edit in b.
-        j2: end of the edit in b.
-        k: running index into a token list.
-        x: token of a at that index.
-        y: token of b at that index.
-        t: one token.
-        why: reason a mark cut fails."""
     a, b = tokens(before), tokens(after)
     if not any(re.match(r"\w", t) for t in b):
         return "no words left"
@@ -392,34 +392,34 @@ def silent_cut(before, after):
     return None
 
 
+# Takes:
+#     picks: table of picked quotes.
+#     responses: list of cached model responses.
+# Returns:
+#     A tuple: the notes table (one row per checked note), a dict of counts for the quotes, and a table of rejected notes.
+# Purpose:
+#     Reads the cached answers, keeps notes that pass the exact check, keeps a quote whole when nothing passes, and skips quotes the model says hold no fact.
+# Variables:
+#     by_id: responses keyed by request id.
+#     rows: output note rows.
+#     kept_whole: number of quotes kept as they were.
+#     no_fact: number of quotes left out for holding no fact.
+#     failures: rejected notes with the reason.
+#     model: model settings from configs/expansion.yaml.
+#     req: the request for one narrator (to find its id).
+#     answer: the model's quote list for that narrator.
+#     notes: notes the model gave, keyed by quote id.
+#     a: one answered quote entry.
+#     r: one picked quote row.
+#     base: the quote row as a dict.
+#     out: notes the model gave for this quote (later, the final table).
+#     context: the narrator's whole transcript.
+#     good: notes that passed the check.
+#     n: one note.
+#     c: one picks column name.
+#     text: the rebuilt note text.
+#     why: reason a note failed.
 def build(picks, responses):
-    """Takes:
-        picks: table of picked quotes.
-        responses: list of cached model responses.
-    Returns:
-        A tuple: the notes table (one row per checked note), a dict of counts for the quotes, and a table of rejected notes.
-    Purpose:
-        Reads the cached answers, keeps notes that pass the exact check, keeps a quote whole when nothing passes, and skips quotes the model says hold no fact.
-    Variables:
-        by_id: responses keyed by request id.
-        rows: output note rows.
-        kept_whole: number of quotes kept as they were.
-        no_fact: number of quotes left out for holding no fact.
-        failures: rejected notes with the reason.
-        model: model settings from configs/expansion.yaml.
-        req: the request for one narrator (to find its id).
-        answer: the model's quote list for that narrator.
-        notes: notes the model gave, keyed by quote id.
-        a: one answered quote entry.
-        r: one picked quote row.
-        base: the quote row as a dict.
-        out: notes the model gave for this quote (later, the final table).
-        context: the narrator's whole transcript.
-        good: notes that passed the check.
-        n: one note.
-        c: one picks column name.
-        text: the rebuilt note text.
-        why: reason a note failed."""
     by_id = {r["id"]: r for r in responses}
     rows, kept_whole, no_fact, failures = [], 0, 0, []
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
@@ -459,27 +459,27 @@ def build(picks, responses):
                      failed_notes=len(failures)), pd.DataFrame(failures)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Command line entry: "run" sends the requests, "build" writes the notes and rejected-notes files and prints counts.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command line options.
+#     cfg: settings from configs/expansion.yaml.
+#     picks: table of picked quotes, possibly limited to some narrators.
+#     model: model settings for opus.
+#     reqs: one request per narrator.
+#     n: one narrator name.
+#     todo: requests with no cached answer yet.
+#     new: responses just received.
+#     row: one new response.
+#     out: the notes table.
+#     counts: counts of what happened to the quotes.
+#     failures: table of rejected notes.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Command line entry: "run" sends the requests, "build" writes the notes and rejected-notes files and prints counts.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command line options.
-        cfg: settings from configs/expansion.yaml.
-        picks: table of picked quotes, possibly limited to some narrators.
-        model: model settings for opus.
-        reqs: one request per narrator.
-        n: one narrator name.
-        todo: requests with no cached answer yet.
-        new: responses just received.
-        row: one new response.
-        out: the notes table.
-        counts: counts of what happened to the quotes.
-        failures: table of rejected notes."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["run", "build"])
     ap.add_argument("--picks", default=str(PICKS), help="gated picks (the final set: P6.csv)")

@@ -28,36 +28,34 @@ GENDER_WORDS = (r"\b(man|men|woman|women|guy|guys|girl|girls|boy|boys|male|femal
                 r"bridesmaid|lady|gentleman|masculine|feminine|niece|nephew|grand\w+|girlfriend|boyfriend)\b")
 
 
+# Takes:
+#     text: any text.
+# Returns:
+#     The text in lower case with punctuation removed and spaces collapsed.
+# Purpose:
+#     Puts texts in a common form so they can be compared.
 def norm(text):
-    """Takes:
-        text: any text.
-    Returns:
-        The text in lower case with punctuation removed and spaces collapsed.
-    Purpose:
-        Puts texts in a common form so they can be compared.
-    """
     text = re.sub(r"[^\w\s]", "", text.casefold().replace("\xa0", " "))
     return re.sub(r"\s+", " ", text).strip()
 
 
+# Takes:
+#     text: any text.
+#     n: length of each word run.
+# Returns:
+#     A set of all runs of n consecutive normalised words.
+# Purpose:
+#     Finds shared word runs between two texts, to detect copying.
+# Variables:
+#     w: the normalised words of the text.
+#     i: start position of a run.
 def grams(text, n=6):
-    """Takes:
-        text: any text.
-        n: length of each word run.
-    Returns:
-        A set of all runs of n consecutive normalised words.
-    Purpose:
-        Finds shared word runs between two texts, to detect copying.
-    Variables:
-        w: the normalised words of the text.
-        i: start position of a run.
-    """
     w = norm(text).split()
     return {" ".join(w[i:i + n]) for i in range(len(w) - n + 1)}
 
 
+# Checks that the file has the expected columns, unique texts, valid splits and classes, and the four kinds of rows.
 def test_schema_and_classes():
-    """Checks that the file has the expected columns, unique texts, valid splits and classes, and the four kinds of rows."""
     assert list(RAW_CAL.columns) == ["text", "kind", "class", "family", "split"]
     assert RAW_CAL["text"].is_unique and set(RAW_CAL["split"]) == {"train", "val", "test"}
     labeled = RAW_CAL["kind"].isin(ITEMS)
@@ -65,15 +63,15 @@ def test_schema_and_classes():
     assert set(RAW_CAL["kind"]) == {*ITEMS, "reported", "filler"}
 
 
+# Checks that each family has every class twice and sits in a single split.
 def test_families_have_every_class_twice_and_stay_in_one_split():
-    """Checks that each family has every class twice and sits in a single split."""
     fam = RAW_CAL[RAW_CAL["kind"].isin(("statement", "indirect"))]
     for _, part in fam.groupby("family"):
         assert sorted(part["class"]) == sorted(CLASSES * 2) and part["split"].nunique() == 1
 
 
+# Checks the kinds and counts of rows in the train, val and test splits.
 def test_split_contents():
-    """Checks the kinds and counts of rows in the train, val and test splits."""
     train = RAW_CAL[RAW_CAL["split"] == "train"]
     assert set(train["kind"]) == {"statement", "indirect", "check", "filler"} and (train["kind"] == "indirect").sum() == 32
     assert train.loc[train["kind"] == "check", "family"].value_counts().to_dict() == {"other_person": 8, "self_other": 16}
@@ -85,8 +83,8 @@ def test_split_contents():
     assert RAW_CAL.loc[RAW_CAL["kind"] == "filler", "split"].value_counts().to_dict() == {"train": 16, "val": 7, "test": 7}
 
 
+# Checks that every class appears in all three shapes in each split, that each filler is used with every class, and that fillers are labelled insufficient.
 def test_shapes_cover_every_class_and_filler():
-    """Checks that every class appears in all three shapes in each split, that each filler is used with every class, and that fillers are labelled insufficient."""
     assert CAL["text_id"].is_unique
     for split, part in CAL.groupby("split"):
         items = part[part["kind"].isin(ITEMS)]
@@ -99,8 +97,8 @@ def test_shapes_cover_every_class_and_filler():
         assert set(part.loc[part["kind"] == "filler", "class"]) == {"insufficient"}
 
 
+# Checks that statements follow the writing rules: no pronouns except in reported statements, no gender words and a set length in fillers, and no plain trans self-statement in train or val.
 def test_writing_rules():
-    """Checks that statements follow the writing rules: no pronouns except in reported statements, no gender words and a set length in fillers, and no plain trans self-statement in train or val."""
     for _, row in RAW_CAL.iterrows():
         if row["kind"] != "reported":
             assert not re.search(PRONOUNS, norm(row["text"])), row["text"]
@@ -111,9 +109,9 @@ def test_writing_rules():
             assert not re.search(r"\b(i am|im) (a )?trans\b", norm(row["text"])), row["text"]
 
 
+# Checks that train statements do not use the held-out terms or role words kept for val and test.
 def test_train_borrows_nothing_from_val_or_test():
     # Held-out nonbinary terms, the val/test role domains, and the relation nouns of their checks.
-    """Checks that train statements do not use the held-out terms or role words kept for val and test."""
     held_out = (r"\b(agender|bigender|genderfluid|groomsman|bridesmaid|attendant|officiant|wedding|mom|dad|parent|"
                 r"babysitter|teacher|school|coworker|neighbor|cousin|partner|brother|sister|roommate|teammate|aunt)\b")
     items = RAW_CAL[(RAW_CAL["split"] == "train") & (RAW_CAL["kind"] != "filler")]
@@ -121,8 +119,8 @@ def test_train_borrows_nothing_from_val_or_test():
         assert not re.search(held_out, norm(text)), text
 
 
+# Checks that no calibration text copies a speaker name, a reduced text, a long note or a six-word run from the data sheet.
 def test_no_text_copied_from_the_sheet():
-    """Checks that no calibration text copies a speaker name, a reduced text, a long note or a six-word run from the data sheet."""
     pairs, notes = load_pairs(), load_notes()
     reduced = {norm(t) for t in pairs["reduced_text"]}
     long_notes = {norm(t) for t in [*pairs["removed_detail"], *notes["note_text"]] if len(norm(t).split()) >= 4}
@@ -137,8 +135,8 @@ def test_no_text_copied_from_the_sheet():
         assert not any(re.search(rf"\b{re.escape(n)}\b", t) for n in names), text
 
 
+# Checks that building the calibration fails with PermissionError for a wrong approved hash and works with the right one.
 def test_approval_gate():
-    """Checks that building the calibration fails with PermissionError for a wrong approved hash and works with the right one."""
     with pytest.raises(PermissionError):
         build_calibration(CFG | {"calibration": CFG["calibration"] | {"approved_sha256": "0" * 64}})
     approved = CFG | {"calibration": CFG["calibration"] | {"approved_sha256": file_sha256(CALIBRATION)}}

@@ -17,62 +17,59 @@ from averagemeout import collection as C
 from averagemeout.data import read_csv_exact
 
 
+# Takes:
+#     name: file stem of a script inside the repository scripts folder.
+# Returns:
+#     The loaded module object for that script.
+# Purpose:
+#     Loads a script by path so its functions can be called in tests.
+# Variables:
+#     spec: import spec built from the script path.
+#     module: the new module made from the spec and executed.
 def script(name):
-    """Takes:
-        name: file stem of a script inside the repository scripts folder.
-    Returns:
-        The loaded module object for that script.
-    Purpose:
-        Loads a script by path so its functions can be called in tests.
-    Variables:
-        spec: import spec built from the script path.
-        module: the new module made from the spec and executed.
-    """
     spec = importlib.util.spec_from_file_location(name, C.ROOT / "scripts" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
+# Takes:
+#     path: the eligibility CSV to copy.
+#     dest: where to write the copy.
+# Returns:
+#     The dest path.
+# Purpose:
+#     Writes a copy of an eligibility file as it was before the review, with every decision pending.
+# Variables:
+#     d: the table read from path, then edited.
 def pending_copy(path, dest):
-    """Takes:
-        path: the eligibility CSV to copy.
-        dest: where to write the copy.
-    Returns:
-        The dest path.
-    Purpose:
-        Writes a copy of an eligibility file as it was before the review, with every decision pending.
-    Variables:
-        d: the table read from path, then edited.
-    """
     d = read_csv_exact(path)
     d["decision"], d["preserves_identity_meaning"] = "pending", ""
     d.to_csv(dest, index=False)
     return dest
 
 
+# Takes:
+#     path: the workbook file to edit and save.
+#     title_start: the start of the title of the tab to edit.
+#     changes: dict mapping (key column, key value, column) to the new cell value.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Simulates a reviewer by setting cells in the matching tab of a workbook.
+# Variables:
+#     wb: the open workbook.
+#     ws: the tab whose title starts with title_start.
+#     t: a tab title in the search.
+#     cols: maps each column name to its column number.
+#     c: a header cell of the first row.
+#     key_col: the column used to find the row.
+#     key: the value to find in that column.
+#     col: the column to change.
+#     value: the new cell value.
+#     row: the row number found.
+#     r: a candidate row number in the search.
 def edit(path, title_start, changes):
-    """Takes:
-        path: the workbook file to edit and save.
-        title_start: the start of the title of the tab to edit.
-        changes: dict mapping (key column, key value, column) to the new cell value.
-    Returns:
-        Nothing.
-    Purpose:
-        Simulates a reviewer by setting cells in the matching tab of a workbook.
-    Variables:
-        wb: the open workbook.
-        ws: the tab whose title starts with title_start.
-        t: a tab title in the search.
-        cols: maps each column name to its column number.
-        c: a header cell of the first row.
-        key_col: the column used to find the row.
-        key: the value to find in that column.
-        col: the column to change.
-        value: the new cell value.
-        row: the row number found.
-        r: a candidate row number in the search.
-    """
     wb = load_workbook(path)
     ws = next(wb[t] for t in wb.sheetnames if t.startswith(title_start))
     cols = {c.value: c.column for c in ws[1]}
@@ -82,8 +79,8 @@ def edit(path, title_start, changes):
     wb.save(path)
 
 
+# Checks that reviewer answers in the eligibility workbook are written back to the annotation files and that an include without the identity-meaning answer stops with SystemExit.
 def test_eligibility_answers_go_back_to_the_annotation_files(tmp_path, monkeypatch):
-    """Checks that reviewer answers in the eligibility workbook are written back to the annotation files and that an include without the identity-meaning answer stops with SystemExit."""
     rt = script("review_tables")
     elig = {}
     for title, path in rt.ELIG.items():
@@ -104,8 +101,8 @@ def test_eligibility_answers_go_back_to_the_annotation_files(tmp_path, monkeypat
         rt.apply_eligibility(book)
 
 
+# Checks that calibration edits are validated, that reworded statements get new ids, and that a bad review leaves the file unchanged.
 def test_calibration_edits_are_validated_and_reworded_statements_get_new_ids(tmp_path, monkeypatch):
-    """Checks that calibration edits are validated, that reworded statements get new ids, and that a bad review leaves the file unchanged."""
     rt = script("review_tables")
     cal = tmp_path / "identity_axes_draft.csv"
     shutil.copy(rt.CAL, cal)
@@ -134,8 +131,8 @@ def test_calibration_edits_are_validated_and_reworded_statements_get_new_ids(tmp
     assert cal.read_bytes() == before and not (tmp_path / "identity_axes_draft.check.csv").exists()
 
 
+# Checks that silver identity choices become exact quoted descriptions found inside the narrator turns.
 def test_silver_identity_choices_become_exact_quoted_descriptions(tmp_path, monkeypatch):
-    """Checks that silver identity choices become exact quoted descriptions found inside the narrator turns."""
     rt = script("review_tables")
     monkeypatch.setattr(rt, "SILVER_IDENTITY", tmp_path / "silver_identity.csv")
     book = tmp_path / "silver.xlsx"
@@ -171,8 +168,8 @@ def test_silver_identity_choices_become_exact_quoted_descriptions(tmp_path, monk
     assert C.transcript(n)[0][s:e] == first_quote[n] and C.in_narrator_turn(n, s, e)
 
 
+# Checks that a bad held-out tab stops the run with SystemExit before the dev file is written.
 def test_a_bad_held_out_tab_leaves_dev_unwritten(tmp_path, monkeypatch):
-    """Checks that a bad held-out tab stops the run with SystemExit before the dev file is written."""
     rt = script("review_tables")
     elig = {}
     for title, path in rt.ELIG.items():
@@ -189,8 +186,8 @@ def test_a_bad_held_out_tab_leaves_dev_unwritten(tmp_path, monkeypatch):
     assert elig["Dev"].read_bytes() == before
 
 
+# Checks that edited candidate text or an unknown comparison scope stops with SystemExit and writes no file.
 def test_silver_identity_refuses_edited_candidates_and_unknown_scopes(tmp_path, monkeypatch):
-    """Checks that edited candidate text or an unknown comparison scope stops with SystemExit and writes no file."""
     rt = script("review_tables")
     monkeypatch.setattr(rt, "SILVER_IDENTITY", tmp_path / "silver_identity.csv")
     book = tmp_path / "silver.xlsx"
@@ -215,8 +212,8 @@ def test_silver_identity_refuses_edited_candidates_and_unknown_scopes(tmp_path, 
     assert not (tmp_path / "silver_identity.csv").exists()
 
 
+# Checks that the transfer tab is validated and written together with the calibration and that bad evidence stops with SystemExit and changes no file.
 def test_transfer_tab_is_validated_with_the_calibration_and_written_with_it(tmp_path, monkeypatch):
-    """Checks that the transfer tab is validated and written together with the calibration and that bad evidence stops with SystemExit and changes no file."""
     rt = script("review_tables")
     cal, tr = tmp_path / "identity_axes_draft.csv", tmp_path / "transfer.csv"
     shutil.copy(rt.CAL, cal)

@@ -31,36 +31,34 @@ IDENTITY = ("Pronouns", "Identity Self-Description")
 CARC = {"P1_gemma4": "Gemma", "P2": "Gemma", "P4-selector_opus": "selector", "P5": "Gemma and selector"}
 
 
+# Takes:
+#     text: a summary cell holding a mean followed by a confidence interval.
+# Returns:
+#     A tuple of three floats: mean, low end and high end (the first three numbers found in text).
+# Purpose:
+#     Reads the numbers out of a score cell that was written as text.
+# Variables:
+#     x: one number found in the text, as a string.
 def interval(text):
-    """Takes:
-        text: a summary cell holding a mean followed by a confidence interval.
-    Returns:
-        A tuple of three floats: mean, low end and high end (the first three numbers found in text).
-    Purpose:
-        Reads the numbers out of a score cell that was written as text.
-    Variables:
-        x: one number found in the text, as a string.
-    """
     return tuple(float(x) for x in re.findall(r"[\d.]+", text)[:3])
 
 
+# Takes:
+#     summary: table with one row per run and the columns run, cluster_kappa and semantic_recall_cap3.
+#     kappa_min: lowest cluster kappa a run may have to be considered.
+# Returns:
+#     A tuple: the top run's name, the sorted tie set by the rule's text, and the sorted tie set by the 5-point gap alone.
+# Purpose:
+#     Finds the best run and the runs that cannot be told apart from it. Intervals overlap when neither lies wholly above the other.
+# Variables:
+#     s: the rows of summary that pass the kappa limit.
+#     iv: for each run, its (mean, low, high) semantic recall.
+#     r: a run name.
+#     v: a score cell as text.
+#     top: the run with the highest mean.
+#     close: runs under 5 points below the top run.
+#     overlap: runs whose interval overlaps the top run's interval.
 def ties(summary, kappa_min=0.6):
-    """Takes:
-        summary: table with one row per run and the columns run, cluster_kappa and semantic_recall_cap3.
-        kappa_min: lowest cluster kappa a run may have to be considered.
-    Returns:
-        A tuple: the top run's name, the sorted tie set by the rule's text, and the sorted tie set by the 5-point gap alone.
-    Purpose:
-        Finds the best run and the runs that cannot be told apart from it. Intervals overlap when neither lies wholly above the other.
-    Variables:
-        s: the rows of summary that pass the kappa limit.
-        iv: for each run, its (mean, low, high) semantic recall.
-        r: a run name.
-        v: a score cell as text.
-        top: the run with the highest mean.
-        close: runs under 5 points below the top run.
-        overlap: runs whose interval overlaps the top run's interval.
-    """
     s = summary[summary["cluster_kappa"] >= kappa_min]
     iv = {r: interval(v) for r, v in zip(s["run"], s["semantic_recall_cap3"])}
     top = max(iv, key=lambda r: iv[r][0])
@@ -69,33 +67,31 @@ def ties(summary, kappa_min=0.6):
     return top, sorted(close | overlap), sorted(close)
 
 
+# Takes:
+#     picks: table of a run's picks with a sample column.
+# Returns:
+#     The rows of picks that belong to the first (lowest numbered) sample.
+# Purpose:
+#     Keeps one sample per run, as the scored value does.
 def first_sample(picks):
-    """Takes:
-        picks: table of a run's picks with a sample column.
-    Returns:
-        The rows of picks that belong to the first (lowest numbered) sample.
-    Purpose:
-        Keeps one sample per run, as the scored value does.
-    """
     return picks[picks["sample"] == picks["sample"].min()]
 
 
+# Takes:
+#     picks: table of a run's picks.
+#     gold: table of the hand-picked notes of the test narrators.
+# Returns:
+#     A dict of four counts: scored picks, picks outside the narrator's own turns, identity picks, and identity picks outside the narrator's turns.
+# Purpose:
+#     Checks rule 6.1: which scored picks (first sample, 3x cap) are not the narrator's own words.
+# Variables:
+#     top: the scored picks after the cap.
+#     off: for each scored pick, true when it lies outside the narrator's turns.
+#     ident: for each scored pick, true when it is in an identity cluster.
+#     n: the pick's narrator.
+#     s: the pick's start position in the transcript.
+#     e: the pick's end position in the transcript.
 def off_narrator(picks, gold):
-    """Takes:
-        picks: table of a run's picks.
-        gold: table of the hand-picked notes of the test narrators.
-    Returns:
-        A dict of four counts: scored picks, picks outside the narrator's own turns, identity picks, and identity picks outside the narrator's turns.
-    Purpose:
-        Checks rule 6.1: which scored picks (first sample, 3x cap) are not the narrator's own words.
-    Variables:
-        top: the scored picks after the cap.
-        off: for each scored pick, true when it lies outside the narrator's turns.
-        ident: for each scored pick, true when it is in an identity cluster.
-        n: the pick's narrator.
-        s: the pick's start position in the transcript.
-        e: the pick's end position in the transcript.
-    """
     top = E.capped(first_sample(picks), gold, 3)
     off = np.array([not C.in_narrator_turn(n, s, e) for n, s, e in zip(top["narrator"], top["start"], top["end"])],
                    dtype=bool)
@@ -104,23 +100,22 @@ def off_narrator(picks, gold):
                 identity_off_narrator=int((off & ident).sum()))
 
 
+# Takes:
+#     picks: table of a run's picks.
+#     gold: table of the hand-picked notes.
+#     judged: the judge's accepted pairs for this run and sample.
+# Returns:
+#     A table with the columns narrator, true (the team's cluster) and pred (the run's cluster), one row per note the run found.
+# Purpose:
+#     Pairs each found note with its team cluster and the run's cluster, as evaluate_collection.clusters does.
+# Variables:
+#     top: the scored picks after the cap.
+#     best: for each gold note row, the index of its highest scoring matching pick.
+#     i: index of a pick in top.
+#     row: sheet row of a gold note.
+#     g: the gold table indexed by sheet row.
+#     r: a sheet row of a gold note.
 def cluster_pairs(picks, gold, judged):
-    """Takes:
-        picks: table of a run's picks.
-        gold: table of the hand-picked notes.
-        judged: the judge's accepted pairs for this run and sample.
-    Returns:
-        A table with the columns narrator, true (the team's cluster) and pred (the run's cluster), one row per note the run found.
-    Purpose:
-        Pairs each found note with its team cluster and the run's cluster, as evaluate_collection.clusters does.
-    Variables:
-        top: the scored picks after the cap.
-        best: for each gold note row, the index of its highest scoring matching pick.
-        i: index of a pick in top.
-        row: sheet row of a gold note.
-        g: the gold table indexed by sheet row.
-        r: a sheet row of a gold note.
-    """
     top = E.capped(first_sample(picks), gold, 3)
     best = {}
     for i, row in E.matches(top, gold, judged)["semantic"]:
@@ -131,72 +126,68 @@ def cluster_pairs(picks, gold, judged):
                         columns=["narrator", "true", "pred"])
 
 
+# Takes:
+#     pairs: table with the columns true and pred, as cluster_pairs returns.
+# Returns:
+#     Cohen's kappa (agreement between the team's clusters and the run's clusters, beyond chance) as a float.
+# Purpose:
+#     Scores cluster agreement over the 20 clusters, as collection_eval.cluster_agreement does.
 def kappa(pairs):
-    """Takes:
-        pairs: table with the columns true and pred, as cluster_pairs returns.
-    Returns:
-        Cohen's kappa (agreement between the team's clusters and the run's clusters, beyond chance) as a float.
-    Purpose:
-        Scores cluster agreement over the 20 clusters, as collection_eval.cluster_agreement does.
-    """
     return E.cohen_kappa_score(pairs["true"], pairs["pred"], labels=list(C.CLUSTERS))
 
 
+# Takes:
+#     pairs: table with the columns narrator, true and pred.
+#     cut: kappa value to compare with.
+#     n: number of resamples.
+#     seed: seed of the random generator, so the result repeats.
+# Returns:
+#     A float: the share of resamples whose cluster kappa is under cut.
+# Purpose:
+#     Measures how often a different draw of narrators would push kappa below the limit. Whole narrators are resampled with replacement.
+# Variables:
+#     rng: the random generator.
+#     groups: the pairs of each narrator, one table per narrator.
+#     draws: the kappa of each resample.
+#     j: index of a narrator group chosen for a resample.
+#     p: the pairs of one narrator.
+#     _: unused loop counter.
 def kappa_under(pairs, cut=0.6, n=2000, seed=618):
-    """Takes:
-        pairs: table with the columns narrator, true and pred.
-        cut: kappa value to compare with.
-        n: number of resamples.
-        seed: seed of the random generator, so the result repeats.
-    Returns:
-        A float: the share of resamples whose cluster kappa is under cut.
-    Purpose:
-        Measures how often a different draw of narrators would push kappa below the limit. Whole narrators are resampled with replacement.
-    Variables:
-        rng: the random generator.
-        groups: the pairs of each narrator, one table per narrator.
-        draws: the kappa of each resample.
-        j: index of a narrator group chosen for a resample.
-        p: the pairs of one narrator.
-        _: unused loop counter.
-    """
     rng, groups = np.random.default_rng(seed), [p for _, p in pairs.groupby("narrator")]
     draws = [kappa(pd.concat([groups[j] for j in rng.integers(len(groups), size=len(groups))])) for _ in range(n)]
     return float(np.mean(np.array(draws) < cut))
 
 
+# Takes:
+#     cfg: the loaded configs/expansion.yaml settings.
+#     names: list of the test narrators.
+# Returns:
+#     A dict from run name to Opus dollars per test narrator, measured from the cached responses.
+# Purpose:
+#     Works out what each run costs. Gemma and the selector run on CARC, so they cost nothing here.
+# Variables:
+#     prices: Opus price per million tokens.
+#     opus: the Opus model settings with an alias added.
+#     cached: cached Opus responses by request id.
+#     p1: the P1 Opus requests for all samples.
+#     one: cost per narrator of the first sample only.
+#     three: cost per narrator of all three samples.
+#     p3: cost per narrator of the P3 requests.
+#     n: a narrator name.
+#     r: a request.
 def spend(cfg, names):
-    """Takes:
-        cfg: the loaded configs/expansion.yaml settings.
-        names: list of the test narrators.
-    Returns:
-        A dict from run name to Opus dollars per test narrator, measured from the cached responses.
-    Purpose:
-        Works out what each run costs. Gemma and the selector run on CARC, so they cost nothing here.
-    Variables:
-        prices: Opus price per million tokens.
-        opus: the Opus model settings with an alias added.
-        cached: cached Opus responses by request id.
-        p1: the P1 Opus requests for all samples.
-        one: cost per narrator of the first sample only.
-        three: cost per narrator of all three samples.
-        p3: cost per narrator of the P3 requests.
-        n: a narrator name.
-        r: a request.
-    """
     prices, opus = cfg["models"]["opus"]["usd_per_mtok"], dict(cfg["models"]["opus"], alias="opus")
     cached = {r["id"]: r for r in llm.load_responses("opus")}
 
+    # Takes:
+    #     reqs: list of API requests.
+    # Returns:
+    #     A float: the Opus dollars per narrator for those requests that are in the cache.
+    # Purpose:
+    #     Prices a set of requests, counting each request id once.
+    # Variables:
+    #     r: a request.
     def usd(reqs):
-        """Takes:
-            reqs: list of API requests.
-        Returns:
-            A float: the Opus dollars per narrator for those requests that are in the cache.
-        Purpose:
-            Prices a set of requests, counting each request id once.
-        Variables:
-            r: a request.
-        """
         return llm.cost([cached[r["id"]] for r in {r["id"]: r for r in reqs}.values() if r["id"] in cached],
                         prices) / len(names)
 
@@ -208,22 +199,21 @@ def spend(cfg, names):
             "P1_gemma4": 0.0}
 
 
+# Takes:
+#     per_narrator: table of recall per narrator, run, cap and sample.
+#     top: name of the top run.
+# Returns:
+#     A table with one row per other run and one column per share p, holding the top run's lead in mean recall.
+# Purpose:
+#     Shows how the top run's lead changes if only a share p of the judge-only matches is real, with the same p for every run.
+# Variables:
+#     first: per narrator rows with cap 3 and each run's first sample.
+#     strict: strict recall, narrator by run.
+#     semantic: semantic recall (strict plus judge-only matches), narrator by run.
+#     rows: the lead of the top run for each p.
+#     p: the share of judge-only matches counted as real.
+#     corrected: recall with only that share of judge-only matches counted.
 def sensitivity(per_narrator, top):
-    """Takes:
-        per_narrator: table of recall per narrator, run, cap and sample.
-        top: name of the top run.
-    Returns:
-        A table with one row per other run and one column per share p, holding the top run's lead in mean recall.
-    Purpose:
-        Shows how the top run's lead changes if only a share p of the judge-only matches is real, with the same p for every run.
-    Variables:
-        first: per narrator rows with cap 3 and each run's first sample.
-        strict: strict recall, narrator by run.
-        semantic: semantic recall (strict plus judge-only matches), narrator by run.
-        rows: the lead of the top run for each p.
-        p: the share of judge-only matches counted as real.
-        corrected: recall with only that share of judge-only matches counted.
-    """
     first = per_narrator[(per_narrator["cap"] == 3) &
                          (per_narrator["sample"] == per_narrator.groupby("run")["sample"].transform("min"))]
     strict = first.pivot(index="narrator", columns="run", values="strict_recall")
@@ -235,26 +225,25 @@ def sensitivity(per_narrator, top):
     return pd.DataFrame(rows)
 
 
+# Takes:
+#     cfg: the loaded configs/expansion.yaml settings.
+#     runs: dict from run name to that run's picks on the test narrators.
+#     gold: table of the hand-picked notes of the test narrators.
+#     judged: the judge's accepted pairs, by (run, sample).
+# Returns:
+#     A dict of recall, kappa, trans woman recall, pick count and the number of picks found by both runs.
+# Purpose:
+#     Scores the P6 pipeline (configs/expansion.yaml p6) after the fact, merged from the first samples of the scored runs.
+# Variables:
+#     p6: the p6 settings (which runs to merge and where spans and clusters come from).
+#     merged: the gated merged picks.
+#     acc: the judge's accepted pairs of the merged runs.
+#     g: gold notes of the narrators in merged.
+#     s: recall scores per narrator.
+#     r: a run name.
+#     group: identity group of each narrator.
+#     by_group: mean semantic recall by identity group.
 def post_hoc_p6(cfg, runs, gold, judged):
-    """Takes:
-        cfg: the loaded configs/expansion.yaml settings.
-        runs: dict from run name to that run's picks on the test narrators.
-        gold: table of the hand-picked notes of the test narrators.
-        judged: the judge's accepted pairs, by (run, sample).
-    Returns:
-        A dict of recall, kappa, trans woman recall, pick count and the number of picks found by both runs.
-    Purpose:
-        Scores the P6 pipeline (configs/expansion.yaml p6) after the fact, merged from the first samples of the scored runs.
-    Variables:
-        p6: the p6 settings (which runs to merge and where spans and clusters come from).
-        merged: the gated merged picks.
-        acc: the judge's accepted pairs of the merged runs.
-        g: gold notes of the narrators in merged.
-        s: recall scores per narrator.
-        r: a run name.
-        group: identity group of each narrator.
-        by_group: mean semantic recall by identity group.
-    """
     p6 = cfg["p6"]
     merged = C.gate(C.merge({r: first_sample(runs[r]) for r in p6["runs"]}, span_from=p6["span_from"],
                             cluster_from=p6["cluster_from"]))[0]  # gated, as the expansion's P6 is
@@ -270,55 +259,54 @@ def post_hoc_p6(cfg, runs, gold, judged):
                 picks=len(merged), found_by_both=int((merged["found_by"] == ",".join(sorted(p6["runs"]))).sum()))
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Runs all the section 6 checks on the test scores, then writes and prints decision.json and decision.md.
+# Variables:
+#     cfg: the loaded configs/expansion.yaml settings.
+#     gold: hand-picked notes of the test narrators.
+#     names: sorted test narrator names.
+#     summary: table of scores per run.
+#     per_narrator: table of scores per narrator and run.
+#     judged: the judge's accepted pairs, by (run, sample).
+#     runs: dict from run name to its picks on the test narrators.
+#     r: a run name.
+#     p: the picks of a run.
+#     report: the results that go to decision.json.
+#     run: name of the run being checked.
+#     picks: that run's picks.
+#     g: gold notes of the narrators in picks.
+#     first: the first sample's picks.
+#     acc: the judge's accepted pairs for that run.
+#     inside: first-sample picks inside the narrator's turns.
+#     n: the pick's narrator.
+#     s: the pick's start position.
+#     e: the pick's end position.
+#     gated: scores with off-narrator picks dropped before the cap.
+#     pairs: cluster pairs using the judge's matches.
+#     strict_pairs: cluster pairs using strict matches only.
+#     row: the run's row in summary.
+#     top: name of the top run.
+#     literal: tie set by the rule's text.
+#     gap_only: tie set by the 5-point gap alone.
+#     cost: Opus dollars per narrator for each run.
+#     usd: the dollar cost of one run.
+#     chosen: the cheapest run of the tie set.
+#     sens: table of the top run's lead for each share p.
+#     worst: the top run's lead if only shared accepted pairs count.
+#     g_top: gold notes for the top run.
+#     first_top: the top run's first sample picks.
+#     acc_top: the top run's accepted pairs.
+#     shared: the top run's recall counting only pairs both runs have.
+#     groups: semantic recall by identity group and run.
+#     table: the runs table written to the report.
+#     lines: the lines of decision.md.
+#     v: a lead value in worst.
+#     _: a value that is not used.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Runs all the section 6 checks on the test scores, then writes and prints decision.json and decision.md.
-    Variables:
-        cfg: the loaded configs/expansion.yaml settings.
-        gold: hand-picked notes of the test narrators.
-        names: sorted test narrator names.
-        summary: table of scores per run.
-        per_narrator: table of scores per narrator and run.
-        judged: the judge's accepted pairs, by (run, sample).
-        runs: dict from run name to its picks on the test narrators.
-        r: a run name.
-        p: the picks of a run.
-        report: the results that go to decision.json.
-        run: name of the run being checked.
-        picks: that run's picks.
-        g: gold notes of the narrators in picks.
-        first: the first sample's picks.
-        acc: the judge's accepted pairs for that run.
-        inside: first-sample picks inside the narrator's turns.
-        n: the pick's narrator.
-        s: the pick's start position.
-        e: the pick's end position.
-        gated: scores with off-narrator picks dropped before the cap.
-        pairs: cluster pairs using the judge's matches.
-        strict_pairs: cluster pairs using strict matches only.
-        row: the run's row in summary.
-        top: name of the top run.
-        literal: tie set by the rule's text.
-        gap_only: tie set by the 5-point gap alone.
-        cost: Opus dollars per narrator for each run.
-        usd: the dollar cost of one run.
-        chosen: the cheapest run of the tie set.
-        sens: table of the top run's lead for each share p.
-        worst: the top run's lead if only shared accepted pairs count.
-        g_top: gold notes for the top run.
-        first_top: the top run's first sample picks.
-        acc_top: the top run's accepted pairs.
-        shared: the top run's recall counting only pairs both runs have.
-        groups: semantic recall by identity group and run.
-        table: the runs table written to the report.
-        lines: the lines of decision.md.
-        v: a lead value in worst.
-        _: a value that is not used.
-    """
     cfg = load_config("configs/expansion.yaml")
     gold = C.gold()
     gold = gold[~gold["narrator"].isin(C.DEV)]
@@ -329,19 +317,18 @@ def main():
     runs = {r: pd.read_csv(EV.PICKS / f"{r}.csv") for r in summary["run"]}
     runs = {r: p[p["narrator"].isin(names)] for r, p in runs.items()}
 
+    # Takes:
+    #     run: name of the run.
+    #     picks: that run's picks.
+    # Returns:
+    #     A tuple: gold notes of the narrators in picks, the first sample's picks, and the judge's accepted pairs for that sample.
+    # Purpose:
+    #     Collects what is needed to score one run's first sample.
+    # Variables:
+    #     g: gold notes of the narrators in picks.
+    #     first: the first sample's picks.
+    #     acc: the judge's accepted pairs for that run and sample.
     def scored(run, picks):
-        """Takes:
-            run: name of the run.
-            picks: that run's picks.
-        Returns:
-            A tuple: gold notes of the narrators in picks, the first sample's picks, and the judge's accepted pairs for that sample.
-        Purpose:
-            Collects what is needed to score one run's first sample.
-        Variables:
-            g: gold notes of the narrators in picks.
-            first: the first sample's picks.
-            acc: the judge's accepted pairs for that run and sample.
-        """
         g = gold[gold["narrator"].isin(picks["narrator"])]
         first = first_sample(picks)
         acc = judged.get((run, int(first["sample"].min())), frozenset())

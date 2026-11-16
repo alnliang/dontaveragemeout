@@ -38,17 +38,16 @@ RULES = [
 ]
 
 
+# Takes:
+#     text: text to wrap, with one dialogue turn per line.
+# Returns:
+#     A list of strings, each at most WIDTH characters; a list with one empty string if there is no text.
+# Purpose:
+#     Wraps text for one sheet column, keeping the transcript's own line breaks.
+# Variables:
+#     out: the wrapped lines so far.
+#     para: one line of the input text.
 def lines(text):
-    """Takes:
-        text: text to wrap, with one dialogue turn per line.
-    Returns:
-        A list of strings, each at most WIDTH characters; a list with one empty string if there is no text.
-    Purpose:
-        Wraps text for one sheet column, keeping the transcript's own line breaks.
-    Variables:
-        out: the wrapped lines so far.
-        para: one line of the input text.
-    """
     out = []
     for para in text.split("\n"):
         if para.strip():
@@ -56,35 +55,33 @@ def lines(text):
     return out or [""]
 
 
+# Takes:
+#     label: short label for column A.
+#     text: text for column B.
+# Returns:
+#     A list of two-cell rows, with the label only on the first row.
+# Purpose:
+#     Lays out one labelled text as sheet rows.
+# Variables:
+#     i: position of the line.
+#     line: one wrapped line.
 def block(label, text):
-    """Takes:
-        label: short label for column A.
-        text: text for column B.
-    Returns:
-        A list of two-cell rows, with the label only on the first row.
-    Purpose:
-        Lays out one labelled text as sheet rows.
-    Variables:
-        i: position of the line.
-        line: one wrapped line.
-    """
     return [[label if i == 0 else "", line] for i, line in enumerate(lines(text))]
 
 
+# Takes:
+#     text: text with one span marked by [[ and ]].
+#     width: most characters to keep on each side of the span.
+# Returns:
+#     A tuple of three strings: the text before the span, the marked span, and the text after it.
+# Purpose:
+#     Cuts a passage down to the span and a little context, cut at spaces. Cut sides start or end with an ellipsis.
+# Variables:
+#     a: position of the opening [[ .
+#     b: position of the closing ]] .
+#     before: the text before the span.
+#     after: the text after the span.
 def around(text, width):
-    """Takes:
-        text: text with one span marked by [[ and ]].
-        width: most characters to keep on each side of the span.
-    Returns:
-        A tuple of three strings: the text before the span, the marked span, and the text after it.
-    Purpose:
-        Cuts a passage down to the span and a little context, cut at spaces. Cut sides start or end with an ellipsis.
-    Variables:
-        a: position of the opening [[ .
-        b: position of the closing ]] .
-        before: the text before the span.
-        after: the text after the span.
-    """
     a, b = text.index("[["), text.index("]]")
     before, after = text[:a], text[b + 2:]
     if len(before) > width:
@@ -94,23 +91,22 @@ def around(text, width):
     return before.strip(), text[a + 2:b].strip(), after.strip()
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A list of rows (lists of cells) for the link review sheet.
+# Purpose:
+#     Builds the cards where a person checks that each note comes from the transcript passage it was matched to.
+# Variables:
+#     lr: the link review table.
+#     urls: transcript link by narrator.
+#     rows: the sheet rows, starting with the instructions.
+#     i: item number, from 1.
+#     r: one link review row as a dict.
+#     before: context before the matched passage.
+#     span: the matched passage.
+#     after: context after the matched passage.
 def link_cards():
-    """Takes:
-        Nothing.
-    Returns:
-        A list of rows (lists of cells) for the link review sheet.
-    Purpose:
-        Builds the cards where a person checks that each note comes from the transcript passage it was matched to.
-    Variables:
-        lr: the link review table.
-        urls: transcript link by narrator.
-        rows: the sheet rows, starting with the instructions.
-        i: item number, from 1.
-        r: one link review row as a dict.
-        before: context before the matched passage.
-        span: the matched passage.
-        after: context after the matched passage.
-    """
     lr = read_csv_exact(EXP / "link_review.csv")
     urls = read_csv_exact(ROOT / "data" / "transcripts" / "manifest.csv").set_index("narrator")["url"]
     rows = [["HOW TO", "Each item pairs one of our notes with the transcript passage the computer matched it to."],
@@ -131,31 +127,29 @@ def link_cards():
     return rows
 
 
+# Takes:
+#     round_: judge check number; 1 is the first check.
+#     labeler: name of a second person, or empty for the main file.
+# Returns:
+#     The path of the judge check file in data/expansion.
+# Purpose:
+#     Gives the file name of a judge check round for one person.
 def judge_file(round_, labeler=""):
-    """Takes:
-        round_: judge check number; 1 is the first check.
-        labeler: name of a second person, or empty for the main file.
-    Returns:
-        The path of the judge check file in data/expansion.
-    Purpose:
-        Gives the file name of a judge check round for one person.
-    """
     return EXP / (("judge_check" if round_ == 1 else f"judge_check_{round_}") + (f"_{labeler}" if labeler else "") + ".csv")
 
 
+# Takes:
+#     round_: judge check number.
+#     labeler: name of the second person.
+#     seed: seed for the shuffle, so the order repeats.
+# Returns:
+#     The path of the second person's copy.
+# Purpose:
+#     Makes a second person's copy of a judge check if it is missing: the same pairs in a new random order, with no answers.
+# Variables:
+#     path: file of the second person's copy.
+#     df: the main check's pairs with the answers cleared.
 def second_labeler_file(round_, labeler, seed=618):
-    """Takes:
-        round_: judge check number.
-        labeler: name of the second person.
-        seed: seed for the shuffle, so the order repeats.
-    Returns:
-        The path of the second person's copy.
-    Purpose:
-        Makes a second person's copy of a judge check if it is missing: the same pairs in a new random order, with no answers.
-    Variables:
-        path: file of the second person's copy.
-        df: the main check's pairs with the answers cleared.
-    """
     path = judge_file(round_, labeler)
     if not path.exists():
         df = read_csv_exact(judge_file(round_)).assign(same_fact="")
@@ -163,32 +157,30 @@ def second_labeler_file(round_, labeler, seed=618):
     return path
 
 
+# Takes:
+#     part: fallback check number.
+#     labeler: name of a second person, or empty for the main file.
+# Returns:
+#     The path of the fallback check file in data/expansion.
+# Purpose:
+#     Gives the file name of a fallback check part for one person.
 def fallback_file(part, labeler=""):
-    """Takes:
-        part: fallback check number.
-        labeler: name of a second person, or empty for the main file.
-    Returns:
-        The path of the fallback check file in data/expansion.
-    Purpose:
-        Gives the file name of a fallback check part for one person.
-    """
     return EXP / (f"fallback_check_{part}" + (f"_{labeler}" if labeler else "") + ".csv")
 
 
+# Takes:
+#     part: fallback check number.
+#     labeler: name of the second person.
+#     n: how many pairs to copy.
+#     seed: seed for the random pick, so it repeats.
+# Returns:
+#     The path of the second person's copy.
+# Purpose:
+#     Makes a second person's copy of n random pairs from a fallback check if it is missing, with no answers. These pairs are the overlap both people label.
+# Variables:
+#     path: file of the second person's copy.
+#     df: the main check's pairs with the answers cleared.
 def fallback_overlap_file(part, labeler, n=50, seed=618):
-    """Takes:
-        part: fallback check number.
-        labeler: name of the second person.
-        n: how many pairs to copy.
-        seed: seed for the random pick, so it repeats.
-    Returns:
-        The path of the second person's copy.
-    Purpose:
-        Makes a second person's copy of n random pairs from a fallback check if it is missing, with no answers. These pairs are the overlap both people label.
-    Variables:
-        path: file of the second person's copy.
-        df: the main check's pairs with the answers cleared.
-    """
     path = fallback_file(part, labeler)
     if not path.exists():
         df = read_csv_exact(fallback_file(part)).assign(same_fact="")
@@ -196,26 +188,25 @@ def fallback_overlap_file(part, labeler, n=50, seed=618):
     return path
 
 
+# Takes:
+#     round_: judge check number, used when path is not given.
+#     path: check file to build cards from, or None for the round's main file.
+# Returns:
+#     A list of rows (lists of cells) for the judge check sheet.
+# Purpose:
+#     Builds the cards where a person says whether a pipeline's quote states the same fact as one of our notes. Context is the same 300 characters each side that the judge sees.
+# Variables:
+#     jc: the check table.
+#     how: the instruction paragraphs, including the rules.
+#     rows: the sheet rows.
+#     i: item number, or the paragraph position while building the instructions.
+#     t: one instruction paragraph.
+#     row: one sheet row.
+#     r: one check row as a dict.
+#     before: context before the quote.
+#     quote: the quote.
+#     after: context after the quote.
 def judge_cards(round_=1, path=None):
-    """Takes:
-        round_: judge check number, used when path is not given.
-        path: check file to build cards from, or None for the round's main file.
-    Returns:
-        A list of rows (lists of cells) for the judge check sheet.
-    Purpose:
-        Builds the cards where a person says whether a pipeline's quote states the same fact as one of our notes. Context is the same 300 characters each side that the judge sees.
-    Variables:
-        jc: the check table.
-        how: the instruction paragraphs, including the rules.
-        rows: the sheet rows.
-        i: item number, or the paragraph position while building the instructions.
-        t: one instruction paragraph.
-        row: one sheet row.
-        r: one check row as a dict.
-        before: context before the quote.
-        quote: the quote.
-        after: context after the quote.
-    """
     jc = read_csv_exact(path or judge_file(round_))
     how = ["Each item pairs one of our notes with a quote a pipeline picked from the same interview. The rows before "
            "and after show the conversation around the quote. Please judge from these rows only.",
@@ -232,26 +223,25 @@ def judge_cards(round_=1, path=None):
     return rows
 
 
+# Takes:
+#     path: check file to build cards from, or None for data/expansion/blind_check.csv.
+# Returns:
+#     A list of rows (lists of cells) for the blind check sheet.
+# Purpose:
+#     Builds the finalists' blind check cards: pipeline-only picks mixed with hand-picked notes, sources hidden (section 5).
+# Variables:
+#     bc: the check table.
+#     how: the instruction paragraphs, including the cluster list.
+#     rows: the sheet rows.
+#     i: position of an instruction paragraph or a cluster number.
+#     t: one instruction paragraph.
+#     c: one cluster name.
+#     row: one sheet row.
+#     r: one check row as a dict.
+#     before: context before the quote.
+#     quote: the quote.
+#     after: context after the quote.
 def blind_cards(path=None):
-    """Takes:
-        path: check file to build cards from, or None for data/expansion/blind_check.csv.
-    Returns:
-        A list of rows (lists of cells) for the blind check sheet.
-    Purpose:
-        Builds the finalists' blind check cards: pipeline-only picks mixed with hand-picked notes, sources hidden (section 5).
-    Variables:
-        bc: the check table.
-        how: the instruction paragraphs, including the cluster list.
-        rows: the sheet rows.
-        i: position of an instruction paragraph or a cluster number.
-        t: one instruction paragraph.
-        c: one cluster name.
-        row: one sheet row.
-        r: one check row as a dict.
-        before: context before the quote.
-        quote: the quote.
-        after: context after the quote.
-    """
     bc = read_csv_exact(path or EXP / "blind_check.csv")
     how = ["Each item is a quote from an interview: either one our team picked or one a pipeline picked. Which it is "
            "stays hidden. The rows before and after show the conversation around the quote.",
@@ -268,45 +258,43 @@ def blind_cards(path=None):
     return rows
 
 
+# Takes:
+#     value: the cluster as typed in the sheet.
+# Returns:
+#     The cluster name; the typed value unchanged if it is neither a valid number nor a known name.
+# Purpose:
+#     Accepts a cluster typed by number or by name in any case.
+# Variables:
+#     v: the typed value without surrounding spaces.
+#     c: one known cluster name.
 def cluster_name(value):
-    """Takes:
-        value: the cluster as typed in the sheet.
-    Returns:
-        The cluster name; the typed value unchanged if it is neither a valid number nor a known name.
-    Purpose:
-        Accepts a cluster typed by number or by name in any case.
-    Variables:
-        v: the typed value without surrounding spaces.
-        c: one known cluster name.
-    """
     v = value.strip()
     if v.isdigit() and 1 <= int(v) <= len(C.CLUSTERS):
         return C.CLUSTERS[int(v) - 1]
     return next((c for c in C.CLUSTERS if c.lower() == v.lower()), v)
 
 
+# Takes:
+#     path: a card sheet downloaded as CSV.
+# Returns:
+#     A dict from each item's ID cell to a dict of column name and answer. An answer is the first non-empty cell after its label, or text typed into the label cell itself.
+# Purpose:
+#     Reads people's answers back from a card sheet.
+# Errors:
+#     Raises SystemExit if an ID appears twice, since another person's sheet may have been pasted in; the run stops.
+# Variables:
+#     out: the answers by ID.
+#     current: the answers of the item being read.
+#     row: one sheet row.
+#     label: the row's first cell.
+#     rest: the row's other non-empty cells.
+#     typed: the answer label that this label starts with, when the answer was typed into the label cell.
+#     k: one known answer label.
+#     c: one cell in the row.
+#     words: the words typed after the question mark.
+#     w: one word.
+#     inline: the answer typed into the label cell.
 def answers(path):
-    """Takes:
-        path: a card sheet downloaded as CSV.
-    Returns:
-        A dict from each item's ID cell to a dict of column name and answer. An answer is the first non-empty cell after its label, or text typed into the label cell itself.
-    Purpose:
-        Reads people's answers back from a card sheet.
-    Errors:
-        Raises SystemExit if an ID appears twice, since another person's sheet may have been pasted in; the run stops.
-    Variables:
-        out: the answers by ID.
-        current: the answers of the item being read.
-        row: one sheet row.
-        label: the row's first cell.
-        rest: the row's other non-empty cells.
-        typed: the answer label that this label starts with, when the answer was typed into the label cell.
-        k: one known answer label.
-        c: one cell in the row.
-        words: the words typed after the question mark.
-        w: one word.
-        inline: the answer typed into the label cell.
-    """
     out, current = {}, {}
     for row in csv.reader(open(path, encoding="utf-8", newline="")):
         label = row[0].strip() if row else ""
@@ -329,51 +317,49 @@ def answers(path):
     return out
 
 
+# Takes:
+#     value: an answer typed in the sheet.
+# Returns:
+#     "y" or "n" for yes or no answers in any case; otherwise the value without surrounding spaces.
+# Purpose:
+#     Normalises a yes or no answer.
+# Variables:
+#     v: the value in lower case without surrounding spaces.
 def yes_no(value):
-    """Takes:
-        value: an answer typed in the sheet.
-    Returns:
-        "y" or "n" for yes or no answers in any case; otherwise the value without surrounding spaces.
-    Purpose:
-        Normalises a yes or no answer.
-    Variables:
-        v: the value in lower case without surrounding spaces.
-    """
     v = value.strip().lower()
     return "y" if v in ("y", "yes") else "n" if v in ("n", "no") else value.strip()
 
 
+# Takes:
+#     kind: which check: link, judge, fallback or blind.
+#     path: the answered sheet downloaded as CSV.
+#     round_: judge check number.
+#     part: fallback check number.
+#     labeler: name of a second person, for a judge or fallback copy.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Copies the answers from the sheet into the check file in data/expansion and prints how many were answered and which are missing. For link it also reloads the gold notes to check the corrected sources.
+# Errors:
+#     Raises SystemExit if --labeler is used with link or blind, if the sheet's items are not the file's items in the file's order, or if a cluster or yes or no answer is not valid; nothing is written. C.gold() raises if a corrected source is not verbatim in its transcript.
+# Variables:
+#     got: the answers read from the sheet, by ID.
+#     name: file name of the check file.
+#     df: the check file's table.
+#     ids: the IDs of the items, in the file's order.
+#     missing: IDs in the file but not in the sheet.
+#     extra: IDs in the sheet but not in the file.
+#     why: the reasons the sheet does not match.
+#     cols: the columns to fill.
+#     col: the column being filled.
+#     i: an item ID, or an item number when listing unanswered items.
+#     bad: invalid answers in the column.
+#     answered: the column that says whether an item was answered.
+#     c: a column name.
+#     blank: item numbers with no answer.
+#     v: one answer.
+#     g: the gold table.
 def apply(kind, path, round_=1, part=1, labeler=""):
-    """Takes:
-        kind: which check: link, judge, fallback or blind.
-        path: the answered sheet downloaded as CSV.
-        round_: judge check number.
-        part: fallback check number.
-        labeler: name of a second person, for a judge or fallback copy.
-    Returns:
-        Nothing.
-    Purpose:
-        Copies the answers from the sheet into the check file in data/expansion and prints how many were answered and which are missing. For link it also reloads the gold notes to check the corrected sources.
-    Errors:
-        Raises SystemExit if --labeler is used with link or blind, if the sheet's items are not the file's items in the file's order, or if a cluster or yes or no answer is not valid; nothing is written. C.gold() raises if a corrected source is not verbatim in its transcript.
-    Variables:
-        got: the answers read from the sheet, by ID.
-        name: file name of the check file.
-        df: the check file's table.
-        ids: the IDs of the items, in the file's order.
-        missing: IDs in the file but not in the sheet.
-        extra: IDs in the sheet but not in the file.
-        why: the reasons the sheet does not match.
-        cols: the columns to fill.
-        col: the column being filled.
-        i: an item ID, or an item number when listing unanswered items.
-        bad: invalid answers in the column.
-        answered: the column that says whether an item was answered.
-        c: a column name.
-        blank: item numbers with no answer.
-        v: one answer.
-        g: the gold table.
-    """
     if labeler and kind == "link":
         raise SystemExit("--labeler is only for a second person's copy of a judge check or a fallback check")
     got = answers(path)
@@ -417,22 +403,21 @@ def apply(kind, path, round_=1, part=1, labeler=""):
         print(g["status"].value_counts().to_dict())
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing (the command line options come from sys.argv).
+# Purpose:
+#     Builds the card CSV files for the chosen check, or applies a downloaded sheet's answers.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command line options.
+#     path: the check file the cards are built from.
+#     f: the open output file.
+#     judge_name: file name of the judge check cards.
+#     name: file name of one cards file.
+#     rows: the card rows for that file.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing (the command line options come from sys.argv).
-    Purpose:
-        Builds the card CSV files for the chosen check, or applies a downloaded sheet's answers.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command line options.
-        path: the check file the cards are built from.
-        f: the open output file.
-        judge_name: file name of the judge check cards.
-        name: file name of one cards file.
-        rows: the card rows for that file.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["build", "apply"])
     ap.add_argument("kind", nargs="?", choices=["link", "judge", "fallback", "blind"])

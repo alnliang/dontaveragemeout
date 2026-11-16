@@ -14,76 +14,71 @@ from averagemeout import collection as C
 from averagemeout import llm
 
 
+# Takes:
+#     name: file stem of a script inside the repository scripts folder.
+# Returns:
+#     The loaded module object for that script.
+# Purpose:
+#     Loads a script by path so its functions can be called in tests.
+# Variables:
+#     spec: import spec built from the script path.
+#     module: the new module made from the spec and executed.
 def script(name):
-    """Takes:
-        name: file stem of a script inside the repository scripts folder.
-    Returns:
-        The loaded module object for that script.
-    Purpose:
-        Loads a script by path so its functions can be called in tests.
-    Variables:
-        spec: import spec built from the script path.
-        module: the new module made from the spec and executed.
-    """
     spec = importlib.util.spec_from_file_location(name, C.ROOT / "scripts" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
+# Checks that answers are saved chunk by chunk, that a prompt with no room left is skipped, and that other prompts get the remaining token room.
 def test_vllm_answers_are_saved_per_chunk_and_long_prompts_get_the_room_left(tmp_path, monkeypatch):
-    """Checks that answers are saved chunk by chunk, that a prompt with no room left is skipped, and that other prompts get the remaining token room."""
     calls = []
 
     class Tokenizer:
         """Fake tokenizer that reports a fixed prompt length."""
 
+        # Takes:
+        #     chat: list of chat messages, where the second holds the prompt.
+        #     kwargs: ignored template options.
+        # Returns:
+        #     A list of zeros, 48,000 long for the Dean Spade prompt and 40,000 long otherwise.
+        # Purpose:
+        #     Fakes token counting so one prompt is too long for the context.
         def apply_chat_template(self, chat, **kwargs):
-            """Takes:
-                chat: list of chat messages, where the second holds the prompt.
-                kwargs: ignored template options.
-            Returns:
-                A list of zeros, 48,000 long for the Dean Spade prompt and 40,000 long otherwise.
-            Purpose:
-                Fakes token counting so one prompt is too long for the context.
-            """
             return [0] * (48_000 if "Dean Spade" in chat[1]["content"][:2000] else 40_000)
 
     class Engine:
         """Fake vLLM engine that returns an empty details answer for every chat."""
 
+        # Takes:
+        #     kwargs: ignored engine options.
+        # Returns:
+        #     Nothing.
+        # Purpose:
+        #     Accepts the real engine options and does nothing.
         def __init__(self, **kwargs):
-            """Takes:
-                kwargs: ignored engine options.
-            Returns:
-                Nothing.
-            Purpose:
-                Accepts the real engine options and does nothing.
-            """
             pass
 
+        # Takes:
+        #     Nothing.
+        # Returns:
+        #     The fake Tokenizer.
+        # Purpose:
+        #     Gives the script the fake tokenizer.
         def get_tokenizer(self):
-            """Takes:
-                Nothing.
-            Returns:
-                The fake Tokenizer.
-            Purpose:
-                Gives the script the fake tokenizer.
-            """
             return Tokenizer()
 
+        # Takes:
+        #     chats: list of chats to answer.
+        #     params: one sampling settings object per chat.
+        #     chat_template_kwargs: ignored template options.
+        # Returns:
+        #     A list with one fake result per chat, each holding the text of an empty details answer.
+        # Purpose:
+        #     Fakes generation and records each chat's max_tokens in calls.
+        # Variables:
+        #     p: one sampling settings object.
         def chat(self, chats, params, chat_template_kwargs=None):
-            """Takes:
-                chats: list of chats to answer.
-                params: one sampling settings object per chat.
-                chat_template_kwargs: ignored template options.
-            Returns:
-                A list with one fake result per chat, each holding the text of an empty details answer.
-            Purpose:
-                Fakes generation and records each chat's max_tokens in calls.
-            Variables:
-                p: one sampling settings object.
-            """
             calls.append([p.max_tokens for p in params])
             return [SimpleNamespace(prompt_token_ids=[0], outputs=[SimpleNamespace(
                 finish_reason="stop", text='{"details": []}', token_ids=[0])]) for _ in chats]

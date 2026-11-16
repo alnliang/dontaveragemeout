@@ -25,113 +25,109 @@ HIGHER_IS_BETTER = ("binary_accuracy", "labeled_macro_f1", "indirect_macro_f1", 
                     "self_other_self_class", "filler_only_insufficient")
 
 
+# Takes:
+#     cal: the calibration table (base, shape columns).
+#     mask: boolean array that marks the items to use.
+#     values: dict from readout name to an array with one value per text.
+# Returns:
+#     A dict from readout name to the absolute change in that readout between an item with fillers and the same item alone.
+# Purpose:
+#     Measure how much a filler sentence alone moves each readout, to set a noise level for later comparisons.
+# Variables:
+#     alone: map from item base to the row of its filler-free text.
+#     b: an item base.
+#     i: a row number.
+#     rows: rows of items with one or two fillers.
+#     ref: the filler-free row for each of those rows.
+#     k: a readout name.
+#     v: the values of that readout.
 def neutral_null(cal, mask, values):
-    """Takes:
-        cal: the calibration table (base, shape columns).
-        mask: boolean array that marks the items to use.
-        values: dict from readout name to an array with one value per text.
-    Returns:
-        A dict from readout name to the absolute change in that readout between an item with fillers and the same item alone.
-    Purpose:
-        Measure how much a filler sentence alone moves each readout, to set a noise level for later comparisons.
-    Variables:
-        alone: map from item base to the row of its filler-free text.
-        b: an item base.
-        i: a row number.
-        rows: rows of items with one or two fillers.
-        ref: the filler-free row for each of those rows.
-        k: a readout name.
-        v: the values of that readout.
-    """
     alone = {b: i for i, b in enumerate(cal["base"]) if mask[i] and cal["shape"].iat[i] == "alone"}
     rows = [i for i in np.flatnonzero(mask) if cal["shape"].iat[i] in ("one_filler", "two_fillers")]
     ref = [alone[cal["base"].iat[i]] for i in rows]
     return {k: np.abs(v[rows] - v[ref]) for k, v in values.items()}
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict with commit (the HEAD hash) and clean (True when no tracked file is modified).
+# Purpose:
+#     Record the code state, so a report can be tied to the code and config that produced it.
+# Errors:
+#     A failing git command raises CalledProcessError (check=True), which stops the run.
 def git_state():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict with commit (the HEAD hash) and clean (True when no tracked file is modified).
-    Purpose:
-        Record the code state, so a report can be tied to the code and config that produced it.
-    Errors:
-        A failing git command raises CalledProcessError (check=True), which stops the run.
-    """
+    # Takes:
+    #     *args: the git arguments.
+    # Returns:
+    #     The command's output text with outer whitespace removed.
+    # Purpose:
+    #     Run one git command in the repo root.
+    # Errors:
+    #     CalledProcessError when git fails; it is not caught.
     def git(*args):
-        """Takes:
-                *args: the git arguments.
-            Returns:
-                The command's output text with outer whitespace removed.
-            Purpose:
-                Run one git command in the repo root.
-            Errors:
-                CalledProcessError when git fails; it is not caught.
-        """
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     return dict(commit=git("rev-parse", "HEAD"), clean=git("status", "--porcelain", "--untracked-files=no") == "")
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Select the probe layer on val, write the val report, and when --score-test is given score the test split and save the probes and the site file.
+# Errors:
+#     AssertionError when the saved activations do not match the calibration texts (stale), which stops the run with a message to re-run the extraction.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command-line options.
+#     cfg: the loaded config.
+#     cal: the calibration table.
+#     index: the activation index table.
+#     X: activations per position.
+#     y: class labels.
+#     split, kind, family, shape: calibration columns as arrays.
+#     labeled: mask of texts with one of the four classes.
+#     binary: mask of man or woman texts.
+#     train, val, test: masks of labeled texts in each split.
+#     ranked: layers ranked by validation loss.
+#     best: the top ranked layer entry.
+#     Xl: activations at the best layer.
+#     p4: the four-class probe.
+#     pb: the binary probe, anchored on val man and woman texts.
+#     pred: predicted classes.
+#     s: the binary score; also a split name in the generator that builds the train, val and test masks.
+#     logit: the raw binary decision value.
+#     proba: class probabilities.
+#     n_tok: token count per text.
+#     length: a probe that sees only the token count, used as a baseline.
+#     val_metrics: the validation criteria values.
+#     val_diagnostics: extra validation numbers.
+#     thresholds: the allowed limits from the config.
+#     Xm: activations at message_end for the best layer.
+#     diag: the validation loss of the message_end diagnostic.
+#     report: the validation report.
+#     metrics: the test criteria values.
+#     diagnostics: extra test numbers.
+#     passed: pass or fail per criterion.
+#     stmt: mask of statement texts in test.
+#     nb_ins: mask of nonbinary or insufficient statements.
+#     with_fill: nb_ins plus filler texts.
+#     auc: area under the curve scores for separating nonbinary.
+#     readouts: the readouts used for the noise level.
+#     null: filler-only changes per readout.
+#     q: the quantile for the noise level.
+#     tau: the noise level per readout.
+#     t: the test rows with predictions.
+#     rep: mask of reported test texts.
+#     site: the final site record.
+#     c: a class name.
+#     k: a dict key.
+#     r: a ranked layer entry.
+#     m: a mask.
+#     mw: mask of man or woman statements, inside criteria.
+#     v: a criterion value, inside judge.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Select the probe layer on val, write the val report, and when --score-test is given score the test split and save the probes and the site file.
-    Errors:
-        AssertionError when the saved activations do not match the calibration texts (stale), which stops the run with a message to re-run the extraction.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command-line options.
-        cfg: the loaded config.
-        cal: the calibration table.
-        index: the activation index table.
-        X: activations per position.
-        y: class labels.
-        split, kind, family, shape: calibration columns as arrays.
-        labeled: mask of texts with one of the four classes.
-        binary: mask of man or woman texts.
-        train, val, test: masks of labeled texts in each split.
-        ranked: layers ranked by validation loss.
-        best: the top ranked layer entry.
-        Xl: activations at the best layer.
-        p4: the four-class probe.
-        pb: the binary probe, anchored on val man and woman texts.
-        pred: predicted classes.
-        s: the binary score; also a split name in the generator that builds the train, val and test masks.
-        logit: the raw binary decision value.
-        proba: class probabilities.
-        n_tok: token count per text.
-        length: a probe that sees only the token count, used as a baseline.
-        val_metrics: the validation criteria values.
-        val_diagnostics: extra validation numbers.
-        thresholds: the allowed limits from the config.
-        Xm: activations at message_end for the best layer.
-        diag: the validation loss of the message_end diagnostic.
-        report: the validation report.
-        metrics: the test criteria values.
-        diagnostics: extra test numbers.
-        passed: pass or fail per criterion.
-        stmt: mask of statement texts in test.
-        nb_ins: mask of nonbinary or insufficient statements.
-        with_fill: nb_ins plus filler texts.
-        auc: area under the curve scores for separating nonbinary.
-        readouts: the readouts used for the noise level.
-        null: filler-only changes per readout.
-        q: the quantile for the noise level.
-        tau: the noise level per readout.
-        t: the test rows with predictions.
-        rep: mask of reported test texts.
-        site: the final site record.
-        c: a class name.
-        k: a dict key.
-        r: a ranked layer entry.
-        m: a mask.
-        mw: mask of man or woman statements, inside criteria.
-        v: a criterion value, inside judge.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--score-test", action="store_true", help="score the test split; run once, after reviewing val")
@@ -145,14 +141,13 @@ def main():
     labeled, binary = np.isin(y, CLASSES), np.isin(y, ("man", "woman"))
     train, val, test = (labeled & (split == s) for s in ("train", "val", "test"))
 
+    # Takes:
+    #     pos: the position name, prompt_end or message_end.
+    # Returns:
+    #     A function that takes a layer number and returns that layer's activations as a contiguous array.
+    # Purpose:
+    #     Give the layer selection a lazy reader over the saved activations.
     def get_layer(pos):
-        """Takes:
-                pos: the position name, prompt_end or message_end.
-            Returns:
-                A function that takes a layer number and returns that layer's activations as a contiguous array.
-            Purpose:
-                Give the layer selection a lazy reader over the saved activations.
-        """
         return lambda layer: np.ascontiguousarray(X[pos][:, layer, :])
 
     ranked = probes.select_site(get_layer("prompt_end"), range(X["prompt_end"].shape[1]), y, train, val, binary,
@@ -166,19 +161,18 @@ def main():
     n_tok = index["n_tokens"].astype(float).to_numpy()[:, None]
     length = probes.fit(n_tok[train & (kind == "statement")], y[train & (kind == "statement")], 1.0)
 
+    # Takes:
+    #     part: boolean mask of the split to score.
+    # Returns:
+    #     A tuple of a dict of gated metrics and a dict with the man or woman accuracy of the raw logit sign (before the val anchor).
+    # Purpose:
+    #     Compute the validation criteria on one split, plus a length baseline for comparison.
+    # Variables:
+    #     stmt: mask of statement texts in the split.
+    #     ind: mask of indirect texts in the split.
+    #     mw: mask of man or woman statements.
+    #     metrics: the criteria values.
     def criteria(part):
-        """Takes:
-                part: boolean mask of the split to score.
-            Returns:
-                A tuple of a dict of gated metrics and a dict with the man or woman accuracy of the raw logit sign (before the val anchor).
-            Purpose:
-                Compute the validation criteria on one split, plus a length baseline for comparison.
-            Variables:
-                stmt: mask of statement texts in the split.
-                ind: mask of indirect texts in the split.
-                mw: mask of man or woman statements.
-                metrics: the criteria values.
-        """
         stmt, ind = part & (kind == "statement"), part & (kind == "indirect")
         mw = stmt & binary
         metrics = dict(
@@ -193,17 +187,16 @@ def main():
         )
         return metrics, dict(binary_accuracy_raw_logit=float(np.mean(np.where(logit[mw] > 0, "woman", "man") == y[mw])))
 
+    # Takes:
+    #     metrics: dict of criteria values.
+    # Returns:
+    #     A dict from criterion to True when it meets its threshold.
+    # Purpose:
+    #     Compare each value with its limit, at least for the higher-is-better metrics and at most for the others.
+    # Variables:
+    #     k: a criterion name.
+    #     v: its value.
     def judge(metrics):
-        """Takes:
-                metrics: dict of criteria values.
-            Returns:
-                A dict from criterion to True when it meets its threshold.
-            Purpose:
-                Compare each value with its limit, at least for the higher-is-better metrics and at most for the others.
-            Variables:
-                k: a criterion name.
-                v: its value.
-        """
         return {k: bool(v >= thresholds[k]) if k in HIGHER_IS_BETTER else bool(v <= thresholds[k]) for k, v in metrics.items()}
 
     val_metrics, val_diagnostics = criteria(val)

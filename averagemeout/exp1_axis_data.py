@@ -51,19 +51,18 @@ RELATIONS_BY_TARGET = {
 }
 
 
+# Takes:
+#     frame: table with text and text_id columns.
+#     allow_shared: when True, different rows may share the same text.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Checks that every row has nonempty exact text whose text_id is the hash of that text.
+# Errors:
+#     ValueError when the table is empty, a text is blank, a text_id does not match, or texts repeat; stops the run.
+# Variables:
+#     x: one cell value.
 def _check_exact_texts(frame, allow_shared=False):
-    """Takes:
-        frame: table with text and text_id columns.
-        allow_shared: when True, different rows may share the same text.
-    Returns:
-        Nothing.
-    Purpose:
-        Checks that every row has nonempty exact text whose text_id is the hash of that text.
-    Errors:
-        ValueError when the table is empty, a text is blank, a text_id does not match, or texts repeat; stops the run.
-    Variables:
-        x: one cell value.
-    """
     if frame.empty:
         raise ValueError("No calibration/annotation rows")
     if not frame["text"].map(lambda x: isinstance(x, str) and bool(x.strip())).all():
@@ -74,28 +73,27 @@ def _check_exact_texts(frame, allow_shared=False):
         raise ValueError("Duplicate exact texts or text IDs")
 
 
+# Takes:
+#     pairs: table with speaker_name, reduced_text and identity_text_type columns.
+# Returns:
+#     Table with one blank review row per speaker, using SOURCE_ANNOTATION_COLUMNS.
+# Purpose:
+#     Makes one review row per speaker and keeps the exact source text of their first baseline.
+#     Baselines that differ only in whitespace are merged; materially different ones are refused.
+# Errors:
+#     ValueError when columns are missing, the table is empty, a value is blank, baselines differ in wording
+#     or text type; stops the run.
+# Variables:
+#     required: column names that must exist.
+#     missing: required columns that are absent.
+#     column: column being checked.
+#     records: output rows.
+#     speaker: speaker name.
+#     group: rows of that speaker.
+#     first: first row of that speaker.
+#     record: the output row being built.
+#     x: one cell value.
 def source_identity_rows(pairs):
-    """Takes:
-        pairs: table with speaker_name, reduced_text and identity_text_type columns.
-    Returns:
-        Table with one blank review row per speaker, using SOURCE_ANNOTATION_COLUMNS.
-    Purpose:
-        Makes one review row per speaker and keeps the exact source text of their first baseline.
-        Baselines that differ only in whitespace are merged; materially different ones are refused.
-    Errors:
-        ValueError when columns are missing, the table is empty, a value is blank, baselines differ in wording
-        or text type; stops the run.
-    Variables:
-        required: column names that must exist.
-        missing: required columns that are absent.
-        column: column being checked.
-        records: output rows.
-        speaker: speaker name.
-        group: rows of that speaker.
-        first: first row of that speaker.
-        record: the output row being built.
-        x: one cell value.
-    """
     required = {"speaker_name", "reduced_text", "identity_text_type"}
     missing = required - set(pairs.columns)
     if missing:
@@ -122,19 +120,18 @@ def source_identity_rows(pairs):
     return pd.DataFrame(records, columns=SOURCE_ANNOTATION_COLUMNS)
 
 
+# Takes:
+#     frame: table with a review_status column.
+#     require_reviewed: when True, every non-excluded row must be approved.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Checks that review_status values are valid and, if asked, that no active row is still pending.
+# Errors:
+#     ValueError for an unknown status; PermissionError when unreviewed active rows remain. Both stop the run.
+# Variables:
+#     active: rows not marked excluded.
 def _check_review_status(frame, require_reviewed):
-    """Takes:
-        frame: table with a review_status column.
-        require_reviewed: when True, every non-excluded row must be approved.
-    Returns:
-        Nothing.
-    Purpose:
-        Checks that review_status values are valid and, if asked, that no active row is still pending.
-    Errors:
-        ValueError for an unknown status; PermissionError when unreviewed active rows remain. Both stop the run.
-    Variables:
-        active: rows not marked excluded.
-    """
     if not frame["review_status"].isin(("pending", "approved", "excluded")).all():
         raise ValueError("review_status must be pending, approved, or excluded")
     active = frame[frame["review_status"] != "excluded"]
@@ -142,20 +139,19 @@ def _check_review_status(frame, require_reviewed):
         raise PermissionError("Unreviewed annotations remain; review each active row before use")
 
 
+# Takes:
+#     frame: speaker description table with SOURCE_ANNOTATION_COLUMNS.
+# Returns:
+#     A copy of the table.
+# Purpose:
+#     Validates speaker descriptions without assigning axes or requiring a review status.
+#     Speakers may share the same wording and text ID, but each speaker has one row.
+# Errors:
+#     ValueError for missing columns, a blank or repeated speaker_name, or bad texts; stops the run.
+# Variables:
+#     missing: required columns that are absent.
+#     x: one cell value.
 def validate_source_annotations(frame):
-    """Takes:
-        frame: speaker description table with SOURCE_ANNOTATION_COLUMNS.
-    Returns:
-        A copy of the table.
-    Purpose:
-        Validates speaker descriptions without assigning axes or requiring a review status.
-        Speakers may share the same wording and text ID, but each speaker has one row.
-    Errors:
-        ValueError for missing columns, a blank or repeated speaker_name, or bad texts; stops the run.
-    Variables:
-        missing: required columns that are absent.
-        x: one cell value.
-    """
     missing = set(SOURCE_ANNOTATION_COLUMNS) - set(frame.columns)
     if missing:
         raise ValueError(f"Missing source annotation columns: {sorted(missing)}")
@@ -167,26 +163,25 @@ def validate_source_annotations(frame):
     return frame.copy()
 
 
+# Takes:
+#     frame: calibration table with text, review_status and the axis annotation columns.
+#     require_reviewed: when True, every active row must be approved.
+# Returns:
+#     A copy of the table.
+# Purpose:
+#     Validates the axis labels and their supporting evidence. Pending rows may be blank; approved rows need both
+#     relations and quoted evidence unless the relation is unspecified. Excluded rows are kept as a review record.
+# Errors:
+#     ValueError for missing columns, bad relation values, evidence that is not a substring of the text,
+#     or incomplete approved rows; PermissionError from the review check. Each stops the run.
+# Variables:
+#     required: column names that must exist.
+#     missing: required columns that are absent.
+#     axis: "manhood" or "womanhood".
+#     relations: relation column of that axis.
+#     row: one row as a dict.
+#     evidence: supporting wording of that row for that axis.
 def validate_axis_annotations(frame, require_reviewed=False):
-    """Takes:
-        frame: calibration table with text, review_status and the axis annotation columns.
-        require_reviewed: when True, every active row must be approved.
-    Returns:
-        A copy of the table.
-    Purpose:
-        Validates the axis labels and their supporting evidence. Pending rows may be blank; approved rows need both
-        relations and quoted evidence unless the relation is unspecified. Excluded rows are kept as a review record.
-    Errors:
-        ValueError for missing columns, bad relation values, evidence that is not a substring of the text,
-        or incomplete approved rows; PermissionError from the review check. Each stops the run.
-    Variables:
-        required: column names that must exist.
-        missing: required columns that are absent.
-        axis: "manhood" or "womanhood".
-        relations: relation column of that axis.
-        row: one row as a dict.
-        evidence: supporting wording of that row for that axis.
-    """
     required = {"text_id", "text", "review_status", *AXIS_ANNOTATION_COLUMNS}
     missing = required - set(frame.columns)
     if missing:
@@ -210,29 +205,28 @@ def validate_axis_annotations(frame, require_reviewed=False):
     return frame.copy()
 
 
+# Takes:
+#     path: calibration CSV to read.
+#     require_reviewed: when True (default), refuse while active rows are still pending.
+# Returns:
+#     Table of active (not excluded) rows with a fresh index.
+# Purpose:
+#     Loads exact text and validates the calibration. Every split must keep all seven targets and both
+#     affirmed and excluded examples for each axis. Use False only for drafts and CPU tests, not for research readouts.
+# Errors:
+#     ValueError for missing columns, bad split, target, relation, family or source, families that cross splits,
+#     target and relation mismatches, or missing coverage; PermissionError from the review check. Each stops the run.
+# Variables:
+#     frame: raw calibration table.
+#     missing: required columns that are absent.
+#     axis: "manhood" or "womanhood".
+#     active: rows not marked excluded.
+#     row: one row as a dict.
+#     actual: the row's (manhood, womanhood) relations.
+#     split: split name.
+#     part: active rows of that split.
+#     missing_targets: targets absent from that split.
 def load_axis_calibration(path=AXIS_CALIBRATION, require_reviewed=True):
-    """Takes:
-        path: calibration CSV to read.
-        require_reviewed: when True (default), refuse while active rows are still pending.
-    Returns:
-        Table of active (not excluded) rows with a fresh index.
-    Purpose:
-        Loads exact text and validates the calibration. Every split must keep all seven targets and both
-        affirmed and excluded examples for each axis. Use False only for drafts and CPU tests, not for research readouts.
-    Errors:
-        ValueError for missing columns, bad split, target, relation, family or source, families that cross splits,
-        target and relation mismatches, or missing coverage; PermissionError from the review check. Each stops the run.
-    Variables:
-        frame: raw calibration table.
-        missing: required columns that are absent.
-        axis: "manhood" or "womanhood".
-        active: rows not marked excluded.
-        row: one row as a dict.
-        actual: the row's (manhood, womanhood) relations.
-        split: split name.
-        part: active rows of that split.
-        missing_targets: targets absent from that split.
-    """
     frame = read_csv_exact(Path(path))
     missing = set(AXIS_COLUMNS) - set(frame.columns)
     if missing:

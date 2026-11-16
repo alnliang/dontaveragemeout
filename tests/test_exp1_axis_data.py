@@ -16,38 +16,36 @@ from averagemeout.exp1_axis_data import (
 from averagemeout.data import ROOT, load_pairs, read_csv_exact, text_id
 
 
+# Takes:
+#     tmp_path: the temporary folder from pytest.
+#     frame: the table to save.
+# Returns:
+#     The path of the saved CSV file.
+# Purpose:
+#     Saves a changed copy of the calibration table so the loader can read it.
+# Variables:
+#     path: the file to write.
 def write(tmp_path, frame):
-    """Takes:
-        tmp_path: the temporary folder from pytest.
-        frame: the table to save.
-    Returns:
-        The path of the saved CSV file.
-    Purpose:
-        Saves a changed copy of the calibration table so the loader can read it.
-    Variables:
-        path: the file to write.
-    """
     path = tmp_path / 'axes.csv'
     frame.to_csv(path, index=False)
     return path
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     The calibration table with every review status set to approved.
+# Purpose:
+#     Gives a clean starting table that each test can then damage.
+# Variables:
+#     frame: the calibration table read exactly as written.
 def approved():
-    """Takes:
-        Nothing.
-    Returns:
-        The calibration table with every review status set to approved.
-    Purpose:
-        Gives a clean starting table that each test can then damage.
-    Variables:
-        frame: the calibration table read exactly as written.
-    """
     frame = read_csv_exact(AXIS_CALIBRATION)
     return frame.assign(review_status='approved')
 
 
+# Checks that the calibration file has the expected counts, one split per family, all seven targets, approved status and no invented reviewer.
 def test_draft_coverage_and_no_invented_review():
-    """Checks that the calibration file has the expected counts, one split per family, all seven targets, approved status and no invented reviewer."""
     frame = load_axis_calibration(require_reviewed=False)
     assert len(frame) == 84 and frame.family.nunique() == 12
     assert frame.groupby('split').size().to_dict() == {'test': 21, 'train': 42, 'val': 21}
@@ -61,8 +59,8 @@ def test_draft_coverage_and_no_invented_review():
     assert len(load_axis_calibration()) == 84
 
 
+# Checks that an excluded row is left out of the result and that a pending row raises PermissionError.
 def test_review_approval_and_explicit_exclusion(tmp_path):
-    """Checks that an excluded row is left out of the result and that a pending row raises PermissionError."""
     frame = approved()
     frame.loc[0, 'review_status'] = 'excluded'
     result = load_axis_calibration(write(tmp_path, frame))
@@ -73,16 +71,16 @@ def test_review_approval_and_explicit_exclusion(tmp_path):
         load_axis_calibration(write(tmp_path, frame))
 
 
+# Checks that excluding rows so that a split loses a target raises ValueError about coverage.
 def test_missing_coverage_after_exclusions_rejected(tmp_path):
-    """Checks that excluding rows so that a split loses a target raises ValueError about coverage."""
     frame = approved()
     frame.loc[(frame.split == 'test') & (frame.target == 'genderless'), 'review_status'] = 'excluded'
     with pytest.raises(ValueError, match='coverage'):
         load_axis_calibration(write(tmp_path, frame))
 
 
+# Checks that a changed text or a duplicated row raises ValueError.
 def test_text_hash_and_duplicate_guards(tmp_path):
-    """Checks that a changed text or a duplicated row raises ValueError."""
     frame = approved()
     frame.loc[0, 'text'] += ' '
     with pytest.raises(ValueError, match='exact text'):
@@ -92,14 +90,15 @@ def test_text_hash_and_duplicate_guards(tmp_path):
         load_axis_calibration(write(tmp_path, frame))
 
 
+# Checks that a family that crosses splits raises ValueError.
 def test_family_leakage_rejected(tmp_path):
-    """Checks that a family that crosses splits raises ValueError."""
     frame = approved()
     frame.loc[frame.index[-1], 'family'] = frame.loc[0, 'family']
     with pytest.raises(ValueError, match='cross splits'):
         load_axis_calibration(write(tmp_path, frame))
 
 
+# Checks that an invalid relation, target, split, review status or evidence raises ValueError with the matching message.
 @pytest.mark.parametrize('column,value,match', [
     ('manhood_relation', 'male', 'Invalid'),
     ('target', 'cis_man', 'Invalid'),
@@ -108,15 +107,14 @@ def test_family_leakage_rejected(tmp_path):
     ('womanhood_evidence', 'not actually in the text', 'literal substring'),
 ])
 def test_invalid_metadata_rejected(tmp_path, column, value, match):
-    """Checks that an invalid relation, target, split, review status or evidence raises ValueError with the matching message."""
     frame = approved()
     frame.loc[0, column] = value
     with pytest.raises(ValueError, match=match):
         load_axis_calibration(write(tmp_path, frame))
 
 
+# Checks that a nonbinary-unspecified statement cannot be labelled excluded, and raises ValueError.
 def test_unspecified_cannot_be_relabelled_as_excluded(tmp_path):
-    """Checks that a nonbinary-unspecified statement cannot be labelled excluded, and raises ValueError."""
     frame = approved()
     idx = frame.index[frame.target == 'nonbinary_unspecified'][0]
     frame.loc[idx, ['manhood_relation', 'womanhood_relation']] = ['excluded', 'excluded']
@@ -125,8 +123,8 @@ def test_unspecified_cannot_be_relabelled_as_excluded(tmp_path):
         load_axis_calibration(write(tmp_path, frame))
 
 
+# Checks that the source annotation file has the expected columns and rows, keeps each speaker's exact text and has no review fields.
 def test_source_annotations_preserve_text_without_review_metadata():
-    """Checks that the source annotation file has the expected columns and rows, keeps each speaker's exact text and has no review fields."""
     frame = read_csv_exact(ROOT / 'data/annotations/identity_meanings_template.csv')
     assert list(frame.columns) == list(SOURCE_ANNOTATION_COLUMNS)
     assert len(frame) == 17 and frame.speaker_name.nunique() == 17
@@ -144,8 +142,8 @@ def test_source_annotations_preserve_text_without_review_metadata():
     validate_source_annotations(frame)
 
 
+# Checks that the source identity rows keep the spacing variants of a speaker's text, leave the input unchanged, and refuse two different meanings for one speaker.
 def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
-    """Checks that the source identity rows keep the spacing variants of a speaker's text, leave the input unchanged, and refuse two different meanings for one speaker."""
     pairs = load_pairs()
     before = pairs.copy(deep=True)
     rows = source_identity_rows(pairs)
@@ -165,8 +163,8 @@ def test_source_identity_rows_preserve_variants_and_reject_different_meanings():
         source_identity_rows(bad)
 
 
+# Checks that the same identity text may be shared by distinct speakers but not twice by one speaker, and that missing columns are refused.
 def test_shared_identity_text_allowed_only_for_distinct_speakers():
-    """Checks that the same identity text may be shared by distinct speakers but not twice by one speaker, and that missing columns are refused."""
     frame = source_identity_rows(load_pairs())
     women = frame.loc[frame.text.eq('I am a trans woman')]
     assert len(women) == 5 and women.text_id.nunique() == 1
@@ -178,8 +176,8 @@ def test_shared_identity_text_allowed_only_for_distinct_speakers():
         validate_source_annotations(women.drop(columns='speaker_name'))
 
 
+# Checks that the source rows need no axis labels or status, are returned unchanged, and that a changed text is refused.
 def test_source_needs_no_axis_labels_or_status_and_preserves_exact_text():
-    """Checks that the source rows need no axis labels or status, are returned unchanged, and that a changed text is refused."""
     frame = source_identity_rows(load_pairs())
     assert set(frame.columns) == {
         'speaker_name', 'text', 'text_type', 'identity_terms', 'text_id',
@@ -191,8 +189,8 @@ def test_source_needs_no_axis_labels_or_status_and_preserves_exact_text():
         validate_source_annotations(frame)
 
 
+# Checks that an approved annotation passes with an unspecified relation, and that an excluded relation without supporting wording raises ValueError.
 def test_annotation_approval_requires_evidence_and_preserves_unknown():
-    """Checks that an approved annotation passes with an unspecified relation, and that an excluded relation without supporting wording raises ValueError."""
     text = 'I identify with manhood.'
     frame = pd.DataFrame([dict(
         text_id=text_id(text), text=text, review_status='approved',

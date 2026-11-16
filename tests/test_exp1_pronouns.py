@@ -18,8 +18,8 @@ mod = load_script(Path(__file__).parents[1] / "scripts" / "exp1_pronoun_readout.
 
 
 class PronounTests(unittest.TestCase):
+    # Checks that every narrator has exactly the I, IA and P conditions with three unique texts and that IA is I followed by P.
     def test_real_inputs_have_three_unique_texts_per_narrator(self):
-        """Checks that every narrator has exactly the I, IA and P conditions with three unique texts and that IA is I followed by P."""
         for split, n in (("dev", 5), ("heldout", 2), ("silver", 11)):
             c = pronoun_conditions(split)
             self.assertEqual(c.speaker_name.nunique(), n)
@@ -30,8 +30,8 @@ class PronounTests(unittest.TestCase):
                 t = g.set_index("condition").text
                 self.assertEqual(t["IA"], f"{t['I']}\n\n{t['P']}")
 
+    # Checks that the readout reports each logit shift as the IA value minus the I value and keeps the P value.
     def test_readout_shift_is_ia_minus_i(self):
-        """Checks that the readout reports each logit shift as the IA value minus the I value and keeps the P value."""
         cond = pd.DataFrame({"group_id": "g", "speaker_name": "a", "split": "dev", "condition": ["I", "IA", "P"],
                              "text_id": ["1", "2", "3"], "text": ["i", "ia", "p"]})
         scores = pd.DataFrame({"text_id": ["1", "2", "3"], "axis_manhood_logit": [1.0, 3.0, 0.5],

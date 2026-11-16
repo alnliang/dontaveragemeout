@@ -26,56 +26,56 @@ from averagemeout.data import OUTPUTS, ROOT, load_config
 EMBED = ("sentence-transformers/all-mpnet-base-v2", "e8c3b32edf5434bc2275fc9bab85f82640a19130")
 PICKS, JUDGED = OUTPUTS / "collection" / "picks", OUTPUTS / "collection" / "judged.csv"
 CANDIDATES = OUTPUTS / "collection" / "judge_candidates.csv"
+# Takes:
+#     round_: the label round number (1 uses the plain file name).
+#     labeler: a second person's name, or empty for the main copy.
+# Returns:
+#     The path of the judge-check CSV for that round and labeler.
+# Purpose:
+#     Names the file where a round's blind pairs and labels are kept.
+# Variables:
+#     name: the file name without folder and extension.
 def check_file(round_, labeler=""):
-    """Takes:
-        round_: the label round number (1 uses the plain file name).
-        labeler: a second person's name, or empty for the main copy.
-    Returns:
-        The path of the judge-check CSV for that round and labeler.
-    Purpose:
-        Names the file where a round's blind pairs and labels are kept.
-    Variables:
-        name: the file name without folder and extension."""
     name = ("judge_check" if round_ == 1 else f"judge_check_{round_}") + (f"_{labeler}" if labeler else "")
     return ROOT / "data" / "expansion" / f"{name}.csv"
+# Takes:
+#     part: the fallback part number.
+#     labeler: a second person's name, or empty for the main copy.
+# Returns:
+#     The path of the fallback-check CSV for that part and labeler.
+# Purpose:
+#     Names the file where a fallback part's blind pairs and labels are kept.
 def fallback_file(part, labeler=""):
-    """Takes:
-        part: the fallback part number.
-        labeler: a second person's name, or empty for the main copy.
-    Returns:
-        The path of the fallback-check CSV for that part and labeler.
-    Purpose:
-        Names the file where a fallback part's blind pairs and labels are kept."""
     return ROOT / "data" / "expansion" / (f"fallback_check_{part}" + (f"_{labeler}" if labeler else "") + ".csv")
 KEY = ["narrator", "start", "end", "sheet_row"]
 
 
+# Takes:
+#     gold: the hand-picked notes table.
+#     k: how many most similar picks each note gets.
+# Returns:
+#     A DataFrame of candidate pairs: run, sample, narrator, start, end, sheet_row, note_text.
+# Purpose:
+#     For every picks file and sample, takes each note that no capped pick matches strictly and pairs it with its k most similar capped picks by sentence-embedding similarity.
+# Variables:
+#     embed: the sentence-embedding model.
+#     pairs: the output rows.
+#     path: one picks file.
+#     p: a path in the file search, then one pick row.
+#     picks: the picks of one file, limited to the gold narrators.
+#     sample: the sample index.
+#     part: the picks of one sample.
+#     top: the capped picks of that sample.
+#     strict: sheet_rows already matched strictly.
+#     narrator: the narrator name.
+#     notes: that narrator's unmatched notes.
+#     mine: that narrator's capped picks.
+#     sims: similarity of each note to each pick.
+#     note: one note row.
+#     row: the similarities of one note.
+#     j: index of a similar pick.
+#     _: an unused part of a tuple.
 def candidates(gold, k):
-    """Takes:
-        gold: the hand-picked notes table.
-        k: how many most similar picks each note gets.
-    Returns:
-        A DataFrame of candidate pairs: run, sample, narrator, start, end, sheet_row, note_text.
-    Purpose:
-        For every picks file and sample, takes each note that no capped pick matches strictly and pairs it with its k most similar capped picks by sentence-embedding similarity.
-    Variables:
-        embed: the sentence-embedding model.
-        pairs: the output rows.
-        path: one picks file.
-        p: a path in the file search, then one pick row.
-        picks: the picks of one file, limited to the gold narrators.
-        sample: the sample index.
-        part: the picks of one sample.
-        top: the capped picks of that sample.
-        strict: sheet_rows already matched strictly.
-        narrator: the narrator name.
-        notes: that narrator's unmatched notes.
-        mine: that narrator's capped picks.
-        sims: similarity of each note to each pick.
-        note: one note row.
-        row: the similarities of one note.
-        j: index of a similar pick.
-        _: an unused part of a tuple."""
     from sentence_transformers import SentenceTransformer
     embed = SentenceTransformer(EMBED[0], revision=EMBED[1], device="cpu")
     pairs = []
@@ -99,26 +99,26 @@ def candidates(gold, k):
     return pd.DataFrame(pairs, columns=["run", "sample"] + KEY + ["note_text"])
 
 
+# Takes:
+#     judged: the table of judge decisions.
+#     cands: the candidate pairs table.
+#     runs: the runs to check.
+#     narrators: the narrators to include.
+#     decoys: the most rejected pairs to mix in.
+#     exclude: pairs (as tuples) already held by earlier parts.
+#     seed: the random seed.
+# Returns:
+#     A tuple (pairs, accepted, rejected): the shuffled pairs, the number the judge accepted, and the number of rejected decoys used.
+# Purpose:
+#     Picks the judge's accepted pairs among the runs' own first-sample candidates, plus up to decoys random rejected ones, without the pairs in exclude.
+# Variables:
+#     c: the candidate pairs, then those with judge answers.
+#     t: one pair as a tuple.
+#     yes: pairs the judge accepted.
+#     no: pairs the judge rejected.
+#     rng: the random generator.
+#     picked: accepted pairs plus decoys.
 def fallback_pairs(judged, cands, runs, narrators, decoys, exclude, seed):
-    """Takes:
-        judged: the table of judge decisions.
-        cands: the candidate pairs table.
-        runs: the runs to check.
-        narrators: the narrators to include.
-        decoys: the most rejected pairs to mix in.
-        exclude: pairs (as tuples) already held by earlier parts.
-        seed: the random seed.
-    Returns:
-        A tuple (pairs, accepted, rejected): the shuffled pairs, the number the judge accepted, and the number of rejected decoys used.
-    Purpose:
-        Picks the judge's accepted pairs among the runs' own first-sample candidates, plus up to decoys random rejected ones, without the pairs in exclude.
-    Variables:
-        c: the candidate pairs, then those with judge answers.
-        t: one pair as a tuple.
-        yes: pairs the judge accepted.
-        no: pairs the judge rejected.
-        rng: the random generator.
-        picked: accepted pairs plus decoys."""
     c = cands[cands["run"].isin(runs) & (cands["sample"] == 0) & cands["narrator"].isin(narrators)][KEY]
     c = c.drop_duplicates().merge(judged[KEY + ["same_fact"]], on=KEY)
     c = c[[t not in exclude for t in c[KEY].itertuples(index=False, name=None)]]
@@ -128,84 +128,84 @@ def fallback_pairs(judged, cands, runs, narrators, decoys, exclude, seed):
     return picked.iloc[rng.permutation(len(picked))][KEY].reset_index(drop=True), len(yes), min(decoys, len(no))
 
 
+# Takes:
+#     path: a check CSV file.
+# Returns:
+#     A dict {(narrator, start, end, sheet_row): True if same fact} for the rows answered y or n.
+# Purpose:
+#     Reads a person's labels from a check sheet.
+# Variables:
+#     df: the sheet, keeping only answered rows.
+#     n: narrator.
+#     s: start.
+#     e: end.
+#     r: sheet_row.
+#     f: the person's answer text.
 def labels(path):
-    """Takes:
-        path: a check CSV file.
-    Returns:
-        A dict {(narrator, start, end, sheet_row): True if same fact} for the rows answered y or n.
-    Purpose:
-        Reads a person's labels from a check sheet.
-    Variables:
-        df: the sheet, keeping only answered rows.
-        n: narrator.
-        s: start.
-        e: end.
-        r: sheet_row.
-        f: the person's answer text."""
     df = pd.read_csv(path, dtype={"same_fact": str}, keep_default_na=False)
     df = df[df["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
     return {(n, int(s), int(e), int(r)): f.strip().lower().startswith("y")
             for n, s, e, r, f in zip(df["narrator"], df["start"], df["end"], df["sheet_row"], df["same_fact"])}
 
 
+# Takes:
+#     a: first list of yes/no answers.
+#     b: second list of yes/no answers, same length.
+# Returns:
+#     A tuple (share of agreement, Cohen's kappa).
+# Purpose:
+#     Measures how much two label lists agree; kappa corrects for agreement by chance.
+# Variables:
+#     po: observed agreement.
+#     pe: agreement expected by chance.
 def kappa(a, b):
-    """Takes:
-        a: first list of yes/no answers.
-        b: second list of yes/no answers, same length.
-    Returns:
-        A tuple (share of agreement, Cohen's kappa).
-    Purpose:
-        Measures how much two label lists agree; kappa corrects for agreement by chance.
-    Variables:
-        po: observed agreement.
-        pe: agreement expected by chance."""
     a, b = np.asarray(a, bool), np.asarray(b, bool)
     po = float((a == b).mean())
     pe = float(a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean()))
     return po, (po - pe) / (1 - pe) if pe < 1 else 1.0
 
 
+# Takes:
+#     reqs: the judge request dicts.
+#     alias: the judge model's key in the config.
+# Returns:
+#     A DataFrame of the pair key columns plus same_fact for requests that have a parsed answer.
+# Purpose:
+#     Reads the judge's cached responses back into a table.
+# Variables:
+#     by_id: responses keyed by request id.
+#     r: one response or request.
+#     k: a key column name.
+#     rows: the output rows.
 def decisions(reqs, alias):
-    """Takes:
-        reqs: the judge request dicts.
-        alias: the judge model's key in the config.
-    Returns:
-        A DataFrame of the pair key columns plus same_fact for requests that have a parsed answer.
-    Purpose:
-        Reads the judge's cached responses back into a table.
-    Variables:
-        by_id: responses keyed by request id.
-        r: one response or request.
-        k: a key column name.
-        rows: the output rows."""
     by_id = {r["id"]: r for r in llm.load_responses(alias)}
     rows = [dict({k: r[k] for k in KEY}, same_fact=by_id[r["id"]]["parsed"]["same_fact"])
             for r in reqs if (by_id.get(r["id"]) or {}).get("parsed")]
     return pd.DataFrame(rows, columns=KEY + ["same_fact"])
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Reads the command line and runs one action: run, sample, agree, fallback or people.
+# Errors:
+#     Stops with SystemExit when a label file that holds a person's labels already exists, when --runs or --labeler is missing, when needed files or candidates are missing, when candidate pairs have no judge decision, or when a judge answer no longer matches its note or prompt.
+# Variables:
+#     ap: the argument parser.
+#     r: a round number, a response or a request.
+#     p: a part number or a candidate row.
+#     n: the number of pairs per answer, or a narrator.
+#     s: span start.
+#     e: span end.
+#     f: a required file, or a person's yes/no answer.
+#     t: a pair as a tuple.
+#     i: a request id.
+#     k: Cohen's kappa.
+#     po: share of agreement.
+#     _: an unused part of a tuple.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Reads the command line and runs one action: run, sample, agree, fallback or people.
-    Errors:
-        Stops with SystemExit when a label file that holds a person's labels already exists, when --runs or --labeler is missing, when needed files or candidates are missing, when candidate pairs have no judge decision, or when a judge answer no longer matches its note or prompt.
-    Variables:
-        ap: the argument parser.
-        r: a round number, a response or a request.
-        p: a part number or a candidate row.
-        n: the number of pairs per answer, or a narrator.
-        s: span start.
-        e: span end.
-        f: a required file, or a person's yes/no answer.
-        t: a pair as a tuple.
-        i: a request id.
-        k: Cohen's kappa.
-        po: share of agreement.
-        _: an unused part of a tuple."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["run", "sample", "agree", "fallback", "people"])
     ap.add_argument("--split", choices=["dev", "test"], help="dev by default; test for fallback")

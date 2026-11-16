@@ -19,19 +19,18 @@ from averagemeout import llm
 PRICES = {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.2}
 
 
+# Takes:
+#     i: request number, used as the request id.
+#     max_tokens: output token limit of the request.
+#     tr: transcript text sent with the request.
+#     prices: price table, or None to leave prices out.
+# Returns:
+#     A dict describing one model request.
+# Purpose:
+#     Builds an invented request for the budget tests.
+# Variables:
+#     m: the model settings of the request.
 def req(i, max_tokens=1000, tr="t" * 3500, prices=PRICES):
-    """Takes:
-        i: request number, used as the request id.
-        max_tokens: output token limit of the request.
-        tr: transcript text sent with the request.
-        prices: price table, or None to leave prices out.
-    Returns:
-        A dict describing one model request.
-    Purpose:
-        Builds an invented request for the budget tests.
-    Variables:
-        m: the model settings of the request.
-    """
     m = {"id": "x", "max_tokens": max_tokens}
     if prices:
         m["usd_per_mtok"] = prices
@@ -39,19 +38,19 @@ def req(i, max_tokens=1000, tr="t" * 3500, prices=PRICES):
 
 
 class BudgetTests(unittest.TestCase):
+    # Checks that the estimate shares the cached transcript between requests and halves the cost in batch mode.
     def test_estimate_shares_transcript_cache_and_halves_batch(self):
-        """Checks that the estimate shares the cached transcript between requests and halves the cost in batch mode."""
         one, two = llm.estimate_usd([req(1)], False), llm.estimate_usd([req(1), req(2)], False)
         self.assertLess(two, 2 * one)
         self.assertAlmostEqual(llm.estimate_usd([req(1)], True), one / 2)
 
+    # Checks that a request without prices stops the estimate with SystemExit.
     def test_missing_prices_refuse(self):
-        """Checks that a request without prices stops the estimate with SystemExit."""
         with self.assertRaises(SystemExit):
             llm.estimate_usd([req(1, prices=None)], True)
 
+    # Checks that the per-run and daily caps stop a run with SystemExit and that only accepted runs are written to the ledger.
     def test_caps_and_ledger(self):
-        """Checks that the per-run and daily caps stop a run with SystemExit and that only accepted runs are written to the ledger."""
         with tempfile.TemporaryDirectory() as d, mock.patch.object(llm, "LEDGER", Path(d) / "l.jsonl"):
             llm.check_budget([req(1)], "a", True)
             self.assertEqual(len((Path(d) / "l.jsonl").read_text().splitlines()), 1)

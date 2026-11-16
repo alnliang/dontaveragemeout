@@ -82,27 +82,27 @@ NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|e
                     r"ninety|hundred)\b", re.I)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A dict, the parsed contents of configs/audit_prompt.yaml (system and task texts for each pass).
+# Purpose:
+#     Loads the audit prompt file once and keeps it in memory.
 @functools.cache
 def prompt():
-    """Takes:
-        Nothing.
-    Returns:
-        A dict, the parsed contents of configs/audit_prompt.yaml (system and task texts for each pass).
-    Purpose:
-        Loads the audit prompt file once and keeps it in memory."""
     return yaml.safe_load(PROMPT.read_text(encoding="utf-8"))
 
 
+# Takes:
+#     second: True for passes 2 and 3, which may also answer "duplicate".
+# Returns:
+#     A dict, the JSON schema of the model answer: a list of audit items (id, decision, category, reason, new notes).
+# Purpose:
+#     Describes the answer shape so the code can read the model reply.
+# Variables:
+#     note: schema of one rewritten note (text, cluster, strict_age).
+#     item: schema of one audit item.
 def schema(second=False):  # second: pass 2 or 3 (adds the duplicate category)
-    """Takes:
-        second: True for passes 2 and 3, which may also answer "duplicate".
-    Returns:
-        A dict, the JSON schema of the model answer: a list of audit items (id, decision, category, reason, new notes).
-    Purpose:
-        Describes the answer shape so the code can read the model reply.
-    Variables:
-        note: schema of one rewritten note (text, cluster, strict_age).
-        item: schema of one audit item."""
     note = {"type": "object", "additionalProperties": False, "required": ["text", "cluster", "strict_age"],
             "properties": {"text": {"type": "string"}, "cluster": {"type": "string", "enum": list(C.CLUSTERS)},
                            "strict_age": {"type": "boolean"}}}
@@ -115,73 +115,73 @@ def schema(second=False):  # second: pass 2 or 3 (adds the duplicate category)
             "properties": {"audit": {"type": "array", "items": item}}}
 
 
+# Takes:
+#     notes: table of atomic notes (columns narrator, start, end).
+# Returns:
+#     A copy of the table with a new nid column, "start-end#k", where k counts the notes of one source quote.
+# Purpose:
+#     Gives every note an id the model can refer to.
+# Variables:
+#     k: running count of notes within one narrator and quote span.
 def with_ids(notes):
-    """Takes:
-        notes: table of atomic notes (columns narrator, start, end).
-    Returns:
-        A copy of the table with a new nid column, "start-end#k", where k counts the notes of one source quote.
-    Purpose:
-        Gives every note an id the model can refer to.
-    Variables:
-        k: running count of notes within one narrator and quote span."""
     notes = notes.copy()
     k = notes.groupby(["narrator", "start", "end"]).cumcount()
     notes["nid"] = notes["start"].astype(int).astype(str) + "-" + notes["end"].astype(int).astype(str) + "#" + k.astype(str)
     return notes
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A string with one line "- cluster: definition" for every note cluster.
+# Purpose:
+#     Fills the cluster list into the task text.
+# Variables:
+#     defs: cluster definitions from the collection prompts.
+#     c: one cluster name.
 def clusters_text():
-    """Takes:
-        Nothing.
-    Returns:
-        A string with one line "- cluster: definition" for every note cluster.
-    Purpose:
-        Fills the cluster list into the task text.
-    Variables:
-        defs: cluster definitions from the collection prompts.
-        c: one cluster name."""
     defs = C.prompts()["clusters"]
     return "\n".join(f"- {c}: {defs[c]}" for c in C.CLUSTERS)
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A set of (narrator, note) pairs for Katie's pink rows, with outer quotes removed.
+# Purpose:
+#     Lets code recognise reviewer-flagged rows by narrator and note text.
+# Variables:
+#     pink: table of pink rows.
 def pink_keys():
-    """Takes:
-        Nothing.
-    Returns:
-        A set of (narrator, note) pairs for Katie's pink rows, with outer quotes removed.
-    Purpose:
-        Lets code recognise reviewer-flagged rows by narrator and note text.
-    Variables:
-        pink: table of pink rows."""
     pink = pd.read_csv(PINK)
     return set(zip(pink["narrator"], pink["note"].str.strip().str.strip('"')))
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+#     hint: if True, pink rows are marked as flagged by a reviewer.
+#     second: True for pass 2.
+#     third: True for pass 3.
+# Returns:
+#     A dict, one request with a cached-answer id, holding every note of the narrator grouped by source quote.
+# Purpose:
+#     Builds the audit request for one narrator, with each quote shown with its surrounding conversation.
+# Variables:
+#     p: the prompt dict.
+#     flagged: pink rows to mark, or an empty set.
+#     rows: the narrator's notes sorted by start and id.
+#     blocks: text blocks, one per source quote.
+#     start: quote start position.
+#     end: quote end position.
+#     g: the notes of one quote.
+#     r: one note row.
+#     lines: the note lines of one quote.
+#     key: suffix of the prompt keys ("", "2" or "3").
+#     task: the filled task text.
+#     req: the request before its id is added.
 def request(narrator, notes, model, hint=True, second=False, third=False):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-        hint: if True, pink rows are marked as flagged by a reviewer.
-        second: True for pass 2.
-        third: True for pass 3.
-    Returns:
-        A dict, one request with a cached-answer id, holding every note of the narrator grouped by source quote.
-    Purpose:
-        Builds the audit request for one narrator, with each quote shown with its surrounding conversation.
-    Variables:
-        p: the prompt dict.
-        flagged: pink rows to mark, or an empty set.
-        rows: the narrator's notes sorted by start and id.
-        blocks: text blocks, one per source quote.
-        start: quote start position.
-        end: quote end position.
-        g: the notes of one quote.
-        r: one note row.
-        lines: the note lines of one quote.
-        key: suffix of the prompt keys ("", "2" or "3").
-        task: the filled task text.
-        req: the request before its id is added."""
     p = prompt()
     flagged = pink_keys() if hint else set()
     rows = notes[notes["narrator"] == narrator].sort_values(["start", "nid"], kind="stable")
@@ -199,16 +199,16 @@ def request(narrator, notes, model, hint=True, second=False, third=False):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A table of the hand-picked notes with columns narrator, note_cluster, note and nid ("g<row>").
+# Purpose:
+#     Loads the gold notes in the same shape as the silver notes so they can be audited.
+# Variables:
+#     g: the gold table.
+#     i: row number.
 def gold_notes():
-    """Takes:
-        Nothing.
-    Returns:
-        A table of the hand-picked notes with columns narrator, note_cluster, note and nid ("g<row>").
-    Purpose:
-        Loads the gold notes in the same shape as the silver notes so they can be audited.
-    Variables:
-        g: the gold table.
-        i: row number."""
     g = pd.read_csv(GOLD)
     g = g.rename(columns={"speaker_name": "narrator", "cluster": "note_cluster", "note_text": "note"})
     g["note"] = g["note"].str.strip().str.strip('"')
@@ -216,22 +216,22 @@ def gold_notes():
     return g
 
 
+# Takes:
+#     narrator: narrator whose gold notes are sent.
+#     gold: table from gold_notes.
+#     model: model settings dict put in the request.
+# Returns:
+#     A dict, one request with a cached-answer id, holding the narrator's gold notes without any conversation.
+# Purpose:
+#     Builds the request that audits gold notes one by one, without context.
+# Variables:
+#     p: the prompt dict.
+#     rows: the narrator's gold notes.
+#     r: one note row.
+#     items: the note lines.
+#     task: the filled task text.
+#     req: the request before its id is added.
 def gold_request(narrator, gold, model):
-    """Takes:
-        narrator: narrator whose gold notes are sent.
-        gold: table from gold_notes.
-        model: model settings dict put in the request.
-    Returns:
-        A dict, one request with a cached-answer id, holding the narrator's gold notes without any conversation.
-    Purpose:
-        Builds the request that audits gold notes one by one, without context.
-    Variables:
-        p: the prompt dict.
-        rows: the narrator's gold notes.
-        r: one note row.
-        items: the note lines.
-        task: the filled task text.
-        req: the request before its id is added."""
     p = prompt()
     rows = gold[gold["narrator"] == narrator]
     items = "\n".join(f'note {r.nid} (cluster: {r.note_cluster}): "{r.note}"' for r in rows.itertuples())
@@ -241,40 +241,40 @@ def gold_request(narrator, gold, model):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     narrator: narrator name (not used in the body).
+#     req: the request dict, used for its id.
+#     by_id: cached responses keyed by request id.
+# Returns:
+#     A dict from note id to the model's answer item; empty when the request has no response.
+# Purpose:
+#     Reads the cached reply for a request; if an id is answered twice the first answer is kept.
+# Variables:
+#     out: the answers found.
+#     a: one answer item.
 def answers(narrator, req, by_id):
-    """Takes:
-        narrator: narrator name (not used in the body).
-        req: the request dict, used for its id.
-        by_id: cached responses keyed by request id.
-    Returns:
-        A dict from note id to the model's answer item; empty when the request has no response.
-    Purpose:
-        Reads the cached reply for a request; if an id is answered twice the first answer is kept.
-    Variables:
-        out: the answers found.
-        a: one answer item."""
     out = {}
     for a in ((by_id.get(req["id"]) or {}).get("parsed") or {}).get("audit", []):
         out.setdefault(a["id"], a)
     return out
 
 
+# Takes:
+#     r: the source note row.
+#     a: the model's answer item for it.
+#     context: the narrator's whole transcript.
+#     quote: the verbatim source quote.
+#     pink: True if the note is a pink (reviewer-flagged) row.
+#     max_bracket: longest allowed bracket, in words.
+# Returns:
+#     A pair: the list of final notes for this source note, and the list of checks that failed.
+# Purpose:
+#     Applies the model decision. A pink row never survives unchanged: keep, recluster or a fix that leaves the text as it was becomes a drop.
+# Variables:
+#     out: final notes from _decide.
+#     failed: failure messages.
+#     n: one final note.
 def decide(r, a, context, quote, pink=False, max_bracket=4):
-    """Takes:
-        r: the source note row.
-        a: the model's answer item for it.
-        context: the narrator's whole transcript.
-        quote: the verbatim source quote.
-        pink: True if the note is a pink (reviewer-flagged) row.
-        max_bracket: longest allowed bracket, in words.
-    Returns:
-        A pair: the list of final notes for this source note, and the list of checks that failed.
-    Purpose:
-        Applies the model decision. A pink row never survives unchanged: keep, recluster or a fix that leaves the text as it was becomes a drop.
-    Variables:
-        out: final notes from _decide.
-        failed: failure messages.
-        n: one final note."""
     if pink and a["decision"] in ("keep", "recluster"):
         return [], []
     out, failed = _decide(r, a, context, quote, max_bracket)
@@ -283,23 +283,23 @@ def decide(r, a, context, quote, pink=False, max_bracket=4):
     return out, failed
 
 
+# Takes:
+#     r: the source note row.
+#     a: the model's answer item for it.
+#     context: the narrator's whole transcript.
+#     quote: the verbatim source quote.
+#     max_bracket: longest allowed bracket, in words.
+# Returns:
+#     A pair: the list of final notes, and the list of failure messages.
+# Purpose:
+#     Keeps the note, drops it, or accepts rewritten notes only if they pass atomize_notes.exact. Only an Age note is moved by recluster.
+# Variables:
+#     good: rewritten notes that passed.
+#     failed: failure messages for rewritten notes that did not.
+#     n: one rewritten note.
+#     text: the rebuilt note text.
+#     why: reason the note failed, or None.
 def _decide(r, a, context, quote, max_bracket=4):
-    """Takes:
-        r: the source note row.
-        a: the model's answer item for it.
-        context: the narrator's whole transcript.
-        quote: the verbatim source quote.
-        max_bracket: longest allowed bracket, in words.
-    Returns:
-        A pair: the list of final notes, and the list of failure messages.
-    Purpose:
-        Keeps the note, drops it, or accepts rewritten notes only if they pass atomize_notes.exact. Only an Age note is moved by recluster.
-    Variables:
-        good: rewritten notes that passed.
-        failed: failure messages for rewritten notes that did not.
-        n: one rewritten note.
-        text: the rebuilt note text.
-        why: reason the note failed, or None."""
     if a["decision"] == "keep" or (a["decision"] == "recluster" and r.note_cluster != "Age"):  # only Age is moved
         return [dict(note=r.note, note_cluster=r.note_cluster, strict_age=r.note_cluster == "Age")], []
     if a["decision"] == "drop":
@@ -314,19 +314,19 @@ def _decide(r, a, context, quote, max_bracket=4):
     return good, failed
 
 
+# Takes:
+#     df: notes table with note_cluster, narrator and strict_age columns.
+# Returns:
+#     A pair: the table without the strict_age column, and the number of Age notes dropped.
+# Purpose:
+#     Keeps at most one Age note per narrator: the earliest one marked strict_age that holds a number. Other Age notes are dropped.
+# Variables:
+#     is_age: True for rows in the Age cluster.
+#     ok: Age rows that qualify (strict_age and a number).
+#     keep: qualifying rows that are the first of their narrator.
+#     gone: Age rows to drop.
+#     s: running flags of one narrator's qualifying rows.
 def one_age_note(df):
-    """Takes:
-        df: notes table with note_cluster, narrator and strict_age columns.
-    Returns:
-        A pair: the table without the strict_age column, and the number of Age notes dropped.
-    Purpose:
-        Keeps at most one Age note per narrator: the earliest one marked strict_age that holds a number. Other Age notes are dropped.
-    Variables:
-        is_age: True for rows in the Age cluster.
-        ok: Age rows that qualify (strict_age and a number).
-        keep: qualifying rows that are the first of their narrator.
-        gone: Age rows to drop.
-        s: running flags of one narrator's qualifying rows."""
     df = df.copy()
     is_age = df["note_cluster"] == "Age"
     ok = is_age & df["strict_age"] & df["note"].str.contains(NUMBER)
@@ -335,34 +335,34 @@ def one_age_note(df):
     return df[~gone].drop(columns="strict_age"), int(gone.sum())
 
 
+# Takes:
+#     note: a note text.
+# Returns:
+#     A list of lower-case word tokens, with bracket words kept and "..." cuts left out.
+# Purpose:
+#     Splits a note into words for the overlap check.
 def words(note):
-    """Takes:
-        note: a note text.
-    Returns:
-        A list of lower-case word tokens, with bracket words kept and "..." cuts left out.
-    Purpose:
-        Splits a note into words for the overlap check."""
     return re.findall(r"[\w']+", note.replace("...", " ").lower())
 
 
+# Takes:
+#     df: notes table with narrator and note columns.
+# Returns:
+#     A pair: the table without overlapped notes, and how many were dropped.
+# Purpose:
+#     Within a narrator, drops a note of 3 or more words that appears as a run of words inside another note, since the longer note says more. Of two notes with the same words the earlier is kept.
+# Variables:
+#     toks: word list of every note.
+#     n: one note text.
+#     gone: flags of rows to drop (a list, then a Series).
+#     i: position of the note being tested.
+#     narr: narrator of that note.
+#     t: words of that note.
+#     hit: True if another note holds it.
+#     j: position of the other note.
+#     u: words of the other note.
+#     k: start offset inside the other note.
 def drop_overlaps(df):
-    """Takes:
-        df: notes table with narrator and note columns.
-    Returns:
-        A pair: the table without overlapped notes, and how many were dropped.
-    Purpose:
-        Within a narrator, drops a note of 3 or more words that appears as a run of words inside another note, since the longer note says more. Of two notes with the same words the earlier is kept.
-    Variables:
-        toks: word list of every note.
-        n: one note text.
-        gone: flags of rows to drop (a list, then a Series).
-        i: position of the note being tested.
-        narr: narrator of that note.
-        t: words of that note.
-        hit: True if another note holds it.
-        j: position of the other note.
-        u: words of the other note.
-        k: start offset inside the other note."""
     toks = [words(n) for n in df["note"]]
     gone = []
     for i, (narr, t) in enumerate(zip(df["narrator"], toks)):
@@ -380,49 +380,49 @@ def drop_overlaps(df):
     return df[~gone], int(gone.sum())
 
 
+# Takes:
+#     notes: notes table with nid ids.
+#     responses: list of cached model responses.
+#     hint: whether pink rows were marked in the request (must match the run).
+#     second: True for pass 2.
+#     third: True for pass 3.
+# Returns:
+#     A tuple: the final notes, a table with one decision row per source note, and a dict of counts.
+# Purpose:
+#     Applies the cached answers, checks every change, then removes extra Age notes, overlaps, non first-person notes (pass 3) and surviving pink rows.
+# Errors:
+#     AssertionError if a pink row survives unchanged; this stops the run.
+# Variables:
+#     by_id: responses keyed by request id.
+#     model: model settings for opus.
+#     final: final note rows.
+#     log: decision rows.
+#     unanswered: count of notes with no answer.
+#     skipped_ok: count of skipped notes of answered requests in pass 3.
+#     pink: set of pink (narrator, note) pairs.
+#     narrator: the narrator being handled.
+#     req: that narrator's request.
+#     ans: answers by note id.
+#     context: the narrator's whole transcript.
+#     r: one source note row.
+#     a: the answer for it.
+#     base: the columns shared by its log row.
+#     row: the source note as a dict.
+#     is_pink: True if it is a pink row.
+#     out: final notes from decide (later, the whole output table).
+#     failed: failure messages.
+#     category: the audit category, or "pink_flagged".
+#     n: one final note.
+#     age_dropped: Age notes dropped.
+#     overlap_dropped: overlapped notes dropped.
+#     floor_dropped: notes dropped for not being first person.
+#     first: flags of first-person notes.
+#     back: flags of rows that became a pink row again.
+#     k: a (narrator, note) pair.
+#     v: a count in the decision counts.
+#     left: pink rows that survived.
+#     decisions: the decision table.
 def build(notes, responses, hint=True, second=False, third=False):
-    """Takes:
-        notes: notes table with nid ids.
-        responses: list of cached model responses.
-        hint: whether pink rows were marked in the request (must match the run).
-        second: True for pass 2.
-        third: True for pass 3.
-    Returns:
-        A tuple: the final notes, a table with one decision row per source note, and a dict of counts.
-    Purpose:
-        Applies the cached answers, checks every change, then removes extra Age notes, overlaps, non first-person notes (pass 3) and surviving pink rows.
-    Errors:
-        AssertionError if a pink row survives unchanged; this stops the run.
-    Variables:
-        by_id: responses keyed by request id.
-        model: model settings for opus.
-        final: final note rows.
-        log: decision rows.
-        unanswered: count of notes with no answer.
-        skipped_ok: count of skipped notes of answered requests in pass 3.
-        pink: set of pink (narrator, note) pairs.
-        narrator: the narrator being handled.
-        req: that narrator's request.
-        ans: answers by note id.
-        context: the narrator's whole transcript.
-        r: one source note row.
-        a: the answer for it.
-        base: the columns shared by its log row.
-        row: the source note as a dict.
-        is_pink: True if it is a pink row.
-        out: final notes from decide (later, the whole output table).
-        failed: failure messages.
-        category: the audit category, or "pink_flagged".
-        n: one final note.
-        age_dropped: Age notes dropped.
-        overlap_dropped: overlapped notes dropped.
-        floor_dropped: notes dropped for not being first person.
-        first: flags of first-person notes.
-        back: flags of rows that became a pink row again.
-        k: a (narrator, note) pair.
-        v: a count in the decision counts.
-        left: pink rows that survived.
-        decisions: the decision table."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     final, log, unanswered, skipped_ok = [], [], 0, 0
@@ -476,21 +476,21 @@ def build(notes, responses, hint=True, second=False, third=False):
                                 age_dropped=age_dropped, overlap_dropped=overlap_dropped, floor_dropped=floor_dropped, skipped_ok=skipped_ok, **{k: v for k, v in decisions["decision"].value_counts().to_dict().items() if k != "unanswered"})
 
 
+# Takes:
+#     narrator: narrator whose screened notes are sent.
+#     notes: screened notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A dict, one request with a cached-answer id, holding the narrator's screened notes, each with its source quote.
+# Purpose:
+#     Builds the pass 4 request that asks the model to remove spoken fillers.
+# Variables:
+#     p: the prompt dict.
+#     rows: the narrator's notes sorted by start and id.
+#     items: the note lines.
+#     r: one note row.
+#     req: the request before its id is added.
 def filler_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose screened notes are sent.
-        notes: screened notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A dict, one request with a cached-answer id, holding the narrator's screened notes, each with its source quote.
-    Purpose:
-        Builds the pass 4 request that asks the model to remove spoken fillers.
-    Variables:
-        p: the prompt dict.
-        rows: the narrator's notes sorted by start and id.
-        items: the note lines.
-        r: one note row.
-        req: the request before its id is added."""
     p = prompt()
     rows = notes[notes["narrator"] == narrator].sort_values(["start", "nid"], kind="stable")
     items = "\n".join(f'  note {r.nid}: "{r.note}"   (quote: "{r.quote}")' for r in rows.itertuples())
@@ -503,45 +503,45 @@ def filler_request(narrator, notes, model):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     notes: notes table.
+# Returns:
+#     The rows whose note matches FILLER_SCREEN.
+# Purpose:
+#     Picks the notes that may hold a filler word.
+# Variables:
+#     n: one note text.
 def screened(notes):
-    """Takes:
-        notes: notes table.
-    Returns:
-        The rows whose note matches FILLER_SCREEN.
-    Purpose:
-        Picks the notes that may hold a filler word.
-    Variables:
-        n: one note text."""
     return notes[[bool(FILLER_SCREEN.search(n)) for n in notes["note"]]]
 
 
+# Takes:
+#     notes: notes table with nid ids (pass 3 output).
+#     responses: list of cached model responses.
+# Returns:
+#     A tuple: all notes with fillers removed where allowed, a table with one row per screened note, and a dict of counts.
+# Purpose:
+#     Applies the cleaned texts the model gave. The old text stays in note_before_fillers, and a cleaned note that fails the filler check, loses its first person or becomes a pink row keeps its old text.
+# Variables:
+#     by_id: responses keyed by request id.
+#     model: model settings for opus.
+#     pink: set of pink (narrator, note) pairs.
+#     out: output table (copy of notes, later the final table).
+#     log: decision rows.
+#     changed: count of notes changed.
+#     unanswered: count of notes with no answer.
+#     narrator: the narrator being handled.
+#     req: that narrator's request.
+#     ans: cleaned text by note id.
+#     a: one answered item.
+#     r: one screened note row.
+#     new: the cleaned text.
+#     why: reason a change is refused.
+#     outcome: same, changed, failed or unanswered.
+#     before: row count before removing duplicates.
+#     overlap_dropped: overlapped notes dropped.
+#     decisions: the decision table.
 def build_fillers(notes, responses):
-    """Takes:
-        notes: notes table with nid ids (pass 3 output).
-        responses: list of cached model responses.
-    Returns:
-        A tuple: all notes with fillers removed where allowed, a table with one row per screened note, and a dict of counts.
-    Purpose:
-        Applies the cleaned texts the model gave. The old text stays in note_before_fillers, and a cleaned note that fails the filler check, loses its first person or becomes a pink row keeps its old text.
-    Variables:
-        by_id: responses keyed by request id.
-        model: model settings for opus.
-        pink: set of pink (narrator, note) pairs.
-        out: output table (copy of notes, later the final table).
-        log: decision rows.
-        changed: count of notes changed.
-        unanswered: count of notes with no answer.
-        narrator: the narrator being handled.
-        req: that narrator's request.
-        ans: cleaned text by note id.
-        a: one answered item.
-        r: one screened note row.
-        new: the cleaned text.
-        why: reason a change is refused.
-        outcome: same, changed, failed or unanswered.
-        before: row count before removing duplicates.
-        overlap_dropped: overlapped notes dropped.
-        decisions: the decision table."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     pink, out, log, changed, unanswered = pink_keys(), notes.copy(), [], 0, 0
@@ -579,38 +579,38 @@ def build_fillers(notes, responses):
         overlap_dropped=overlap_dropped, failed=int((decisions["outcome"] == "failed").sum()) if len(decisions) else 0)
 
 
+# Takes:
+#     notes: notes table.
+# Returns:
+#     The rows in the identity clusters (IDENTITY_CLUSTERS).
+# Purpose:
+#     Selects the notes read by pass 5.
 def identity_notes(notes):
-    """Takes:
-        notes: notes table.
-    Returns:
-        The rows in the identity clusters (IDENTITY_CLUSTERS).
-    Purpose:
-        Selects the notes read by pass 5."""
     return notes[notes["note_cluster"].isin(IDENTITY_CLUSTERS)]
 
 
+# Takes:
+#     narrator: narrator whose identity notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A dict, one request with a cached-answer id, holding the narrator's identity-cluster notes grouped by source quote.
+# Purpose:
+#     Builds the pass 5 request: keep one note per identity value, trim, move or drop.
+# Variables:
+#     p: the prompt dict.
+#     rows: the narrator's identity notes.
+#     blocks: text blocks, one per source quote.
+#     start: quote start position.
+#     end: quote end position.
+#     g: the notes of one quote.
+#     r: one note row.
+#     lines: the note lines of one quote.
+#     others: definitions of the clusters a note may move to.
+#     c: one cluster name.
+#     item: schema of one audit item.
+#     req: the request before its id is added.
 def identity_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose identity notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A dict, one request with a cached-answer id, holding the narrator's identity-cluster notes grouped by source quote.
-    Purpose:
-        Builds the pass 5 request: keep one note per identity value, trim, move or drop.
-    Variables:
-        p: the prompt dict.
-        rows: the narrator's identity notes.
-        blocks: text blocks, one per source quote.
-        start: quote start position.
-        end: quote end position.
-        g: the notes of one quote.
-        r: one note row.
-        lines: the note lines of one quote.
-        others: definitions of the clusters a note may move to.
-        c: one cluster name.
-        item: schema of one audit item.
-        req: the request before its id is added."""
     p = prompt()
     rows = identity_notes(notes[notes["narrator"] == narrator]).sort_values(["start", "nid"], kind="stable")
     blocks = []
@@ -629,42 +629,42 @@ def identity_request(narrator, notes, model):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     notes: notes table with nid ids (pass 4 output).
+#     responses: list of cached model responses.
+# Returns:
+#     A tuple: the final notes, a table with one row per identity note and its decision, and a dict of counts.
+# Purpose:
+#     Keeps one note per narrator, cluster and value. A trim must pass atomize_notes.silent_cut and keep the first person, else the note stays untrimmed. A move must go to a cluster outside the identity clusters and Age, else the note is dropped. Other clusters pass through.
+# Variables:
+#     by_id: responses keyed by request id.
+#     model: model settings for opus.
+#     pink: set of pink (narrator, note) pairs.
+#     out: output table (copy of notes, later the final table).
+#     log: decision rows.
+#     drop_idx: row labels to drop.
+#     unanswered: count of notes with no answer.
+#     trimmed: count of notes trimmed.
+#     moved: count of notes moved.
+#     trim_failed: count of refused trims.
+#     narrator: the narrator being handled.
+#     req: that narrator's request.
+#     ans: answers by note id.
+#     a: one answer item.
+#     seen: (cluster, value) pairs already kept.
+#     r: one note row.
+#     after: the note text after the decision.
+#     why: reason text for the log.
+#     d: the decision (may change to drop).
+#     key: (cluster, value) of the note.
+#     new: the trimmed text from the model.
+#     bad: reason a trim is refused.
+#     before: row count before removing duplicates.
+#     overlap_dropped: overlapped notes dropped.
+#     back: flags of rows that became a pink row.
+#     k: a (narrator, note) pair.
+#     decisions: the decision table.
 def build_identity(notes, responses):
-    """Takes:
-        notes: notes table with nid ids (pass 4 output).
-        responses: list of cached model responses.
-    Returns:
-        A tuple: the final notes, a table with one row per identity note and its decision, and a dict of counts.
-    Purpose:
-        Keeps one note per narrator, cluster and value. A trim must pass atomize_notes.silent_cut and keep the first person, else the note stays untrimmed. A move must go to a cluster outside the identity clusters and Age, else the note is dropped. Other clusters pass through.
-    Variables:
-        by_id: responses keyed by request id.
-        model: model settings for opus.
-        pink: set of pink (narrator, note) pairs.
-        out: output table (copy of notes, later the final table).
-        log: decision rows.
-        drop_idx: row labels to drop.
-        unanswered: count of notes with no answer.
-        trimmed: count of notes trimmed.
-        moved: count of notes moved.
-        trim_failed: count of refused trims.
-        narrator: the narrator being handled.
-        req: that narrator's request.
-        ans: answers by note id.
-        a: one answer item.
-        seen: (cluster, value) pairs already kept.
-        r: one note row.
-        after: the note text after the decision.
-        why: reason text for the log.
-        d: the decision (may change to drop).
-        key: (cluster, value) of the note.
-        new: the trimmed text from the model.
-        bad: reason a trim is refused.
-        before: row count before removing duplicates.
-        overlap_dropped: overlapped notes dropped.
-        back: flags of rows that became a pink row.
-        k: a (narrator, note) pair.
-        decisions: the decision table."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     pink = pink_keys()
@@ -727,41 +727,41 @@ def build_identity(notes, responses):
                                 overlap_dropped=overlap_dropped, final_notes=len(out))
 
 
+# Takes:
+#     notes: notes table.
+# Returns:
+#     The rows pass 6 reads: all Personality/Characteristics notes, plus list-shaped notes of other clusters (not Age or identity).
+# Purpose:
+#     Selects the notes that may need splitting or moving.
+# Variables:
+#     shaped: flags of notes that look like lists or two names.
+#     n: one note text.
 def character_notes(notes):
-    """Takes:
-        notes: notes table.
-    Returns:
-        The rows pass 6 reads: all Personality/Characteristics notes, plus list-shaped notes of other clusters (not Age or identity).
-    Purpose:
-        Selects the notes that may need splitting or moving.
-    Variables:
-        shaped: flags of notes that look like lists or two names.
-        n: one note text."""
     shaped = notes["note"].map(lambda n: bool(LIST_SCREEN.search(n) or TWO_NAMES.search(n))) & ~notes["note_cluster"].isin(["Age"] + IDENTITY_CLUSTERS)
     return notes[(notes["note_cluster"] == "Personality/Characteristics") | shaped]
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A dict, one request with a cached-answer id, holding the narrator's notes selected by character_notes, grouped by source quote.
+# Purpose:
+#     Builds the pass 6 request: keep, split a list into one note per item, move or drop.
+# Variables:
+#     p: the prompt dict.
+#     rows: the narrator's selected notes.
+#     blocks: text blocks, one per source quote.
+#     start: quote start position.
+#     end: quote end position.
+#     g: the notes of one quote.
+#     r: one note row.
+#     lines: the note lines of one quote.
+#     part: schema of one split part.
+#     item: schema of one audit item.
+#     req: the request before its id is added.
 def character_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A dict, one request with a cached-answer id, holding the narrator's notes selected by character_notes, grouped by source quote.
-    Purpose:
-        Builds the pass 6 request: keep, split a list into one note per item, move or drop.
-    Variables:
-        p: the prompt dict.
-        rows: the narrator's selected notes.
-        blocks: text blocks, one per source quote.
-        start: quote start position.
-        end: quote end position.
-        g: the notes of one quote.
-        r: one note row.
-        lines: the note lines of one quote.
-        part: schema of one split part.
-        item: schema of one audit item.
-        req: the request before its id is added."""
     p = prompt()
     rows = character_notes(notes[notes["narrator"] == narrator]).sort_values(["start", "nid"], kind="stable")
     blocks = []
@@ -781,43 +781,43 @@ def character_request(narrator, notes, model):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     notes: notes table with nid ids (pass 5 output).
+#     responses: list of cached model responses.
+# Returns:
+#     A tuple: the final notes, a table with one row per note read and its decision, and a dict of counts.
+# Purpose:
+#     A split part must pass atomize_notes.exact, stay first person and not become a pink row, else the note stays whole. A move to Personality/Characteristics or Age is refused and the note stays. A move into an identity cluster drops a Personality/Characteristics note and keeps a note from any other cluster.
+# Variables:
+#     by_id: responses keyed by request id.
+#     model: model settings for opus.
+#     pink: set of pink (narrator, note) pairs.
+#     rows: final note rows.
+#     log: decision rows.
+#     unanswered: number of notes read whose narrator's request has no answer yet.
+#     split_failed: count of refused splits.
+#     read: row labels of the notes pass 6 reads.
+#     ans: answers per narrator.
+#     n: one narrator name.
+#     r: one note row.
+#     base: the note as a dict.
+#     a: the answer for the note.
+#     d: the decision (may change to keep or drop).
+#     why: reason text for the log.
+#     parts: accepted split parts as (text, cluster).
+#     text: text of one split part.
+#     bad: reason a split part is refused.
+#     cluster: cluster of one split part.
+#     t: part text, when joining the log.
+#     _: unused second item of a part.
+#     out: the final notes table.
+#     overlap_dropped: overlapped notes dropped.
+#     back: flags of rows that became a pink row.
+#     k: a (narrator, note) pair.
+#     v: a count in the decision counts.
+#     c: one column name of the notes table.
+#     decisions: the decision table.
 def build_character(notes, responses):
-    """Takes:
-        notes: notes table with nid ids (pass 5 output).
-        responses: list of cached model responses.
-    Returns:
-        A tuple: the final notes, a table with one row per note read and its decision, and a dict of counts.
-    Purpose:
-        A split part must pass atomize_notes.exact, stay first person and not become a pink row, else the note stays whole. A move to Personality/Characteristics or Age is refused and the note stays. A move into an identity cluster drops a Personality/Characteristics note and keeps a note from any other cluster.
-    Variables:
-        by_id: responses keyed by request id.
-        model: model settings for opus.
-        pink: set of pink (narrator, note) pairs.
-        rows: final note rows.
-        log: decision rows.
-        unanswered: number of notes read whose narrator's request has no answer yet.
-        split_failed: count of refused splits.
-        read: row labels of the notes pass 6 reads.
-        ans: answers per narrator.
-        n: one narrator name.
-        r: one note row.
-        base: the note as a dict.
-        a: the answer for the note.
-        d: the decision (may change to keep or drop).
-        why: reason text for the log.
-        parts: accepted split parts as (text, cluster).
-        text: text of one split part.
-        bad: reason a split part is refused.
-        cluster: cluster of one split part.
-        t: part text, when joining the log.
-        _: unused second item of a part.
-        out: the final notes table.
-        overlap_dropped: overlapped notes dropped.
-        back: flags of rows that became a pink row.
-        k: a (narrator, note) pair.
-        v: a count in the decision counts.
-        c: one column name of the notes table.
-        decisions: the decision table."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     pink = pink_keys()
@@ -877,60 +877,60 @@ def build_character(notes, responses):
                                 **{k: v for k, v in decisions["decision"].value_counts().to_dict().items() if k != "unanswered"}, final_notes=len(out))
 
 
+# Takes:
+#     notes: notes table.
+#     clusters: cluster names to select.
+# Returns:
+#     The rows whose cluster is in the list (default PASS7_CLUSTERS).
+# Purpose:
+#     Selects the notes read by pass 7 and the later cluster passes.
 def cluster_notes(notes, clusters=PASS7_CLUSTERS):
-    """Takes:
-        notes: notes table.
-        clusters: cluster names to select.
-    Returns:
-        The rows whose cluster is in the list (default PASS7_CLUSTERS).
-    Purpose:
-        Selects the notes read by pass 7 and the later cluster passes."""
     return notes[notes["note_cluster"].isin(clusters)]
 
 
+# Takes:
+#     notes: notes table.
+# Returns:
+#     The Gender Expression/Social Experiments rows.
+# Purpose:
+#     Selects the notes read by pass 9.
 def expression_notes(notes):
-    """Takes:
-        notes: notes table.
-    Returns:
-        The Gender Expression/Social Experiments rows.
-    Purpose:
-        Selects the notes read by pass 9."""
     return cluster_notes(notes, EXPRESSION)
 
 
+# Takes:
+#     notes: notes table.
+# Returns:
+#     The Community rows.
+# Purpose:
+#     Selects the notes read by pass 10.
 def community_notes(notes):
-    """Takes:
-        notes: notes table.
-    Returns:
-        The Community rows.
-    Purpose:
-        Selects the notes read by pass 10."""
     return cluster_notes(notes, COMMUNITY)
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+#     expr: pass mode key in MODES (None for pass 7, or "expression", "community", "career").
+# Returns:
+#     A dict, one request with a cached-answer id, holding the narrator's notes in the clusters that pass reads, grouped by source quote.
+# Purpose:
+#     Builds the request for passes 7, 9, 10 and 11: keep, move to another cluster, or drop.
+# Variables:
+#     p: the prompt dict.
+#     rows: the narrator's notes in the clusters read.
+#     blocks: text blocks, one per source quote.
+#     start: quote start position.
+#     end: quote end position.
+#     g: the notes of one quote.
+#     r: one note row.
+#     lines: the note lines of one quote.
+#     others: definitions of the clusters a note may move to.
+#     c: one cluster name.
+#     item: schema of one audit item.
+#     req: the request before its id is added.
 def cluster_request(narrator, notes, model, expr=None):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-        expr: pass mode key in MODES (None for pass 7, or "expression", "community", "career").
-    Returns:
-        A dict, one request with a cached-answer id, holding the narrator's notes in the clusters that pass reads, grouped by source quote.
-    Purpose:
-        Builds the request for passes 7, 9, 10 and 11: keep, move to another cluster, or drop.
-    Variables:
-        p: the prompt dict.
-        rows: the narrator's notes in the clusters read.
-        blocks: text blocks, one per source quote.
-        start: quote start position.
-        end: quote end position.
-        g: the notes of one quote.
-        r: one note row.
-        lines: the note lines of one quote.
-        others: definitions of the clusters a note may move to.
-        c: one cluster name.
-        item: schema of one audit item.
-        req: the request before its id is added."""
     p = prompt()
     rows = cluster_notes(notes[notes["narrator"] == narrator], MODES[expr][0] or PASS7_CLUSTERS).sort_values(["start", "nid"], kind="stable")
     blocks = []
@@ -948,43 +948,43 @@ def cluster_request(narrator, notes, model, expr=None):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     notes: notes table with nid ids.
+#     responses: list of cached model responses.
+#     expr: pass mode key in MODES (None for pass 7).
+# Returns:
+#     A tuple: the final notes, a table with one row per note read and its decision, and a dict of counts.
+# Purpose:
+#     A move must go to a known cluster outside the pass's forbidden list (MODES: for pass 7 the clusters it reads; for passes 9 to 11 the read cluster plus Age, Hometown and Hobbies/Affinities), else the note stays. A move into Race, Religion, Sexual Orientation or Pronouns drops the note if the narrator already has one there. A narrator keeps at most MAX_HOMETOWN Hometown notes (the earliest).
+# Variables:
+#     by_id: responses keyed by request id.
+#     model: model settings for opus.
+#     pink: set of pink (narrator, note) pairs.
+#     log: decision rows.
+#     drop_idx: row labels to drop.
+#     new_cluster: new cluster by row label.
+#     unanswered: number of notes read whose narrator's request has no answer yet.
+#     one_each: identity clusters that hold one note per narrator.
+#     taken: (narrator, cluster) pairs already used in one_each.
+#     r: one note row.
+#     hometown: Hometown notes kept per narrator.
+#     read: the notes read by this pass.
+#     narrator: the narrator being handled.
+#     ans: answers by note id.
+#     a: the answer for the note.
+#     d: the decision (may change to keep or drop).
+#     why: reason text for the log.
+#     target: cluster the note ends up in.
+#     c: the cluster named by a move, or one cluster in the final table.
+#     out: the final notes table.
+#     i: row label.
+#     before: row count before removing duplicates.
+#     overlap_dropped: overlapped notes dropped.
+#     back: flags of rows that became a pink row.
+#     k: a (narrator, note) pair.
+#     v: a count in the decision counts.
+#     decisions: the decision table.
 def build_clusters(notes, responses, expr=None):
-    """Takes:
-        notes: notes table with nid ids.
-        responses: list of cached model responses.
-        expr: pass mode key in MODES (None for pass 7).
-    Returns:
-        A tuple: the final notes, a table with one row per note read and its decision, and a dict of counts.
-    Purpose:
-        A move must go to a known cluster outside the pass's forbidden list (MODES: for pass 7 the clusters it reads; for passes 9 to 11 the read cluster plus Age, Hometown and Hobbies/Affinities), else the note stays. A move into Race, Religion, Sexual Orientation or Pronouns drops the note if the narrator already has one there. A narrator keeps at most MAX_HOMETOWN Hometown notes (the earliest).
-    Variables:
-        by_id: responses keyed by request id.
-        model: model settings for opus.
-        pink: set of pink (narrator, note) pairs.
-        log: decision rows.
-        drop_idx: row labels to drop.
-        new_cluster: new cluster by row label.
-        unanswered: number of notes read whose narrator's request has no answer yet.
-        one_each: identity clusters that hold one note per narrator.
-        taken: (narrator, cluster) pairs already used in one_each.
-        r: one note row.
-        hometown: Hometown notes kept per narrator.
-        read: the notes read by this pass.
-        narrator: the narrator being handled.
-        ans: answers by note id.
-        a: the answer for the note.
-        d: the decision (may change to keep or drop).
-        why: reason text for the log.
-        target: cluster the note ends up in.
-        c: the cluster named by a move, or one cluster in the final table.
-        out: the final notes table.
-        i: row label.
-        before: row count before removing duplicates.
-        overlap_dropped: overlapped notes dropped.
-        back: flags of rows that became a pink row.
-        k: a (narrator, note) pair.
-        v: a count in the decision counts.
-        decisions: the decision table."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     pink = pink_keys()
@@ -1032,103 +1032,103 @@ def build_clusters(notes, responses, expr=None):
                                 **{k: v for k, v in decisions["decision"].value_counts().to_dict().items()}, final_notes=len(out))
 
 
+# Takes:
+#     notes: notes table with nid ids.
+#     responses: list of cached model responses.
+# Returns:
+#     Same as build_clusters: the final notes, the decision table and counts.
+# Purpose:
+#     Pass 9: runs build_clusters for Gender Expression notes.
 def build_expression(notes, responses):
-    """Takes:
-        notes: notes table with nid ids.
-        responses: list of cached model responses.
-    Returns:
-        Same as build_clusters: the final notes, the decision table and counts.
-    Purpose:
-        Pass 9: runs build_clusters for Gender Expression notes."""
     return build_clusters(notes, responses, expr="expression")
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A request dict, as cluster_request returns.
+# Purpose:
+#     Pass 9: builds the request for Gender Expression notes.
 def expression_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A request dict, as cluster_request returns.
-    Purpose:
-        Pass 9: builds the request for Gender Expression notes."""
     return cluster_request(narrator, notes, model, expr="expression")
 
 
+# Takes:
+#     notes: notes table.
+# Returns:
+#     The Career/Work rows.
+# Purpose:
+#     Selects the notes read by pass 11.
 def career_notes(notes):
-    """Takes:
-        notes: notes table.
-    Returns:
-        The Career/Work rows.
-    Purpose:
-        Selects the notes read by pass 11."""
     return cluster_notes(notes, CAREER)
 
 
+# Takes:
+#     notes: notes table with nid ids.
+#     responses: list of cached model responses.
+# Returns:
+#     Same as build_clusters: the final notes, the decision table and counts.
+# Purpose:
+#     Pass 11: runs build_clusters for Career/Work notes.
 def build_career(notes, responses):
-    """Takes:
-        notes: notes table with nid ids.
-        responses: list of cached model responses.
-    Returns:
-        Same as build_clusters: the final notes, the decision table and counts.
-    Purpose:
-        Pass 11: runs build_clusters for Career/Work notes."""
     return build_clusters(notes, responses, expr="career")
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A request dict, as cluster_request returns.
+# Purpose:
+#     Pass 11: builds the request for Career/Work notes.
 def career_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A request dict, as cluster_request returns.
-    Purpose:
-        Pass 11: builds the request for Career/Work notes."""
     return cluster_request(narrator, notes, model, expr="career")
 
 
+# Takes:
+#     notes: notes table with nid ids.
+#     responses: list of cached model responses.
+# Returns:
+#     Same as build_clusters: the final notes, the decision table and counts.
+# Purpose:
+#     Pass 10: runs build_clusters for Community notes.
 def build_community(notes, responses):
-    """Takes:
-        notes: notes table with nid ids.
-        responses: list of cached model responses.
-    Returns:
-        Same as build_clusters: the final notes, the decision table and counts.
-    Purpose:
-        Pass 10: runs build_clusters for Community notes."""
     return build_clusters(notes, responses, expr="community")
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A request dict, as cluster_request returns.
+# Purpose:
+#     Pass 10: builds the request for Community notes.
 def community_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A request dict, as cluster_request returns.
-    Purpose:
-        Pass 10: builds the request for Community notes."""
     return cluster_request(narrator, notes, model, expr="community")
 
 
+# Takes:
+#     narrator: narrator whose notes are sent.
+#     notes: notes table with nid ids.
+#     model: model settings dict put in the request.
+# Returns:
+#     A dict, one request with a cached-answer id, holding every note of the narrator grouped by cluster.
+# Purpose:
+#     Builds the pass 8 request that asks which notes repeat another note.
+# Variables:
+#     p: the prompt dict.
+#     rows: the narrator's notes sorted by cluster, start and id.
+#     blocks: text blocks, one per cluster.
+#     c: one cluster name.
+#     g: the notes of one cluster.
+#     r: one note row.
+#     item: schema of one duplicate group.
+#     req: the request before its id is added.
 def dedupe_request(narrator, notes, model):
-    """Takes:
-        narrator: narrator whose notes are sent.
-        notes: notes table with nid ids.
-        model: model settings dict put in the request.
-    Returns:
-        A dict, one request with a cached-answer id, holding every note of the narrator grouped by cluster.
-    Purpose:
-        Builds the pass 8 request that asks which notes repeat another note.
-    Variables:
-        p: the prompt dict.
-        rows: the narrator's notes sorted by cluster, start and id.
-        blocks: text blocks, one per cluster.
-        c: one cluster name.
-        g: the notes of one cluster.
-        r: one note row.
-        item: schema of one duplicate group.
-        req: the request before its id is added."""
     p = prompt()
     rows = notes[notes["narrator"] == narrator].sort_values(["note_cluster", "start", "nid"], kind="stable")
     blocks = ["\n".join([f"{c}:"] + [f'  note {r.nid}: "{r.note}"' for r in g.itertuples()]) for c, g in rows.groupby("note_cluster", sort=True)]
@@ -1141,32 +1141,32 @@ def dedupe_request(narrator, notes, model):
     return dict(req, id=C.request_id(req))
 
 
+# Takes:
+#     notes: notes table with nid ids (pass 7 output).
+#     responses: list of cached model responses.
+# Returns:
+#     A tuple: the notes without dropped duplicates, a table with one row per dropped note, and a dict of counts.
+# Purpose:
+#     Only deletes notes. A group is valid when its kept note and every dropped note belong to this narrator and one cluster; an invalid group is ignored. A note is dropped once.
+# Variables:
+#     by_id: responses keyed by request id.
+#     r: one cached response.
+#     model: model settings for opus.
+#     log: decision rows.
+#     drop_idx: (narrator, note id) pairs to drop.
+#     unanswered: count of narrators with no answer.
+#     ignored: count of invalid groups.
+#     narrator: the narrator being handled.
+#     req: that narrator's request.
+#     resp: the parsed model reply, or None.
+#     mine: the narrator's notes indexed by note id.
+#     g: one duplicate group.
+#     ids: the kept note id followed by the dropped ids.
+#     i: a note id.
+#     a: narrator name while filtering rows.
+#     b: note id while filtering rows.
+#     out: the notes that remain.
 def build_dedupe(notes, responses):
-    """Takes:
-        notes: notes table with nid ids (pass 7 output).
-        responses: list of cached model responses.
-    Returns:
-        A tuple: the notes without dropped duplicates, a table with one row per dropped note, and a dict of counts.
-    Purpose:
-        Only deletes notes. A group is valid when its kept note and every dropped note belong to this narrator and one cluster; an invalid group is ignored. A note is dropped once.
-    Variables:
-        by_id: responses keyed by request id.
-        r: one cached response.
-        model: model settings for opus.
-        log: decision rows.
-        drop_idx: (narrator, note id) pairs to drop.
-        unanswered: count of narrators with no answer.
-        ignored: count of invalid groups.
-        narrator: the narrator being handled.
-        req: that narrator's request.
-        resp: the parsed model reply, or None.
-        mine: the narrator's notes indexed by note id.
-        g: one duplicate group.
-        ids: the kept note id followed by the dropped ids.
-        i: a note id.
-        a: narrator name while filtering rows.
-        b: note id while filtering rows.
-        out: the notes that remain."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     log, drop_idx, unanswered, ignored = [], set(), 0, 0
@@ -1195,18 +1195,18 @@ def build_dedupe(notes, responses):
         unanswered=unanswered, dropped=len(drop_idx), groups_ignored=ignored, final_notes=len(out))
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A pair of tables: the pink rows of example narrators, and the held-out pink rows (not examples and not shown in the prompt).
+# Purpose:
+#     Separates pink rows used in the prompt from those used to measure recall.
+# Variables:
+#     pink: table of pink rows.
+#     ex: flags of rows from example narrators.
+#     shown: flags of rows shown in the prompt.
+#     k: a (narrator, note) pair.
 def pink_split():
-    """Takes:
-        Nothing.
-    Returns:
-        A pair of tables: the pink rows of example narrators, and the held-out pink rows (not examples and not shown in the prompt).
-    Purpose:
-        Separates pink rows used in the prompt from those used to measure recall.
-    Variables:
-        pink: table of pink rows.
-        ex: flags of rows from example narrators.
-        shown: flags of rows shown in the prompt.
-        k: a (narrator, note) pair."""
     pink = pd.read_csv(PINK)
     pink["note"] = pink["note"].str.strip().str.strip('"')
     ex = pink["narrator"].isin(EXAMPLE_NARRATORS)
@@ -1214,50 +1214,50 @@ def pink_split():
     return pink[ex], pink[~ex & ~shown]
 
 
+# Takes:
+#     notes: atomic notes table.
+# Returns:
+#     The rows that match a pink row by narrator and note text.
+# Purpose:
+#     Selects the pilot set of notes for the cheap pink-only run.
+# Variables:
+#     pink: table of pink rows.
+#     keys: set of (narrator, note) pairs of pink rows.
+#     mine: flags of matching rows.
+#     n: narrator name.
+#     t: note text.
 def pilot_notes(notes):
-    """Takes:
-        notes: atomic notes table.
-    Returns:
-        The rows that match a pink row by narrator and note text.
-    Purpose:
-        Selects the pilot set of notes for the cheap pink-only run.
-    Variables:
-        pink: table of pink rows.
-        keys: set of (narrator, note) pairs of pink rows.
-        mine: flags of matching rows.
-        n: narrator name.
-        t: note text."""
     pink = pd.read_csv(PINK)
     keys = set(zip(pink["narrator"], pink["note"].str.strip().str.strip('"')))
     mine = [(n, t.strip().strip('"')) in keys for n, t in zip(notes["narrator"], notes["note"])]
     return notes[mine]
 
 
+# Takes:
+#     notes: notes table with nid ids.
+#     responses: list of cached model responses.
+# Returns:
+#     A tuple: the held-out pink rows with their answers, flags that mark which were not kept, and a table of the gold notes with their answers.
+# Purpose:
+#     Measures recall on held-out pink rows and the keep rate on gold, using only cached answers.
+# Variables:
+#     by_id: responses keyed by request id.
+#     model: model settings for opus.
+#     held: held-out pink rows.
+#     pilot: pilot notes.
+#     rows: one result row per pilot note.
+#     narrator: the narrator being handled.
+#     ans: answers by note id.
+#     r: one note row.
+#     a: the answer for it.
+#     res: table of pilot results.
+#     pink: results limited to held-out pink rows.
+#     flagged: flags of rows the audit would change.
+#     gold: the gold notes.
+#     grows: one result row per gold note.
+#     g: table of gold results.
+#     _: unused first item of pink_split.
 def score(notes, responses):
-    """Takes:
-        notes: notes table with nid ids.
-        responses: list of cached model responses.
-    Returns:
-        A tuple: the held-out pink rows with their answers, flags that mark which were not kept, and a table of the gold notes with their answers.
-    Purpose:
-        Measures recall on held-out pink rows and the keep rate on gold, using only cached answers.
-    Variables:
-        by_id: responses keyed by request id.
-        model: model settings for opus.
-        held: held-out pink rows.
-        pilot: pilot notes.
-        rows: one result row per pilot note.
-        narrator: the narrator being handled.
-        ans: answers by note id.
-        r: one note row.
-        a: the answer for it.
-        res: table of pilot results.
-        pink: results limited to held-out pink rows.
-        flagged: flags of rows the audit would change.
-        gold: the gold notes.
-        grows: one result row per gold note.
-        g: table of gold results.
-        _: unused first item of pink_split."""
     by_id = {r["id"]: r for r in responses}
     model = dict(load_config("configs/expansion.yaml")["models"]["opus"], alias="opus")
     _, held = pink_split()
@@ -1285,44 +1285,44 @@ def score(notes, responses):
     return pink, flagged, g
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Command line entry. Picks the pass from the flags, then sends the requests (run, gold), writes the final notes and decisions (build) or prints the scores (score).
+# Errors:
+#     SystemExit stops the run when --pass2 and --pass3 are both given, when a pass flag is combined with other pass flags or with an action it does not support, or when a build finds narrators with no answer yet.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command line options.
+#     flag: name of a pass option being tried.
+#     name: label of that pass.
+#     src: default input file of that pass.
+#     dst: default output file of that pass.
+#     dec: decisions file of that pass.
+#     builder: build function of that pass.
+#     requester: request function of that pass.
+#     keycols: function that selects the notes a pass reads, or None.
+#     f: one pass option name.
+#     notes: the notes table.
+#     cfg: settings from configs/expansion.yaml.
+#     model: model settings for opus.
+#     out: final notes table.
+#     decisions: decision table.
+#     counts: counts of what happened.
+#     sel: notes the pass reads.
+#     reqs: the requests to send.
+#     n: one narrator name.
+#     sc: notes selected for the pass.
+#     decisions_path: where the decisions file goes.
+#     later: True for pass 2 or 3.
+#     gold: the gold notes.
+#     pink: held-out pink results (score action).
+#     flagged: flags of rows not kept.
+#     g: gold results.
+#     kept: flags of gold notes the audit kept.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Command line entry. Picks the pass from the flags, then sends the requests (run, gold), writes the final notes and decisions (build) or prints the scores (score).
-    Errors:
-        SystemExit stops the run when --pass2 and --pass3 are both given, when a pass flag is combined with other pass flags or with an action it does not support, or when a build finds narrators with no answer yet.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command line options.
-        flag: name of a pass option being tried.
-        name: label of that pass.
-        src: default input file of that pass.
-        dst: default output file of that pass.
-        dec: decisions file of that pass.
-        builder: build function of that pass.
-        requester: request function of that pass.
-        keycols: function that selects the notes a pass reads, or None.
-        f: one pass option name.
-        notes: the notes table.
-        cfg: settings from configs/expansion.yaml.
-        model: model settings for opus.
-        out: final notes table.
-        decisions: decision table.
-        counts: counts of what happened.
-        sel: notes the pass reads.
-        reqs: the requests to send.
-        n: one narrator name.
-        sc: notes selected for the pass.
-        decisions_path: where the decisions file goes.
-        later: True for pass 2 or 3.
-        gold: the gold notes.
-        pink: held-out pink results (score action).
-        flagged: flags of rows not kept.
-        g: gold results.
-        kept: flags of gold notes the audit kept."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["run", "gold", "build", "score"])
     ap.add_argument("--notes", default=str(NOTES))
@@ -1482,22 +1482,22 @@ def main():
     run_requests(reqs, cfg, args)
 
 
+# Takes:
+#     reqs: list of request dicts.
+#     cfg: settings from configs/expansion.yaml, used for prices.
+#     args: parsed options (uses dry_run and batch).
+# Returns:
+#     Nothing.
+# Purpose:
+#     Skips requests that already have an answer, prints a token estimate, and with --dry-run also a cost estimate; otherwise sends the rest and prints the run cost.
+# Variables:
+#     todo: requests with no cached answer.
+#     chars: total characters of the pending prompts.
+#     r: one request.
+#     prices: opus price table.
+#     new: responses just received.
+#     row: one new response.
 def run_requests(reqs, cfg, args):
-    """Takes:
-        reqs: list of request dicts.
-        cfg: settings from configs/expansion.yaml, used for prices.
-        args: parsed options (uses dry_run and batch).
-    Returns:
-        Nothing.
-    Purpose:
-        Skips requests that already have an answer, prints a token estimate, and with --dry-run also a cost estimate; otherwise sends the rest and prints the run cost.
-    Variables:
-        todo: requests with no cached answer.
-        chars: total characters of the pending prompts.
-        r: one request.
-        prices: opus price table.
-        new: responses just received.
-        row: one new response."""
     todo = llm.pending(reqs, "opus")
     chars = sum(len(r["system"]) + len(r["task"]) for r in todo)
     print(f"{len(reqs)} requests, {len(todo)} to run, about {chars / 3.5 / 1e6:.2f}M input tokens")

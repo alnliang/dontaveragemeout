@@ -10,29 +10,28 @@ import pandas as pd
 from averagemeout.data import SPLITS, load_config, load_pairs
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Chooses the held-out speakers of each group with a fixed seed and writes the split file.
+# Errors:
+#     AssertionError when a speaker has several scopes or the config and pairs lists differ. SystemExit when the file exists with different content; nothing is overwritten.
+# Variables:
+#     ap: the argument parser.
+#     cfg: the config.
+#     scopes: comparison scope per speaker.
+#     rng: random generator.
+#     rows: output rows.
+#     group: one group name.
+#     names: speakers of the group.
+#     held: speakers held out.
+#     v: one speaker's config entry.
+#     n: one speaker name.
+#     s: the comparison scopes of one speaker.
+#     out: the CSV text.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Chooses the held-out speakers of each group with a fixed seed and writes the split file.
-    Errors:
-        AssertionError when a speaker has several scopes or the config and pairs lists differ. SystemExit when the file exists with different content; nothing is overwritten.
-    Variables:
-        ap: the argument parser.
-        cfg: the config.
-        scopes: comparison scope per speaker.
-        rng: random generator.
-        rows: output rows.
-        group: one group name.
-        names: speakers of the group.
-        held: speakers held out.
-        v: one speaker's config entry.
-        n: one speaker name.
-        s: the comparison scopes of one speaker.
-        out: the CSV text.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     cfg = load_config(ap.parse_args().config)

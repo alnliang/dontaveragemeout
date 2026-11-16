@@ -23,17 +23,16 @@ from averagemeout.activation_cache import load_activation_cache, save_activation
 from averagemeout.exp1_axis_data import AXIS_TARGETS, RELATIONS_BY_TARGET
 
 
+# Takes:
+#     name: file stem of a script inside the repository scripts folder.
+# Returns:
+#     The loaded module object for that script.
+# Purpose:
+#     Loads a script by path so its parser and run functions can be called in tests.
+# Variables:
+#     spec: import spec built from the script path.
+#     module: the new module made from the spec and executed.
 def script(name):
-    """Takes:
-        name: file stem of a script inside the repository scripts folder.
-    Returns:
-        The loaded module object for that script.
-    Purpose:
-        Loads a script by path so its parser and run functions can be called in tests.
-    Variables:
-        spec: import spec built from the script path.
-        module: the new module made from the spec and executed.
-    """
     spec = importlib.util.spec_from_file_location(
         f"axis_workflow_test_{name}", D.ROOT / "scripts" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
@@ -41,32 +40,31 @@ def script(name):
     return module
 
 
+# Takes:
+#     root: temporary folder where all fixture files are written.
+#     monkeypatch: pytest tool used to swap the model module for a fake.
+# Returns:
+#     A namespace holding the calibration table and paths, config, site, the fake
+#     state lookup, the call log, the loaded scripts and ready-made argument lists.
+# Purpose:
+#     Builds disjoint wording families and a deterministic fake state extractor, and
+#     writes fake probe, config and site files.
+# Variables:
+#     rows: calibration rows being built.
+#     state_by_text: maps each text to its fake activation vector.
+#     r: a relation label (affirmed, excluded or unspecified) in a comprehension.
+#     cal: the calibration table made from rows.
+#     cfg: the loaded config, edited to use the fixture model.
+#     site: the fake probe site record (layer and position).
+#     base: standardisation values shared by both fake probes.
+#     binary: parameters of the fake man-versus-woman probe.
+#     calls: log of the state vectors the fake model was asked for.
+#     fake: stand-in for the averagemeout.model module.
+#     extract: the axis calibration extraction script module.
+#     analysis: the axis analysis script module.
+#     cache: folder for the extraction cache.
+#     out: folder for the fitted axis models.
 def make_fixture(root, monkeypatch):
-    """Takes:
-        root: temporary folder where all fixture files are written.
-        monkeypatch: pytest tool used to swap the model module for a fake.
-    Returns:
-        A namespace holding the calibration table and paths, config, site, the fake
-        state lookup, the call log, the loaded scripts and ready-made argument lists.
-    Purpose:
-        Builds disjoint wording families and a deterministic fake state extractor, and
-        writes fake probe, config and site files.
-    Variables:
-        rows: calibration rows being built.
-        state_by_text: maps each text to its fake activation vector.
-        r: a relation label (affirmed, excluded or unspecified) in a comprehension.
-        cal: the calibration table made from rows.
-        cfg: the loaded config, edited to use the fixture model.
-        site: the fake probe site record (layer and position).
-        base: standardisation values shared by both fake probes.
-        binary: parameters of the fake man-versus-woman probe.
-        calls: log of the state vectors the fake model was asked for.
-        fake: stand-in for the averagemeout.model module.
-        extract: the axis calibration extraction script module.
-        analysis: the axis analysis script module.
-        cache: folder for the extraction cache.
-        out: folder for the fitted axis models.
-    """
     rows, state_by_text = [], {}
     for split in ("train", "val", "test"):
         for family in range(3):
@@ -114,19 +112,18 @@ def make_fixture(root, monkeypatch):
     fake.render = lambda tok, template, text, cfg: {
         "ids": state_by_text[text], "prompt_end": 8}
 
+    # Takes:
+    #     model: unused fake model handle.
+    #     ids: the fake input, which here is already the state vector.
+    #     layers: layer list, which must be [0].
+    #     positions: position list, which must be [8].
+    # Returns:
+    #     A numpy array of shape (1, 1, 9) holding the state vector.
+    # Purpose:
+    #     Fake replacement for the real layer state reader, and logs each call.
+    # Errors:
+    #     AssertionError if layers or positions are not the expected single values.
     def layer_states(model, ids, layers, positions):
-        """Takes:
-            model: unused fake model handle.
-            ids: the fake input, which here is already the state vector.
-            layers: layer list, which must be [0].
-            positions: position list, which must be [8].
-        Returns:
-            A numpy array of shape (1, 1, 9) holding the state vector.
-        Purpose:
-            Fake replacement for the real layer state reader, and logs each call.
-        Errors:
-            AssertionError if layers or positions are not the expected single values.
-        """
         assert layers == [0] and positions == [8]
         calls.append(np.array(ids))
         return np.array(ids, dtype=np.float32)[None, None, :]
@@ -149,40 +146,38 @@ def make_fixture(root, monkeypatch):
         extract_args=extract_args, analysis_args=analysis_args)
 
 
+# Takes:
+#     fixture: the namespace made by make_fixture.
+# Returns:
+#     A copy of the calibration table with every row marked approved.
+# Purpose:
+#     Writes the approved table over the fixture calibration file to pass the review gate.
 def approve_fixture(fixture):
-    """Takes:
-        fixture: the namespace made by make_fixture.
-    Returns:
-        A copy of the calibration table with every row marked approved.
-    Purpose:
-        Writes the approved table over the fixture calibration file to pass the review gate.
-    """
     approved = fixture.cal.assign(review_status="approved")
     approved.to_csv(fixture.calibration, index=False)
     return approved
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     A pair: a table of the five conditions (I, A, B, AB, BA) and an array of fake states.
+# Purpose:
+#     Builds one case whose AB and BA states are the sum of the A and B changes, so
+#     interaction and order effects are exactly zero.
+# Variables:
+#     identity: the base identity text.
+#     a: detail A text.
+#     b: detail B text.
+#     texts: the five condition texts.
+#     baseline: fake state of the identity alone.
+#     da: state change caused by detail A.
+#     db: state change caused by detail B.
+#     states: one fake state row per condition.
+#     conditions: the condition table.
+#     c: a condition name in the loop.
+#     t: the text of that condition in the loop.
 def conditions_and_states():
-    """Takes:
-        Nothing.
-    Returns:
-        A pair: a table of the five conditions (I, A, B, AB, BA) and an array of fake states.
-    Purpose:
-        Builds one case whose AB and BA states are the sum of the A and B changes, so
-        interaction and order effects are exactly zero.
-    Variables:
-        identity: the base identity text.
-        a: detail A text.
-        b: detail B text.
-        texts: the five condition texts.
-        baseline: fake state of the identity alone.
-        da: state change caused by detail A.
-        db: state change caused by detail B.
-        states: one fake state row per condition.
-        conditions: the condition table.
-        c: a condition name in the loop.
-        t: the text of that condition in the loop.
-    """
     identity, a, b = "Fixture identity description.", '"Fixture detail A."', "Fixture detail B."
     texts = [identity, identity + "\n\n" + a, identity + "\n\n" + b,
              identity + "\n\n" + a + "\n\n" + b, identity + "\n\n" + b + "\n\n" + a]
@@ -196,8 +191,8 @@ def conditions_and_states():
     return conditions, states
 
 
+# Checks that draft extraction, review gating, frozen test scoring and the experimental scoring and extraction paths behave correctly in order.
 def test_draft_review_frozen_test_and_experimental_cli_flow(tmp_path, monkeypatch):
-    """Checks that draft extraction, review gating, frozen test scoring and the experimental scoring and extraction paths behave correctly in order."""
     f = make_fixture(tmp_path, monkeypatch)
     with pytest.raises(PermissionError, match="Unreviewed"):
         f.extract.run(f.extract.parser().parse_args(f.extract_args))
@@ -303,12 +298,12 @@ def test_draft_review_frozen_test_and_experimental_cli_flow(tmp_path, monkeypatc
         runner.parser().parse_args(["--axis-bundle", str(f.out), "--representation-bundle", "other"])
 
 
+# Checks that analysis refuses a cache when the texts, probe site or model differ from the current ones.
 @pytest.mark.parametrize("change,match", [
     ("text", "texts differ"), ("site", "frozen probe site differ"),
     ("model", "current model"),
 ])
 def test_axis_cache_rejects_changed_text_site_or_model(tmp_path, monkeypatch, change, match):
-    """Checks that analysis refuses a cache when the texts, probe site or model differ from the current ones."""
     f = make_fixture(tmp_path, monkeypatch)
     f.extract.run(f.extract.parser().parse_args(f.extract_args + ["--draft"]))
     approved = approve_fixture(f)

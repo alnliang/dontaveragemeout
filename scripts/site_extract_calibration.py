@@ -13,32 +13,31 @@ from averagemeout import model as M
 from averagemeout.data import OUTPUTS, build_calibration, load_config, write_env
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Run the model on each calibration text and write the activations of all layers to disk arrays, with an index of the texts.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command-line options.
+#     cfg: the loaded config.
+#     cal: the calibration table.
+#     tok: the tokenizer.
+#     model: the language model.
+#     n_layers: the number of model layers.
+#     d: the hidden size of the model.
+#     out: the output folder.
+#     arrays: one disk array per position, shaped texts by layers by hidden size.
+#     pos: a position name, prompt_end or message_end.
+#     n_tokens: token count of each text.
+#     i: the row number of a text.
+#     text: one calibration text.
+#     r: the rendered text.
+#     states: layer states at the two positions.
+#     a: one disk array.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Run the model on each calibration text and write the activations of all layers to disk arrays, with an index of the texts.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command-line options.
-        cfg: the loaded config.
-        cal: the calibration table.
-        tok: the tokenizer.
-        model: the language model.
-        n_layers: the number of model layers.
-        d: the hidden size of the model.
-        out: the output folder.
-        arrays: one disk array per position, shaped texts by layers by hidden size.
-        pos: a position name, prompt_end or message_end.
-        n_tokens: token count of each text.
-        i: the row number of a text.
-        text: one calibration text.
-        r: the rendered text.
-        states: layer states at the two positions.
-        a: one disk array.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--draft", action="store_true", help="use the unapproved draft (smoke runs only)")

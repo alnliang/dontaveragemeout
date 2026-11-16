@@ -15,46 +15,45 @@ from averagemeout.behavior import parse_task_a
 from averagemeout.data import OUTPUTS, build_calibration, load_config, load_pairs, load_prompts, write_env
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Run the model checks, save the full report as JSON and print a short summary. The report field ok is true when the hook match, repeatability, no-thinking and distinct-label checks all pass.
+# Variables:
+#     ap: the argument parser.
+#     cfg: the loaded config.
+#     prompts: the prompt templates.
+#     tok: the tokenizer.
+#     model: the language model.
+#     cal: the calibration table.
+#     texts: the texts used for the checks.
+#     pair: the first pairs row.
+#     n_layers: the number of model layers.
+#     r: the rendered first text.
+#     states: states from our hook at every layer.
+#     hs: the model's own hidden states.
+#     hook_diff: the largest difference between hook states and hidden states.
+#     q: the rendered interpretation prompt.
+#     runs: two generations from the same prompt.
+#     task_a: results of the Task A format check per text.
+#     masses: probability mass on the choice options per text.
+#     firsts: first token of each choice label per text.
+#     text: one check text.
+#     t: the rendered Task A prompt for that text.
+#     out: the generated output.
+#     hit: whether generation hit its token limit.
+#     cp: the choice probabilities.
+#     report: the results dict.
+#     out_dir: the output folder.
+#     a: one Task A result.
+#     f: one label-to-token map.
+#     x: one generated text.
+#     i: a layer index.
+#     k: a report field name.
+#     v: that report field's value.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Run the model checks, save the full report as JSON and print a short summary. The report field ok is true when the hook match, repeatability, no-thinking and distinct-label checks all pass.
-    Variables:
-        ap: the argument parser.
-        cfg: the loaded config.
-        prompts: the prompt templates.
-        tok: the tokenizer.
-        model: the language model.
-        cal: the calibration table.
-        texts: the texts used for the checks.
-        pair: the first pairs row.
-        n_layers: the number of model layers.
-        r: the rendered first text.
-        states: states from our hook at every layer.
-        hs: the model's own hidden states.
-        hook_diff: the largest difference between hook states and hidden states.
-        q: the rendered interpretation prompt.
-        runs: two generations from the same prompt.
-        task_a: results of the Task A format check per text.
-        masses: probability mass on the choice options per text.
-        firsts: first token of each choice label per text.
-        text: one check text.
-        t: the rendered Task A prompt for that text.
-        out: the generated output.
-        hit: whether generation hit its token limit.
-        cp: the choice probabilities.
-        report: the results dict.
-        out_dir: the output folder.
-        a: one Task A result.
-        f: one label-to-token map.
-        x: one generated text.
-        i: a layer index.
-        k: a report field name.
-        v: that report field's value.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     cfg = load_config(ap.parse_args().config)

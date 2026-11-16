@@ -13,30 +13,29 @@ from averagemeout.exp2_composition import analyze_combinations
 from averagemeout.data import OUTPUTS, RAW, ROOT, file_sha256, read_csv_exact
 
 
+# Takes:
+#     Nothing.
+# Returns:
+#     Nothing.
+# Purpose:
+#     Parse the command line, compute the effect tables with analyze_combinations, and write the tables, a manifest and a short report.
+# Errors:
+#     Command-line problems (parser.error) stop the run: an output folder inside data/raw, or a non-empty output folder without --overwrite.
+# Variables:
+#     ap: the argument parser.
+#     args: the parsed command-line options.
+#     inputs: the folder with conditions.csv.
+#     score_path: the path of scores.csv.
+#     out: the output folder.
+#     conditions: the saved condition texts.
+#     scores: the saved probe scores.
+#     effects: effects per case and metric.
+#     speaker: effects averaged per speaker.
+#     summary: speaker means averaged over speakers.
+#     name: the output table name.
+#     frame: the output table to save.
+#     n_unreviewed: the number of groups not approved by review.
 def main():
-    """Takes:
-        Nothing.
-    Returns:
-        Nothing.
-    Purpose:
-        Parse the command line, compute the effect tables with analyze_combinations, and write the tables, a manifest and a short report.
-    Errors:
-        Command-line problems (parser.error) stop the run: an output folder inside data/raw, or a non-empty output folder without --overwrite.
-    Variables:
-        ap: the argument parser.
-        args: the parsed command-line options.
-        inputs: the folder with conditions.csv.
-        score_path: the path of scores.csv.
-        out: the output folder.
-        conditions: the saved condition texts.
-        scores: the saved probe scores.
-        effects: effects per case and metric.
-        speaker: effects averaged per speaker.
-        summary: speaker means averaged over speakers.
-        name: the output table name.
-        frame: the output table to save.
-        n_unreviewed: the number of groups not approved by review.
-    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
     ap.add_argument("--input-dir", type=Path, help="default: data/derived/combinations/<split>")
