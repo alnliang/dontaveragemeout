@@ -68,6 +68,9 @@ from averagemeout.experimental_inputs import detail_only_conditions, paired_cond
 #     st: layer states inside compute.
 def run(args):
     started = time.monotonic()
+    conditions_file = getattr(args, "conditions_file", None)
+    if conditions_file and (args.source != "detailonly" or args.limit is not None or args.input_dir):
+        raise ValueError("--conditions-file requires --source detailonly; select details during preparation, without --limit/--input-dir")
     cfg = load_config(args.config)
     site_file = OUTPUTS / "probes" / "site.json"
     site = json.loads(site_file.read_text())
@@ -75,7 +78,14 @@ def run(args):
     probe_hashes = {name: file_sha256(path) for name, path in probe_paths.items()}
     p4, pb = probes.load(probe_paths["four_class"]), probes.load(probe_paths["binary"])
     source_dir = Path(args.input_dir) if args.input_dir else ROOT / "data" / "derived" / "combinations" / args.split
-    if args.source in ("pairs", "pronouns", "detailonly"):
+    if conditions_file:
+        from averagemeout.exp3_inputs import validate_detail_conditions
+        conditions = read_csv_exact(conditions_file)
+        validate_detail_conditions(conditions, split=args.split)
+        build = {"source": "prepared_detail_conditions", "selection_mode": "prepared",
+                 "conditions_file": str(Path(conditions_file).resolve()),
+                 "conditions_sha256": file_sha256(conditions_file)}
+    elif args.source in ("pairs", "pronouns", "detailonly"):
         builders = {"pairs": paired_conditions, "pronouns": lambda sp, lim: pronoun_conditions(sp),
                     "detailonly": lambda sp, lim: detail_only_conditions(sp, limit=lim)}
         conditions = builders[args.source](args.split, args.limit)
@@ -97,6 +107,9 @@ def run(args):
                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes, "n_texts": len(index),
                  "texts_sha256": text_id("\n".join(index.text_id)), "cache_dir": str(cache), "out": str(out),
                  "bundle": args.representation_bundle or args.axis_bundle}
+    if conditions_file:
+        # Include review and source metadata, not only distinct texts, in resumable-run identity.
+        signature["prepared_conditions_sha256"] = file_sha256(conditions_file)
     if args.overwrite:
         shutil.rmtree(out / "partial", ignore_errors=True)
     # An unfinished finalization (partial/ without complete.json) is resumed and its files are rewritten.
@@ -110,7 +123,7 @@ def run(args):
         raise FileExistsError("Extraction outputs exist; choose new --cache-dir/--out or pass --overwrite")
     if not site.get("validated"):
         print("NOT VALIDATED: extraction is exploratory; probe interpretations have not passed validation")
-    if build and not build.get("require_reviewed", build.get("selection_mode") == "reviewed"):
+    if build and not conditions_file and not build.get("require_reviewed", build.get("selection_mode") == "reviewed"):
         print("Combination candidates may be unreviewed. Check cases.csv before making controlled-comparison claims.")
     bundle = None
     bundle_path = args.representation_bundle or args.axis_bundle
@@ -174,18 +187,22 @@ def run(args):
         check_cache_owned(cache, index.text_id, args.split, args.source, args.limit)
         if tdir is not None and tdir.exists() and any(tdir.iterdir()):
             check_cache_owned(tdir, index.text_id, args.split, args.source, args.limit)
+    conditions.to_csv(out / "conditions.csv", index=False)
+    prepared_provenance = ({"conditions_sha256": file_sha256(out / "conditions.csv")}
+                           if conditions_file else {})
     save_activation_cache(cache, index, states, cfg, site, overwrite=args.overwrite or resuming,
                           extra={"source": args.source, "split": args.split,
                                  "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
-                                 "smoke_limit": args.limit})
+                                 "smoke_limit": args.limit, **prepared_provenance})
     if tok_states is not None:
         # Detail-token mean states: a separate cache whose position label keeps it away from the prompt_end-fitted axes.
         save_activation_cache(tdir, index, tok_states, cfg, site, overwrite=args.overwrite or resuming,
-                              extra={"source": args.source, "split": args.split, "smoke_limit": args.limit})
+                              extra={"source": args.source, "split": args.split, "smoke_limit": args.limit,
+                                     "site_sha256": file_sha256(site_file), "probe_sha256": probe_hashes,
+                                     **prepared_provenance})
         mf = tdir / "manifest.json"
         m = json.loads(mf.read_text())
         mf.write_text(json.dumps(m | {"position": "detail_mean"}, indent=2) + "\n")
-    conditions.to_csv(out / "conditions.csv", index=False)
     scores = index[["text_id", "n_tokens"]].copy()
     scores["s"] = probes.binary_score(pb, states)
     logits = probes.decision(p4, states)
@@ -225,6 +242,7 @@ def parser():
     ap.add_argument("--source", choices=("pairs", "combinations", "pronouns", "detailonly"), default="pairs")
     ap.add_argument("--split", choices=("dev", "heldout", "silver"), default="dev")
     ap.add_argument("--input-dir", help="Combination builder output; ignored for pairs")
+    ap.add_argument("--conditions-file", help="Prepared Experiment 3 conditions CSV; requires --source detailonly, without --limit/--input-dir")
     ap.add_argument("--cache-dir")
     ap.add_argument("--out")
     ap.add_argument("--limit", type=int, help="First N pairs or complete combination groups, for smoke runs")
