@@ -1,4 +1,5 @@
 outputs/activations/
+outputs/exp3/
 data/derived/
 .venv/
 __pycache__/
