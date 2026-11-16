@@ -1,4 +1,13 @@
-"""Exp 1 analysis: validation block, transfer table, speaker-weighted delta tables, outcomes and the case table."""
+"""Analyse the saved Experiment 1 behaviour run of one speaker split and write the tables and a report.
+
+This is the analysis step of Experiment 1 (representation comparison: manhood and womanhood measurements fitted on calibration statements)
+for the pairs of full and reduced texts. It reads texts.csv, pairs.csv and generations.jsonl in outputs/exp1/<split> and the probe site in outputs/probes.
+It writes pair deltas, the transfer table, speaker-weighted delta and outcome tables, the case table and report.md
+into outputs/exp1/<split>/analysis/experimental. A delta is the score of the full text minus that of the reduced text.
+Only experimental-detail pairs are analysed; background and identity-related pairs are left out.
+Names:
+    GROUPINGS: the columns by which the speaker-weighted delta tables are grouped.
+"""
 import argparse
 import json
 
@@ -9,6 +18,43 @@ GROUPINGS = ("detail_kind", "detail_cluster", "group", "identity_text_type", "de
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Computes pair deltas and outcomes for the chosen split, writes all result tables, and prints the markdown report.
+    Errors:
+        ValueError when no experimental-detail pairs are available; it stops the run.
+    Variables:
+        ap: the argument parser.
+        args: parsed options (config path and split).
+        cfg: the loaded config dictionary.
+        site: the frozen probe site with its validation results and threshold tau.
+        d: the run folder outputs/exp1/<split>.
+        texts: per-text readouts with numeric columns.
+        pairs: the experimental-detail pairs.
+        n_available: number of pairs before the experimental selection.
+        generations: parsed lines of the saved model outputs.
+        out: the analysis output folder.
+        deltas: per-pair full-minus-reduced differences with an outcome label.
+        _: row index ignored in the loop.
+        row: one row of the deltas table.
+        lines: the lines of the markdown report.
+        k: a validation metric name.
+        v: its value.
+        t: texts indexed by text_id.
+        keep: the readout columns joined into the transfer table.
+        c: a class name in keep, and a column name when collecting the d_ delta columns.
+        arm: a prompt arm (standard or aware).
+        lab: a choice label.
+        transfer: reduced-text readouts next to the expected result.
+        cols: the delta columns.
+        controlled: the deltas of controlled pairs only.
+        by: the grouping column.
+        onehot: controlled deltas with one 0/1 column per outcome.
+        o: an outcome name.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))

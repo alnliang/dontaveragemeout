@@ -1,7 +1,8 @@
 #!/bin/bash
-# CPU stage of the automatic pipeline. Idempotent: finished steps are skipped. Run by scripts/pipeline_driver.sh.
-# 1 completeness check (the driver resubmits missing GPU work), 2 axis fit + val + test, 3 scoring and analyses,
-# 4 compare_sets, 5 DONE.txt. A failing step writes outputs/pipeline/FAILED.txt.
+# CPU stage of the automatic pipeline, run by scripts/pipeline_driver.sh once all GPU runs are complete. It fits the identity axes, scores the test split, and runs the Experiment 1 and Experiment 2 analyses on the dev, heldout and silver splits.
+# Most steps are skipped when their output file already exists, so a rerun is safe; the pronoun readout and compare_sets run again every time.
+# Steps: 1 completeness check (the driver resubmits missing GPU work), 2 axis fit, validation and test scoring, 3 scores and analyses per split, 4 optional pronoun readouts, 5 compare_sets, 6 write DONE.txt.
+# Input: outputs/activations, outputs/experiments, outputs/combinations. Output: outputs/identity_axes, outputs/combinations/<split>/analysis*, and outputs/pipeline/DONE.txt. Only the completeness check writes outputs/pipeline/FAILED.txt; because the script does not use set -e, a later step that fails does not stop the run, and DONE.txt is still written.
 set -uo pipefail
 P=outputs/pipeline; mkdir -p $P
 log() { echo "$(date +%FT%T) $*" | tee -a $P/log.txt; }

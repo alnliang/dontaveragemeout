@@ -1,3 +1,13 @@
+"""This file checks the raw data files and their loaders in averagemeout/data.py, shared by Experiment 1 and Experiment 2.
+The raw data are the hand-picked speaker texts and notes exported from the data sheet into data/raw.
+The tests check the file hashes, the row counts, that saving gives back the same bytes, the speaker and detail structure, the speaker splits, and the text of one speaker whose identity uses three notes.
+One test also renders every text in the model prompt templates with the local tokenizer.
+Nothing is written to disk.
+Names:
+    EXPECTED_SHA256: the expected hash of each raw file.
+    ROWS: the expected number of rows of each sheet tab.
+"""
+
 import collections
 import hashlib
 import re
@@ -17,10 +27,18 @@ ROWS = {"sheet1": 433, "miro_assembled": 409, "experimental_details": 316, "back
 
 
 def rows(df):
+    """Takes:
+        df: a table.
+    Returns:
+        A Counter of the table rows as tuples, so row order does not matter.
+    Purpose:
+        Compares two tables as multisets of rows.
+    """
     return collections.Counter(map(tuple, df.values.tolist()))
 
 
 def test_sha256sums():
+    """Checks that the raw files match the hashes in SHA256SUMS and the expected hashes in this file."""
     sums = {name: h for h, name in (line.split("  ") for line in (RAW / "SHA256SUMS").read_text().splitlines())}
     assert sums == EXPECTED_SHA256
     for name, h in sums.items():
@@ -28,6 +46,7 @@ def test_sha256sums():
 
 
 def test_round_trip_and_row_counts():
+    """Checks that each tab has the expected row count and that writing it back gives the exact bytes of the raw file."""
     for name in TABS:
         df = load_tab(name)
         assert len(df) == ROWS[name]
@@ -35,6 +54,7 @@ def test_round_trip_and_row_counts():
 
 
 def test_speakers_and_reduced_texts():
+    """Checks that there are 17 speakers with one scope each, the reduced texts are as expected, and the one speaker with two variants differs only in spacing."""
     pairs = load_pairs()
     scopes = pairs.groupby("speaker_name")["comparison_scope"].nunique()
     assert len(scopes) == 17 and (scopes == 1).all()
@@ -48,6 +68,7 @@ def test_speakers_and_reduced_texts():
 
 
 def test_prefix_invariant_and_two_note_removals():
+    """Checks that each full text is the reduced text, a blank line and the removed detail, and that only nine removed details hold two notes."""
     p = load_pairs()
     assert (p["full_text"] == p["reduced_text"] + "\n\n" + p["removed_detail"]).all()
     assert p["removed_detail"].str.contains("\n\n").sum() == 9
@@ -55,6 +76,7 @@ def test_prefix_invariant_and_two_note_removals():
 
 
 def test_formula_tabs_equal_sheet1_rows_of_their_clusters():
+    """Checks that the formula tabs hold exactly the sheet rows of their clusters, and that the remaining rows are the identity clusters."""
     notes, covered = load_notes(), set()
     for name, n_clusters in (("experimental_details", 10), ("background_comparisons", 5)):
         tab = load_tab(name)
@@ -67,6 +89,7 @@ def test_formula_tabs_equal_sheet1_rows_of_their_clusters():
 
 
 def test_detail_kinds():
+    """Checks the number of experimental, background and identity-related details, and that an unknown cluster raises ValueError."""
     clusters = load_pairs()["detail_cluster"]
     kinds = collections.Counter(clusters.map(detail_kind))
     assert kinds == {"experimental": 320, "background": 65, "identity_related": 24}
@@ -76,6 +99,7 @@ def test_detail_kinds():
 
 
 def test_speaker_splits():
+    """Checks that each speaker is in one split, the held-out group counts are as expected, and the groups match the config."""
     splits, cfg = load_splits(), load_config()
     assert splits["speaker_name"].is_unique and set(splits["split"]) == {"dev", "heldout"}
     held = splits[splits["split"] == "heldout"].groupby("group").size().to_dict()
@@ -84,6 +108,7 @@ def test_speaker_splits():
 
 
 def test_every_sheet_text_renders():
+    """Checks that every sheet text renders in every prompt template, with the message ending before the prompt ends."""
     from averagemeout import model as M
     cfg, prompts = load_config(), load_prompts()
     tok = M.load_tokenizer(cfg, local_files_only=True)
@@ -96,6 +121,7 @@ def test_every_sheet_text_renders():
 
 
 def test_ash_identity_uses_all_three_collected_self_description_notes():
+    """Checks that the identity text of the speaker Ash is made of all three collected self-description notes, in order, for every row."""
     notes = load_notes()
     source = notes[(notes.speaker_name == "Ash") & (notes.cluster == "Identity Self-Description")]
     assert len(source) == 3

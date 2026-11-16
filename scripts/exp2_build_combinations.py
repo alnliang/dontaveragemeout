@@ -1,4 +1,10 @@
-"""Build exact same-speaker I/A/B/AB/BA candidates from the collected Miro notes."""
+"""Build the exact same-speaker I, A, B, AB and BA input texts from the collected Miro notes.
+
+This script belongs to Experiment 2 (detail combination: I / A / B / AB / BA inputs and interaction and order effects).
+It reads the raw pairs, notes and speaker splits (or the silver expansion files for the silver split), plus an optional reviewed eligibility file.
+It writes conditions.csv, texts.csv, cases.csv, exclusions.csv, eligibility_template.csv and build_manifest.json (with input file hashes) to data/derived/combinations/<split>.
+Without a review file the cases are only candidates and are not approved for final claims.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -9,6 +15,29 @@ from averagemeout.data import (EXPANSION, RAW, ROOT, SPLITS, file_sha256, load_n
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Parse the command line, build the combination tables for one split and write them with a manifest to the output folder.
+    Errors:
+        Command-line problems (parser.error) stop the run: --require-reviewed without --review-file, an output folder inside data/raw,
+        a review file that is the generated template, a silver run without --max-cases-per-speaker or with a review file,
+        or a non-empty output folder without --overwrite.
+    Variables:
+        ap: the argument parser.
+        args: the parsed command-line options.
+        out: the output folder.
+        silver: True when the split is the silver expansion.
+        review: the review table, or None.
+        result: the six values returned by build_combinations.
+        inputs: the input files whose hashes go in the manifest.
+        f: an expansion file name.
+        p: an input file path.
+        name: the output table name.
+        frame: the output table to save.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
     ap.add_argument("--out", type=Path, help="default: data/derived/combinations/<split>")

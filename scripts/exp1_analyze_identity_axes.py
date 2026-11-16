@@ -1,8 +1,10 @@
-"""Compare the explicit semantic two-axis hypothesis with fixed alternative views.
+"""Fit and compare the two-axis (manhood and womanhood) hypothesis with fixed alternative views, and score saved activations with the frozen fit.
 
-Fit on reviewed calibration train data, choose regularization on val, and inspect
-the validation diagnostics. --score-test evaluates the frozen fit once. Apply
-the same frozen fit to saved Miro activations with --activation-cache.
+This is the main fitting step of Experiment 1 (representation comparison: manhood and womanhood measurements fitted on calibration statements).
+It reads the reviewed axis-calibration file, the activation cache from exp1_extract_axis_calibration.py and the frozen probe site.
+It fits on the train split, chooses the regularization (the penalty that limits overfitting) on the val split, and writes metrics, predictions,
+arrangement checks and a report to outputs/identity_axes. The --score-test flag evaluates the frozen fit once on the test split.
+The --activation-cache flag scores another saved activation cache (Experiment 1 pairs, Experiment 2 combinations, or the pronoun and detail-only extra runs) with the frozen fit and writes a scores CSV, optionally with paired effects.
 """
 import argparse
 import json
@@ -18,6 +20,15 @@ from averagemeout.data import OUTPUTS, file_sha256, load_config, read_csv_exact,
 
 
 def parser():
+    """Takes:
+        Nothing.
+    Returns:
+        argparse.ArgumentParser with the command-line options of this script.
+    Purpose:
+        Defines the options for the calibration inputs, output folder, test scoring and scoring of an experimental cache.
+    Variables:
+        ap: the argument parser being built.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--calibration", type=Path, default=AXIS_CALIBRATION,
@@ -33,6 +44,24 @@ def parser():
 
 
 def _inputs(args, cfg):
+    """Takes:
+        args: parsed command-line options.
+        cfg: the loaded config dictionary.
+    Returns:
+        Tuple (cal, states, binary, site, sources): the reviewed calibration table, its activation matrix, the binary probe, the frozen site, and a dict of source hashes.
+    Purpose:
+        Loads the reviewed calibration and its cache and checks that they match each other, the model and the frozen site.
+    Errors:
+        ValueError when the cache is not the axis-calibration cache, when its site or probe hashes differ, or when its texts differ from the reviewed calibration; it stops the run.
+    Variables:
+        cal: reviewed calibration statements.
+        site: the frozen probe site.
+        binary: the original binary probe.
+        sources: hashes of the input files, used as provenance.
+        index: the text table saved in the cache.
+        states: the cached activation vectors.
+        manifest: the cache's metadata record.
+    """
     cal = load_axis_calibration(args.calibration, require_reviewed=True)
     site, binary, sources = frozen_site(cfg, args.probe_dir)
     index, states, manifest = load_activation_cache(args.calibration_cache)
@@ -52,6 +81,23 @@ def _inputs(args, cfg):
 
 
 def _evaluate(out, bundle, cal, X, part):
+    """Takes:
+        out: folder where the result files are written.
+        bundle: the frozen fitted models and their metadata.
+        cal: reviewed calibration table.
+        X: activation matrix, one row per calibration text.
+        part: the split to evaluate ("val" or "test").
+    Returns:
+        Nothing.
+    Purpose:
+        Evaluates the frozen fit on one split and writes its metrics, predictions, arrangement checks, coordinates and a JSON report.
+    Variables:
+        metrics: table of scores per model and grouping.
+        predictions: table of per-text predictions.
+        arrangement_metrics: scores for the specified coordinate relations.
+        coordinates: per-text axis coordinates.
+        report: the summary dictionary saved as JSON.
+    """
     metrics, predictions = A.evaluate(bundle, cal, X, part)
     metrics.to_csv(out / f"{part}_metrics.csv", index=False)
     predictions.to_csv(out / f"{part}_predictions.csv", index=False)
@@ -69,6 +115,35 @@ def _evaluate(out, bundle, cal, X, part):
 
 
 def score_cache(bundle, cache_dir, scores_out, conditions_path=None):
+    """Takes:
+        bundle: the frozen fitted models and their metadata.
+        cache_dir: folder of the saved activation cache to score.
+        scores_out: path of the scores CSV to write.
+        conditions_path: optional CSV of exact I and IA conditions for paired effects; None skips them.
+    Returns:
+        Nothing.
+    Purpose:
+        Scores the cached activations with the frozen axes and writes the scores, a provenance file and, if conditions are given, paired effect tables.
+    Errors:
+        ValueError when the cache's model, layer, position, prompt, site or binary probe differs from the fit, or when the paired conditions fail their checks; it stops the run.
+        FileExistsError when any destination file already exists; it stops the run so nothing is overwritten.
+    Variables:
+        index: the text table saved in the cache.
+        X: the cached activation vectors.
+        manifest: the cache's metadata record.
+        expected_binary: hash of the binary probe used for the fit.
+        scores: table of axis scores per text.
+        column: an identifying column copied to the front of the scores.
+        c: a candidate column name.
+        effects: tuple of pair, speaker and summary effect tables, or None.
+        path: the scores output path.
+        destinations: every file that would be written.
+        p: one destination path.
+        s: a suffix name of an effect file.
+        provenance: dictionary of hashes and notes saved beside the scores.
+        suffix: the name of an effect table.
+        frame: that effect table.
+    """
     index, X, manifest = load_activation_cache(cache_dir)
     R.check_cache_compatibility(bundle, manifest)
     expected_binary = bundle["metadata"]["source_sha256"]["binary_probe"]
@@ -100,6 +175,27 @@ def score_cache(bundle, cache_dir, scores_out, conditions_path=None):
 
 
 def main(argv=None):
+    """Takes:
+        argv: optional list of command-line arguments; None means use sys.argv.
+    Returns:
+        Nothing.
+    Purpose:
+        Runs one mode: score an experimental cache, evaluate the frozen fit on test, or fit and evaluate on val.
+    Errors:
+        ValueError when option combinations are invalid or when the calibration, site or model changed since fitting; it stops the run.
+        FileNotFoundError when --score-test is used before a validation report exists; it stops the run.
+        FileExistsError when test outputs or fitting outputs already exist; it stops the run so frozen results are not repeated or overwritten.
+    Variables:
+        args: parsed options.
+        destination: where the experimental scores are written.
+        cfg: the loaded config dictionary.
+        cal: reviewed calibration table.
+        X: calibration activation matrix.
+        binary: the original binary probe.
+        site: the frozen probe site.
+        sources: hashes of the input files.
+        bundle: the fitted or loaded models with metadata.
+    """
     args = parser().parse_args(argv)
     if (args.conditions or args.scores_out) and not args.activation_cache:
         raise ValueError("--conditions/--scores-out require --activation-cache")

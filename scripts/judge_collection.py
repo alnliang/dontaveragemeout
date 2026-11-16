@@ -1,23 +1,18 @@
-"""Semantic matching for evaluate_collection.py: a fixed judge decides whether picks state the same fact as notes.
-
-run: for every picks file and sample, each note no capped pick (3x) matches strictly gets its K most similar capped
-picks (sentence embeddings) as candidates; new pairs go to the judge, all decisions go to outputs/collection/judged.csv,
-and each run's candidates to judge_candidates.csv (a run's semantic matches count only its own candidates).
-sample --round N: writes 50 blind pairs from the current runs' candidates, not used in earlier rounds, 25 of each
-judge answer (fewer of each if either answer has fewer than 25 unused pairs), to data/expansion/judge_check.csv
-(round 1) or judge_check_N.csv, for a person to label (same_fact: y or n).
-agree --round N [--labeler NAME]: the judge's agreement with that round's labels (or a second person's copy of them,
-judge_check_N_NAME.csv); section 5 requires at least 90%.
-people --round N --labeler NAME: how often two people agree on the same round: the round's labels against NAME's.
-people --part N --labeler NAME: the same for fallback part N against NAME's blind overlap copy
-       (review_sheets.py build fallback --part N --labeler NAME).
-fallback --runs R ... [--part N] [--decoys 50] [--split test]: the person check that replaces the judge when it misses
-90% (section 8); test narrators unless --split dev. For part 2 and later, list every run checked so far plus the new
-ones, so the decoys come from all of them and the sheet doesn't reveal which pipeline triggered the part.
-Writes data/expansion/fallback_check_N.csv: every pair the judge accepted among the runs' own candidates (first sample),
-plus --decoys random pairs it rejected, minus pairs earlier parts already hold, shuffled. The judge's answers and the
-run names are left out so labelers see neither. evaluate_collection.py then uses the labels in place of the judge's.
-"""
+"""Lets a fixed LLM judge decide whether a pick states the same fact as a hand-picked note, for the notes data expansion.
+This gives the semantic matching that evaluate_collection.py uses next to strict span overlap, and it builds the sheets people label to check the judge.
+Input: pick files in outputs/collection/picks, the hand-picked notes, and configs/expansion.yaml. Output: outputs/collection/judged.csv, outputs/collection/judge_candidates.csv, and label sheets in data/expansion (judge_check*.csv, fallback_check_N.csv).
+Actions:
+    run: finds candidate pairs (each note not strictly matched by a capped pick gets its most similar picks by sentence embeddings), sends new pairs to the judge and saves all decisions.
+    sample: writes 50 blind pairs (25 of each judge answer when possible) for a person to label.
+    agree: the judge's agreement with a person's labels; the design requires at least 90 percent.
+    people: how often two people agree on the same round or fallback part.
+    fallback: writes the person check that replaces the judge when it misses 90 percent (test narrators unless --split dev).
+Names:
+    EMBED: the sentence-embedding model name and its pinned revision.
+    PICKS: folder with the picks files.
+    JUDGED: file holding every judge decision.
+    CANDIDATES: file holding each run's candidate pairs.
+    KEY: the columns that identify a pair of pick and note."""
 import argparse
 
 import numpy as np
@@ -32,14 +27,55 @@ EMBED = ("sentence-transformers/all-mpnet-base-v2", "e8c3b32edf5434bc2275fc9bab8
 PICKS, JUDGED = OUTPUTS / "collection" / "picks", OUTPUTS / "collection" / "judged.csv"
 CANDIDATES = OUTPUTS / "collection" / "judge_candidates.csv"
 def check_file(round_, labeler=""):
+    """Takes:
+        round_: the label round number (1 uses the plain file name).
+        labeler: a second person's name, or empty for the main copy.
+    Returns:
+        The path of the judge-check CSV for that round and labeler.
+    Purpose:
+        Names the file where a round's blind pairs and labels are kept.
+    Variables:
+        name: the file name without folder and extension."""
     name = ("judge_check" if round_ == 1 else f"judge_check_{round_}") + (f"_{labeler}" if labeler else "")
     return ROOT / "data" / "expansion" / f"{name}.csv"
 def fallback_file(part, labeler=""):
+    """Takes:
+        part: the fallback part number.
+        labeler: a second person's name, or empty for the main copy.
+    Returns:
+        The path of the fallback-check CSV for that part and labeler.
+    Purpose:
+        Names the file where a fallback part's blind pairs and labels are kept."""
     return ROOT / "data" / "expansion" / (f"fallback_check_{part}" + (f"_{labeler}" if labeler else "") + ".csv")
 KEY = ["narrator", "start", "end", "sheet_row"]
 
 
 def candidates(gold, k):
+    """Takes:
+        gold: the hand-picked notes table.
+        k: how many most similar picks each note gets.
+    Returns:
+        A DataFrame of candidate pairs: run, sample, narrator, start, end, sheet_row, note_text.
+    Purpose:
+        For every picks file and sample, takes each note that no capped pick matches strictly and pairs it with its k most similar capped picks by sentence-embedding similarity.
+    Variables:
+        embed: the sentence-embedding model.
+        pairs: the output rows.
+        path: one picks file.
+        p: a path in the file search, then one pick row.
+        picks: the picks of one file, limited to the gold narrators.
+        sample: the sample index.
+        part: the picks of one sample.
+        top: the capped picks of that sample.
+        strict: sheet_rows already matched strictly.
+        narrator: the narrator name.
+        notes: that narrator's unmatched notes.
+        mine: that narrator's capped picks.
+        sims: similarity of each note to each pick.
+        note: one note row.
+        row: the similarities of one note.
+        j: index of a similar pick.
+        _: an unused part of a tuple."""
     from sentence_transformers import SentenceTransformer
     embed = SentenceTransformer(EMBED[0], revision=EMBED[1], device="cpu")
     pairs = []
@@ -64,8 +100,25 @@ def candidates(gold, k):
 
 
 def fallback_pairs(judged, cands, runs, narrators, decoys, exclude, seed):
-    """(pairs, accepted, rejected): the judge's accepted pairs among `runs`' own first-sample candidates for
-    `narrators`, plus up to `decoys` random rejected ones, without the pairs in `exclude`, in shuffled order."""
+    """Takes:
+        judged: the table of judge decisions.
+        cands: the candidate pairs table.
+        runs: the runs to check.
+        narrators: the narrators to include.
+        decoys: the most rejected pairs to mix in.
+        exclude: pairs (as tuples) already held by earlier parts.
+        seed: the random seed.
+    Returns:
+        A tuple (pairs, accepted, rejected): the shuffled pairs, the number the judge accepted, and the number of rejected decoys used.
+    Purpose:
+        Picks the judge's accepted pairs among the runs' own first-sample candidates, plus up to decoys random rejected ones, without the pairs in exclude.
+    Variables:
+        c: the candidate pairs, then those with judge answers.
+        t: one pair as a tuple.
+        yes: pairs the judge accepted.
+        no: pairs the judge rejected.
+        rng: the random generator.
+        picked: accepted pairs plus decoys."""
     c = cands[cands["run"].isin(runs) & (cands["sample"] == 0) & cands["narrator"].isin(narrators)][KEY]
     c = c.drop_duplicates().merge(judged[KEY + ["same_fact"]], on=KEY)
     c = c[[t not in exclude for t in c[KEY].itertuples(index=False, name=None)]]
@@ -76,7 +129,19 @@ def fallback_pairs(judged, cands, runs, narrators, decoys, exclude, seed):
 
 
 def labels(path):
-    """{pair: same fact?} for a check file's rows answered y or n."""
+    """Takes:
+        path: a check CSV file.
+    Returns:
+        A dict {(narrator, start, end, sheet_row): True if same fact} for the rows answered y or n.
+    Purpose:
+        Reads a person's labels from a check sheet.
+    Variables:
+        df: the sheet, keeping only answered rows.
+        n: narrator.
+        s: start.
+        e: end.
+        r: sheet_row.
+        f: the person's answer text."""
     df = pd.read_csv(path, dtype={"same_fact": str}, keep_default_na=False)
     df = df[df["same_fact"].str.strip().str.lower().isin(["y", "n", "yes", "no"])]
     return {(n, int(s), int(e), int(r)): f.strip().lower().startswith("y")
@@ -84,7 +149,16 @@ def labels(path):
 
 
 def kappa(a, b):
-    """(share of agreement, Cohen's kappa) for two equal-length lists of yes/no answers."""
+    """Takes:
+        a: first list of yes/no answers.
+        b: second list of yes/no answers, same length.
+    Returns:
+        A tuple (share of agreement, Cohen's kappa).
+    Purpose:
+        Measures how much two label lists agree; kappa corrects for agreement by chance.
+    Variables:
+        po: observed agreement.
+        pe: agreement expected by chance."""
     a, b = np.asarray(a, bool), np.asarray(b, bool)
     po = float((a == b).mean())
     pe = float(a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean()))
@@ -92,6 +166,18 @@ def kappa(a, b):
 
 
 def decisions(reqs, alias):
+    """Takes:
+        reqs: the judge request dicts.
+        alias: the judge model's key in the config.
+    Returns:
+        A DataFrame of the pair key columns plus same_fact for requests that have a parsed answer.
+    Purpose:
+        Reads the judge's cached responses back into a table.
+    Variables:
+        by_id: responses keyed by request id.
+        r: one response or request.
+        k: a key column name.
+        rows: the output rows."""
     by_id = {r["id"]: r for r in llm.load_responses(alias)}
     rows = [dict({k: r[k] for k in KEY}, same_fact=by_id[r["id"]]["parsed"]["same_fact"])
             for r in reqs if (by_id.get(r["id"]) or {}).get("parsed")]
@@ -99,6 +185,27 @@ def decisions(reqs, alias):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Reads the command line and runs one action: run, sample, agree, fallback or people.
+    Errors:
+        Stops with SystemExit when a label file that holds a person's labels already exists, when --runs or --labeler is missing, when needed files or candidates are missing, when candidate pairs have no judge decision, or when a judge answer no longer matches its note or prompt.
+    Variables:
+        ap: the argument parser.
+        r: a round number, a response or a request.
+        p: a part number or a candidate row.
+        n: the number of pairs per answer, or a narrator.
+        s: span start.
+        e: span end.
+        f: a required file, or a person's yes/no answer.
+        t: a pair as a tuple.
+        i: a request id.
+        k: Cohen's kappa.
+        po: share of agreement.
+        _: an unused part of a tuple."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["run", "sample", "agree", "fallback", "people"])
     ap.add_argument("--split", choices=["dev", "test"], help="dev by default; test for fallback")

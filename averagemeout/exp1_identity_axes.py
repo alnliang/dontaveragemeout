@@ -1,10 +1,22 @@
-"""Test a specified two-axis linear representation hypothesis at a frozen site.
+"""Fits and tests the two identity axes (manhood and womanhood) against other representations at a frozen site.
 
-Coordinates are learned logits for *communicated* identification with manhood
-and womanhood. They are not an amount of a person's gender. Only explicitly
-affirmed/excluded relations train those axes; missing information is not a zero
-or an exclusion. The downstream seven-target task can expose distinctions the
-proposed axes do not preserve, including genderless versus other gender.
+This is the main model code of Experiment 1 (representation comparison: manhood and womanhood measurements
+fitted on calibration statements). Activations are the model's internal numbers for a text at one layer, a
+probe is a simple linear classifier trained on them, and a logit is its raw score before conversion to a chance.
+Each axis is a logit for communicated identification with manhood or womanhood, not an amount of a person's
+gender. Only explicitly affirmed or excluded relations train the axes, and missing information counts as neither.
+The generic views use PCA, the directions along which the training activations vary most. The site is the layer and token
+position chosen earlier by the probe-site step, and it is frozen, meaning it is never chosen again.
+It takes calibration tables and activation matrices, and saves or loads a folder of frozen models and a metadata file.
+
+Names:
+    AXES: the two axis names.
+    VIEWS: the six representations compared against the seven-target task.
+    TARGETS: the seven target classes.
+    RELATIONS: allowed relation values for one axis.
+    KNOWN_RELATIONS: relations that are used for training an axis.
+    REQUIRED: columns every calibration table must have.
+    LIMITATIONS: caveats stored with every saved result.
 """
 from pathlib import Path
 import json
@@ -41,6 +53,15 @@ LIMITATIONS = [
 
 
 def _matrix(X):
+    """Takes:
+        X: activations, array-like of shape [n_texts, hidden_size].
+    Returns:
+        The same values as a float64 numpy matrix.
+    Purpose:
+        Converts and checks an activation matrix.
+    Errors:
+        ValueError when it is not two-dimensional or has non-finite values; stops the run.
+    """
     X = np.asarray(X, dtype=np.float64)
     if X.ndim != 2 or not np.isfinite(X).all():
         raise ValueError("Activations must be a finite [n_texts, hidden_size] matrix")
@@ -48,6 +69,24 @@ def _matrix(X):
 
 
 def _validate_rows(cal, X, parts):
+    """Takes:
+        cal: calibration table with the REQUIRED columns.
+        X: activations, one row per calibration row.
+        parts: split names that must be present and valid.
+    Returns:
+        Nothing.
+    Purpose:
+        Checks that the calibration table is complete, aligned with the activations and uses known values.
+    Errors:
+        ValueError for missing columns, misaligned or repeated rows, missing values, bad splits, empty splits,
+        or unknown targets or relations; stops the run.
+    Variables:
+        missing: required columns that are absent.
+        part: split name.
+        selected: rows of that split.
+        unknown: values that are not allowed.
+        axis: "manhood" or "womanhood".
+    """
     missing = set(REQUIRED) - set(cal.columns)
     if missing:
         raise ValueError(f"Identity-axis calibration is missing columns: {sorted(missing)}")
@@ -71,7 +110,19 @@ def _validate_rows(cal, X, parts):
 
 
 def _positive_affirmation(p):
-    """Orient a binary logit so positive always means affirmed, not excluded."""
+    """Takes:
+        p: fitted binary probe dict with classes, coef and intercept.
+    Returns:
+        Copy of the probe with classes [excluded, affirmed] so a positive logit means affirmed.
+    Purpose:
+        Orients a binary logit so positive always means affirmed, not excluded.
+    Errors:
+        ValueError when the classes are not exactly affirmed and excluded; stops the run.
+    Variables:
+        classes: class names of the probe.
+        sign: 1 or -1, flips the probe when it was oriented the other way.
+        result: oriented copy.
+    """
     classes = list(np.asarray(p["classes"]).astype(str))
     if set(classes) != set(KNOWN_RELATIONS) or np.asarray(p["coef"]).shape[0] != 1:
         raise ValueError("Semantic axes require exactly affirmed/excluded binary classes")
@@ -84,11 +135,37 @@ def _positive_affirmation(p):
 
 
 def _axis_values(bundle, X):
+    """Takes:
+        bundle: fitted bundle with an "axes" entry.
+        X: activations.
+    Returns:
+        Numpy matrix with one column per axis (manhood, womanhood) holding the axis logit.
+    Purpose:
+        Computes both axis logits for every row.
+    """
     return np.column_stack([probes.decision(bundle["axes"][axis], X)[:, 0] for axis in AXES])
 
 
 def transform_view(bundle, X, view):
-    """Use only frozen affine transformations; semantic axes remain nonorthogonal."""
+    """Takes:
+        bundle: fitted bundle with a frozen projection and axes.
+        X: raw activations.
+        view: one of VIEWS.
+    Returns:
+        Numpy matrix of the chosen view: the binary coordinate, an axis logit pair or difference, PCA coordinates, or the centered state.
+    Purpose:
+        Applies only frozen affine transformations. The two semantic axes are not forced to be orthogonal.
+    Errors:
+        ValueError when sizes do not match, the projection is not finite, or the view is unknown; stops the run.
+    Variables:
+        p: frozen projection dict.
+        center: training mean.
+        direction: unit binary direction.
+        components: the two training PCA directions.
+        v: one projection array.
+        centered: activations minus the center.
+        axes: the two axis logits per row.
+    """
     X = _matrix(X)
     p = bundle["projection"]
     center, direction = np.asarray(p["center"]), np.asarray(p["direction"])
@@ -115,12 +192,43 @@ def transform_view(bundle, X, view):
 
 
 def fit_comparison(cal, X, binary_probe, Cs):
-    """Fit axes/projections/readouts on train; select regularization on val only.
-
-    Review approval and text/split provenance are enforced by the runner before
-    this numerical routine. Test targets, relations and activations are never
-    used to fit or select a model. All seven downstream targets must be covered
-    in both train and validation. Only known axis relations train each axis.
+    """Takes:
+        cal: calibration table with split, target and relation columns.
+        X: activations, one row per calibration row.
+        binary_probe: saved binary probe giving the fixed binary direction.
+        Cs: candidate regularization strengths (C values).
+    Returns:
+        Bundle dict with projection, axes, binary_probe, one readout per view, and metadata.
+    Purpose:
+        Fits axes, projections and readouts on train and picks C on val only. The runner checks review approval
+        and provenance before this step. Test data is never used.
+    Errors:
+        ValueError when the C grid is bad, a target is missing from train or val, there is too little training
+        data, or an axis lacks affirmed or excluded rows in train or val; stops the run.
+    Variables:
+        c: one C value.
+        y: seven-class target of every row.
+        Xt: transformed training activations.
+        Xv: transformed validation activations.
+        a: axis name.
+        train: mask of training rows.
+        val: mask of validation rows.
+        part: split name.
+        mask: row mask of a split.
+        projection: fixed center, direction and PCA components.
+        pca: PCA fitted on training activations.
+        axes: axis name to its oriented probe.
+        axis_selection: axis name to chosen C and counts.
+        relation: relation of every row for one axis.
+        known: True where the relation is affirmed or excluded.
+        axis_train: training rows with a known relation.
+        axis_val: validation rows with a known relation.
+        fit: output of the C search.
+        normals: raw-space direction of each axis.
+        norms: lengths of those directions.
+        cosine: cosine between the two axis directions, None if one is degenerate.
+        bundle: result being built.
+        selection: view name to chosen C and loss.
     """
     X = _matrix(X)
     _validate_rows(cal, X, ("train", "val"))
@@ -180,11 +288,25 @@ def fit_comparison(cal, X, binary_probe, Cs):
 
 
 def score_vectors(bundle, X):
-    """Return affine logits for paired/additivity contrasts; no identity guesses.
-
-    There is no fixed zero coordinate for unspecified/unclear descriptions. A
-    numeric score is returned for any activation, but its meaning beyond reviewed
-    calibration support remains a question to test, not an assigned identity.
+    """Takes:
+        bundle: fitted bundle.
+        X: activations of the texts to score.
+    Returns:
+        Table with binary, axis and per-view class logit columns, one row per text.
+    Purpose:
+        Gives affine logits for paired and additivity contrasts, with no identity guesses. Unspecified or unclear
+        descriptions have no fixed zero point, so a score outside the calibrated support is a question, not an identity.
+    Errors:
+        ValueError when the binary anchor scale is degenerate, a view lacks one logit per target, or any score is not finite; stops the run.
+    Variables:
+        scores: column name to values.
+        binary: the binary probe.
+        scale: anchor scale of the binary probe.
+        axis_values: the two axis logits per row.
+        i: class or axis index.
+        p: readout of one view.
+        logits: per-class logits of that view.
+        result: final table.
     """
     X = _matrix(X)
     scores = {"binary_coordinate": transform_view(bundle, X, "binary_only")[:, 0],
@@ -212,6 +334,30 @@ def score_vectors(bundle, X):
 
 
 def _reports(part, task, view, selected, y, predicted, probabilities, classes):
+    """Takes:
+        part: split name.
+        task: "identity_target" or "axis_relation".
+        view: view or axis name being reported.
+        selected: rows being scored.
+        y: true labels of those rows.
+        predicted: predicted labels.
+        probabilities: predicted class chances, columns in the order of classes.
+        classes: class names matching the probability columns.
+    Returns:
+        List of report dicts with accuracy, macro F1 and log loss for all rows, each family and each target.
+    Purpose:
+        Builds one summary line per group. Axis tasks also get an AUROC for affirmed (the chance that a random affirmed row outranks a random excluded one).
+    Variables:
+        lexical_order: column order that sorts class names alphabetically, as log_loss expects.
+        groups: (grouping, group, mask) subsets to report.
+        family: family name.
+        label: target label.
+        rows: output dicts.
+        grouping: grouping name.
+        group: group value.
+        mask: boolean mask of the group.
+        row: report dict being built.
+    """
     classes = np.asarray(classes)
     # sklearn's log_loss uses lexical class order even when labels is supplied.
     # Oriented axis probes intentionally store [excluded, affirmed], so align
@@ -236,7 +382,35 @@ def _reports(part, task, view, selected, y, predicted, probabilities, classes):
 
 
 def evaluate(bundle, cal, X, part):
-    """Report target recovery and known-relation diagnostics at the frozen site."""
+    """Takes:
+        bundle: fitted bundle.
+        cal: calibration table.
+        X: activations, one row per calibration row.
+        part: split to evaluate, "train", "val" or "test".
+    Returns:
+        Tuple (table of reports per view and group, table of per-text predictions).
+    Purpose:
+        Reports target recovery for every view and known-relation results for each axis at the frozen site.
+    Errors:
+        ValueError for a bad split name or invalid rows; stops the run.
+    Variables:
+        mask: rows of the split.
+        selected: calibration rows of the split.
+        states: activations of those rows.
+        reports: report dicts.
+        predictions: per-view prediction tables.
+        view: view name.
+        p: readout of one view or axis.
+        probabilities: predicted class chances.
+        predicted: predicted label of each row.
+        y: true labels.
+        base: prediction table being built.
+        axis: "manhood" or "womanhood".
+        known: True where the axis relation is affirmed or excluded.
+        a: predicted label.
+        b: true label.
+        k: whether the row is known.
+    """
     if part not in ("train", "val", "test"):
         raise ValueError("part must be train, val, or test")
     X = _matrix(X)
@@ -274,12 +448,39 @@ def evaluate(bundle, cal, X, part):
 
 
 def arrangement_report(bundle, cal, X, part):
-    """Check the specified 2x2 arrangement on known relations, never label guesses.
-
-    A row is eligible only when both relations are explicitly affirmed/excluded.
-    Unknown rows retain their scores but cannot be marked correct/incorrect or
-    placed in a known quadrant as an annotation. Threshold zero is frozen with
-    the axis classifier, with no threshold selection on test descriptions.
+    """Takes:
+        bundle: fitted bundle.
+        cal: calibration table.
+        X: activations, one row per calibration row.
+        part: split to evaluate.
+    Returns:
+        Tuple (summary table per group, per-text table with axis logits and correctness).
+    Purpose:
+        Checks the 2x2 arrangement of the two axes on known relations only, never label guesses. A row counts
+        only when both relations are affirmed or excluded; others keep their scores but are not marked right or wrong.
+        The threshold is zero and is not tuned on test descriptions.
+    Errors:
+        ValueError for a bad split name or invalid rows; stops the run.
+    Variables:
+        mask: rows of the split.
+        selected: calibration rows of the split.
+        values: the two axis logits per row.
+        eligible: True where both relations are known.
+        correct: True where both predicted relations match.
+        i: axis index.
+        axis: axis name.
+        expected: annotated relations for that axis.
+        predicted: predicted relations for that axis.
+        c: whether the row is correct.
+        k: whether the row is eligible.
+        rows: summary dicts.
+        groups: (grouping, group, mask) subsets to report.
+        column: grouping column.
+        value: group value.
+        grouping: grouping name.
+        group: group value.
+        subset: boolean mask of the group.
+        known: eligible rows within the group.
     """
     if part not in ("train", "val", "test"):
         raise ValueError("part must be train, val, or test")
@@ -314,12 +515,31 @@ def arrangement_report(bundle, cal, X, part):
 
 
 def _bundle_files():
+    """Takes:
+        Nothing.
+    Returns:
+        List of the file names that make up a saved bundle.
+    Purpose:
+        Lists the projection, binary probe, axis and view files whose hashes are recorded.
+    """
     return ["projection.npz", "binary.npz", *[f"axis_{axis}.npz" for axis in AXES],
             *[f"{view}.npz" for view in VIEWS]]
 
 
 def save_bundle(directory, bundle):
-    """Persist numeric-only archives and a manifest with immutable-file hashes."""
+    """Takes:
+        directory: new or empty folder to write into.
+        bundle: fitted bundle to save.
+    Returns:
+        Nothing.
+    Purpose:
+        Saves numeric-only archives and a metadata.json with a hash of each file so later changes are caught.
+    Errors:
+        FileExistsError when the folder already has files; stops the run so frozen models are never overwritten.
+    Variables:
+        metadata: copy of the bundle metadata with file hashes added.
+        name: saved file name.
+    """
     directory = Path(directory)
     if directory.exists() and any(directory.iterdir()):
         raise FileExistsError("Choose a new empty directory for frozen identity-axis models")
@@ -336,6 +556,20 @@ def save_bundle(directory, bundle):
 
 
 def load_bundle(directory):
+    """Takes:
+        directory: folder written by save_bundle.
+    Returns:
+        Bundle dict with metadata, projection, binary_probe, axes and models.
+    Purpose:
+        Loads a saved bundle after checking the schema, the file list and each file hash.
+    Errors:
+        ValueError for an unsupported schema, an unexpected file list, or a modified file; stops the run.
+    Variables:
+        metadata: contents of metadata.json.
+        hashes: stored file name to hash.
+        name: saved file name.
+        expected: stored hash of that file.
+    """
     directory = Path(directory)
     metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
     if metadata.get("schema_version") != 1 or metadata.get("comparison") != "communicated_identity_two_axes":
@@ -353,5 +587,14 @@ def load_bundle(directory):
 
 
 def check_cache_compatibility(bundle, manifest):
-    """Require the frozen model, site, and prompt used to calibrate the axes."""
+    """Takes:
+        bundle: saved bundle with metadata.
+        manifest: manifest dict of the activation cache.
+    Returns:
+        Nothing.
+    Purpose:
+        Requires the cache to use the frozen model, site and prompt that calibrated the axes. It calls the shared check in exp1_representations.
+    Errors:
+        ValueError from that check when the cache does not match; stops the run.
+    """
     R.check_cache_compatibility(bundle, manifest)

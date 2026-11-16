@@ -1,13 +1,13 @@
-"""Silver pairs, in the layout of data/raw/miro_assembled.csv (docs/data_expansion.md, section 8).
+"""Build silver pairs, in the layout of data/raw/miro_assembled.csv, for the notes data expansion (docs/data_expansion.md, section 8).
 
-Reads data/expansion/silver_identity.csv (each narrator's identity description, chosen by a person) and silver_notes.csv,
-and writes data/expansion/silver_miro_assembled.csv (exactly the eight columns of miro_assembled.csv) with
-silver_pairs_source.csv beside it (row i of each describes the same pair: narrator, the detail note's span, the
-identity spans, the detail kind). A pair is a narrator's identity description plus one of their other notes: full_text is
-the description then the note, reduced_text the description, removed_detail the note. Notes in the identity-description
-cluster, notes overlapping the description's own spans, and narrators left out of silver_identity.csv make no pairs.
-Pairs are candidates: whether a detail is a fair test (adds no identity information) is decided by detail eligibility
-(scripts/auto_eligibility.py). Never writes under data/raw."""
+It reads data/expansion/silver_identity.csv (each narrator's identity description, chosen by a person) and silver_notes.csv. It writes data/expansion/silver_miro_assembled.csv (the eight columns of miro_assembled.csv) with silver_pairs_source.csv beside it; row i of each describes the same pair. A pair is a narrator's identity description plus one of their other notes. Notes in the identity-description cluster, notes overlapping the description's spans, and narrators left out of silver_identity.csv make no pairs. Pairs are only candidates: scripts/auto_eligibility.py decides whether a detail is a fair test. Nothing is written under data/raw.
+
+Names:
+    COLUMNS: the columns of the pairs file.
+    PAIRS: path of the pairs file.
+    SOURCE: path of the source file.
+    SKIP_CLUSTERS: note clusters that never make pairs.
+"""
 import sys
 from pathlib import Path
 
@@ -24,7 +24,24 @@ SKIP_CLUSTERS = {"Identity Self-Description"}
 
 
 def build(identity, notes):
-    """(pairs, source) for the narrators in `identity` that are included."""
+    """Takes:
+        identity: DataFrame of narrator identity descriptions with an included flag and spans.
+        notes: DataFrame of silver notes with narrator, span, cluster and text.
+    Returns:
+        tuple (pairs, source) of DataFrames for the included narrators.
+    Purpose:
+        Pairs each included narrator's identity description with each of their other notes.
+    Variables:
+        rows: pair rows.
+        src: source rows.
+        kinds: detail kind per cluster.
+        ident: one narrator's identity row.
+        spans: identity span offsets.
+        s: one span text.
+        x: one offset text.
+        n: one note row.
+        detail: the quoted note.
+    """
     rows, src = [], []
     kinds = D.cluster_kinds()
     for ident in identity[identity["included"] == "yes"].itertuples():
@@ -43,6 +60,20 @@ def build(identity, notes):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Reads the inputs, builds the pairs and writes the two output files.
+    Errors:
+        AssertionError if the output path is under data/raw; the run stops.
+    Variables:
+        identity: identity descriptions.
+        notes: silver notes.
+        pairs: pairs table.
+        src: source table.
+    """
     identity = read_csv_exact(C.EXP / "silver_identity.csv")
     notes = read_csv_exact(C.EXP / "silver_notes.csv")
     pairs, src = build(identity, notes)

@@ -1,4 +1,14 @@
-"""Exp 1: readouts and responses for experimental-detail pairs in a speaker split."""
+"""Run the model on the experimental-detail pairs of one speaker split and save probe readouts, answers and choice probabilities.
+
+This is the data-collection step of Experiment 1 (representation comparison: manhood and womanhood measurements fitted on calibration statements).
+A probe is a linear readout fitted on the model's internal activations; a choice probability is the chance the model gives to each answer option.
+It reads the pairs, prompts, probes in outputs/probes and the config, and runs Qwen3-8B on every full and reduced text.
+It writes texts.csv, pairs.csv, generations.jsonl and calibration_choice.csv to outputs/exp1/<split>, and an activation cache to outputs/activations/experiments/<split>.
+It can stop after a time budget and resume on the next run.
+Names:
+    PROMPTS: the four prompt names run on each text.
+    ARMS: maps the two evidence prompts to the short arm names used in column names.
+"""
 import argparse
 import hashlib
 import io
@@ -23,7 +33,27 @@ ARMS = {"evidence_standard": "standard", "evidence_aware": "aware"}
 
 
 def readouts(model, tok, text, cfg, site, p4, pb, captured=None):
-    """Probe readouts of one bare-template text at the frozen layer and prompt_end."""
+    """Takes:
+        model: the loaded language model.
+        tok: the tokenizer.
+        text: the text to read out.
+        cfg: the loaded config dictionary.
+        site: the frozen probe site (layer and position).
+        p4: the four-class probe.
+        pb: the binary probe.
+        captured: optional list; if given, the raw activation vector is appended to it.
+    Returns:
+        dict with the token count, binary score, class probabilities, log probabilities, logits and the most likely class.
+    Purpose:
+        Reads the probes on one text in the bare template at the frozen layer and the prompt_end position.
+    Variables:
+        r: the rendered text (token ids and prompt end position).
+        x: the activation at the frozen layer.
+        proba: class probabilities from the four-class probe.
+        row: the result dictionary being built.
+        c: a class name.
+        q: a value for that class (probability or logit).
+    """
     r = M.render(tok, M.BARE, text, cfg)
     x = M.layer_states(model, r["ids"], [site["layer"]], [r["prompt_end"]])[0]
     if captured is not None:
@@ -37,6 +67,22 @@ def readouts(model, tok, text, cfg, site, p4, pb, captured=None):
 
 
 def choice_row(model, tok, rendered, prefix, arm):
+    """Takes:
+        model: the loaded language model.
+        tok: the tokenizer.
+        rendered: the prompt text already rendered with the chat template.
+        prefix: the answer prefix after which the choice is read.
+        arm: short arm name used in the column names.
+    Returns:
+        dict of choice probabilities, log probabilities and the probability mass of the options, with the arm in each key.
+    Purpose:
+        Measures how much probability the model gives to each answer option for one prompt.
+    Variables:
+        cp: the choice result with probs, logp and mass.
+        row: the result dictionary being built.
+        k: an answer option label.
+        v: its probability or log probability.
+    """
     cp = M.choice_probs(model, tok, rendered, prefix)
     row = {f"{arm}_choice_{k}": float(v) for k, v in cp["probs"].items()}
     row |= {f"{arm}_choice_lp_{k}": float(v) for k, v in cp["logp"].items()}
@@ -44,7 +90,28 @@ def choice_row(model, tok, rendered, prefix, arm):
 
 
 def responses(model, tok, text, tid, cfg, prompts, log):
-    """Greedy outputs of the four prompts, Task A parses and choice probabilities, and pronoun counts."""
+    """Takes:
+        model: the loaded language model.
+        tok: the tokenizer.
+        text: the text to ask about.
+        tid: the text id written to the log.
+        cfg: the loaded config dictionary.
+        prompts: dict of prompt templates by name.
+        log: file-like object that receives one JSON line per generated output.
+    Returns:
+        dict of limit flags, Task A parses, choice probabilities and pronoun counts for the four prompts.
+    Purpose:
+        Generates the model's greedy answer to each prompt for one text and summarises it.
+    Variables:
+        row: the result dictionary being built.
+        name: a prompt name.
+        r: the rendered prompt.
+        out: the generated answer.
+        hit: whether the answer reached the length limit.
+        parsed: the parsed Task A answer.
+        k: a pronoun group name.
+        v: its count.
+    """
     row = {}
     for name in PROMPTS:
         r = M.render(tok, prompts[name], text, cfg)
@@ -61,6 +128,54 @@ def responses(model, tok, text, tid, cfg, prompts, log):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Selects the experimental pairs of a split, runs readouts and responses on all their texts with resume support, and writes the result files and activation cache.
+    Errors:
+        SystemExit through parser.error when --limit is not positive.
+        FileExistsError when a finished run or cache already exists and --overwrite is not set; it stops the run.
+        ValueError when no experimental pairs are selected; it stops the run.
+    Variables:
+        ap: the argument parser.
+        args: parsed options.
+        started: start time used for the time budget.
+        cfg: the loaded config dictionary.
+        site: the frozen probe site.
+        p4: the four-class probe.
+        pb: the binary probe.
+        probe_hashes: file hashes of the two probes.
+        prompts: the prompt templates.
+        out: the run output folder.
+        cache: the activation cache folder.
+        resuming: true when an unfinished run is being continued.
+        splits: speaker-to-split table.
+        pairs: the selected experimental pairs.
+        df: the pairs table passed to the sheet row helper.
+        n_available: number of pairs before selection.
+        texts: unique full and reduced texts.
+        t: one text when building items, and a text_id when unpacking items.
+        p: a file in the output folder, checked for existing results.
+        items: list of (text id, text) to process.
+        signature: settings and hashes that identify this run for resuming.
+        tok: the tokenizer.
+        model: the loaded language model.
+        partial: the checkpoint store for finished texts.
+        rows: result rows for all texts.
+        vectors: saved activation vectors.
+        r: one result row.
+        log: the open generations file.
+        frame: the table of all text results.
+        cal: calibration statements used for the choice check.
+        choice: rows of choice results.
+        item: one calibration statement.
+        row: one choice result row.
+        k: a column name.
+        name: a prompt name.
+        arm: its arm name.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
@@ -114,6 +229,18 @@ def main():
     partial = Partial(out, signature)
 
     def compute(tid, text):
+        """Takes:
+            tid: the text id.
+            text: the text to process.
+        Returns:
+            Tuple (row, vector): the result row including the raw generation log, and the activation vector of the text.
+        Purpose:
+            Does all model work for one text; it is the unit that is checkpointed.
+        Variables:
+            captured: list that receives the activation vector.
+            log: in-memory buffer of generated outputs.
+            row: the result row being built.
+        """
         captured, log = [], io.StringIO()
         row = {"text_id": tid, "text": text} | readouts(model, tok, text, cfg, site, p4, pb, captured)
         row |= responses(model, tok, text, tid, cfg, prompts, log)

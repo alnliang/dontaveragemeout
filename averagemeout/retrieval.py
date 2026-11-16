@@ -1,5 +1,17 @@
-"""Embedding-based pipelines: P3 (other narrators' notes as retrieval queries, verified by a model) and P4 (a sentence
-classifier that re-ranks model picks). Both are leave-one-narrator-out: a narrator's own notes are never used."""
+"""Finds transcript sentences that look like other narrators' notes, using sentence embeddings, for the pipelines P3 and P4.
+
+This belongs to the notes data expansion (silver notes from transcripts). Embeddings are lists of numbers that place
+similar sentences close together. P3 retrieves sentences near other narrators' notes and builds a request for a model to
+verify them. P4 trains a classifier to re-rank the model's picks. Both are leave-one-narrator-out: a narrator's own notes
+are never used. Input is the transcripts and the gold notes; output is candidate tables, requests, and cached
+embeddings under outputs/collection/embeddings/.
+
+Names:
+    EMBED: the pinned embedding model, as (name, exact revision).
+    CACHE: the folder for saved embeddings.
+    SENTENCE_END: matches the end of a sentence and the space after it.
+    REVIEWED_OR_AGREED: the note statuses that count as a reviewed link to the transcript.
+"""
 import csv
 import functools
 import hashlib
@@ -21,17 +33,47 @@ REVIEWED_OR_AGREED = ("linked", "confirmed", "corrected")
 
 @functools.cache
 def encoder():
+    """Takes:
+        Nothing.
+    Returns:
+        The embedding model, loaded on the CPU once and reused.
+    Purpose:
+        Loads the pinned sentence embedding model.
+    """
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(EMBED[0], revision=EMBED[1], device="cpu")
 
 
 def encode(texts):
+    """Takes:
+        texts: the strings to embed.
+    Returns:
+        A 2D array with one unit-length embedding per text.
+    Purpose:
+        Embeds texts with the pinned model.
+    """
     return encoder().encode(list(texts), batch_size=64, normalize_embeddings=True)
 
 
 @functools.cache
 def sentences(narrator):
-    """Sentence spans (start, end, role) inside each speaker turn, so no span crosses a turn or holds a label."""
+    """Takes:
+        narrator: the narrator whose transcript is split.
+    Returns:
+        A table of sentence spans with start, end and the speaker role.
+    Purpose:
+        Splits each speaker turn into sentences, so no span crosses a turn or holds a speaker label.
+    Variables:
+        text: the full transcript text.
+        rows: the sentence rows collected so far.
+        t: one speaker turn.
+        a: start of the turn.
+        e: end of the turn.
+        cuts: the positions where sentences start or end.
+        x: start of one piece.
+        y: end of that piece.
+        m: a sentence-end match inside the turn.
+    """
     text = C.transcript(narrator)[0]
     rows = []
     for t in csv.DictReader(open(C.TDIR / "turns" / f"{T.slug(narrator)}.csv", encoding="utf-8")):
@@ -44,7 +86,20 @@ def sentences(narrator):
 
 @functools.cache
 def vectors(narrator):
-    """Sentence embeddings, cached under outputs/collection/embeddings/ by model revision and spans."""
+    """Takes:
+        narrator: the narrator whose sentences are embedded.
+    Returns:
+        A 2D array with one embedding per sentence of the narrator.
+    Purpose:
+        Embeds the sentences once and caches them under outputs/collection/embeddings/, named by model revision and spans.
+    Variables:
+        s: the sentence spans.
+        key: a short hash of the model and the spans.
+        path: the cache file.
+        text: the full transcript text.
+        a: start of a sentence.
+        e: end of a sentence.
+    """
     s = sentences(narrator)
     key = hashlib.sha256(f"{EMBED}{s[['start', 'end']].values.tolist()}".encode()).hexdigest()[:12]
     path = CACHE / f"{T.slug(narrator)}_{key}.npy"
@@ -56,14 +111,39 @@ def vectors(narrator):
 
 
 def training_notes(narrator):
+    """Takes:
+        narrator: the narrator to leave out.
+    Returns:
+        The gold notes of every other narrator.
+    Purpose:
+        Gives the notes that may be used for this narrator without leaking their own.
+    Variables:
+        g: the table of all gold notes.
+    """
     g = C.gold()
     return g[g["narrator"] != narrator]
 
 
 def p3_candidates(narrator, per_note=3, keep=80):
-    """The sentences nearest to other narrators' notes: each note's top `per_note`, then the best `keep` overall.
-
-    score = the highest cosine similarity to any note; cluster = that note's cluster.
+    """Takes:
+        narrator: the narrator to find candidates for.
+        per_note: how many nearest sentences to take for each note.
+        keep: how many candidates to keep overall.
+    Returns:
+        A table of candidate spans with start, end, score (the highest cosine similarity to any note) and cluster
+        (that note's cluster), in transcript order.
+    Purpose:
+        Finds the sentences nearest to other narrators' notes: each note's top few, then the best ones overall.
+    Variables:
+        notes: the other narrators' notes.
+        sims: similarity of every sentence to every note.
+        best: sentence index to its best (score, cluster).
+        j: note index.
+        i: sentence index.
+        s: the sentence spans.
+        rows: the candidate rows.
+        v: a score.
+        c: a cluster name.
     """
     notes = training_notes(narrator)
     sims = vectors(narrator) @ encode(notes["note_text"]).T
@@ -78,7 +158,26 @@ def p3_candidates(narrator, per_note=3, keep=80):
 
 
 def p3_request(narrator, model, sample=0):
-    """One verification request: the numbered candidate passages, with the transcript as context."""
+    """Takes:
+        narrator: the narrator the request is for.
+        model: the model settings for the request.
+        sample: the sample number of the request.
+    Returns:
+        A request dict with an id.
+    Purpose:
+        Builds one verification request: the numbered candidate passages, with the transcript as context.
+    Errors:
+        check_leakage raises ValueError if the prompt, without the passage list, contains the narrator's own note; this stops the run.
+    Variables:
+        p: the prompt texts.
+        text: the full transcript text.
+        cands: the candidate spans.
+        listing: the numbered passages as one text.
+        req: the request without its id.
+        i: passage number minus one.
+        a: start of a passage.
+        e: end of a passage.
+    """
     p, text = C.prompts(), C.transcript(narrator)[0]
     cands = p3_candidates(narrator)
     listing = "\n".join(f"{i + 1}. {text[a:e]}" for i, (a, e) in enumerate(zip(cands["start"], cands["end"])))
@@ -90,19 +189,62 @@ def p3_request(narrator, model, sample=0):
 
 
 def p3_picks(kept, narrator):
-    """Score each verified quote by the retrieval score of the candidate it overlaps most (0 if none)."""
+    """Takes:
+        kept: the verified quotes with start and end.
+        narrator: the narrator the quotes are from.
+    Returns:
+        The quotes with a score column added.
+    Purpose:
+        Scores each verified quote by the retrieval score of the candidate it overlaps most (0 if none).
+    Variables:
+        cands: the candidate spans.
+        spans: their (start, end) pairs.
+        a: start of a quote.
+        e: end of a quote.
+        s: a candidate span.
+        v: that candidate's score.
+    """
     cands = p3_candidates(narrator)
     spans = list(zip(cands["start"], cands["end"]))
 
     def score(a, e):
+        """Takes:
+            a: start of a quote.
+            e: end of the quote.
+        Returns:
+            The score of the candidate with the largest overlap, or 0.0 if none overlaps.
+        Purpose:
+            Scores one quote against the candidates.
+        Variables:
+            hits: pairs of (overlap, candidate score).
+            s: a candidate span.
+            v: that candidate's score.
+        """
         hits = [(C.overlap((a, e), s), v) for s, v in zip(spans, cands["score"])]
         return max(hits)[1] if max(hits)[0] > 0 else 0.0
     return kept.assign(score=[score(a, e) for a, e in zip(kept["start"], kept["end"])])
 
 
 def p4_classifier(narrator):
-    """Logistic regression on the other narrators' sentences: positive when a sentence and a hand-picked note's
-    linked span cover the same text (collection.same_span). Provisional and unlinked links are left out."""
+    """Takes:
+        narrator: the narrator to leave out.
+    Returns:
+        A fitted logistic regression that scores sentence embeddings.
+    Purpose:
+        Trains on the other narrators' sentences: a sentence is positive when it and a hand-picked note's linked
+        span cover the same text (collection.same_span). Provisional and unlinked links are left out.
+    Variables:
+        X: the sentence embeddings of all other narrators.
+        y: whether each sentence is positive.
+        g: the reviewed notes of the other narrators.
+        other: another narrator's name.
+        notes: that narrator's notes.
+        spans: the (start, end) of their linked spans.
+        s: that narrator's sentence spans.
+        a: start of a sentence.
+        e: end of a sentence.
+        sp: a linked note span.
+    """
     X, y = [], []
     g = training_notes(narrator)
     g = g[g["status"].isin(REVIEWED_OR_AGREED)]
@@ -115,11 +257,38 @@ def p4_classifier(narrator):
 
 
 def p4_picks(narrator, model_picks, keep=80, scores=None):
-    """The classifier's top `keep` sentences plus the model's picks for recall, all ranked by the classifier.
-
-    scores: the fine-tuned selector's per-sentence probabilities (start, end, prob), where a model pick scores as the
-    best sentence it overlaps; without them, logistic regression on embeddings scores sentences and picks alike.
-    cluster: the model's for its picks; for classifier sentences, the cluster of the most similar training note.
+    """Takes:
+        narrator: the narrator to pick for.
+        model_picks: the model's picks, with narrator, start, end, quote, cluster and model columns.
+        keep: how many top-scoring sentences to add.
+        scores: optional per-sentence probabilities (start, end, prob) from the fine-tuned selector.
+    Returns:
+        A de-duplicated table of picks with score, cluster and quote.
+    Purpose:
+        Takes the classifier's top sentences plus the model's own picks for recall, all ranked by the classifier.
+        With scores, a model pick scores as the best sentence it overlaps; without them, logistic regression on
+        embeddings scores sentences and picks alike. The cluster is the model's for its picks, and for classifier
+        sentences it is the cluster of the most similar training note.
+    Variables:
+        text: the full transcript text.
+        s: the sentence spans.
+        mine: the model's picks for this narrator.
+        clf: the logistic regression, used when scores is not given.
+        pick_scores: the score of each model pick.
+        spans: sentence (start, end, score) triples.
+        a: start of a span.
+        e: end of a span.
+        a2: start of a sentence span.
+        e2: end of a sentence span.
+        p: a score.
+        top: the top-scoring sentences.
+        notes: the other narrators' notes.
+        nearest: the index of the most similar note for each top sentence.
+        rows: the output rows.
+        j: note index.
+        c: a cluster name.
+        q: a quote.
+        out: the table of rows with narrator, model and pipeline columns added.
     """
     text, s = C.transcript(narrator)[0], sentences(narrator)
     mine = model_picks[model_picks["narrator"] == narrator]

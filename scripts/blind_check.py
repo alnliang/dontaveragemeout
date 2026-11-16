@@ -1,11 +1,12 @@
-"""The finalists' blind check (docs/data_expansion.md, section 5; rule 6.2 needs it).
+"""Build and score the finalists' blind check for the notes data expansion (docs/data_expansion.md, section 5; rule 6.2 needs it).
 
-build --runs R ... [--per-run 40] [--controls 10] [--split test]: writes data/expansion/blind_check.csv, about 40
-      pipeline-only picks per finalist (capped picks that match no hand-picked note, first sample) shuffled with about
-      10 hand-picked notes' source spans, and blind_check_key.csv, which says where each item came from. The sheet
-      shows neither. Make the cards with review_sheets.py build blind and read the answers back with apply blind.
-score: each finalist's acceptance rate against the hand-picked controls' rate (rule 6.2 needs at least 0.8x), and
-      how often the labelers' cluster for an accepted pick matches the pipeline's.
+Action build writes data/expansion/blind_check.csv, with about 40 pipeline-only picks per finalist (capped picks that match no hand-picked note) shuffled with about 10 hand-picked notes' source spans, and blind_check_key.csv, which says where each item came from. The sheet shows neither. Make the cards with review_sheets.py build blind and read the answers back with apply blind. Action score compares each finalist's acceptance rate with the hand-picked controls' rate (rule 6.2 needs at least 0.8x) and how often the labelers' cluster matches the pipeline's.
+
+Names:
+    EXP: folder of expansion data.
+    SHEET: the blind sheet file.
+    KEY_FILE: the key file saying where each item came from.
+    SPAN: columns that identify a span.
 """
 import argparse
 import sys
@@ -27,7 +28,20 @@ SPAN = ["narrator", "start", "end"]
 
 
 def pipeline_only(picks, gold, judged=frozenset()):
-    """A run's first-sample capped picks (3x) that match no hand-picked note, strictly or semantically."""
+    """Takes:
+        picks: DataFrame, one run's picks.
+        gold: DataFrame of hand-picked notes.
+        judged: set of (narrator, start, end, sheet_row) keys the judge said state the same fact as a note.
+    Returns:
+        DataFrame: the picks that match no hand-picked note.
+    Purpose:
+        Keeps a run's first sample, cut to each narrator's top-scored picks (at most three times that narrator's hand-picked note count), and drops the picks that match a hand-picked note strictly or by the judge.
+    Variables:
+        top: the capped picks.
+        found: indices of picks that match a note.
+        i: pick index.
+        _: ignored match detail.
+    """
     picks = picks[picks["sample"] == picks["sample"].min()]
     top = E.capped(picks, gold, 3)
     found = {i for i, _ in E.matches(top, gold, judged)["semantic"]}
@@ -35,7 +49,31 @@ def pipeline_only(picks, gold, judged=frozenset()):
 
 
 def build(runs, gold, judged, per_run, controls, seed=618):
-    """(sheet, key): shuffled items with no source shown, and each item's source and cluster."""
+    """Takes:
+        runs: list of str, finalist run names.
+        gold: DataFrame of hand-picked notes.
+        judged: dict of already-judged matches.
+        per_run: int, picks per run.
+        controls: int, hand-picked notes to add.
+        seed: int, random seed.
+    Returns:
+        tuple (sheet, key): the shuffled sheet without sources, and the key with each item's source and cluster.
+    Purpose:
+        Mixes pipeline picks and hand-picked controls into one shuffled list.
+    Variables:
+        rng: random generator.
+        items: collected items.
+        run: one finalist name.
+        picks: that run's picks.
+        only: pipeline-only picks.
+        take: the sampled picks.
+        r: one pick row.
+        linked: hand-picked notes with a span.
+        notes: sampled controls.
+        df: all items merged by span.
+        d: the table inside the numbering step.
+        sheet: the output sheet.
+    """
     rng = np.random.default_rng(seed)
     items = []
     for run in runs:
@@ -59,7 +97,24 @@ def build(runs, gold, judged, per_run, controls, seed=618):
 
 
 def score(sheet, key):
-    """Per source: items answered, share included, ratio to the hand-picked rate, and cluster agreement when included."""
+    """Takes:
+        sheet: DataFrame with the people's answers.
+        key: DataFrame saying where each item came from.
+    Returns:
+        DataFrame with one row per source: answered, included, rate, ratio to hand-picked, cluster agreement, pass flag.
+    Purpose:
+        Computes each finalist's acceptance rate against the controls.
+    Variables:
+        df: answers joined with the key.
+        d: the table inside the split step.
+        control: acceptance rate of hand-picked notes.
+        rows: output rows.
+        source: one source name.
+        part: its answered items.
+        yes: its accepted items.
+        rate: its acceptance rate.
+        out: the output table.
+    """
     df = key.merge(sheet[["item", "include", "cluster"]], on="item")
     df = df[df["include"].isin(["y", "n"])].assign(source=lambda d: d["source"].str.split(",")).explode("source")
     control = (df[df["source"] == "hand-picked"]["include"] == "y").mean()
@@ -76,6 +131,21 @@ def score(sheet, key):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Runs build or score from the command line.
+    Errors:
+        SystemExit when the sheet already exists (it holds people's answers) or when --runs is missing for build.
+    Variables:
+        ap: the argument parser.
+        args: the parsed arguments.
+        gold: hand-picked notes of the chosen split.
+        sheet: the blind sheet.
+        key: the key table.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["build", "score"])
     ap.add_argument("--runs", nargs="+", help="build: the finalists, as picks file names (e.g. P5 P4-selector_opus)")

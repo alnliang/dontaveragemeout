@@ -1,13 +1,7 @@
-"""Run a data-expansion pipeline's model requests and write its verbatim-gated picks.
-
-P0 and P1 ask the model directly; P3 asks it to verify retrieved passages; P4 re-ranks P1's picks with a sentence
-classifier (so `run` for P4 runs P1's requests). P2 votes each configured model's P1 samples across model families;
-P5 votes the picks of the pipelines listed in configs/expansion.yaml. Responses are cached by request id in
-outputs/collection/responses/<model>.jsonl, so identical requests (P1 and each model's runs in P2) are paid for once.
-API models run here, on the laptop; open models run on CARC (run_vllm.py).
-The expansion (docs/data_expansion.md, section 8): --narrators candidates, and picks with --narrator-turns-only and
---out outputs/expansion/picks, so the scored picks in outputs/collection/picks stay as they are.
-"""
+"""Runs a pipeline's model requests for the notes data expansion (silver notes from transcripts) and writes its picks (passages the model chose, kept only if they appear word for word in the transcript).
+P0 and P1 ask the model directly; P3 asks it to verify retrieved passages; P4 reorders P1's picks using a sentence classifier; P2 keeps spans (stretches of transcript text) chosen by several different models; P5 combines the picks of other pipelines; P6 merges P0 and P5 into the final expansion set.
+Responses are cached by request id in outputs/collection/responses/<model>.jsonl, so identical requests are paid for once. Models reached through a paid web service (API models) run here on this computer; downloadable open models run on CARC, the university computing cluster (run_vllm.py).
+Input: configs/expansion.yaml, transcripts and gold notes. Output: picks in outputs/collection/picks, or in the --out folder; the expansion run writes to its own folder so the scored picks are left alone (docs/data_expansion.md, section 8)."""
 import argparse
 from pathlib import Path
 
@@ -21,6 +15,22 @@ from averagemeout.data import OUTPUTS, load_config
 
 
 def build(cfg, pipeline, alias, names, samples):
+    """Takes:
+        cfg: the expansion config as a dict.
+        pipeline: the pipeline name.
+        alias: the model's key in the config.
+        names: the narrator names.
+        samples: how many samples per narrator.
+    Returns:
+        A list of request dicts.
+    Purpose:
+        Builds the requests of one pipeline; P4 uses P1's requests, and P3 uses the retrieval requests once check_frozen has confirmed the prompt file is unchanged.
+    Errors:
+        check_frozen raises PermissionError if test narrators are asked for before the prompt file is frozen (locked, so its saved fingerprint matches the config); this stops the run.
+    Variables:
+        model: the config entry for this model plus its alias.
+        n: a narrator name.
+        s: a sample index."""
     if pipeline != "P3":
         return C.pipeline_requests(cfg, "P1" if pipeline == "P4" else pipeline, alias, names, samples)
     C.check_frozen(names, cfg["frozen_prompts_sha256"])
@@ -29,9 +39,27 @@ def build(cfg, pipeline, alias, names, samples):
 
 
 def combined(cfg, args, names, out):
-    """P2: P1 samples of each model, voted across model families; accepted spans are the scored picks and the rest are
-    flagged for people. P5: a union of other pipelines' picks, ranked by how many pipelines found the span. P6: P0_opus
-    and P5 merged (collection.merge), the final expansion set."""
+    """Takes:
+        cfg: the expansion config as a dict.
+        args: the parsed command-line arguments.
+        names: the narrator names.
+        out: the picks folder.
+    Returns:
+        Nothing.
+    Purpose:
+        Runs the pipelines that combine other runs. P2: collects each model's P1 samples and keeps the spans chosen by enough different models; those kept spans are the scored picks, and the rest are flagged for people to check. P5: joins the picks of other pipelines into one list, ranked by how many of them chose the same span. P6: merges P0_opus and P5 (collection.merge) into the final expansion set.
+    Variables:
+        p2: the P2 settings from the config.
+        frames: the picks per model (P2 and P5) or per run (P6).
+        alias: a model key.
+        reqs: that model's requests.
+        todo: requests with no cached answer.
+        new: new responses.
+        votes: the voted spans.
+        kept: the picks to write.
+        run: a run name.
+        f: one run's picks.
+        gated: the picks dropped because they fall outside the narrator's own speaking turns or contain a page header."""
     if args.pipeline == "P2":
         p2 = cfg["p2"]
         frames = []
@@ -68,6 +96,32 @@ def combined(cfg, args, names, out):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing (the combined pipelines return early after their own output).
+    Purpose:
+        Reads the command line, then either runs the missing requests (action run) or builds, gates and saves the picks (action picks).
+    Errors:
+        Stops with SystemExit when an open model is asked to run here, since open models run on CARC.
+    Variables:
+        ap: the argument parser.
+        cfg: the expansion config.
+        names: the narrator names.
+        reqs: the requests of the pipeline.
+        todo: requests with no cached answer.
+        new: new responses.
+        row: one new response.
+        done: all cached responses.
+        kept: the picks that passed.
+        dropped: the picks that failed a gate.
+        sel: the folder with the selector's sentence scores.
+        n: a narrator name.
+        gated: picks dropped by the gate, then the count of dropped picks that had a verbatim span.
+        out: the picks folder.
+        stem: the output file name without extension.
+        answered: ids of requests with a parsed answer.
+        r: one response or request."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["run", "picks"])
     ap.add_argument("--pipeline", choices=["P0", "P1", "P2", "P3", "P4", "P5", "P6"], required=True)
@@ -109,7 +163,17 @@ def main():
     elif args.pipeline == "P4":
         sel = OUTPUTS / "collection" / "selector"
 
-        def scores(n):  # with the gate, only the narrator's own sentences compete for the top 80
+        def scores(n):
+            """Takes:
+                n: the narrator's name.
+            Returns:
+                The sentence scores of that narrator as a DataFrame, or None for the logistic regression scorer.
+            Purpose:
+                Loads the selector's sentence scores; with the narrator-turn gate, only the narrator's own sentences compete for the top 80.
+            Variables:
+                sc: the sentence scores table.
+                a: sentence start.
+                e: sentence end."""
             if args.p4_scorer == "lr":
                 return None
             sc = pd.read_csv(sel / f"{T.slug(n)}.csv")

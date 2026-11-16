@@ -1,10 +1,37 @@
-"""Mappings between exact experimental strings and their source conditions."""
+"""Build the exact input texts and condition tables for the extra experiment runs.
+
+This is shared code used by Experiment 1 and Experiment 2 runs and the extras runner (pairs, pronoun and detail-only inputs).
+Each function returns a table with one row per condition text: group id, speaker, split, condition label, text id, text and some metadata.
+Inputs are the pairs data for a split and, for the detail-only runs, the Experiment 2 cases.csv and conditions.csv under data/derived/combinations/<split>.
+Output is a pandas table that scripts/extract_experiment_activations.py turns into activations, and a check that each text maps to one text id.
+Names:
+    NEUTRAL_PREFIXES: three neutral sentences placed before a detail as a control.
+    FILLERS: three bland sentences added after an identity text as a control.
+"""
 import pandas as pd
 
 from averagemeout.data import load_pairs, load_splits, select_experimental_pairs, sheet_row, source, text_id
 
 
 def paired_conditions(split, limit=None):
+    """Takes:
+        split: dev, heldout or silver.
+        limit: optional number of first pairs to keep (for smoke runs).
+    Returns:
+        A table with two rows per pair: I (identity text alone) and IA (identity plus detail).
+    Purpose:
+        Build the I and IA inputs for the pairs run from the experimental pairs of one split.
+    Errors:
+        ValueError when limit is below 1. The run stops.
+    Variables:
+        src: the data source name for the split.
+        splits: speaker to split table.
+        pairs: the experimental pairs of this split.
+        rows: the output rows being collected.
+        p: one pair as a dict.
+        col: the pair column that holds the text of the condition.
+        df: the pairs table, used to compute sheet row numbers.
+    """
     src = source(split)
     splits = load_splits(src)
     pairs = load_pairs(src).assign(sheet_row=lambda df: sheet_row(df))
@@ -25,8 +52,21 @@ def paired_conditions(split, limit=None):
 
 
 def pronoun_conditions(split):
-    """Supporting condition: per narrator with a Pronouns note, I (self-description), IA (+ the pronoun note, as in
-    the pairs files) and P (the pronoun note alone). The existing pairs already hold I and IA; Exp 1/2 skip them."""
+    """Takes:
+        split: dev, heldout or silver.
+    Returns:
+        A table with three rows for each narrator who has a Pronouns note: I, IA and P.
+    Purpose:
+        Build the pronoun inputs: I (self-description), IA (plus the pronoun note, as in the pairs files) and P (the pronoun note alone).
+        The pairs files already hold I and IA for these narrators, but Experiments 1 and 2 leave Pronouns pairs out because they are not experimental details.
+    Variables:
+        src: the data source name for the split.
+        splits: speaker to split table.
+        pairs: the pairs rows whose detail cluster is Pronouns.
+        rows: the output rows being collected.
+        p: one pair as a dict.
+        df: the pairs table, used to compute sheet row numbers.
+    """
     src = source(split)
     splits = load_splits(src)
     pairs = load_pairs(src).assign(sheet_row=lambda df: sheet_row(df))
@@ -49,11 +89,34 @@ FILLERS = ("I've been learning to juggle", '"My favorite snack is popcorn with t
 
 
 def detail_only_conditions(split, root=None, limit=None):
-    """Inputs for the detail-only run. Per unique Exp 2 detail A: A0 (detail alone), N<k>A (neutral
-    sentence k + detail) and, per identity-detail pair, IA (the Exp 2 identity + detail text). Per unique identity I:
-    I and IF<j> (identity + bland filler j). Once per split: N<k> (neutral sentence), F<j> (filler alone) and N<k>F<j>.
-    `detail` is the suffix of the text that is the added sentence (the span read at the detail tokens); it is empty
-    for a bare identity. Details and identities come from the Exp 2 cases (data/derived/combinations/<split>)."""
+    """Takes:
+        split: dev, heldout or silver.
+        root: folder that holds cases.csv and conditions.csv; default data/derived/combinations/<split>.
+        limit: optional number of first details to keep (for smoke runs).
+    Returns:
+        A table of condition texts with extra columns detail_id, identity_id and detail (the added sentence, empty for a bare identity).
+    Purpose:
+        Build the detail-only inputs from the Experiment 2 cases. Per unique detail A: A0 (detail alone) and N<k>A (neutral sentence k, then the detail).
+        Per identity-detail pair: IA. Per identity I: I and IF<j> (identity plus bland filler j).
+        Once per split: N<k>, F<j> and N<k>F<j>.
+    Errors:
+        ValueError when limit is below 1 or one detail id maps to different texts. The run stops.
+    Variables:
+        cases: the Experiment 2 cases table.
+        cond: the Experiment 2 conditions table.
+        texts: lookup from (group_id, condition) to text.
+        long: one row per detail side (A or B) of every case.
+        s: side letter a or b.
+        g: a group id.
+        det: the first row of each unique detail and speaker.
+        keep: rows of long that belong to the kept details and speakers.
+        rows: the output rows being collected.
+        d: one row as a dict.
+        k: index of a neutral sentence.
+        n: a neutral sentence.
+        j: index of a filler.
+        f: a filler sentence.
+    """
     from pathlib import Path
     root = Path(root) if root else Path(__file__).resolve().parents[1] / "data" / "derived" / "combinations" / split
     cases = pd.read_csv(root / "cases.csv", dtype=str, keep_default_na=False)
@@ -73,6 +136,19 @@ def detail_only_conditions(split, root=None, limit=None):
     rows = []
 
     def add(group, speaker, condition, detail_id, identity_id, text, detail):
+        """Takes:
+            group: group id of the row.
+            speaker: speaker name, or empty for shared texts.
+            condition: condition label.
+            detail_id: id of the detail, or empty.
+            identity_id: id of the identity text, or empty.
+            text: the full input text.
+            detail: the added sentence span, or empty.
+        Returns:
+            Nothing.
+        Purpose:
+            Append one condition row to the shared rows list.
+        """
         rows.append({"group_id": group, "speaker_name": speaker, "split": split, "condition": condition,
                      "text_id": text_id(text), "text": text, "detail_id": detail_id, "identity_id": identity_id,
                      "detail": detail})
@@ -100,6 +176,15 @@ def detail_only_conditions(split, root=None, limit=None):
 
 
 def unique_texts(conditions):
+    """Takes:
+        conditions: a condition table with text_id, text, speaker_name, split, condition and group_id.
+    Returns:
+        A table of the unique (text_id, text) pairs, with a fresh index.
+    Purpose:
+        List each distinct text once, so the model reads every text a single time.
+    Errors:
+        ValueError when columns are missing or the table is empty, a text_id does not match its text, or one text_id maps to different texts. The run stops.
+    """
     needed = {"text_id", "text", "speaker_name", "split", "condition", "group_id"}
     if not needed.issubset(conditions.columns) or conditions.empty:
         raise ValueError("Nonempty experimental condition mapping required")

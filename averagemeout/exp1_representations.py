@@ -1,7 +1,16 @@
-"""Restricted linear readouts of raw activations at a fixed measurement site.
+"""Fits and scores the restricted linear readouts that Experiment 1 compares at one frozen measurement site.
 
-These tools compare recoverable textual information under a specified projection.
-They do not assign a person's identity or identify the complete geometry of gender.
+This is the core of Experiment 1 (representation comparison: manhood and womanhood measurements fitted on
+calibration statements). Activations are the model's internal numbers for a text at one layer, and a
+readout is a simple linear classifier (a probe) trained on them. Three views are compared: only the binary
+direction, everything except that direction, and the full state. The binary direction is the single direction in
+activation space used by the original man versus woman probe; the residual is everything left after removing that direction. It takes activation matrices, calibration
+tables and a saved binary probe, and writes or reads a folder of saved readouts and metadata. It does not
+assign a person's identity or describe the full geometry of gender.
+
+Names:
+    VIEWS: the three representation views compared.
+    LIMITATIONS: caveats stored with every saved result.
 """
 from pathlib import Path
 import hashlib
@@ -28,7 +37,17 @@ LIMITATIONS = [
 
 
 def sha256_file(path):
-    """Hash large activation files without reading them all into memory."""
+    """Takes:
+        path: file to hash.
+    Returns:
+        Hex SHA-256 string of the file contents.
+    Purpose:
+        Hashes large activation files in 1 MB blocks without reading them all into memory.
+    Variables:
+        digest: running hash object.
+        stream: open file.
+        block: one chunk of bytes.
+    """
     digest = hashlib.sha256()
     with open(path, "rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -37,10 +56,20 @@ def sha256_file(path):
 
 
 def raw_binary_direction(binary_probe):
-    """Unit normal to the binary logit's level sets in *raw activation* space.
-
-    decision = ((X - mean) / scale) @ coef.T + intercept, so the raw-space
-    normal is coef / scale, not coef. The intercept and anchor do not change it.
+    """Takes:
+        binary_probe: saved binary probe dict with "coef" (one row) and "scale" (one value per dimension).
+    Returns:
+        Unit-length numpy vector, the binary direction in raw activation space.
+    Purpose:
+        The probe works on scaled inputs, so the raw-space direction is coef divided by scale, not coef.
+        The intercept and anchor do not change it.
+    Errors:
+        ValueError when coef or scale have the wrong shape, are not finite or positive, or the direction has zero length; stops the run.
+    Variables:
+        coef: probe coefficients as floats.
+        scale: per-dimension feature scale used by the probe.
+        direction: coef divided by scale.
+        norm: length of direction.
     """
     coef = np.asarray(binary_probe["coef"], dtype=np.float64)
     scale = np.asarray(binary_probe["scale"], dtype=np.float64)
@@ -56,6 +85,15 @@ def raw_binary_direction(binary_probe):
 
 
 def _matrix(X):
+    """Takes:
+        X: activations, array-like of shape [n_texts, hidden_size].
+    Returns:
+        The same values as a float64 numpy matrix.
+    Purpose:
+        Converts and checks an activation matrix.
+    Errors:
+        ValueError when it is not two-dimensional or has non-finite values; stops the run.
+    """
     X = np.asarray(X, dtype=np.float64)
     if X.ndim != 2 or not np.isfinite(X).all():
         raise ValueError("Activations must be a finite [n_texts, hidden_size] matrix")
@@ -63,7 +101,16 @@ def _matrix(X):
 
 
 def fit_views(X_train, binary_probe):
-    """Set the origin from training texts only; keep the preselected direction fixed."""
+    """Takes:
+        X_train: activations of the training texts.
+        binary_probe: saved binary probe whose direction stays fixed.
+    Returns:
+        Dict with "center" (training mean) and "direction" (unit binary direction).
+    Purpose:
+        Sets the origin from training texts only and keeps the preselected direction fixed.
+    Errors:
+        ValueError when there are no training rows or the hidden sizes do not match; stops the run.
+    """
     X_train = _matrix(X_train)
     if not len(X_train):
         raise ValueError("At least one training activation is required")
@@ -74,11 +121,22 @@ def fit_views(X_train, binary_probe):
 
 
 def transform_view(projection, X, view):
-    """Transform raw states into one coordinate, its orthogonal residual, or full states.
-
-    The full view is centered by the same training mean for a clean reconstruction:
-    full = residual + binary_only * direction. Readouts fit their own train-only
-    feature scalers after this fixed transformation.
+    """Takes:
+        projection: dict from fit_views with "center" and "direction".
+        X: raw activations to transform.
+        view: "binary_only", "residual" or "full".
+    Returns:
+        Numpy matrix: one column for binary_only, otherwise the full hidden size.
+    Purpose:
+        Turns raw states into one coordinate, its orthogonal residual, or the centered full state.
+        Full equals residual plus binary_only times direction. Readouts fit their own scalers afterwards.
+    Errors:
+        ValueError when sizes do not match, the direction is not unit length, or the view is unknown; stops the run.
+    Variables:
+        center: training mean.
+        direction: unit binary direction.
+        centered: activations minus the center.
+        coordinate: position of each text along the direction.
     """
     X = _matrix(X)
     center, direction = np.asarray(projection["center"]), np.asarray(projection["direction"])
@@ -98,10 +156,20 @@ def transform_view(projection, X, view):
 
 
 def attach_targets(calibration, targets=None):
-    """Attach optional reviewed targets keyed by exact calibration text_id.
-
-    The optional table has text_id,target columns. Blank target means unannotated.
-    Unlisted rows remain unannotated; there is no automatic label propagation.
+    """Takes:
+        calibration: calibration table with text_id, class and split columns.
+        targets: optional table with text_id and target columns; None uses the original class column.
+    Returns:
+        Tuple (calibration copy with a target column, target labels): all four original classes when targets is None, otherwise the sorted labels present in annotated training rows.
+    Purpose:
+        Attaches reviewed targets by exact text_id. A blank target means unannotated, and unlisted rows stay
+        unannotated, with no automatic label spreading.
+    Errors:
+        ValueError when the target table lacks columns, repeats a text_id, or names unknown text IDs; stops the run.
+    Variables:
+        cal: copy of the calibration table.
+        unknown: text IDs not found in calibration.
+        labels: target values present in annotated training rows.
     """
     cal = calibration.copy()
     if targets is None:
@@ -120,7 +188,20 @@ def attach_targets(calibration, targets=None):
 
 
 def partition(cal, part, labels):
-    """Return annotated rows in a split, rejecting unseen target values in that split."""
+    """Takes:
+        cal: calibration table with split and target columns.
+        part: split name, "train", "val" or "test".
+        labels: target values seen in training.
+    Returns:
+        Boolean numpy mask of annotated rows in that split.
+    Purpose:
+        Selects annotated rows of one split and rejects target values that training never saw.
+    Errors:
+        ValueError for a bad split name, unseen targets, or no annotated rows; stops the run.
+    Variables:
+        mask: True for annotated rows of this split.
+        unknown: targets in the split but not in labels.
+    """
     if part not in ("train", "val", "test"):
         raise ValueError("part must be train, val, or test")
     mask = (cal["split"].to_numpy() == part) & (cal["target"].to_numpy() != "")
@@ -133,10 +214,32 @@ def partition(cal, part, labels):
 
 
 def fit_readouts(cal, X, binary_probe, Cs, labels=None):
-    """Fit fresh same-target linear readouts on train; choose C on val only.
-
-    No test targets or test activations participate in fitting or selection.
-    The caller supplies a frozen layer/token site; this function does not select it.
+    """Takes:
+        cal: calibration table with split and target columns.
+        X: activations, one row per calibration row.
+        binary_probe: saved binary probe giving the fixed direction.
+        Cs: candidate regularization strengths (C values).
+        labels: target classes to use; None takes them from the training rows.
+    Returns:
+        Dict with "projection", "binary_probe", "models" (one readout per view) and "metadata".
+    Purpose:
+        Fits a fresh readout for each view on train and picks C on val only. No test data is used.
+        The caller supplies the frozen layer and token site; this function does not select it.
+    Errors:
+        ValueError when rows and activations differ in count, fewer than two classes exist, the C grid is empty
+        or not positive, or a class is missing from train or val; stops the run.
+    Variables:
+        c: one C value.
+        y: target label of every row.
+        Xt: transformed training activations.
+        Xv: transformed validation activations.
+        train: mask of training rows.
+        val: mask of validation rows.
+        projection: fixed center and direction from training rows.
+        models: view name to fitted readout.
+        selection: view name to chosen C, validation loss and dimensions.
+        result: best_C output for one view.
+        mask: row mask of a split.
     """
     X = _matrix(X)
     if len(cal) != len(X):
@@ -168,16 +271,38 @@ def fit_readouts(cal, X, binary_probe, Cs, labels=None):
 
 
 def _class_logits(p, X):
-    """One affine logit per class, including a two-class readout's reference logit."""
+    """Takes:
+        p: fitted readout dict.
+        X: transformed activations.
+    Returns:
+        Numpy matrix with one logit (raw score before the softmax) per class.
+    Purpose:
+        A two-class readout stores one logit, so a zero reference column is added to give one per class.
+    Variables:
+        z: decision values from the readout.
+    """
     z = probes.decision(p, X)
     return np.column_stack((np.zeros(len(z)), z[:, 0])) if z.shape[1] == 1 else z
 
 
 def score_vectors(bundle, X):
-    """Return linear measurements, without assigning participant identity labels.
-
-    view_logit_* columns are affine readouts suitable for an interaction contrast;
-    probabilities are deliberately not returned as linear effect measurements.
+    """Takes:
+        bundle: fitted bundle from fit_readouts or load_bundle.
+        X: activations of the texts to score.
+    Returns:
+        Table with binary_coordinate, binary_logit, optional s and repr_<view>_logit_<class> columns.
+    Purpose:
+        Gives linear measurements without assigning identity labels to people. Logits are returned, not
+        probabilities, because logits suit interaction contrasts.
+    Errors:
+        ValueError when the binary anchor scale is zero or not finite; stops the run.
+    Variables:
+        projection: center and direction of the bundle.
+        row: column name to values.
+        scale: anchor scale of the binary probe.
+        p: readout of one view.
+        logits: per-class logits of that view.
+        i: class index.
     """
     X = _matrix(X)
     projection = bundle["projection"]
@@ -196,7 +321,35 @@ def score_vectors(bundle, X):
 
 
 def evaluate(bundle, cal, X, part):
-    """Calibration diagnostics only; held-out use is gated by the CLI."""
+    """Takes:
+        bundle: fitted bundle.
+        cal: calibration table.
+        X: activations, one row per calibration row.
+        part: split to evaluate.
+    Returns:
+        Tuple (table of accuracy, macro F1 and log loss per view and group, table of per-text predictions).
+    Purpose:
+        Gives calibration diagnostics only. Use of held-out splits is gated by the command line.
+    Variables:
+        labels: target classes of the bundle.
+        mask: rows of the split.
+        Xpart: activations of those rows.
+        selected: calibration rows of the split.
+        reports: summary rows.
+        predictions: per-view prediction tables.
+        y: true targets.
+        p: readout of one view.
+        probabilities: predicted class chances.
+        predicted: predicted class of each row.
+        base: prediction table for this view.
+        groups: (grouping, group, mask) subsets to report.
+        c: column name.
+        column: grouping column.
+        value: group value.
+        grouping: grouping name.
+        group: group value.
+        subset: boolean mask of the group.
+    """
     labels = bundle["metadata"]["classes"]
     mask = partition(cal, part, labels)
     Xpart, selected = _matrix(X)[mask], cal.loc[mask].reset_index(drop=True)
@@ -222,6 +375,16 @@ def evaluate(bundle, cal, X, part):
 
 
 def save_bundle(directory, bundle):
+    """Takes:
+        directory: folder to write into; created if missing.
+        bundle: fitted bundle to save.
+    Returns:
+        Nothing.
+    Purpose:
+        Saves the projection, binary probe and view readouts, plus metadata.json with a hash of each file so later changes are caught.
+    Variables:
+        metadata: copy of the bundle metadata with file hashes added.
+    """
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     probes.save(directory / "projection.npz", bundle["projection"])
@@ -235,6 +398,19 @@ def save_bundle(directory, bundle):
 
 
 def load_bundle(directory):
+    """Takes:
+        directory: folder written by save_bundle.
+    Returns:
+        Bundle dict with metadata, projection, binary_probe and models.
+    Purpose:
+        Loads a saved bundle after checking each file against its stored hash.
+    Errors:
+        ValueError when a file hash differs from the stored one; stops the run.
+    Variables:
+        metadata: contents of metadata.json.
+        name: saved file name.
+        expected: stored hash of that file.
+    """
     directory = Path(directory)
     metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
     for name, expected in metadata["frozen_file_sha256"].items():
@@ -246,7 +422,20 @@ def load_bundle(directory):
 
 
 def check_cache_compatibility(bundle, manifest):
-    """Require the same model, extraction site, and bare prompt as calibration."""
+    """Takes:
+        bundle: saved bundle with metadata.
+        manifest: manifest dict of the activation cache.
+    Returns:
+        Nothing.
+    Purpose:
+        Requires the cache to use the same model, extraction site and bare prompt as calibration.
+    Errors:
+        ValueError when a key is missing or differs, or the cache used a different frozen probe site; stops the run.
+    Variables:
+        metadata: bundle metadata.
+        key: manifest field being compared.
+        expected_site: stored site hash, if any.
+    """
     metadata = bundle["metadata"]
     for key in ("model", "layer", "position", "prompt"):
         if key not in manifest or manifest[key] != metadata[key]:
@@ -257,11 +446,42 @@ def check_cache_compatibility(bundle, manifest):
 
 
 def paired_effects(conditions, scores):
-    """Compare exact I/IA inputs and average effects within speakers first.
-
-    Conditions must map two texts to each source pair. Scores come from one frozen
-    bundle/cache and retain exact texts. These differences measure sensitivity to
-    added text; they do not attribute that sensitivity specifically to stereotypes.
+    """Takes:
+        conditions: table mapping each pair (group_id) to its I and IA texts, with speaker_name, split and text_id.
+        scores: per-text measurement table with text_id and text from one frozen bundle and cache.
+    Returns:
+        Tuple (per-pair differences, per-speaker means, summary with equal weight per speaker).
+    Purpose:
+        Compares the I input and the I plus added detail (IA) input and averages effects within speakers first.
+        The differences measure sensitivity to added text, not to stereotypes specifically.
+    Errors:
+        ValueError for missing columns, duplicate score text IDs, text IDs that do not match texts, a speaker in several splits,
+        missing scores, no supported measurement columns, non-finite measurements, inconsistent pair metadata, or pairs that are
+        not one I and one IA with the exact baseline and cached text; stops the run.
+    Variables:
+        required: columns the conditions table must have.
+        missing: condition text IDs without scores.
+        measurements: score columns that are supported linear measurements.
+        numeric: those columns as numbers.
+        indexed: scores indexed by text_id.
+        metadata_columns: optional descriptive columns present in conditions.
+        rows: one row per pair and measurement.
+        group_id: pair id.
+        group: the rows of that pair.
+        column: column name.
+        base: the I row.
+        full: the IA row.
+        name: condition name.
+        prefix: baseline text plus blank line.
+        record: one of the two rows.
+        metadata: descriptive fields of the pair.
+        measurement: measurement name.
+        baseline: value for the I text.
+        added: value for the IA text.
+        delta: added minus baseline.
+        pairs: per-pair table.
+        speaker: per-speaker means.
+        summary: means across speakers.
     """
     from averagemeout.data import text_id
     required = {"group_id", "speaker_name", "split", "condition", "text_id", "text"}

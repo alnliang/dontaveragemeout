@@ -1,7 +1,15 @@
-"""Exact-text, within-speaker detail combinations and affine interaction analysis.
+"""Build same-speaker detail combinations for every speaker in a split and measure how the details interact in probe scores.
 
-A candidate is structurally eligible, not automatically semantically incidental.
-Finalized analyses should use a reviewed selection (--require-reviewed).
+This is shared code for Experiment 2 (detail combination: I / A / B / AB / BA inputs and interaction and order effects).
+It takes a speaker's identity text (I) and two of their detail notes (A and B), and builds five exact texts: I, I+A, I+B, I+A+B and I+B+A.
+It then reads a probe score (a probe is a small linear model that reads a number from the model's activations) for each text,
+and computes interaction effects (does AB differ from adding A and B alone) and order effects (AB against BA).
+Input is the pairs, notes and speaker split tables from averagemeout.data plus an optional review table; output is data frames of conditions, cases, exclusions, a review template, a manifest and the effect tables.
+A candidate is structurally eligible, not automatically semantically incidental, so finished analyses should use a reviewed selection (--require-reviewed).
+Names:
+    CONDITIONS: the five condition labels, in order.
+    CONDITION_COLUMNS, REVIEW_COLUMNS, CASE_COLUMNS, EXCLUSION_COLUMNS: the column order of the matching output tables.
+    METRIC_PATTERN: regular expression for score columns that are affine (linear plus a constant) readouts of the activation.
 """
 import hashlib
 import itertools
@@ -27,17 +35,43 @@ METRIC_PATTERN = re.compile(r"^(?:s|logit_[A-Za-z0-9_]+|repr_[A-Za-z0-9_]+_logit
 
 
 def stable_id(*parts):
-    """Hash a structured tuple, so separator characters inside text cannot collide."""
+    """Takes:
+        *parts: values to hash together.
+    Returns:
+        A 24-character hex string that is the same for the same values.
+    Purpose:
+        Make a short stable id from several values, so separator characters inside text cannot make two different tuples collide.
+    """
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode("utf-8")).hexdigest()[:24]
 
 
 def _normalized_tokens(value):
+    """Takes:
+        value: a text string.
+    Returns:
+        A list of lowercase word strings found in the text.
+    Purpose:
+        Split text into comparable words. Used only for comparison, the original text is never changed.
+    """
     # Comparison only: original text is never transformed in an experimental input.
     return re.findall(r"\w+", value.casefold(), flags=re.UNICODE)
 
 
 def details_overlap(a, b):
-    """Conservative duplicate/containment check, not semantic similarity inference."""
+    """Takes:
+        a: first detail text.
+        b: second detail text.
+    Returns:
+        True if the two texts have the same words or one contains the other as a run of at least two words, else False.
+    Purpose:
+        Catch duplicate or nested details conservatively. It does not measure meaning similarity.
+    Variables:
+        aa: word list of a.
+        bb: word list of b.
+        small: the shorter word list.
+        large: the longer word list.
+        i: start position of a window in the longer list.
+    """
     aa, bb = _normalized_tokens(a), _normalized_tokens(b)
     if aa == bb:
         return True
@@ -46,6 +80,22 @@ def details_overlap(a, b):
 
 
 def _review_map(review):
+    """Takes:
+        review: a review table (or None) with columns detail_id, decision and preserves_identity_meaning.
+    Returns:
+        A dict from detail_id to (decision, preserves) text pairs. It is empty when review is None.
+    Purpose:
+        Read and check a human review table so later code can look up each detail's decision.
+    Errors:
+        ValueError when a required column is missing, a detail_id repeats, a decision is not pending, include or exclude,
+        preserves is not true, false or blank, or include is set without preserves true. The run stops.
+    Variables:
+        required: the column names that must exist.
+        result: the lookup being built.
+        row: one review row as a dict.
+        decision: the cleaned decision text, blank turned into "pending".
+        preserves: the cleaned preserves_identity_meaning text.
+    """
     if review is None:
         return {}
     required = {"detail_id", "decision", "preserves_identity_meaning"}
@@ -69,10 +119,31 @@ def _review_map(review):
 
 def build_combinations(pairs, notes, splits, split="dev", review=None, require_reviewed=False,
                        max_cases_per_speaker=None, seed=618):
-    """Build candidate exact-text combinations without changing any input frames.
-
-    Returns conditions, unique texts, cases, exclusions, review template, manifest.
-    Multiple mappings of an identical input share text_id but retain group/speaker.
+    """Takes:
+        pairs: table of identity and detail pairs (reduced_text, removed_detail, full_text and type columns).
+        notes: table of source notes (speaker_name, note_text), used to check a detail is one exact source note.
+        splits: table that gives each speaker exactly one split.
+        split: which split to build, dev, heldout or silver.
+        review: optional review table with a decision for each detail.
+        require_reviewed: if True, keep only details whose decision is include.
+        max_cases_per_speaker: optional cap on cases kept per speaker, chosen by a seeded hash order.
+        seed: number that fixes which cases survive the cap.
+    Returns:
+        A tuple of six: conditions (five rows per case), unique texts, cases, exclusions, review template, manifest dict.
+        Identical texts share one text_id but keep their group and speaker.
+    Purpose:
+        Build candidate exact-text I / A / B / AB / BA inputs for Experiment 2 without changing any input table.
+        Every dropped row is logged in exclusions with a reason.
+    Errors:
+        ValueError when the split is unknown, the cap is below 1, a speaker has several splits or none, the same baseline has
+        conflicting metadata, or two texts share a text_id. The run stops.
+    Variables:
+        r: one row of pairs, or one detail row inside a sort key or lambda.
+        x: one sheet row number.
+        did: the stable id of one detail (speaker, baseline and detail text hashed together).
+        a: the first detail of a pair, as a row dict.
+        b: the second detail of the pair, as a row dict.
+        k: a column name.
     """
     if split not in {"dev", "heldout", "silver"}:
         raise ValueError("split must be dev, heldout or silver")
@@ -191,10 +262,33 @@ def build_combinations(pairs, notes, splits, split="dev", review=None, require_r
 
 
 def analyze_combinations(conditions, scores, metrics=None):
-    """Return long-form per-case effects, speaker means and equally weighted summary.
-
-    Only explicitly named affine probe scores are accepted; generated log-probability
-    and probability columns are not affine measurements of the activation.
+    """Takes:
+        conditions: table of condition texts, five rows (I, A, B, AB, BA) for every group_id.
+        scores: table with one row per text_id and the probe score columns.
+        metrics: optional list of score columns to use; default is every column that matches METRIC_PATTERN.
+    Returns:
+        A tuple (effects, speaker, summary): per case and metric effects, speaker means, and a summary that weights speakers equally.
+    Purpose:
+        Compute interaction effects (AB minus A minus B plus I, and the same for BA) and order effects (AB minus BA).
+        Only affine probe scores are accepted, because log-probabilities and probabilities are not affine readouts.
+    Errors:
+        ValueError when columns are missing, there are no conditions, scores repeat a text_id, metrics are not allowed,
+        a condition text has no score or a non-finite one, or a group is malformed or its texts do not match the exact assembly.
+        The run stops.
+    Variables:
+        gid: the group_id of one group of conditions.
+        c: a condition label or a column name.
+        t: the group's rows indexed by condition.
+        a: the detail text A recovered from the group.
+        b: the detail text B recovered from the group.
+        v: score of each condition for one metric.
+        da: effect of adding A alone.
+        db: effect of adding B alone.
+        ab: effect of adding A then B.
+        ba: effect of adding B then A.
+        k: an effect name.
+        vv: an effect value.
+        x: the review_status values of one speaker and metric group, used to count unapproved cases.
     """
     required = {"group_id", "speaker_name", "split", "condition", "text_id", "text"}
     if not required <= set(conditions):

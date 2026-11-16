@@ -1,6 +1,10 @@
 #!/bin/bash
-# CPU stage of the extras: pronoun readouts, detail-only axis scores, compare_sets.
-# Needs the main pipeline's fitted axes (outputs/identity_axes). Idempotent. Run by scripts/extras_driver.sh.
+# This is the CPU stage of the extra runs (pronoun and detail-only inputs that support Experiments 1 and 2).
+# For each split it scores the saved activations with the main pipeline's fitted axes (outputs/identity_axes, needed first),
+# writes the pronoun readouts, and then runs scripts/compare_sets.py once.
+# Input is outputs/activations/experiments/{pronouns,detailonly}_<split>. Output is outputs/identity_axes/*.csv,
+# the compare_sets results, and outputs/pipeline/EXTRAS_DONE.txt (or EXTRAS_FAILED.txt with the failed step).
+# It is safe to run again, because existing score files are kept. It is started by scripts/extras_driver.sh.
 set -euo pipefail
 P=outputs/pipeline; mkdir -p $P
 log() { echo "$(date +%FT%T) $*" | tee -a $P/extras_log.txt; }

@@ -1,4 +1,11 @@
-"""Primary experiment scope checks; no GPU or model downloads required."""
+"""Checks that Experiment 1 keeps only the experimental detail pairs and writes an experimental-only analysis.
+
+This file belongs to Experiment 1 (representation comparison: manhood and womanhood measurements
+fitted on calibration statements) and its behaviour analysis. It builds small invented pair and
+text tables, runs the selection function and the behaviour analysis script on them, and reads the
+real pair table once to check its counts. Output goes only to a temporary folder. No GPU or model
+download is needed.
+"""
 import contextlib
 import io
 import json
@@ -16,6 +23,14 @@ from averagemeout import data as D
 
 class ExperimentScopeTests(unittest.TestCase):
     def mixed_pairs(self):
+        """Takes:
+            Nothing.
+        Returns:
+            A DataFrame of four invented pairs with indexes 10 to 13, two experimental and two not.
+        Purpose:
+            Gives tests a mixed table where the same wording appears in different clusters, so
+            selection must go by detail role.
+        """
         # The same wording may occur in different clusters; selection is by role.
         return pd.DataFrame({
             "speaker_name": ["Example"] * 4,
@@ -26,6 +41,7 @@ class ExperimentScopeTests(unittest.TestCase):
         }, index=[10, 11, 12, 13])
 
     def test_selection_preserves_text_and_source_rows_before_limit(self):
+        """Checks that selecting experimental pairs keeps the original index, text and source rows and never edits the input table."""
         original = self.mixed_pairs()
         before = original.copy(deep=True)
         selected = D.select_experimental_pairs(original)
@@ -37,6 +53,7 @@ class ExperimentScopeTests(unittest.TestCase):
         pd.testing.assert_frame_equal(original, before)
 
     def test_current_corpus_keeps_all_experimental_pairs(self):
+        """Checks that the real pair table gives 409 pairs and 320 experimental ones with the expected clusters."""
         pairs = D.load_pairs()
         selected = D.select_experimental_pairs(pairs)
         self.assertEqual(len(pairs), 409)
@@ -48,6 +65,7 @@ class ExperimentScopeTests(unittest.TestCase):
         pd.testing.assert_frame_equal(selected[pairs.columns], pairs.loc[selected.index])
 
     def test_legacy_mixed_run_produces_experimental_only_analysis(self):
+        """Checks that running the behaviour analysis on a mixed run writes experimental-only tables and a report, and leaves the old report untouched."""
         pairs = self.mixed_pairs().reset_index(drop=True)
         pairs["full_id"] = ["full0", "full1", "full2", "full3"]
         pairs["reduced_id"] = "reduced"

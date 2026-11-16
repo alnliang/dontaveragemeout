@@ -1,4 +1,11 @@
-"""Convert the CSCI 618 Miro Data .xlsx download into exact per-tab CSVs (cell values only, no comments)."""
+"""Converts the CSCI 618 Miro Data .xlsx download into exact per-tab CSV files (cell values only, no comments).
+This is a shared data step: the hand-picked notes it produces feed Experiment 1, Experiment 2 and the notes data expansion.
+Input: the .xlsx path given on the command line. Output: one CSV per tab and SHA256SUMS in data/raw, or in a temporary folder if data/raw already exists, in which case it compares against data/raw/SHA256SUMS and exits with 1 if they differ.
+It reads the XML inside the .xlsx directly and stops on anything that a verbatim export cannot represent.
+Names:
+    M: the XML namespace of spreadsheet tags.
+    R: the XML namespace of relationship attributes.
+    ESCAPE: pattern for _xHHHH_ escape codes in cell text."""
 import argparse
 import hashlib
 import re
@@ -16,7 +23,15 @@ ESCAPE = re.compile(r"_x[0-9A-Fa-f]{4}_")
 
 
 def column(ref):
-    """Zero-based column index of a cell reference such as 'C12'."""
+    """Takes:
+        ref: a spreadsheet cell reference, column letters followed by the row number.
+    Returns:
+        The zero-based column index as an int.
+    Purpose:
+        Turns the letters of a cell reference into a column number.
+    Variables:
+        n: the running column number.
+        ch: one column letter."""
     n = 0
     for ch in re.match(r"[A-Z]+", ref).group():
         n = n * 26 + ord(ch) - 64
@@ -24,14 +39,35 @@ def column(ref):
 
 
 def check_raw(data, part):
-    """Stop on carriage returns in the XML body: the parser would silently normalize them."""
+    """Takes:
+        data: the raw XML bytes of one part of the file.
+        part: its name inside the .xlsx, for messages.
+    Returns:
+        Nothing.
+    Purpose:
+        Stops on carriage returns in the XML body, because the parser would silently normalize them.
+    Errors:
+        Stops with SystemExit when a carriage return is found.
+    Variables:
+        body: the XML after the declaration line."""
     body = data.split(b"?>", 1)[-1].lstrip()
     if b"\r" in body or re.search(rb"&#(13|x0*d);", body, re.IGNORECASE):
         raise SystemExit(f"{part}: carriage return in cell data needs a manual decision")
 
 
 def shared_strings(z):
-    """Shared-string table: every <t> of plain and rich-text items, skipping phonetic runs."""
+    """Takes:
+        z: the open .xlsx zip file.
+    Returns:
+        A list of strings, the shared-string table.
+    Purpose:
+        Reads every text item of plain and rich-text entries, skipping phonetic runs.
+    Variables:
+        out: the strings found.
+        si: one shared-string entry.
+        parts: the text pieces of that entry.
+        node: a child of the entry.
+        t: a text node of a rich-text run."""
     out = []
     for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall(M + "si"):
         parts = []
@@ -45,7 +81,27 @@ def shared_strings(z):
 
 
 def read_tab(z, part, shared):
-    """Rows of one worksheet as strings; raises on anything a verbatim export can't represent."""
+    """Takes:
+        z: the open .xlsx zip file.
+        part: the worksheet's name inside the file.
+        shared: the shared-string table.
+    Returns:
+        A list of rows, each a list of strings padded to the header width.
+    Purpose:
+        Reads one worksheet as text.
+    Errors:
+        Stops with SystemExit when rows are not contiguous, a cell type is unsupported, a cell has a carriage return or an _xHHHH_ escape, or a row is wider than the header.
+    Variables:
+        rows: the rows read so far.
+        row: one row element.
+        cells: the cell values of one row by column index.
+        c: one cell element.
+        v: the cell's value element.
+        t: the cell's type code.
+        value: the cell's text.
+        i: a column index.
+        r: one finished row.
+        width: the number of header columns."""
     rows = []
     for row in ET.fromstring(z.read(part)).iter(M + "row"):
         if int(row.get("r")) != len(rows) + 1:
@@ -72,6 +128,29 @@ def read_tab(z, part, shared):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Reads the command line and exports every tab to CSV, then prints where it wrote and whether the result matches the stored checksums.
+    Errors:
+        The checks in check_raw and read_tab stop the run with SystemExit; it exits with 1 when the export differs from data/raw/SHA256SUMS.
+    Variables:
+        ap: the argument parser.
+        z: the open .xlsx zip file.
+        rels: relationship id to file target.
+        r: one relationship entry.
+        parts: sheet name to its file name inside the .xlsx.
+        s: one sheet entry.
+        k: a sheet name.
+        v: a file name.
+        shared: the shared-string table.
+        files: output file name to its CSV bytes.
+        sums: the SHA256SUMS text.
+        b: the bytes of one file.
+        target: the output folder.
+        same: True if the checksums match the stored ones."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("xlsx", type=Path)
     z = zipfile.ZipFile(ap.parse_args().xlsx)

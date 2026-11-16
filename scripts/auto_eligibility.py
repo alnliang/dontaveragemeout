@@ -1,14 +1,12 @@
-"""Automated detail-eligibility review (docs/data_expansion.md, section 8), for the silver pairs.
+"""Judge with a language model whether each removed detail is a fair, identity-free test, for the silver pairs.
 
-validate: runs the judge on the gold details people already decided (data/annotations/detail_eligibility_{dev,heldout}.csv,
-          include/exclude rows) and reports how often it agrees, with the costly error (judge includes what a person
-          excluded) and the missed excludes listed. Nothing is written to data/annotations.
-run:      runs the judge on the silver pairs (all of silver_miro_assembled.csv).
-build:    writes data/expansion/silver_eligibility.csv: per pair, an automatic decision (include / exclude), its reason
-          (rule or judge), and the detail's hints. Pairs in identity-related clusters are excluded by rule; the rest
-          take the judge's decision. These are machine decisions, not reviews: silver stays unreviewed.
-The judge is Claude Opus with configs/eligibility_prompt.yaml, one request per speaker chunk; answers are cached like
-every other model call."""
+This is a step of the notes data expansion (silver notes from transcripts, docs/data_expansion.md, section 8). Action validate runs the judge on gold details that people already decided (data/annotations/detail_eligibility_dev.csv and _heldout.csv) and prints how often it agrees, listing the costly errors. Action run sends the silver pairs (data/expansion/silver_miro_assembled.csv) to the judge. Action build writes data/expansion/silver_eligibility.csv with one include or exclude decision per pair, who decided it (rule or judge), the reason and hints; identity-related clusters are excluded by rule. These are machine decisions, not reviews, so silver stays unreviewed. The judge is Claude Opus with configs/eligibility_prompt.yaml, one request per speaker chunk, and answers are cached like every other model call.
+
+Names:
+    PROMPT: path of the judge prompt file.
+    OUT: path of the eligibility table written by build.
+    CHUNK: number of details sent in one request.
+"""
 import argparse
 import functools
 import sys
@@ -32,10 +30,26 @@ CHUNK = 60
 
 @functools.cache
 def prompt():
+    """Takes:
+        Nothing.
+    Returns:
+        dict: the parsed judge prompt file (system text and task template), loaded once and cached.
+    Purpose:
+        Loads the judge prompt a single time per run.
+    """
     return yaml.safe_load(PROMPT.read_text(encoding="utf-8"))
 
 
 def schema():
+    """Takes:
+        Nothing.
+    Returns:
+        dict: a JSON schema for the judge answer, a list of details each with id, decision (include or exclude) and reason.
+    Purpose:
+        Tells the model the exact shape its answer must have.
+    Variables:
+        item: the schema of one detail entry.
+    """
     item = {"type": "object", "additionalProperties": False, "required": ["id", "decision", "reason"],
             "properties": {"id": {"type": "string"}, "decision": {"type": "string", "enum": ["include", "exclude"]},
                            "reason": {"type": "string"}}}
@@ -44,7 +58,20 @@ def schema():
 
 
 def requests(items, model):
-    """items: DataFrame [key, speaker, identity, detail]; one request per (speaker, identity, chunk of CHUNK details)."""
+    """Takes:
+        items: DataFrame with columns key, speaker, identity, detail; the details to judge.
+        model: dict, the model settings put into every request.
+    Returns:
+        list of dict: one request per speaker, identity and chunk of CHUNK details, each with a request id.
+    Purpose:
+        Builds the model requests that ask the judge about the details.
+    Variables:
+        p: the loaded prompt.
+        reqs: the requests built so far.
+        i: start row of the current chunk.
+        r: one detail row.
+        part: the rows of one speaker and identity.
+    """
     p, reqs = prompt(), []
     for (speaker, identity), part in items.groupby(["speaker", "identity"], sort=True):
         for i in range(0, len(part), CHUNK):
@@ -57,6 +84,20 @@ def requests(items, model):
 
 
 def decisions(reqs, responses):
+    """Takes:
+        reqs: the requests that were built.
+        responses: list of dict, the saved model responses.
+    Returns:
+        dict: detail key to (decision, reason), first answer kept.
+    Purpose:
+        Reads the judge answers back and matches them to the details by key.
+    Variables:
+        by_id: responses indexed by request id.
+        out: the result mapping.
+        q: one request.
+        d: one answered detail.
+        r: one response.
+    """
     by_id = {r["id"]: r for r in responses}
     out = {}
     for q in reqs:
@@ -66,6 +107,16 @@ def decisions(reqs, responses):
 
 
 def gold_items():
+    """Takes:
+        Nothing.
+    Returns:
+        DataFrame: the gold details with their human decision (include or exclude), split name and cluster.
+    Purpose:
+        Collects the details that people already decided, for checking the judge.
+    Variables:
+        rows: one table per split.
+        d: the decision table of one split, kept to include and exclude rows.
+    """
     rows = []
     for title, path in RT.ELIG.items():
         d = read_csv_exact(path)
@@ -76,6 +127,20 @@ def gold_items():
 
 
 def silver_items():
+    """Takes:
+        Nothing.
+    Returns:
+        DataFrame: one row per silver pair with key, speaker, identity, detail, cluster, kind, start and end.
+    Purpose:
+        Reads the silver pairs and their source table into the same shape as the gold details.
+    Variables:
+        p: the silver pairs table.
+        src: the silver pair source table (spans and detail kind).
+        s: speaker name.
+        a: start of the detail span.
+        b: end of the detail span.
+        d: removed detail text.
+    """
     p = read_csv_exact(C.EXP / "silver_miro_assembled.csv")
     src = read_csv_exact(C.EXP / "silver_pairs_source.csv")
     return pd.DataFrame(dict(key=[D.text_id(f"{s}|{a}|{b}|{d}") for s, a, b, d in
@@ -86,6 +151,20 @@ def silver_items():
 
 
 def run_judge(items, cfg, batch):
+    """Takes:
+        items: DataFrame of details to judge.
+        cfg: dict, the expansion config.
+        batch: bool, use the cheaper batch API when true.
+    Returns:
+        list of dict: the requests, whose answers are now cached.
+    Purpose:
+        Sends only the requests that have no cached answer and prints the count and estimated cost.
+    Variables:
+        model: the Opus model settings with an alias.
+        reqs: all requests.
+        todo: requests still without an answer.
+        new: responses just received.
+    """
     model = dict(cfg["models"]["opus"], alias="opus")
     reqs = requests(items, model)
     todo = llm.pending(reqs, "opus")
@@ -96,6 +175,27 @@ def run_judge(items, cfg, batch):
 
 
 def validate(cfg, batch):
+    """Takes:
+        cfg: dict, the expansion config.
+        batch: bool, use the batch API when true.
+    Returns:
+        Nothing.
+    Purpose:
+        Runs the judge on gold details and prints agreement with people, per split, plus the costly errors on Dev. Nothing is written to data/annotations.
+    Variables:
+        items: gold details.
+        reqs: judge requests.
+        got: judge answers by key.
+        k: detail key.
+        ok: rows the judge answered.
+        sp: split name.
+        g: rows of one split.
+        label: description of an error type.
+        h: the human decision of that error type.
+        j: the judge decision of that error type.
+        bad: rows with that error.
+        r: one error row.
+    """
     items = gold_items()
     reqs = run_judge(items, cfg, batch)
     got = decisions(reqs, llm.load_responses("opus"))
@@ -118,6 +218,21 @@ def validate(cfg, batch):
 
 
 def build(cfg):
+    """Takes:
+        cfg: dict, the expansion config.
+    Returns:
+        Nothing.
+    Purpose:
+        Writes data/expansion/silver_eligibility.csv: identity-related clusters are excluded by rule, the rest take the judge decision.
+    Variables:
+        items: silver details.
+        reqs: judge requests.
+        got: judge answers by key.
+        rows: output rows.
+        r: one silver detail.
+        out: the output table.
+        s: the include decisions of one cluster, a lambda argument.
+    """
     items = silver_items()
     reqs = requests(items, dict(cfg["models"]["opus"], alias="opus"))
     got = decisions(reqs, llm.load_responses("opus"))
@@ -137,6 +252,17 @@ def build(cfg):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Reads the action (validate, run or build) from the command line and runs it.
+    Variables:
+        ap: the argument parser.
+        args: the parsed arguments.
+        cfg: the expansion config.
+    """
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["validate", "run", "build"])
     ap.add_argument("--batch", action="store_true")

@@ -1,3 +1,16 @@
+"""Checks how silver notes are picked, gated, merged and written in the notes data expansion.
+
+This file belongs to the notes data expansion (silver notes from transcripts). It uses one invented
+interview text and fake model answers to check that only the narrator's own words, quoted exactly,
+are kept, that runs are merged without losing or repeating passages, and that silver notes are
+re-checked and never written under data/raw. It reads the real manifest and sheet header once and
+writes only to temporary folders. No model is called.
+
+Names:
+    TEXT: the invented interview text with an interviewer, another speaker and the narrator.
+    NARRATOR: (start, end) of the narrator's turn inside TEXT.
+    QUOTES: quotes a fake model returns, some exact, some not.
+"""
 import importlib.util
 
 import pandas as pd
@@ -15,6 +28,16 @@ QUOTES = ["They, them.", "Your pronouns?", "I'm Alex.", "not now. NYC TOHP Trans
 
 
 def script(name):
+    """Takes:
+        name: file stem of a script inside the repository scripts folder.
+    Returns:
+        The loaded module object for that script.
+    Purpose:
+        Loads a script by path so its functions can be called in tests.
+    Variables:
+        spec: import spec built from the script path.
+        module: the new module made from the spec and executed.
+    """
     spec = importlib.util.spec_from_file_location(name, C.ROOT / "scripts" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -23,6 +46,17 @@ def script(name):
 
 @pytest.fixture
 def interview(monkeypatch):
+    """Takes:
+        monkeypatch: pytest tool used to replace the transcript and narrator turn lookups.
+    Returns:
+        A pair: a list with one fake model request and a list with its fake response.
+    Purpose:
+        Makes the collection module read the invented interview and gives a fake model answer with the QUOTES.
+    Variables:
+        reqs: the fake request list.
+        responses: the fake response list.
+        q: one quote from QUOTES.
+    """
     monkeypatch.setattr(C, "transcript", lambda narrator: (TEXT, *T.fold_with_map(TEXT)))
     monkeypatch.setattr(C, "narrator_turns", lambda narrator: (NARRATOR,))
     reqs = [dict(id="r1", pipeline="P0", narrator="N", group="all", sample=0, model={"alias": "opus"})]
@@ -31,6 +65,7 @@ def interview(monkeypatch):
 
 
 def test_the_narrator_turn_gate_keeps_only_the_narrators_own_words_quoted_exactly(interview):
+    """Checks that the narrator turn gate keeps only the narrator's own words quoted exactly and drops other speakers and inexact quotes."""
     kept, dropped = C.picks(*interview, narrator_only=True)
     assert set(kept["quote"]) == {"they, them.", "I’m Alex."}  # the narrator's later "they, them.", not Pritykin's
     assert all(TEXT[s:e] == q for s, e, q in zip(kept["start"], kept["end"], kept["quote"]))
@@ -41,6 +76,7 @@ def test_the_narrator_turn_gate_keeps_only_the_narrators_own_words_quoted_exactl
 
 
 def test_another_speakers_label_inside_a_narrator_turn_cuts_it(tmp_path, monkeypatch):
+    """Checks that another speaker's label inside a narrator turn cuts the turn so that speaker's words are left out."""
     text = ("Jones-Williams: Go on.\n\nMolinari: He jumped off the Verrazano- Jones-Williams: Oh my god. Molinari: "
             "Several years before.\n")
     (tmp_path / "turns").mkdir()
@@ -59,6 +95,7 @@ def test_another_speakers_label_inside_a_narrator_turn_cuts_it(tmp_path, monkeyp
 
 
 def test_candidates_are_the_manifests_plain_candidates():
+    """Checks that the candidates group matches the manifest and that a non-expansion narrator stops the build with SystemExit."""
     names = C.narrators(["candidates"])
     assert len(names) == 31 and "Dean Spade" in names
     assert not {"Emmy Pritykin", "Chelsea Goodwin", "Barms", "Christy Road Carrera"} & set(names)
@@ -69,6 +106,7 @@ def test_candidates_are_the_manifests_plain_candidates():
 
 
 def test_run_collection_writes_gated_picks_to_out_for_model_and_voted_pipelines(interview, tmp_path, monkeypatch):
+    """Checks that the collection script writes gated picks to the chosen folder for model pipelines and for the voted P5 pipeline."""
     rc = script("run_collection")
     reqs, responses = interview
     monkeypatch.setattr(rc, "build", lambda *args: reqs)
@@ -89,6 +127,7 @@ def test_run_collection_writes_gated_picks_to_out_for_model_and_voted_pipelines(
 
 
 def test_silver_notes_are_rechecked_and_never_written_under_data_raw(interview, tmp_path, monkeypatch):
+    """Checks that silver notes are re-checked against the transcript, record who found them, and are refused under data/raw."""
     be = script("build_expansion")
     monkeypatch.setattr(be, "turns", lambda narrator: pd.DataFrame(
         dict(label=["Burrus"], role=["narrator"], start=[NARRATOR[0]], end=[NARRATOR[1]])))
@@ -110,6 +149,7 @@ def test_silver_notes_are_rechecked_and_never_written_under_data_raw(interview, 
 
 
 def test_the_gate_for_spans_keeps_only_narrator_speech_quoted_exactly(interview):
+    """Checks that the span gate keeps only narrator speech quoted exactly and still returns a full table when nothing is left."""
     start = TEXT.index("I’m Alex.")
     spans = pd.DataFrame(dict(narrator="N", start=[start, TEXT.index("They, them."), TEXT.index("not now.")],
                               end=[start + 9, TEXT.index("They, them.") + 11, TEXT.index("Burris") + 6],
@@ -121,6 +161,7 @@ def test_the_gate_for_spans_keeps_only_narrator_speech_quoted_exactly(interview)
 
 
 def test_the_merge_takes_spans_from_one_run_and_clusters_from_the_other_and_ranks_shared_spans_first():
+    """Checks that the merge takes spans from one run and clusters from the other and ranks spans found by both runs first."""
     p0 = pd.DataFrame(dict(narrator="N", start=[10, 100], end=[30, 120], quote=["a short", "only p0"],
                            cluster=["Age", "Race"], score=[1.0, 0.5], request=["r1", "r2"]))
     p5 = pd.DataFrame(dict(narrator="N", start=[8, 200], end=[40, 220], quote=["a longer one", "only p5"],
@@ -134,6 +175,7 @@ def test_the_merge_takes_spans_from_one_run_and_clusters_from_the_other_and_rank
 
 
 def test_the_merge_keeps_every_distinct_passage_and_never_repeats_one():
+    """Checks that the merge keeps every distinct passage, loses none and repeats none when one long quote covers several short ones."""
     # One long P0 quote covers two separate P5 quotes (Abigail Thomas's case): both P5 quotes stay, with P0's cluster.
     p0 = pd.DataFrame(dict(narrator="N", start=[1091, 5000], end=[1260, 5100], quote=["long", "inside"],
                            cluster=["Identity Self-Description", "Age"], score=[1.0, 0.9], request=["r1", "r2"]))
@@ -149,6 +191,7 @@ def test_the_merge_keeps_every_distinct_passage_and_never_repeats_one():
 
 
 def test_rule_6_3_ties_count_overlapping_intervals_among_runs_that_pass_kappa():
+    """Checks that rule 6.3 counts ties by overlapping intervals among runs that pass the kappa threshold only."""
     dp = script("decide_pipeline")
     summary = pd.DataFrame(dict(run=list("ABCDE"), cluster_kappa=[0.7, 0.7, 0.7, 0.7, 0.5], semantic_recall_cap3=[
         "0.800 [0.750, 0.850]", "0.760 [0.700, 0.800]", "0.700 [0.600, 0.760]", "0.600 [0.500, 0.700]",
@@ -160,6 +203,7 @@ def test_rule_6_3_ties_count_overlapping_intervals_among_runs_that_pass_kappa():
 
 
 def test_the_layout_matches_the_hand_picked_notes_with_labels_from_the_teams_narrator_doc(tmp_path, monkeypatch):
+    """Checks that the silver sheet layout matches the hand-picked notes with labels from the narrator document and that an unmapped label stops with SystemExit."""
     from averagemeout.data import read_csv_exact
     be = script("build_expansion")
     assert be.STANDARD == list(read_csv_exact(C.ROOT / "data" / "raw" / "sheet1.csv").columns)
@@ -181,6 +225,7 @@ def test_the_layout_matches_the_hand_picked_notes_with_labels_from_the_teams_nar
 
 
 def test_unusable_notes_are_dropped_but_inserted_i_brackets_stay(tmp_path, monkeypatch):
+    """Checks that listed and unusable notes are dropped while notes with an inserted [I] are kept."""
     be = script("build_expansion")
     listed = tmp_path / "excluded.csv"
     listed.write_text("narrator,start,end,note,reason\nA,1,5,\"Yeah, pretty young.\",x\n", encoding="utf-8")

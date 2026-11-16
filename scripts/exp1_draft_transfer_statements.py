@@ -1,9 +1,16 @@
-"""Writes data/calibration/identity_axes_transfer_draft.csv: assistant-drafted statements for a TEST-ONLY transfer check
-of Experiment 1's manhood/womanhood measurements (never used to fit). They cover what the 84 explicit calibration
-statements do not: trans-specific and partially specified wording, self-versus-other statements, on-topic statements
-that say nothing about gender, and oral-history-style implicit wording. All rows start pending (review in the
-calibration workbook, scripts/review_tables.py). Relations follow data/calibration/identity_axes_README.md: a statement
-affirming one axis does not exclude the other (unspecified); wording whose meaning is open is marked unclear."""
+"""Write the draft CSV of statements for a test-only transfer check of the Experiment 1 manhood and womanhood measurements.
+
+This is a data-preparation step of Experiment 1 (representation comparison: manhood and womanhood measurements fitted on calibration statements).
+The statements were drafted by an assistant and are never used to fit anything. They cover what the 84 explicit calibration statements do not:
+trans-specific and partly specified wording, self versus other statements, on-topic statements that say nothing about gender, and oral-history style wording.
+The statements are written in this file (ROWS); nothing is read from disk. The output is data/calibration/identity_axes_transfer_draft.csv, where every row starts as pending
+and is reviewed in the calibration workbook (scripts/review_tables.py). Relations follow data/calibration/identity_axes_README.md:
+affirming one axis does not exclude the other (unspecified), and wording whose meaning is open is marked unclear.
+Names:
+    OUT: the output CSV path.
+    A, X, U, Q: relation labels affirmed, excluded, unspecified and unclear.
+    ROWS: the drafted statements, each with its kind, relations, evidence words and a reviewer note.
+"""
 import csv
 from pathlib import Path
 
@@ -59,6 +66,27 @@ ROWS = [
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Writes every drafted statement to the draft CSV with its relations and a pending review status.
+    Errors:
+        AssertionError when an evidence phrase is not found inside its statement; it stops the run.
+    Variables:
+        cols: the CSV column names.
+        f: the open output file.
+        w: the CSV writer.
+        kind: statement type.
+        text: the statement.
+        mr: manhood relation.
+        wr: womanhood relation.
+        me: manhood evidence words.
+        we: womanhood evidence words.
+        note: note for the reviewer.
+        ev: one evidence phrase being checked.
+    """
     cols = ["text_id", "text", "kind", "manhood_relation", "womanhood_relation", "manhood_evidence",
             "womanhood_evidence", "review_status", "note", "source"]
     with open(OUT, "w", newline="", encoding="utf-8") as f:

@@ -1,4 +1,11 @@
-"""Shared provenance checks for the explicit two-axis comparison."""
+"""Checks that Experiment 1 reuses the original frozen probe site and calibration file.
+
+This is shared code for Experiment 1 (representation comparison: manhood and womanhood
+measurements fitted on calibration statements). A probe is a small model trained on the
+numbers the network holds for a text at one layer (its activations); the site is that layer plus the token position, and
+frozen means it was chosen once earlier and is never chosen again. It reads the saved site and probe files from
+a probe folder, and returns the site, the loaded probe and a file-hash record.
+"""
 import json
 from pathlib import Path
 
@@ -7,7 +14,20 @@ from averagemeout.data import CALIBRATION, file_sha256, load_config
 
 
 def frozen_site(cfg, probe_dir):
-    """Reuse the original frozen site; never reselect it on the new test set."""
+    """Takes:
+        cfg: run configuration dict; its "model" entry must match the frozen probe's model.
+        probe_dir: folder holding site.json, binary.npz and config.yaml of the original probe.
+    Returns:
+        Tuple (site dict, loaded binary probe, dict from the labels site, binary_probe and original_probe_config to each file's SHA-256 hash).
+    Purpose:
+        Reuses the original frozen site and never reselects it on the new test set.
+    Errors:
+        ValueError when the site is not a frozen prompt_end layer, the model differs, or the
+        calibration file changed since site selection; each stops the run.
+    Variables:
+        paths: name to file path for the three frozen probe files.
+        site: contents of site.json.
+    """
     probe_dir = Path(probe_dir)
     paths = {"site": probe_dir / "site.json", "binary_probe": probe_dir / "binary.npz",
              "original_probe_config": probe_dir / "config.yaml"}

@@ -1,13 +1,12 @@
-"""Score pipelines' picks against the hand-picked notes (docs/data_expansion.md, section 5) for dev or test narrators.
-
-Reads outputs/collection/picks/<pipeline>_<model>.csv and, when present, judge decisions in
-outputs/collection/judged.csv with each run's candidate pairs in judge_candidates.csv (judge_collection.py run).
-For runs a person fully checked (data/expansion/fallback_check_N.csv, judge_collection.py fallback), the person's
-labels replace the judge's answers on the pairs it accepted. Writes outputs/collection_eval/<split>/:
-summary.csv (one row per run, with cluster agreement), per_narrator.csv, by_group.csv (recall per identity group),
-comparisons.csv (the top run against each other run: paired sign-flip tests, Holm-corrected) and clusters/<run>.json.
-On the test split it ends by flagging the top run and any run within 5 points of it that a person hasn't fully checked.
-"""
+"""Scores each pipeline's picks against the hand-picked notes for the notes data expansion (silver notes from transcripts), on the dev or test narrators.
+It reads outputs/collection/picks/<pipeline>_<model>.csv and, when present, the judge decisions in outputs/collection/judged.csv with judge_candidates.csv (from judge_collection.py).
+Where a person fully checked a run (data/expansion/fallback_check_N.csv), the person's labels replace the judge's answers on the pairs the judge accepted.
+It writes outputs/collection_eval/<split>/: summary.csv (one row per run), per_narrator.csv, by_group.csv (recall per identity group), comparisons.csv (the top run against each other run, with a per-narrator significance test and a correction for making several comparisons) and clusters/<run>.json.
+On the test split it ends by flagging the top run and any run within 5 points of it that a person has not fully checked.
+Names:
+    PICKS: folder with the picks files.
+    OUT: folder for the scores.
+    CHECKS: folder with the person label sheets."""
 import argparse
 import json
 import re
@@ -24,14 +23,37 @@ CHECKS = ROOT / "data" / "expansion"
 
 
 def judge_answers(folder=OUTPUTS / "collection"):
-    """{(narrator, start, end, sheet_row): the judge's same-fact answer}."""
+    """Takes:
+        folder: the folder holding judged.csv.
+    Returns:
+        A dict {(narrator, start, end, sheet_row): True or False}, the judge's same-fact answer.
+    Purpose:
+        Reads the judge's decisions from judged.csv.
+    Variables:
+        j: the judged table.
+        t: a pair key.
+        f: the stored answer."""
     j = pd.read_csv(folder / "judged.csv")
     return {t: str(f).lower() in ("true", "yes", "1")
             for t, f in zip(zip(j["narrator"], j["start"], j["end"], j["sheet_row"]), j["same_fact"])}
 
 
 def person_labels(checks=CHECKS):
-    """{pair: same fact?} from the labeled rows of every person check of the judge (fallback_check_N.csv)."""
+    """Takes:
+        checks: the folder with fallback_check_N.csv files.
+    Returns:
+        A dict {pair: True if same fact} from the labeled rows of every person check of the judge.
+    Purpose:
+        Collects people's labels; files whose names are not exactly fallback_check_N.csv (card sheets and other copies) are skipped.
+    Variables:
+        out: the labels collected so far.
+        path: one candidate file.
+        df: the sheet, keeping only answered rows.
+        n: narrator.
+        s: start.
+        e: end.
+        r: sheet_row.
+        f: the person's answer text."""
     out = {}
     for path in sorted(checks.glob("fallback_check_*.csv")):
         if not re.fullmatch(r"fallback_check_\d+\.csv", path.name):
@@ -44,7 +66,16 @@ def person_labels(checks=CHECKS):
 
 
 def _runs(folder, narrators):
-    """{(run, sample): that run's own candidate pairs}, limited to `narrators` when given."""
+    """Takes:
+        folder: the folder holding judge_candidates.csv.
+        narrators: the narrators to keep, or None for all.
+    Returns:
+        A dict {(run, sample): set of that run's own candidate pairs}.
+    Purpose:
+        Groups the candidate pairs by run and sample.
+    Variables:
+        c: the candidates table.
+        part: the candidates of one run and sample."""
     c = pd.read_csv(folder / "judge_candidates.csv")
     if narrators is not None:
         c = c[c["narrator"].isin(narrators)]
@@ -53,10 +84,23 @@ def _runs(folder, narrators):
 
 
 def judged(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
-    """{(run, sample): the same-fact pairs among that run's own candidates}, so a run's semantic score never depends on
-    which other runs were judged. For a run whose every judge-accepted pair a person checked (section 8's fallback),
-    the person's labels decide those pairs; every other run keeps the judge's answers. Labels on pairs the judge
-    rejected (the decoys) never change a score: they only measure how often the judge misses a match."""
+    """Takes:
+        folder: the folder with judged.csv and judge_candidates.csv.
+        checks: the folder with person label sheets.
+        narrators: the narrators to keep, or None for all.
+    Returns:
+        A dict {(run, sample): frozenset of the same-fact pairs among that run's own candidates}; an empty dict if the files are missing.
+    Purpose:
+        Gives each run's semantic matches, so a run's score never depends on which other runs were judged. For a run whose every judge-accepted pair a person checked (section 8's fallback), the person's labels decide those pairs; other runs keep the judge's answers. Labels on pairs the judge rejected (the decoys) never change a score: they only measure how often the judge misses a match.
+    Variables:
+        judge: the judge's answers.
+        person: the people's labels.
+        out: the result being built.
+        key: a (run, sample) pair.
+        own: that run's candidate pairs.
+        accepted: the pairs the judge accepted.
+        full: True when a person labeled every accepted pair.
+        t: a pair key."""
     if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
         return {}
     judge, person = judge_answers(folder), person_labels(checks)
@@ -69,8 +113,21 @@ def judged(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
 
 
 def person_checked(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
-    """{(run, sample): (pairs the judge accepted among the run's own candidates, how many of them a person labeled)}.
-    A run whose two counts are equal is scored from people's labels."""
+    """Takes:
+        folder: the folder with judged.csv and judge_candidates.csv.
+        checks: the folder with person label sheets.
+        narrators: the narrators to keep, or None for all.
+    Returns:
+        A dict {(run, sample): (number of pairs the judge accepted among its own candidates, how many of them a person labeled)}; an empty dict if the files are missing.
+    Purpose:
+        Shows how far each run's person check has got. A run whose two counts are equal is scored from people's labels.
+    Variables:
+        judge: the judge's answers.
+        person: the people's labels.
+        key: a (run, sample) pair.
+        own: that run's candidate pairs.
+        acc: the pairs the judge accepted.
+        t: a pair key."""
     if not (folder / "judged.csv").exists() or not (folder / "judge_candidates.csv").exists():
         return {}
     judge, person = judge_answers(folder), person_labels(checks)
@@ -79,7 +136,22 @@ def person_checked(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None)
 
 
 def judge_vs_person(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None):
-    """How the judge's answers compare with people's labels on the pairs a person checked."""
+    """Takes:
+        folder: the folder with judged.csv.
+        checks: the folder with person label sheets.
+        narrators: the narrators to keep, or None for all.
+    Returns:
+        A dict with accepted_checked, accepted_confirmed, rejected_checked and rejected_but_same_fact counts; an empty dict if judged.csv is missing.
+    Purpose:
+        Compares the judge's answers with people's labels on the pairs a person checked.
+    Variables:
+        judge: the judge's answers.
+        person: the people's labels.
+        t: a pair key.
+        v: a label.
+        acc: people's labels on pairs the judge accepted.
+        rej: people's labels on pairs the judge rejected.
+        same: one person's label."""
     if not (folder / "judged.csv").exists():
         return {}
     judge, person = judge_answers(folder), person_labels(checks)
@@ -91,8 +163,20 @@ def judge_vs_person(folder=OUTPUTS / "collection", checks=CHECKS, narrators=None
 
 
 def clusters(picks, gold, judged=frozenset()):
-    """Cluster agreement (metric 3) on the hand-picked notes a run found: each matched note's team cluster against the
-    cluster of the highest-scored capped pick that matched it. Notes the run missed are not counted."""
+    """Takes:
+        picks: one run's picks.
+        gold: the hand-picked notes.
+        judged: the semantic matches for this run (default none).
+    Returns:
+        A dict with matched_notes and the cluster agreement scores, or None if no note was matched.
+    Purpose:
+        Measures cluster agreement (metric 3) on the notes a run found: each matched note's team cluster against the cluster of the highest-scored capped pick that matched it. Notes the run missed are not counted.
+    Variables:
+        top: the run's capped picks.
+        best: for each matched note, the index of its best pick.
+        i: the index of a pick.
+        row: the sheet_row of a note.
+        true: the team clusters of the matched notes."""
     top = E.capped(picks, gold, 3)
     best = {}
     for i, row in E.matches(top, gold, judged)["semantic"]:
@@ -106,7 +190,15 @@ def clusters(picks, gold, judged=frozenset()):
 
 
 def by_group(first):
-    """Mean per-narrator recall of each run's first sample (cap 3x) within each identity group of the manifest."""
+    """Takes:
+        first: per-narrator scores of each run's first sample (cap 3x), with a narrator and run column.
+    Returns:
+        A DataFrame with the mean recall of each run within each identity group.
+    Purpose:
+        Reports recall by the identity group of the manifest.
+    Variables:
+        groups: the identity group of each narrator.
+        df: the scores with a group column."""
     groups = read_csv_exact(ROOT / "data" / "transcripts" / "manifest.csv").set_index("narrator")["group"]
     df = first.assign(group=first["narrator"].map(groups))
     return (df.groupby(["run", "group"]).agg(narrators=("narrator", "size"), notes=("notes", "sum"),
@@ -115,8 +207,20 @@ def by_group(first):
 
 
 def comparisons(first):
-    """The run with the highest mean semantic recall against every other run, on the narrators both scored: mean
-    difference, paired sign-flip p-value and Holm-adjusted p-value (section 5); 5 points is the smallest meaningful gap."""
+    """Takes:
+        first: per-narrator scores of each run's first sample (cap 3x).
+    Returns:
+        A DataFrame with, for the top run against each other run: narrators, mean difference, sign-flip p-value, Holm p-value and within_5_points.
+    Purpose:
+        Compares the run with the highest mean semantic recall against every other run, on the narrators both scored (section 5); 5 points is the smallest meaningful gap.
+    Variables:
+        wide: semantic recall with one row per narrator and one column per run.
+        top: the name of the top run.
+        rows: the output rows.
+        run: another run.
+        both: narrators scored by both runs.
+        out: the comparison table.
+        adjusted: Holm-adjusted p-values by run."""
     wide = first.pivot(index="narrator", columns="run", values="semantic_recall")
     top = wide.mean().idxmax()
     rows = []
@@ -133,9 +237,21 @@ def comparisons(first):
 
 
 def person_check_flags(status, comps, split):
-    """Section 8: the judge missed 90% in round 3, so on the test narrators the top run and every run within 5 points
-    of it are scored from people's labels once a person has labeled every pair the judge accepted for them. One line
-    per such run that isn't there yet; status is {run: (judge-accepted pairs, how many a person labeled)}."""
+    """Takes:
+        status: a dict {run: (judge-accepted pairs, how many a person labeled)}.
+        comps: the comparisons table.
+        split: "dev" or "test".
+    Returns:
+        A list of text lines; empty unless the split is test and some run still needs checking.
+    Purpose:
+        Section 8: the judge missed 90 percent in round 3, so on the test narrators the top run and every run within 5 points of it are scored from people's labels once a person has labeled every pair the judge accepted for them. It gives one line per run that is not there yet.
+    Variables:
+        top: the top run.
+        close: runs within 5 points of the top run.
+        lines: the output lines.
+        run: a run name.
+        accepted: pairs the judge accepted.
+        labeled: how many of them a person labeled."""
     if split != "test":
         return []
     top = comps["top"].iloc[0] if len(comps) else next(iter(status), None)
@@ -151,7 +267,19 @@ def person_check_flags(status, comps, split):
 
 
 def bias(picks, gold):
-    """Picks per note, quote length, cluster mix (JSD vs. the team's) and transcript position, pooled over narrators."""
+    """Takes:
+        picks: one run's picks.
+        gold: the hand-picked notes.
+    Returns:
+        A dict of picks per note, median quote and note length in words, cluster-mix JSD and transcript position deciles of picks and of notes.
+    Purpose:
+        Measures how the picks differ from the team's notes, pooled over narrators. JSD is the Jensen-Shannon divergence of the cluster counts.
+    Variables:
+        lengths: transcript length of each narrator.
+        n: a narrator name.
+        counts: cluster counts of the picks and of the notes.
+        c: a cluster name.
+        linked: notes that have a source span."""
     lengths = {n: len(C.transcript(n)[0]) for n in gold["narrator"].unique()}
     counts = [(picks["cluster"] == c).sum() for c in C.CLUSTERS], [(gold["cluster"] == c).sum() for c in C.CLUSTERS]
     linked = gold[gold["start"] >= 0]
@@ -164,6 +292,48 @@ def bias(picks, gold):
 
 
 def main():
+    """Takes:
+        Nothing.
+    Returns:
+        Nothing.
+    Purpose:
+        Scores every picks file for the chosen split, writes the tables in outputs/collection_eval/<split>/ and prints a summary and any person-check flags.
+    Variables:
+        ap: the argument parser.
+        gold: the hand-picked notes for the split.
+        names: the narrators of the split.
+        pairs: each run's semantic matches.
+        checked: each run's person-check counts.
+        rows: one summary row per run.
+        per_narrator: score tables to join.
+        agreement: cluster agreement per run.
+        status: person-check counts per run.
+        comps: the comparison table.
+        path: one picks file.
+        picks: that file's picks.
+        g: the notes of the narrators in these picks.
+        row: the summary row being built.
+        sample: a sample index.
+        part: picks of one sample or one narrator.
+        mult: the cap multiple (3 or 1).
+        s: a score table.
+        kind: strict or semantic.
+        col: the score column name.
+        mean: bootstrap mean.
+        lo: lower end of the interval.
+        hi: upper end of the interval.
+        ident: the notes in the identity self-description cluster.
+        first: the first sample index, or the scores of each run's first sample.
+        a: cluster agreement of one run.
+        r: one sample's picks.
+        k: a summary key.
+        v: a summary value.
+        out: the output folder.
+        everything: all score tables joined.
+        run: a run name.
+        versus: counts comparing the judge with people.
+        line: one flag line.
+        _: an unused part of a tuple."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     args = ap.parse_args()

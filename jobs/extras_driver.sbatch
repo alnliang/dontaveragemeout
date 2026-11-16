@@ -6,7 +6,9 @@
 #SBATCH --time=2-00:00:00
 #SBATCH -J pl-extras
 #SBATCH --output=slurm-%j.out
-# Driver + CPU finalize of the extra runs (pronouns, detail-only); see scripts/extras_driver.sh.
+# This job runs the driver and the CPU finalize step of the extra runs (pronoun and detail-only inputs that support Experiments 1 and 2).
+# It sets HF_HOME (the model cache), moves to the submit folder, activates the virtual environment and runs scripts/extras_driver.sh.
+# Input is the main pipeline's outputs; output is the extra runs under outputs/experiments and the files in outputs/pipeline.
 # Usage (repo root, HF_HOME exported): sbatch --export=ALL jobs/extras_driver.sbatch
 set -uo pipefail
 export HF_HOME="${HF_HOME:-/project2/vsharan_1986/aqliang/hf}"

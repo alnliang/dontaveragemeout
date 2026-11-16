@@ -7,7 +7,9 @@
 #SBATCH --time=00:59:00
 #SBATCH --job-name=pl-pronouns
 #SBATCH --output=slurm-%j.out
-# Supporting pronoun run (about 54 short texts, three splits). Resumable; a finished split exits at once.
+# CARC job for the pronoun supporting run of Experiment 1 (representation comparison: manhood and womanhood measurements fitted on calibration statements).
+# It runs scripts/extract_experiment_activations.py on one GPU for the dev, heldout and silver splits (about 54 short texts in all) to save model activations.
+# Output goes to outputs/activations/experiments/pronouns_<split> and outputs/experiments/pronouns_<split>. It is resumable with a 900 second budget per split, and a finished split exits at once.
 set -euo pipefail
 : "${HF_HOME:?set HF_HOME to the cache that holds Qwen/Qwen3-8B}"
 export HF_HUB_OFFLINE=1

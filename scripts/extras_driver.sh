@@ -1,8 +1,11 @@
 #!/bin/bash
-# Driver of the extra runs (pronouns, detail-only), CPU on `oneweek`. Same pattern as pipeline_driver.sh, but it
-# starts only after the main pipeline's 7 GPU outputs exist, so the main runs keep priority. Every 5 min it submits
-# one resumable debug chunk per unfinished run while fewer than 5 debug jobs exist; when all are complete it runs
-# scripts/extras_finalize.sh. Usage: sbatch jobs/extras_driver.sbatch
+# This script drives the extra runs, the pronoun and detail-only runs that support Experiments 1 and 2, on a CPU node (oneweek).
+# It uses the same pattern as pipeline_driver.sh, but it waits until the main pipeline's GPU outputs exist, so the main runs keep priority.
+# Every 5 minutes it submits one resumable debug chunk of scripts/extract_experiment_activations.py for each unfinished run,
+# while fewer than 5 debug jobs exist, and it counts submissions in outputs/pipeline/xsub-<name>.
+# When all runs are complete and the main pipeline has written outputs/pipeline/DONE.txt (its fitted axes are needed), it hands over to scripts/extras_finalize.sh. It logs to outputs/pipeline/extras_log.txt
+# and writes EXTRAS_FAILED.txt there if a run is still incomplete after 8 submissions.
+# Usage: sbatch jobs/extras_driver.sbatch
 set -uo pipefail
 P=outputs/pipeline; mkdir -p $P
 log() { echo "$(date +%FT%T) $*" | tee -a $P/extras_log.txt; }

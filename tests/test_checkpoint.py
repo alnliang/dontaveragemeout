@@ -1,4 +1,8 @@
-"""Resumable runs: a budget-limited run plus a resume gives the same files as one uninterrupted run."""
+"""This file checks the resume code in averagemeout/checkpoint.py, shared by the extraction runs of Experiment 1, Experiment 2 and probe-site calibration.
+A run with a time budget stops early and saves partial results, and a later run continues from them.
+The tests check that a stopped run and its resume give the same files as one uninterrupted run, that a different run cannot reuse a partial folder or a finished run, and that a foreign cache blocks a resume.
+A fake model and a fake clock are used, and all files are written inside temporary folders.
+"""
 import contextlib
 import io
 import json
@@ -19,13 +23,23 @@ from test_experiment_runner import load_script
 
 
 class PartialTests(unittest.TestCase):
+    """Holds the test of the Partial store and the budget loop."""
     def test_budget_stops_resumes_and_orders_by_request(self):
+        """Checks that a run stops when the budget is spent, that a resume does only the remaining texts, that results come back in the requested order, and that a different run signature is refused."""
         with tempfile.TemporaryDirectory() as tmp:
             sig = {"split": "dev"}
             items = [(f"t{i}", f"x{i}") for i in range(7)]
             seen = []
 
             def compute(tid, text):
+                """Takes:
+                    tid: text id.
+                    text: the text; unused here.
+                Returns:
+                    A tuple of a row dict and a vector for the text.
+                Purpose:
+                    Stands in for the real model step and records which text ids were computed.
+                """
                 seen.append(tid)
                 return {"text_id": tid}, np.full(3, float(tid[1:]))
 
@@ -35,6 +49,14 @@ class PartialTests(unittest.TestCase):
             calls = {"n": 0}
 
             def limited(tid, text):
+                """Takes:
+                    tid: text id.
+                    text: the text.
+                Returns:
+                    The result of compute for the text.
+                Purpose:
+                    Counts how many texts were computed so the fake clock can run out after three.
+                """
                 calls["n"] += 1
                 return compute(tid, text)
 
@@ -56,7 +78,9 @@ class PartialTests(unittest.TestCase):
 
 
 class ResumeEqualsOneRunTests(unittest.TestCase):
+    """Holds the test that a resumed extraction run equals a single run."""
     def test_extraction_split_run_equals_single_run(self):
+        """Checks that a run stopped by its budget and resumed writes the same files as one full run, that a finished run is not repeated, that a different run is refused, and that a run killed before the completion marker is finished by the next run."""
         fake = types.ModuleType("averagemeout.model")
         fake.BARE = "{message}"
         fake.load = lambda cfg: (None, None)
@@ -120,7 +144,9 @@ class ResumeEqualsOneRunTests(unittest.TestCase):
 
 
 class CacheOwnershipTests(unittest.TestCase):
+    """Holds the test of the check that a cache folder belongs to the run."""
     def test_foreign_cache_blocks_resume(self):
+        """Checks that a cache from another set, limit or list of texts raises FileExistsError, while an empty, missing or matching cache is accepted."""
         import pandas as pd
         with tempfile.TemporaryDirectory() as tmp:
             cache = Path(tmp) / "c"
@@ -142,6 +168,13 @@ class CacheOwnershipTests(unittest.TestCase):
 
 
 def _first_npy(path):
+    """Takes:
+        path: folder to look in.
+    Returns:
+        The array in the first .npy file of the folder, in sorted order.
+    Purpose:
+        Loads a cached vector file whose name is not known in the test.
+    """
     return np.load(sorted(Path(path).glob("*.npy"))[0])
 
 

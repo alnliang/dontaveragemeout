@@ -1,10 +1,10 @@
 #!/bin/bash
-# Driver of the automatic pipeline (CPU, runs for days on `oneweek`). The debug QOS allows 5 submitted jobs per user,
-# so instead of queueing everything it keeps the debug queue topped up: every 5 min, for each run that is not
-# complete and has no active job, submit one resumable debug chunk (order: heldout pairs, heldout combinations,
-# silver pairs, silver combinations, then anything missing for axis/dev). When all 7 outputs are complete it runs
-# scripts/pipeline_finalize.sh. Usage: sbatch jobs/pipeline_driver.sbatch [LEGACY_JOB_ID ...]  (jobs queued by hand for
-# axis/dev; the driver does not resubmit those runs while any of these ids is still queued or running).
+# Keeps the automatic pipeline running: it submits the GPU jobs that make the activations for Experiment 1 and Experiment 2, then starts the final analysis.
+# It runs on the CPU for days on the "oneweek" queue. The "debug" queue allows only 5 submitted jobs per user, so every 5 minutes the driver tops it up instead of queueing everything.
+# For each of the 7 runs that is not complete and has no active job, it submits one resumable debug chunk. Order: heldout pairs, heldout combinations, silver pairs, silver combinations, then anything missing for axis and dev.
+# A run is complete when its marker file exists (listed in RUNS). When all 7 are complete it hands over to scripts/pipeline_finalize.sh.
+# Usage: sbatch jobs/pipeline_driver.sbatch [LEGACY_JOB_ID ...]. The ids are jobs queued by hand for axis and dev; the driver does not resubmit those runs while any of them is queued or running.
+# Output: outputs/pipeline/log.txt, jobs.txt, sub-<run> counters, and FAILED.txt if a run is still incomplete after the maximum number of submissions.
 set -uo pipefail
 P=outputs/pipeline; mkdir -p $P
 log() { echo "$(date +%FT%T) $*" | tee -a $P/log.txt; }
