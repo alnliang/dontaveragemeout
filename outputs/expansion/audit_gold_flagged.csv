@@ -1,0 +1,134 @@
+narrator,note,cluster,decision,category,reason
+Abigail Thomas,I am 46—I’ll be 47 this August.,Age,split,multi_fact,The note makes two claims: the current age and the coming birthday. Only the strict current age is kept.
+Abigail Thomas,"when I was nine, I snuck into [my sister's] room, and I tried on her bathing suit...",Gender Expression/Social Experiments,split,multi_fact,The note describes two events: sneaking into the room and trying on the bathing suit.
+Abigail Thomas,"My gender pronoun traditionally is she/her, but I can also go by they/them and xie/xem/xir.",Pronouns,split,multi_fact,The note makes two claims: the narrator's main pronouns and the other pronouns they accept.
+Abigail Thomas,I'm reading trans literature and watching trans media and acting that I enjoy and wish I'd discovered years ago.,Representation/Influence,split,multi_fact,The note joins several activities and a wish in one sentence.
+Abigail Thomas,"In my youth, Darth Vader was the only fictional character I looked up to, which may sound messed up.",Representation/Influence,split,multi_fact,The note joins a fact with a reaction to it. Only the fact is kept.
+Abigail Thomas,"Sometimes I wake up gay, sometimes I wake up bi, pan, aromantic, asexual, homoromantic asexual...",Sexual Orientation,split,multi_fact,The note states several separate orientation claims.
+Abigail Thomas,"I’ve gotten SRS, my hormones, I’m transitioning well.",Transitioning,split,multi_fact,"The note makes three claims: surgery, hormones and how the transition is going."
+Aelita Parizek,People thought I was weird,Alienation/Isolation/Bullying,drop,other_person,"The subject is other people and what they thought, not the narrator."
+Aelita Parizek,When I was in high school I wanted to be a photographer—question mark.,Career/Work,drop,unclear,The 'question mark' marks the claim as hedged and uncertain.
+Aelita Parizek,"I make fake cysts and have recently put them on my skin, trying to make realistic-looking flesh around them. I also put them in fabric or fake fur, then cut them open and squeeze stuff out.",Career/Work,split,multi_fact,Several separate activities in one note.
+Aelita Parizek,I have a good radio voice,Fashion/Appearance,drop,no_fact,A self-assessment opinion rather than a fact.
+Aelita Parizek,"Apart from this T bottle necklace, I only wear chain or hardware jewelry. The bottle feels like a fun secret.",Hobbies/Affinities,split,multi_fact,Jewelry habit plus a feeling about the bottle; only the jewelry fact holds.
+Aelita Parizek,"And then my mom moved me and my family to Oahu, Hawaii when I was ten.",Hometown,drop,other_person,The subject is the narrator's mom doing the moving.
+Aiden Simon,I used to sit and talk outside all night and drink cheap drinks with my friends,Hobbies/Affinities,split,multi_fact,"Two separate habits: talking outside all night, and drinking cheap drinks."
+Aiden Simon,I grew up primarily in Stanford but moved around between California and Connecticut a lot,Hometown,split,multi_fact,"Two claims: where the narrator mainly grew up, and moving around a lot."
+Aiden Simon,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",Media/Entertainment,split,multi_fact,"Two claims: working with the artist, and admiring her installations."
+Akasha Barker,"I was also smart, so people would try to have me do their homework and stuff.",Academics,split,multi_fact,"Joins a trait to a consequence, and the consequence is about other people, so only the trait is kept."
+Akasha Barker,"I was told I didn't talk for years. I wasn't interactive with people, kept to myself, and paid attention to certain things.",Alienation/Isolation/Bullying,split,multi_fact,Several claims. 'Paid attention to certain things' is too vague and is dropped.
+Akasha Barker,being social... [was] the most difficult part.,Alienation/Isolation/Bullying,drop,unclear,"It is not clear what 'the most difficult part' refers to, and no context is available to bracket it."
+Akasha Barker,"I was bullied because I was a nerd, from third
+grade on up.",Alienation/Isolation/Bullying,split,multi_fact,A fact plus its reason.
+Akasha Barker,"I was not interactive with other kids... I really
+didn’t have an interest for other people.",Alienation/Isolation/Bullying,split,multi_fact,Two separate states.
+Akasha Barker,"I was pointed out in class by some boys
+for being different, but I can’t remember different how.",Alienation/Isolation/Bullying,split,multi_fact,"The trailing memory hedge is a second claim and adds no fact, so it is cut."
+Akasha Barker,"It was really a close-knit neighborhood, of southerners, and I really like that about the
+neighborhood so growing up there",Community,drop,unclear,Mostly about the neighborhood. 'It' and 'that' cannot be clarified without context.
+Akasha Barker,"I didn’t want to be trans and a statistic, I wanted to be trans and
+help my community at the time.",Community,split,multi_fact,Two separate wishes.
+Akasha Barker,"Everything ""started to make sense"" once I found an LGBT youth center.",Community,split,multi_fact,An event plus a vague consequence. Only the concrete event is kept.
+Akasha Barker,Seeing transgender women being happy in transgender communities for the first time opened their eyes,Community,drop,unclear,"The third-person 'their' cannot be changed, so the subject is unclear."
+Akasha Barker,"We created these groups for people to come to.
+For girls to come to. Where there was no groups.",Community,drop,unclear,"A 'we' note. 'These groups' is unclear, and no context is available."
+Akasha Barker,"Felt like home at an LGBT community center, where people were comfortable with me",Community,split,multi_fact,A feeling plus a clause about other people. Only the narrator's part is kept.
+Akasha Barker,"Captivated by a queer person, drawn to their flamboyance",Gender Discovery,split,multi_fact,"Two claims. The second depends on 'their', so only the first is kept."
+Akasha Barker,"I realized that I was lacking in masculinity, in some type of way. That
+was in elementary school",Gender Discovery,split,unclear,Hedge removed. The time phrase stays attached to the fact.
+Akasha Barker,"I wasn’t so much feminine but I would
+do things with girls and boys",Gender Expression/Social Experiments,drop,unclear,A hedged and vague contrast with no concrete fact.
+Akasha Barker,"I don’t like masculine things too much, or I don’t want to be around other
+boys, I don’t want to be around other boys at all",Gender Expression/Social Experiments,split,multi_fact,Two separate dislikes.
+Akasha Barker,Got a lot of hobbies in order to take my mind off things,Hobbies/Affinities,split,multi_fact,A fact plus its reason. The reason is too vague alone.
+Akasha Barker,Wanted to go to Jones Beach,Hobbies/Affinities,drop,unclear,A wish with no subject or context.
+Akasha Barker,I played a lot of instruments and was in band at school,Hobbies/Affinities,split,multi_fact,Two activities.
+Akasha Barker,I moved to New York City with my mom at five and grew up in Brooklyn and New Jersey.,Hometown,split,multi_fact,Two events.
+Akasha Barker,"I would read all these books about sadness.
+Shakespeare was one of my favorite books to read",Representation/Influence,split,multi_fact,Two separate claims about reading.
+Akasha Barker,"I wrote the first trans brochure—trans resource brochure ever,
+no other organization had them.",Representation/Influence,split,multi_fact,The clause about other organizations is not about the narrator and is dropped.
+Akasha Barker,"I was scared to say anything, I mean I’ve even
+tried being in front of the cops",Safety Concerns,drop,unclear,"What the narrator was scared to say is unclear, and the second clause is incoherent."
+Akasha Barker,"I transitioned, immediately. And I started taking hormones, off the streets,
+immediately. I started taking shots, pills.",Transitioning,split,multi_fact,Three separate claims.
+Akasha Barker,Surgery for a hernia I was born with made me realize it was possible to change myself.,Transitioning,drop,multi_fact,"Bundles a birth condition, a surgery and a realization, with the surgery as subject. It cannot be split without rewording."
+Alexandra Burrus,I like the pushing and shoving but not the kicking and punching in mosh pits,Hobbies/Affinities,split,multi_fact,The note makes two claims: a like and a dislike.
+Allison Charde,"I used to think that that was so ugly in high school and
+that’s totally self-deprecation.",Alienation/Isolation/Bullying,drop,unclear,"'That' has no clear referent, and the note mixes two claims."
+Allison Charde,I was popular in high school because people were curious about me,Alienation/Isolation/Bullying,split,multi_fact,"A fact plus a reason. The reason is about other people, so only the narrator's fact is kept."
+Allison Charde,I think forums where people can discuss painful experiences and mental health issues are important.,Community,drop,no_fact,"An opinion or general statement, not a fact about the narrator."
+Allison Charde,I got on Tumblr because of Sam King,Community,split,multi_fact,A fact plus its reason. Only the narrator's own act is kept.
+Allison Charde,"I think that
+butch is probably the better word for me.",Fashion/Appearance,drop,unclear,"Hedged ('I think', 'probably') and compares to an unstated alternative."
+Allison Charde,"I'm from East Hampton, on Long Island, but not from a wealthy family.",Hometown,split,multi_fact,"Two claims: where the narrator is from, and their family's wealth."
+Allison Charde,"Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.",Identity Self-Description,drop,unclear,"Vague and hedged ('sort of', 'I don't know'); no concrete fact."
+Allison Charde,Being a white trans person affords me a lot more privilege than POC,Race,drop,no_fact,"A general statement or opinion about privilege, not a single fact about the narrator."
+Allison Charde,I just can't tolerate [most straight cis white men],Safety Concerns,drop,unclear,"The bracket holds identity words, which is not allowed, and the note depends on it. It is also an attitude rather than a safety fact."
+Alyssa Pariah,Only graduated because grades were fine,Academics,split,multi_fact,"A fact plus its reason ('because'), so it becomes two notes."
+Alyssa Pariah,Some female teachers protected me from bullies,Alienation/Isolation/Bullying,drop,other_person,"The subject is the teachers, not the narrator."
+Alyssa Pariah,I did sex work to get money for hormones and to survive,Career/Work,split,multi_fact,"Two separate reasons for the sex work, so one note per reason."
+Alyssa Pariah,"Could only go into the single restrooms at school, which were never convenient",Gender Expression/Social Experiments,split,multi_fact,Two claims. The second ('never convenient') is an opinion about the restrooms and is dropped; the fact about the narrator is kept.
+Alyssa Pariah,I hate chasers because they're predatory,Safety Concerns,split,multi_fact,A fact plus its reason. The reason is a general opinion about others and is dropped.
+Amanda Armstrong,"Somebody on the team found a sanitary pad in the locker room and sort of plastered it on
+my back as were walking out to the court.",Alienation/Isolation/Bullying,drop,other_person,"The subject is a teammate who acted, not the narrator."
+Amanda Armstrong,I used to be involved in sports but suddenly couldn't anymore early into high school,Hobbies/Affinities,split,multi_fact,Two claims: past involvement in sports and stopping in high school.
+Amaree Jael,my teachers would ask me to tutor other kids. I never said yes cause I knew the kids didn't like me,Academics,split,multi_fact,"Several claims. The teachers asking is about other people, and the reason clause is about the other kids, so both are dropped. Only the narrator's refusal is kept."
+Amaree Jael,"In elementary school, other kids said I acted or spoke too white. I tried to fit in, but it didn't work.",Alienation/Isolation/Bullying,split,multi_fact,"Several claims. What other kids said is about other people, and 'it didn't work' is vague, so both are dropped. The narrator's attempt to fit in is kept."
+Amaree Jael,I didn't do much as a kid,Alienation/Isolation/Bullying,drop,unclear,Too vague: no concrete fact.
+Amaree Jael,"Asking which communities they belong to: ""Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general",Community,split,multi_fact,"A list of communities is several facts. Each community gets its own note, with a bracket giving the question asked."
+Amaree Jael,I feel much of social media can be somewhat fake.,Community,drop,no_fact,"An opinion about social media, not a fact about the narrator."
+Amaree Jael,"I identify as bigender.  Male and aporagender, which means that, basically, you have a gender but it's non-specified",Identity Self-Description,split,multi_fact,"Two identity claims are split. The definition is a general statement, so it is dropped."
+Amaree Jael,"afraid of the cops, especially white male cops",Safety Concerns,split,unclear,"Missing subject, fixed with a bracket. The general fear and its emphasis are separated."
+Amaree Jael,"From a very young age, I knew I wasn't straight or cis and identified more with boys than girls. I liked girls but wasn't sure what that meant because it wasn't explored at home; I just knew I was different.",Sexual Orientation,split,multi_fact,"Many claims. Each claim about the narrator gets its own note. The reason about home is not about the narrator, and 'I just knew I was different' is vague, so both are dropped."
+Anaïs Duplan,"when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that",Identity Self-Description,drop,unclear,"Mixes a general statement about art with a hedged wish ('kind of want'). 'That' cannot stand alone, and no fixes are allowed here."
+Anaïs Duplan,"My pronouns are he/him/they/them. It depends on the day, it depends on my situation, it depends on the person.",Pronouns,split,multi_fact,"States the narrator's pronouns and then what their use depends on. The second claim's 'it' is unclear alone, so only the pronoun claim is kept."
+Angal Field,"I grew up in Portland, Oregon and moved to the Bay",Hometown,split,multi_fact,Two events: growing up in Portland and moving to the Bay.
+Ari Brostoff,I think I'm very attracted to the idea of like of like real androgyny,Identity Self-Description,drop,unclear,"Hedged ('I think', 'like') and vague. It states no concrete fact."
+Ari Brostoff,"I would say I think I would say identify as as as trans masculine and depending on what day you got me, I would say that I'm non nonbinary or I would not say that if I'm feeling. irritable about that particular turn of phrase, and I think I also really still see it as being in motion.",Identity Self-Description,split,multi_fact,Three claims: identifies as trans masculine; sometimes says non-binary; sees it as still in motion.
+Ari Brostoff,Gender-bending rock stars from the 1960s and 1970s were really influential to me.,Representation/Influence,drop,other_person,"The grammatical subject is the rock stars, not the narrator."
+Ari Brostoff,I spent a lot of me in middle school announcing that I was Bisexual and... trying out different ways of expressing that,Sexual Orientation,split,multi_fact,"Two claims: announcing bisexuality, and trying out ways of expressing it. The second claim is too vague to stand alone, so only the first is kept."
+Armani Dae,I've had a lot of struggle in my life,Alienation/Isolation/Bullying,drop,unclear,Vague: 'a lot of struggle' names no concrete fact.
+Armani Dae,I am an author/ artist,Career/Work,split,multi_fact,Two roles: author and artist.
+Armani Dae,"I've had turquoise, pink, purple, and blue hair, with different styles and lengths. My hair is long now.",Fashion/Appearance,split,multi_fact,Past hair colors and current hair length are two claims.
+Armani Dae,People say I seem very mature and respected in the community,Personality/Characteristics,drop,other_person,Reports what other people say about the narrator.
+Armani Dae,"I'm also very loud, and outgoing, and outspoken",Personality/Characteristics,split,multi_fact,Three separate traits.
+Armani Dae,the world influences me,Representation/Influence,drop,other_person,"Subject is 'the world', not the narrator; vague."
+Armani Dae,my son influences me,Representation/Influence,drop,other_person,Subject is the narrator's son.
+Ash,"undergrad I didn’t really learn shit, but grad school I feel like I got a lot of language and I started to read more",Academics,split,multi_fact,Two claims: undergrad and grad school. The hedged 'I feel like I got a lot of language' is cut.
+Ash,I'm in a criminology program at the University of Illinois in Chicago and working toward a Ph.D.,Academics,split,multi_fact,Two claims: the current program and the degree goal.
+Ash,how to support people who have caused harm—it feels like the work I wanna lead into,Career/Work,drop,unclear,A fragment hedged with 'feels like'; unclear alone.
+Ash,I would just like to be remembered for my commitment to growing... and having really expansive community and  multiple places,Community,drop,unclear,A vague wish about legacy with several loose claims.
+Ash,"I played soccer, and that was a place where I fit in",Community,split,multi_fact,Two claims: playing soccer and fitting in there.
+Ash,I could... do the things that people would say that girl children can’t do. Like you can tackle people... be  super aggressive... be competitive... I could be like sweaty and not trying to be 'cute',Gender Expression/Social Experiments,split,multi_fact,Several separate claims about what the narrator could do.
+Ash,I was in the band briefly in middle school and really liked the clarinet.,Hobbies/Affinities,split,multi_fact,Two claims: being in the band and liking the clarinet.
+Ash,"Right now—perhaps today or this week—I feel mostly masculine, with a little sprinkle of something because it's warm out. That feels like freedom to be assertive and sure while also reserved and colorful.",Identity Self-Description,split,multi_fact,Several claims. The vague 'sprinkle' and 'freedom' parts are dropped.
+Ash,"How my gender feels today or this week can change week by week, both internally and externally, or only internally in how I relate to the world. I feel more fluid in my expression, particularly this week. Music can affect how I feel and how my gender feels that day; this also comes through in the colors I wear, how I talk, how I take up space or don't, and whether I want to be seen.",Identity Self-Description,split,multi_fact,Several claims. Music as subject and the vague parts are dropped.
+Ash,my family is in many ways I feel like they’re typical Black southern Christian family,Religion,drop,other_person,"The subject is the narrator's family, not the narrator."
+Ash,"For safety, I stay alert and share my location with someone. Safety practices include walking someone to the door, checking they get inside, or asking them to text when home. I'm not from here and don't have ownership over the neighborhoods I visit.",Safety Concerns,split,multi_fact,Several claims. The general practices and the vague neighborhood part are dropped.
+Ash,I decided to go on T and have top surgery,Transitioning,split,multi_fact,Two decisions: testosterone and top surgery.
+B. Hawk Snipes,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,Academics,split,multi_fact,"Two claims: growing interest in fashion, and attending FIT."
+B. Hawk Snipes,I was just working retail and I went to FIT to do design.,Academics,split,multi_fact,"Two claims: working retail, and going to FIT."
+B. Hawk Snipes,I am 30 years of age and fabulous,Age,split,multi_fact,An age plus a self-assessment. Only the strict age is kept.
+B. Hawk Snipes,I want to be a free designer and do things on my own time.,Career/Work,split,multi_fact,"Two wants: being a free designer, and working on their own time."
+B. Hawk Snipes,"I went into styling, I went into more entertainment work and tried to do more things in front of the camera",Career/Work,split,multi_fact,Three separate career moves.
+B. Hawk Snipes,my group of friends were all different nationalities,Community,drop,other_person,"The subject is the narrator's friends, not the narrator."
+B. Hawk Snipes,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",Community,drop,other_person,"The subject is how the community discussed LGBTQ+ people, not the narrator."
+B. Hawk Snipes,"I saw in baby photos that she dressed me mostly in clothing some consider female, including dresses and barrettes.",Fashion/Appearance,drop,other_person,"The subject is another person who dressed the narrator, and 'she' is unclear."
+B. Hawk Snipes,"I had acne, my teeth weren't straight",Fashion/Appearance,split,multi_fact,Two appearance facts.
+B. Hawk Snipes,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.",Fashion/Appearance,split,multi_fact,Several wants. The vague 'just be free' part is dropped.
+B. Hawk Snipes,it wasn’t [easy] growing up kind of representing as  feminine cis-male,Gender Expression/Social Experiments,drop,unclear,"Hedged ('kind of') and evaluative, with 'it' as the subject."
+B. Hawk Snipes,I went to an afro-punk festival one year and really loved it,Hobbies/Affinities,split,multi_fact,An event plus the narrator's reaction to it.
+B. Hawk Snipes,Many men in my family joined the Army or Navy; I think I was the first who didn't want to.,Hobbies/Affinities,drop,other_person,"Mainly about men in the family, and the narrator's part is hedged ('I think')."
+B. Hawk Snipes,Madonna's 'Express Yourself' was a thing for me.,Media/Entertainment,drop,unclear,"The subject is a song, and 'was a thing for me' is vague."
+B. Hawk Snipes,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",Personality/Characteristics,split,multi_fact,Three areas of expressiveness.
+B. Hawk Snipes,I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences,Personality/Characteristics,split,multi_fact,Three learned behaviors.
+B. Hawk Snipes,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,Personality/Characteristics,split,multi_fact,Two traits.
+B. Hawk Snipes,I  didn't want to be in front of the camera or be seen,Personality/Characteristics,split,multi_fact,"Two wishes: not being on camera, and not being seen."
+B. Hawk Snipes,"I went to a predominately catholic school from kindergarten to eighth grade, then went to an art public school in the city",Religion,split,multi_fact,Two schools attended.
+B. Hawk Snipes,I want to express myself without always wearing uniforms or feeling ostracized for not being Catholic.,Religion,split,multi_fact,Two wants.
+B. Hawk Snipes,"I saw Ru Paul, I saw Lenny Kravitz, but they were on TV. I didn’t see anyone in person that I could relate to",Representation/Influence,split,multi_fact,Several claims about who the narrator saw.
+B. Hawk Snipes,I hid [my sexuality] with sarcasm and jokes and being an artist and entertainer,Sexual Orientation,split,multi_fact,Two ways of hiding their sexuality.
+Capri Kasai,I applied to medical school but didn't get in,Academics,split,multi_fact,"Two events: applying, and not getting in."
+Capri Kasai,"I was intending on concentrating on Biostatistics, but after looking at Biostatistics research its very boring and dry.",Academics,split,multi_fact,A past intention plus an opinion about the field. Only the intention is kept.
+Capri Kasai,I would describe my gender; I mean as not really having one. I do identify as non-binary and gender non-conforming. ... I don’t feel necessarily an even split between male or female I just feel like a person. ... I just feel gender for me is just kind of a bit of an irrelevant concept.,Identity Self-Description,split,multi_fact,Several identity claims. The last one is hedged ('kind of') and is dropped.

@@ -1,0 +1,7 @@
+top,run,narrators,difference,p,p_holm,within_5_points
+P5,P0_opus,3,0.0936,0.2535,1.0,False
+P5,P1_gemma4,3,0.0879,0.5025,1.0,False
+P5,P1_opus,3,0.0899,0.5044,1.0,False
+P5,P2,3,0.0641,1.0,1.0,False
+P5,P3_opus,3,0.2798,0.2535,1.0,False
+P5,P4-selector_opus,3,0.0423,0.5044,1.0,True

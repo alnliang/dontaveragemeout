@@ -1,4 +1,9 @@
-"""CPU-only integrity and source-mapping checks for saved experimental states."""
+"""This file checks the saved activation cache for the shared code used by Experiment 1 and Experiment 2.
+An activation is the vector of numbers the language model holds inside one layer for one text.
+The tests save and load a small cache in a temporary folder, and check that the texts, checksums and source mapping stay exact.
+They also read the raw data folder to check that the dev and held-out speakers do not overlap.
+Nothing is written outside temporary folders, and the raw data files are checked to be unchanged.
+"""
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +17,8 @@ from averagemeout.experimental_inputs import paired_conditions, unique_texts
 
 
 class CacheTests(unittest.TestCase):
+    """Groups the tests for saving, loading and checking the activation cache."""
+    # Checks that a cache saved and loaded again gives back the same texts and vectors, and that a changed site, an existing folder or an edited index file is refused.
     def test_roundtrip_exact_text_and_metadata(self):
         text = ['"I am nonbinary."', 'I am genderless\n\nI study art.']
         index = pd.DataFrame({"text_id": list(map(text_id, text)), "text": text})
@@ -33,6 +40,7 @@ class CacheTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "checksum"):
                 load_activation_cache(path)
 
+    # Checks that saving fails when the vector count does not match the index, a vector has NaN values, or a text differs from its id.
     def test_rejects_misaligned_or_nonfinite_vectors(self):
         cfg, site = {"model": {}}, {"layer": 0, "position": "prompt_end"}
         index = pd.DataFrame({"text_id": [text_id("exact")], "text": ["exact"]})
@@ -43,11 +51,12 @@ class CacheTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 save_activation_cache(tmp, index.assign(text="edited"), np.zeros((1, 4)), cfg, site)
 
+    # Checks that dev and held-out speakers do not overlap, repeated texts get one vector each, and the raw data files are not changed.
     def test_source_mapping_keeps_speakers_while_deduplicating_vectors(self):
         before = {p.name: file_sha256(p) for p in RAW.iterdir() if p.is_file()}
         dev, heldout = paired_conditions("dev"), paired_conditions("heldout")
         self.assertFalse(set(dev.speaker_name) & set(heldout.speaker_name))
-        self.assertEqual(len(dev) + len(heldout), 318 * 2)
+        self.assertEqual(len(dev) + len(heldout), 320 * 2)
         for frame in (dev, heldout):
             self.assertEqual(set(frame.condition), {"I", "IA"})
             unique = unique_texts(frame)

@@ -1,0 +1,655 @@
+narrator,nid,cluster,before,decision,after,why
+Anna Keyes,474-498#0,Identity Self-Description,I’m a transgender woman.,keep,Identity Self-Description,Her own words for her gender identity.
+Anna Keyes,6743-6807#0,Hometown,"I lived in Allston, which is right outside Boston.",drop,Hometown,"Where she lived during college, not where she is from; incidental location that fits no cluster."
+Anna Keyes,9634-9670#0,Hometown,"I grew up in Morristown, New Jersey.",keep,Hometown,Clearest statement of where she grew up.
+Anna Keyes,11977-12041#0,Hobbies/Affinities,I ... started making art very late in my life,keep,Hobbies/Affinities,"About when she started making art, an interest she pursues."
+Anna Keyes,12042-12149#0,Hobbies/Affinities,I did music for a long time,keep,Hobbies/Affinities,Music as a long-held interest.
+Anna Keyes,12042-12149#1,Hobbies/Affinities,I always was frustrated with it [music],drop,Hobbies/Affinities,"A feeling about the hobby, not a hobby itself."
+Anna Keyes,12042-12149#2,Hobbies/Affinities,I couldn’t really write songs.,drop,Hobbies/Affinities,"A limitation, not a hobby or interest."
+Anna Keyes,12150-12255#0,Hobbies/Affinities,I helped a friend with a film my junior year of high school,drop,Hobbies/Affinities,A one-off event; the interest is captured in the next note.
+Anna Keyes,12150-12255#1,Hobbies/Affinities,I fell in love with film.,keep,Hobbies/Affinities,Passion for film.
+Anna Keyes,12256-12416#0,Hobbies/Affinities,I did a lot of film in my senior year of high school,keep,Hobbies/Affinities,Pursued film actively in high school.
+Anna Keyes,12417-12496#0,Hobbies/Affinities,film makes me happy.,keep,Hobbies/Affinities,Film as something she enjoys.
+Anna Keyes,12570-12600#0,Hobbies/Affinities,film is very much my art form.,keep,Hobbies/Affinities,Film as her art form and passion.
+Anna Keyes,12736-12778#0,Hobbies/Affinities,I started more so with cinematography [in filmmaking].,keep,Hobbies/Affinities,Her interest in cinematography within film.
+Anna Keyes,12779-12851#0,Hobbies/Affinities,"I was interested in visual art, and the visual aspect of filmmaking.",keep,Hobbies/Affinities,Interest in visual art.
+Anna Keyes,12978-13113#0,Hobbies/Affinities,I was feeling kind of dissatisfied [as a cinematographer],drop,Hobbies/Affinities,"A feeling of dissatisfaction, not a hobby."
+Anna Keyes,12978-13113#1,Hobbies/Affinities,I felt like I wasn’t really expressing my own voice.,drop,Hobbies/Affinities,"A vague feeling, not a hobby."
+Anna Keyes,13364-13399#0,Hobbies/Affinities,I had one film called A Tension,move,Career/Work,moved to Career/Work
+Anna Keyes,14411-14452#0,Hobbies/Affinities,I did this project called Transition.,move,Career/Work,moved to Career/Work
+Anna Keyes,31567-31598#0,Hobbies/Affinities,art is my self-care ritual.,keep,Hobbies/Affinities,Art as something she does for self-care and enjoyment.
+Anna Keyes,31599-31708#0,Hobbies/Affinities,doing hand-drawn animation ... transports me outside of my body completely.,keep,Hobbies/Affinities,Hand-drawn animation as a hobby.
+Anna Keyes,32566-32623#0,Hobbies/Affinities,when I choose to do art it’s always worth it.,keep,Hobbies/Affinities,Doing art is rewarding to her.
+Anna Keyes,32896-32945#0,Hobbies/Affinities,I would say I really follow these note cards [for my films].,drop,Hobbies/Affinities,"A creative process detail, not a hobby."
+Anna Keyes,32946-33008#0,Hobbies/Affinities,I’ll really flesh out the concept before I even touch the art.,drop,Hobbies/Affinities,"A creative process detail, not a hobby."
+Anna Keyes,33057-33155#0,Hobbies/Affinities,I’ll do a gesture with charcoal and a paper and then I’ll create something based off that gesture.,keep,Hobbies/Affinities,Charcoal drawing as an art activity she enjoys.
+Anna Keyes,33575-33636#0,Hobbies/Affinities,The film that I’m the most proud of is Bring Her Some Beauty.,move,Career/Work,moved to Career/Work
+Anna Keyes,34254-34318#0,Hobbies/Affinities,I think my artistic voice is largely observational in a way.,move,Career/Work,moved to Career/Work
+Anna Keyes,34319-34354#0,Hobbies/Affinities,I love documentary,keep,Hobbies/Affinities,Passion for documentary.
+Anna Keyes,34355-34377#0,Hobbies/Affinities,I love observing life.,move,Personality/Characteristics,moved to Personality/Characteristics
+Anna Keyes,34685-34777#0,Hobbies/Affinities,I’m interested in the often-contradicting elements of a person.,move,Personality/Characteristics,moved to Personality/Characteristics
+Anna Keyes,34945-35010#0,Hobbies/Affinities,"I think when it comes to visual art, I like questioning the body.",keep,Hobbies/Affinities,An interest within her visual art.
+Anna Keyes,35011-35170#0,Hobbies/Affinities,I like going outside of the body but also connecting the body to the abstract [in visual art],keep,Hobbies/Affinities,An interest within her visual art.
+Anna Keyes,35250-35310#0,Hobbies/Affinities,I like thinking about how to represent that [dissociation] through art.,keep,Hobbies/Affinities,Enjoys exploring themes through art.
+Anna Keyes,38778-38880#0,Hobbies/Affinities,I made everything [in Wax] but the production design and animation,move,Career/Work,moved to Career/Work
+Anna Keyes,38778-38880#1,Hobbies/Affinities,the production design and animation [in Wax] I collaborated on with a friend,move,Career/Work,moved to Career/Work
+Anna Keyes,41082-41150#0,Hobbies/Affinities,freshman year ... I liked Babybel cheese.,drop,Hobbies/Affinities,"A trivial food preference, not a hobby."
+Anna Keyes,41151-41219#0,Hobbies/Affinities,"I would create little sculptures out of Babybel, out of the wax.",keep,Hobbies/Affinities,Making little wax sculptures as a craft.
+Anna Keyes,42687-42841#0,Hobbies/Affinities,"I haven’t created any art here [in New York] besides my own art, my personal—some animation that I’m working on.",keep,Hobbies/Affinities,She is working on personal animation.
+Aoife,913-1015#0,Hometown,I was born in New York City,keep,Hometown,Clearly states birthplace: New York City.
+Aoife,913-1015#1,Hometown,I ... lived there [New York City] full time until I was about four.,drop,Hometown,Extra Hometown note; the birthplace note already covers New York City.
+Aoife,1016-1081#0,Hometown,"I moved to Connecticut, to Stratford, Connecticut for school",keep,Hometown,"Moved to Stratford, CT at about age four, so this is where they grew up."
+Aoife,1225-1288#0,Hometown,I spent the weeks in Connecticut and then weekends in New York.,drop,Hometown,Extra Hometown note about splitting time; the best two notes are already kept.
+Aoife,1475-1493#0,Hobbies/Affinities,[On New York weekends I did] Lots of exploring.,keep,Hobbies/Affinities,Exploring the city was something they enjoyed doing as a child.
+Aoife,1494-1525#0,Hometown,We used to live on 42nd Street [in New York].,drop,Hometown,Extra residence detail beyond the best Hometown notes.
+Aoife,3358-3402#0,Hobbies/Affinities,I did a lot of sports,keep,Hobbies/Affinities,Did a lot of sports.
+Aoife,3403-3431#0,Hobbies/Affinities,[I] Played instruments in school,keep,Hobbies/Affinities,Played musical instruments.
+Aoife,4370-4396#0,Hobbies/Affinities,we [my family] did drag night one week [during quarantine],drop,Hobbies/Affinities,"A one-off family themed dinner, not an ongoing hobby."
+Aoife,7166-7217#0,Hobbies/Affinities,I was captain of two different varsity sports teams [in high school],keep,Hobbies/Affinities,"Varsity sports captain, which shows sustained involvement in sports."
+Aoife,17777-17834#0,Hobbies/Affinities,I was in there [the GSA] in my track uniform waiting to go practice,keep,Hobbies/Affinities,Shows they ran track.
+Aoife,32500-32546#0,Identity Self-Description,I’m queer in all aspects of my identity,keep,Identity Self-Description,"Self-describes as queer in all aspects of identity, including gender."
+Aoife,33439-33500#0,Hobbies/Affinities,I’ve done so much reading over the past two years,keep,Hobbies/Affinities,Extensive reading is an ongoing interest.
+Aoife,40440-40503#0,Hometown,"when I first got there [Northampton] I was like, oh my god I love Northampton",drop,Hometown,"A feeling about the college town, not where they are from."
+Aoife,40572-40605#0,Hobbies/Affinities,I go to coffee shops [in Northampton] and what not,drop,Hobbies/Affinities,Going to coffee shops is a vague daily routine.
+Aoife,42090-42179#0,Hometown,"I basically split my time in New York between The Bronx and Manhattan, downtown Manhattan",drop,Hometown,Extra detail on places in NYC beyond the best Hometown notes.
+Aoife,43472-43559#0,Hometown,I was living [last summer] with my dad in the financial district in downtown Manhattan,drop,Hometown,"Where they lived later (last summer), not hometown; no cluster fits well."
+Aoife,43560-43581#0,Hometown,I hated living there [in the financial district].,drop,Hometown,"A feeling about a later residence, not hometown."
+Aoife,45352-45483#0,Hobbies/Affinities,I also spent a lot of time at museums [last summer],keep,Hobbies/Affinities,Spending a lot of time at museums is an interest.
+Aoife,45896-45936#0,Hobbies/Affinities,we’d hop around different bars and dance,keep,Hobbies/Affinities,Going out dancing for enjoyment.
+Aoife,50366-50400#0,Hobbies/Affinities,I love poetry,keep,Hobbies/Affinities,Loves poetry.
+Aoife,50366-50400#1,Hobbies/Affinities,[I] write bad poetry,keep,Hobbies/Affinities,Writes poetry as a hobby.
+Aoife,66230-66314#0,Identity Self-Description,I’m a non-binary person,keep,Identity Self-Description,Self-identifies as non-binary.
+Aoife,72059-72126#0,Hobbies/Affinities,I walk her [Rachel Simmons] dog,drop,Hobbies/Affinities,"Walking a mentor's dog is a favor or chore, not a hobby."
+Aoife,80240-80317#0,Hobbies/Affinities,I definitely want to have my own little cute apartment that’s full of plants.,drop,Hobbies/Affinities,"A future aspiration for an apartment, not a hobby."
+Aristilde Kirby,4663-4732#0,Hometown,"I grew up in the Bronx, New York and a very extremely urban area",keep,Hometown,Clearest statement of where the narrator grew up: the Bronx.
+Aristilde Kirby,10690-10772#0,Hometown,I was known as the first son.,drop,Hometown,"Birth order in the family, not a place; fits no cluster."
+Aristilde Kirby,19809-19887#0,Hometown,we went to Pennsylvania for a few years,drop,Hometown,"A later move to Pennsylvania, not where the narrator is from."
+Aristilde Kirby,20060-20121#0,Hometown,we moved to Georgia.,drop,Hometown,"A later move to Georgia, not the hometown."
+Aristilde Kirby,20136-20233#0,Hometown,I was in Georgia up until I finished undergrad,drop,Hometown,Later residence in Georgia; extra place note beyond the hometown.
+Aristilde Kirby,20136-20233#1,Hometown,I moved to upstate New York to go to Bard,move,Academics,moved to Academics
+Aristilde Kirby,20335-20461#0,Hometown,we moved around so much,drop,Hometown,"Vague note about frequent moves, not a hometown."
+Aristilde Kirby,23357-23384#0,Hobbies/Affinities,I was on the computer a lot [in Pennsylvania],keep,Hobbies/Affinities,Spending a lot of time on the computer as a pastime.
+Aristilde Kirby,24362-24422#0,Hometown,"I lived in this small rural town called Temple, Georgia",drop,Hometown,Teen residence after later moves; the Bronx note is the clearest hometown.
+Aristilde Kirby,27503-27698#0,Hobbies/Affinities,we [my friends and I] would always go out to different cities like Atlanta or Douglasville,drop,Hobbies/Affinities,Vague on its own; the actual interest (seeing music) is captured in another note.
+Aristilde Kirby,27503-27698#1,Hobbies/Affinities,we [my friends and I] would go see music [in high school].,keep,Hobbies/Affinities,Going to see live music is a hobby.
+Aristilde Kirby,27699-27760#0,Hobbies/Affinities,I liked writing [in high school]!,keep,Hobbies/Affinities,Liked writing.
+Aristilde Kirby,27761-28768#0,Hobbies/Affinities,[In high school I started] doing poetry and stuff,keep,Hobbies/Affinities,Writing poetry is a passion.
+Aristilde Kirby,27761-28768#1,Hobbies/Affinities,I was always a writer,keep,Hobbies/Affinities,Lifelong passion for writing.
+Aristilde Kirby,27761-28768#2,Hobbies/Affinities,in high school ... I started really to identify quote unquote as a poet,keep,Hobbies/Affinities,Identifying as a poet reflects a passion for poetry.
+Aristilde Kirby,27761-28768#3,Hobbies/Affinities,I was interested in literature,keep,Hobbies/Affinities,Interest in literature.
+Aristilde Kirby,27761-28768#4,Hobbies/Affinities,I wanted to be a vocalist for a metal band for a while,keep,Hobbies/Affinities,Musical interest in singing for a metal band.
+Aristilde Kirby,28769-28825#0,Hobbies/Affinities,I was interested in gardening.,keep,Hobbies/Affinities,Interest in gardening.
+Aristilde Kirby,28826-29079#0,Hobbies/Affinities,"when I went to college, I would formally take the steps to be quote unquote a master gardener",keep,Hobbies/Affinities,Pursuing master gardener status reflects a gardening hobby.
+Aristilde Kirby,29130-29212#0,Hobbies/Affinities,I would be interested in taking walks and moving through nature and going to parks,keep,Hobbies/Affinities,"Enjoys walks, nature and parks."
+Aristilde Kirby,32028-32064#0,Identity Self-Description,I identify as a trans woman.,keep,Identity Self-Description,Narrator's own words for their gender: trans woman.
+Aristilde Kirby,45159-45238#0,Hobbies/Affinities,I would learn to identify myself as an artist through there [Bard],keep,Hobbies/Affinities,Identifying as an artist reflects a passion for art.
+Aristilde Kirby,45239-45546#0,Hobbies/Affinities,I feel like I'm a poet more anything else,keep,Hobbies/Affinities,Poetry is a central passion.
+Aristilde Kirby,45978-46048#0,Hometown,I moved back here [New York City] two years ago,drop,Hometown,"A recent move back to NYC, not the hometown."
+Aristilde Kirby,48029-48084#0,Hometown,small towns give me a sort of cabin fever sort of thing,drop,Hometown,"A feeling about small towns, not where the narrator is from."
+Aristilde Kirby,53261-53289#0,Hobbies/Affinities,[Music is] very important to me.,keep,Hobbies/Affinities,Music is very important to the narrator.
+Aristilde Kirby,53290-53332#0,Hobbies/Affinities,Being a poet is extremely important to me.,keep,Hobbies/Affinities,Passion for being a poet.
+Aristilde Kirby,53333-53794#0,Hobbies/Affinities,There was a long time when I was not excited about being a poet,drop,Hobbies/Affinities,"A past feeling about poetry, not a hobby fact."
+Aristilde Kirby,53333-53794#1,Hobbies/Affinities,I didn't think that I could do it [be a poet],drop,Hobbies/Affinities,"Self-doubt, not a hobby fact."
+Aristilde Kirby,54192-54279#0,Hobbies/Affinities,being an artist is part of that [what's important to me] now,keep,Hobbies/Affinities,Being an artist is important to the narrator.
+Aristilde Kirby,56092-56499#2,Hobbies/Affinities,I also love poetry,keep,Hobbies/Affinities,Loves poetry.
+Aristilde Kirby,56092-56499#3,Hobbies/Affinities,I wanted to meld those two worlds [lyrics and poetry] together,keep,Hobbies/Affinities,Creative aim combining lyrics and poetry.
+Aristilde Kirby,57331-57451#0,Hobbies/Affinities,I actually made two forms of poetry,keep,Hobbies/Affinities,Creative poetry practice.
+Aristilde Kirby,57331-57451#1,Hobbies/Affinities,[I made] one [form of poetry] ... called the Vajra Macrogram,keep,Hobbies/Affinities,A poetic form the narrator created.
+Aristilde Kirby,57331-57451#2,Hobbies/Affinities,[I made] the other one [form of poetry] ... called the Trishula Melange,keep,Hobbies/Affinities,A poetic form the narrator created.
+Aristilde Kirby,58576-58614#0,Hobbies/Affinities,meditating has improved my life a lot.,keep,Hobbies/Affinities,Meditation practice the narrator values.
+Aristilde Kirby,59327-59427#0,Hobbies/Affinities,I still have books I stole from undergrad to this day,move,Personality/Characteristics,moved to Personality/Characteristics
+Aristilde Kirby,59517-60196#0,Hobbies/Affinities,I express myself ... through language,keep,Hobbies/Affinities,Self-expression through language and writing.
+Aristilde Kirby,59517-60196#1,Hobbies/Affinities,writing is very important to me,keep,Hobbies/Affinities,Writing is very important to the narrator.
+Aristilde Kirby,61230-61286#0,Hobbies/Affinities,I don't like to read the same things [at readings] over and over again,move,Personality/Characteristics,moved to Personality/Characteristics
+Aristilde Kirby,61486-61626#0,Hobbies/Affinities,I just wrote a poem like a 10 page poem ... about me healing up from facial feminization surgery,keep,Hobbies/Affinities,"Writing poetry, here a specific poem."
+Aristilde Kirby,62571-62735#0,Hobbies/Affinities,"[When stuck writing, I'm] Always looking at other people's art and stuff like that",keep,Hobbies/Affinities,Engaging with other people's art.
+Aristilde Kirby,62736-62867#0,Hobbies/Affinities,"If I didn't try to be a master gardener, I wouldn't have had the attention to very scientific terms and phrasings and diction [in my writing].",keep,Hobbies/Affinities,Gardening interest feeding into writing.
+Aristilde Kirby,63042-63259#0,Hobbies/Affinities,I'm always on my notes app just putting something down,move,Personality/Characteristics,moved to Personality/Characteristics
+Aristilde Kirby,63588-63638#0,Hobbies/Affinities,I don't have writer's block.,move,Personality/Characteristics,moved to Personality/Characteristics
+Aristilde Kirby,64412-64478#0,Hobbies/Affinities,I have a meditation that I do like maybe for like 10 or 15 minutes,keep,Hobbies/Affinities,Regular meditation practice.
+Ayelet Hashachar Adelman,4008-4037#0,Identity Self-Description,I'm trans,keep,Identity Self-Description,The narrator names her gender identity as trans.
+Ayelet Hashachar Adelman,6583-6637#0,Hometown,"I was born in Long Island, in a hospital in Oceanside.",keep,Hometown,Clearest statement of her birthplace.
+Ayelet Hashachar Adelman,6638-6702#0,Hometown,I lived there [Long Island] just for the first year and a half of my life.,drop,Hometown,Extra detail about Long Island beyond the best birthplace note.
+Ayelet Hashachar Adelman,6962-7004#0,Hometown,I lived in Northampton for a few years.,drop,Hometown,"A brief early-childhood stop, not the clearest note on where she is from."
+Ayelet Hashachar Adelman,7005-7084#0,Hometown,"we moved to ... Springfield, Massachusetts.",keep,Hometown,Springfield is where she grew up for about 10 years of childhood.
+Ayelet Hashachar Adelman,7156-7210#0,Hometown,"my family moved to Jerusalem when I was 13, almost 14.",drop,Hometown,A later family move at age 13 that fits no other cluster.
+Ayelet Hashachar Adelman,7211-7248#0,Hometown,I lived in Jerusalem for seven years.,drop,Hometown,"A later place of residence, not her hometown."
+Ayelet Hashachar Adelman,7249-7312#0,Hometown,I lived there [Tel Aviv] for about six years.,drop,Hometown,A later place she lived as an adult.
+Ayelet Hashachar Adelman,7313-7419#0,Hometown,"in 2010 ... I pretty spontaneously, almost impossibly moved back to the US.",drop,Hometown,An adult relocation that fits no other cluster.
+Ayelet Hashachar Adelman,7420-7461#0,Hometown,[I] was in Canada for a little bit.,drop,Hometown,"A brief later stay, not her hometown."
+Ayelet Hashachar Adelman,7471-7555#0,Hometown,[I] spent a number of years there [Brooklyn],drop,Hometown,A later place she lived as an adult.
+Ayelet Hashachar Adelman,7471-7555#1,Hometown,[I] had enough of the city [New York City].,drop,Hometown,"A feeling about a later place, not her hometown."
+Ayelet Hashachar Adelman,7612-7640#0,Hometown,I moved to Vermont.,drop,Hometown,"A later move, not her hometown."
+Ayelet Hashachar Adelman,7655-7706#0,Hometown,"just about two years ago, I moved back to the city [New York City].",drop,Hometown,"A recent move, not her hometown."
+Ayelet Hashachar Adelman,13217-13344#0,Hobbies/Affinities,I ended up learning how to play the guitar,keep,Hobbies/Affinities,Playing guitar is a music hobby.
+Ayelet Hashachar Adelman,15818-15863#0,Hobbies/Affinities,[Around 2010] I was doing a bunch of ... activist-y stuff,move,Community,moved to Community
+Ayelet Hashachar Adelman,15868-15913#0,Hobbies/Affinities,[I was] drumming in this anarchist drum line called x,keep,Hobbies/Affinities,Drumming in a drum line is a music hobby.
+Ayelet Hashachar Adelman,18119-18163#0,Hobbies/Affinities,I've been less engaging with music recently.,drop,Hobbies/Affinities,"A vague statement of reduced engagement, not a clear interest."
+Ayelet Hashachar Adelman,18592-18750#0,Hobbies/Affinities,I can engage with music from more of a spiritual or ritualistic perspective these days.,keep,Hobbies/Affinities,"Describes her continued engagement with music, now from a spiritual angle."
+Ayelet Hashachar Adelman,18751-18867#0,Hobbies/Affinities,sometimes I talk with a friend of mine about doing a project [in music],drop,Hobbies/Affinities,Vague talk about a possible project that she says isn't happening much.
+Ayelet Hashachar Adelman,27928-27976#0,Hobbies/Affinities,one of the realms that I got into was herbalism.,keep,Hobbies/Affinities,Herbalism is an interest she is passionate about.
+Ayelet Hashachar Adelman,28842-28909#0,Hobbies/Affinities,I do that [bring nervous system herbs] wherever I go.,move,Personality/Characteristics,moved to Personality/Characteristics
+Ayelet Hashachar Adelman,28958-29020#0,Hobbies/Affinities,"I love working with white peony, or just peony in general.",keep,Hobbies/Affinities,Expresses her love for working with peony as part of her herbalism interest.
+Ayelet Hashachar Adelman,34340-34418#0,Hobbies/Affinities,recently I got to do an herbal glory hole at a Purim spiel that she [Elana June Margolis] organized.,drop,Hobbies/Affinities,"A one-off event, not an ongoing hobby."
+Bernie Wagenblast,488-519#0,Hometown,"I live in Cranford, New Jersey.",drop,Hometown,"This is where the narrator lives now, not where they are from. The clearer growing-up note already covers Cranford."
+Bernie Wagenblast,520-611#0,Hometown,"I've lived in New Jersey all of my life, except for six months",keep,Hometown,"Says the narrator has lived in New Jersey all their life, which places where they are from."
+Bernie Wagenblast,963-1042#0,Hometown,"I grew up in the town that we're talking in right now, Cranford, New Jersey.",keep,Hometown,"The clearest statement of where the narrator grew up: Cranford, New Jersey."
+Bernie Wagenblast,1999-2058#0,Hometown,we were pretty much a middle class family.,drop,Hometown,"This is about family class background, not a place, and no listed cluster covers it."
+Bernie Wagenblast,2200-2247#0,Hometown,"We lived in a 1950s house, a split level house.",drop,Hometown,"Describes the family's house, not where the narrator is from. No cluster fits it."
+Bernie Wagenblast,2367-2476#0,Hobbies/Affinities,We had our adventures of playing in the woods,keep,Hobbies/Affinities,Playing in the woods was a childhood pastime done for enjoyment.
+Bernie Wagenblast,2367-2476#1,Hobbies/Affinities,We had our adventures of ... riding our bicycles,keep,Hobbies/Affinities,Riding bicycles was a recreational childhood activity.
+Bernie Wagenblast,11888-11962#0,Hobbies/Affinities,"I used to read the newspaper every single day, pretty much cover to cover.",keep,Hobbies/Affinities,"Reading the newspaper daily, cover to cover, is a reading interest."
+Bernie Wagenblast,12639-12728#0,Hobbies/Affinities,I would read the newspaper out loud [working on my voice],keep,Hobbies/Affinities,Reading the newspaper aloud to practice voice was part of the narrator's passion for radio.
+Bernie Wagenblast,12639-12728#1,Hobbies/Affinities,[I would] just try to be able to read it [the newspaper] without stumbling.,drop,Hobbies/Affinities,A vague fragment that repeats the read-aloud note.
+Bernie Wagenblast,14329-14509#0,Hobbies/Affinities,I was sending letters to the various disc jockeys on the radio station [WNEW],move,Career/Work,moved to Career/Work
+Bernie Wagenblast,15666-15739#0,Hobbies/Affinities,I would go to the library and read encyclopedia articles about radio.,keep,Hobbies/Affinities,Reading encyclopedia articles about radio for interest reflects a passion for radio.
+Bernie Wagenblast,15740-15842#0,Hobbies/Affinities,"if there were any books about radio broadcasting, I would get those",keep,Hobbies/Affinities,Seeking out books on radio broadcasting reflects a passionate interest.
+Bernie Wagenblast,15843-15899#0,Hobbies/Affinities,I wanted to know as much as I possibly could about radio,keep,Hobbies/Affinities,States a strong interest in radio.
+Bernie Wagenblast,16732-16745#0,Hobbies/Affinities,I did sports [at the college radio station].,move,Academics,moved to Academics
+Bernie Wagenblast,31356-31412#0,Hobbies/Affinities,I do a weekly podcast [for Cranford Radio] of people I interview around town.,move,Career/Work,moved to Career/Work
+Bernie Wagenblast,43676-43728#0,Identity Self-Description,I'm trans,keep,Identity Self-Description,The narrator's own words for their gender identity.
+Bethany Hines,546-661#0,Hometown,I grew up in Connecticut,keep,Hometown,Clearly states where the narrator grew up: Connecticut.
+Bethany Hines,546-661#1,Hometown,I moved on quite a bit,drop,Hometown,"A vague statement about moving around later, not where the narrator is from."
+Bethany Hines,706-750#0,Hometown,I hate Connecticut,drop,Hometown,"A feeling about the place, not where the narrator is from."
+Bethany Hines,893-950#0,Hometown,"I grew up in a lower middle class, middle class household",drop,Hometown,"Describes household class background, not a place, and no cluster fits."
+Bethany Hines,1365-1451#0,Hometown,I was the youngest of four,drop,Hometown,"A family birth-order fact, not a place, and no cluster fits."
+Bethany Hines,1902-2014#0,Hometown,I left Connecticut the first time on a long-term basis ... when I was nineteen right after my car accident.,drop,Hometown,"A later move away from home, not gender-related or academic, so no cluster fits."
+Bethany Hines,2015-2125#0,Hometown,"I lived up there [in Burlington, Vermont] for three and half, four years",drop,Hometown,"A later place of residence, not hometown, and no cluster fits."
+Bethany Hines,12383-12418#0,Hobbies/Affinities,I have always been an animal person,keep,Hobbies/Affinities,A lasting passion for animals.
+Bethany Hines,12491-12636#0,Hobbies/Affinities,[I] had a service [dog] for over fifteen years,drop,Hobbies/Affinities,"Having a service dog is a support need, not a hobby, and no cluster fits."
+Bethany Hines,13472-13588#0,Hometown,really I enjoyed myself here [in New York] lately,drop,Hometown,"A feeling about current life in New York, not hometown."
+Bethany Hines,13472-13588#1,Hometown,I never had access to such a broad array of people.,drop,Hometown,"A vague remark about meeting people, not a place of origin."
+Bethany Hines,19653-19760#0,Hobbies/Affinities,I love music.,keep,Hobbies/Affinities,"States a love of music, which is an interest."
+Bethany Hines,20120-20199#0,Hobbies/Affinities,I will still do it [go to concerts] when I have a chance,keep,Hobbies/Affinities,Going to concerts is an enjoyed activity.
+Bethany Hines,20120-20199#1,Hobbies/Affinities,it [going to concerts] has become hard [for me] right now.,drop,Hobbies/Affinities,"Describes a current difficulty, not a hobby itself."
+Bethany Hines,26625-26656#0,Hometown,[at Safe Haven I] share a room with another woman,drop,Hometown,"A current shelter living arrangement, not hometown, and no cluster fits."
+Bethany Hines,30426-30527#0,Hometown,I have been in so many assholes here in New York than back at home.,move,Alienation/Isolation/Bullying,moved to Alienation/Isolation/Bullying
+Bianey Garcia,550-579#0,Identity Self-Description,I’m a transgender,keep,Identity Self-Description,The narrator's own words for her gender identity: 'I'm a transgender'.
+Bianey Garcia,726-757#0,Hometown,"I was born in Veracruz, Mexico.",keep,Hometown,"The clearest statement of where she was born: Veracruz, Mexico."
+Bianey Garcia,1371-1504#0,Hometown,I moved to Chilapas when I was seven or eight years,keep,Hometown,"She grew up in Chilapas from about age 7 or 8 to 14, so this is the second hometown note."
+Bianey Garcia,1596-1665#0,Hometown,we moved to Comitán de Domínguez.,drop,Hometown,An extra Hometown note that repeats the Chilapas move and adds an opinion about the place.
+Bianey Garcia,2331-2408#0,Hobbies/Affinities,I stayed in my room drawing.,keep,Hobbies/Affinities,Drawing is a hobby she enjoyed as a youth.
+Bianey Garcia,2666-2775#0,Hometown,I moved to Tijuana when I was 14,drop,Hometown,"A later move at age 14, not where she is from, and it does not clearly fit Transitioning or Academics."
+Bianey Garcia,2666-2775#1,Hometown,[I was in Chilapas] like five years.,drop,Hometown,An extra Hometown note that only gives how long she lived in Chilapas.
+Bianey Garcia,17825-17866#0,Hometown,I went back to Queens.,drop,Hometown,"A one-off event of returning to Queens, not where she is from."
+Bianey Garcia,29219-29250#0,Hobbies/Affinities,I love scream.,move,Community,moved to Community
+Brenda Holder,916-935#0,Hometown,"[I was born in] Georgetown, Guyana.",keep,Hometown,"Clearly states her birthplace, Georgetown, Guyana."
+Brenda Holder,1095-1180#0,Hometown,"I came to New York when I was at a young age, from Guyana",drop,Hometown,An extra Hometown note. Birthplace and where she grew up are already covered by the two clearer notes.
+Brenda Holder,1181-1234#0,Hometown,I grew up here [in New York],keep,Hometown,States where she grew up: New York.
+Brenda Holder,12634-12674#0,Hobbies/Affinities,I love entertaining,move,Career/Work,moved to Career/Work
+Brenda Holder,12925-12961#0,Hobbies/Affinities,I love an audience.,move,Personality/Characteristics,moved to Personality/Characteristics
+Brenda Holder,21174-21195#0,Hobbies/Affinities,I love dancing,keep,Hobbies/Affinities,Dancing is something she does for enjoyment.
+Brenda Holder,25345-25385#0,Identity Self-Description,"I’m a human being, before anything else.",drop,Identity Self-Description,Being a human being is not a gender identity and fits no other cluster.
+Brenda Holder,26480-26515#0,Hobbies/Affinities,"I’ve been to LA, Florida, Europe...",drop,Hobbies/Affinities,"A list of places she has traveled, not a hobby or a fact for any other cluster."
+Brenda Holder,29888-29913#0,Hobbies/Affinities,[I’m a] Social drinker,move,Personality/Characteristics,moved to Personality/Characteristics
+Brenda Holder,32661-32686#0,Hobbies/Affinities,I have a therapeutic dog.,drop,Hobbies/Affinities,Owning a therapy dog is not a hobby and fits no other cluster.
+Brenda Holder,32704-32729#0,Hobbies/Affinities,I take him [Scruffy] for walks.,drop,Hobbies/Affinities,"Walking the dog is a daily routine, not a hobby."
+Brenda Holder,32730-32829#0,Hobbies/Affinities,I don’t like the winter,drop,Hobbies/Affinities,"Disliking winter is about her depression and the weather, not a hobby or interest."
+Brycen Gaines,4654-4681#0,Hometown,I’m in northern New Jersey.,drop,Hometown,"States where the narrator currently lives, not where they were born or grew up, and no other cluster fits."
+Brycen Gaines,7454-7520#0,Hobbies/Affinities,We [my friends and I]... go clubbing,keep,Hobbies/Affinities,Going clubbing with friends is a recurring activity done for enjoyment.
+Brycen Gaines,8036-8094#0,Hobbies/Affinities,[My earliest memory is] going skateboarding on my skateboard when I was ten.,drop,Hobbies/Affinities,"An earliest-memory anecdote of a single moment, not stated as an ongoing hobby or interest."
+Callan Molinari,2075-2114#0,Hometown,[I was born in] Staten Island,keep,Hometown,Clearly states the narrator was born on Staten Island.
+Callan Molinari,2215-2282#0,Hometown,we lived by a beach [on Staten Island],drop,Hometown,Extra detail about living by a beach. The birth note already covers Staten Island as the hometown.
+Callan Molinari,2283-2358#0,Hometown,We just never went to it [the Staten Island beach] because it was filthy,drop,Hometown,"Describes the state of a local beach, not where the narrator is from."
+Callan Molinari,2975-3038#0,Hometown,we were broke working class,drop,Hometown,"Describes the family's economic class, not a place, and fits no listed cluster."
+Callan Molinari,7017-7047#0,Hometown,we [Leo and I] both made it off the island [Staten Island],drop,Hometown,"Says the narrator left Staten Island. It is about leaving, not where they are from, and is vague."
+Callan Molinari,28977-29051#0,Hometown,we [Mira and I] moved out to Queens [in 2016],drop,Hometown,A later move to Queens with his wife. This is not the hometown and is not a gender transition or school move.
+Callan Molinari,30937-31027#0,Hobbies/Affinities,"[Mira and I had fun] watching things, listening to music, listening to podcasts and books together.",keep,Hobbies/Affinities,"Watching media, music, podcasts and books are leisure interests."
+Callan Molinari,66173-66244#0,Hometown,I was raised by a workaholic,drop,Hometown,"About who raised him, not where. Fits no cluster on its own."
+Callan Molinari,68045-68082#0,Hometown,I am third or fourth generation [in New York].,drop,Hometown,"About family generations in New York, not the narrator's birthplace or where he grew up. Redundant."
+Callan Molinari,68227-68258#0,Hometown,I've never lived anywhere else [but New York].,drop,Hometown,Extra Hometown note beyond the clearest one.
+Callan Molinari,68410-68434#0,Hometown,this [New York] is my habitat,drop,Hometown,"Expresses a feeling about New York, not where he is from."
+Callan Molinari,81847-81922#0,Hobbies/Affinities,there was never a time before I was drawing or interested in art.,keep,Hobbies/Affinities,A lifelong interest in drawing and art.
+Callan Molinari,81992-82076#0,Hobbies/Affinities,I was the 10-year-old carrying around the literal art history college textbook.,keep,Hobbies/Affinities,Shows a passion for art history from childhood.
+Callan Molinari,85448-85526#0,Hobbies/Affinities,"Me, CJ, and Mira had started watching wrestling a little bit before Mira died.",keep,Hobbies/Affinities,Watching wrestling is a hobby.
+Callan Molinari,85531-85614#0,Hobbies/Affinities,she [CJ] and I have a standing twice weekly wrestling watching date,keep,Hobbies/Affinities,A regular wrestling-watching date is an ongoing hobby.
+Carla Roldos,757-791#0,Hometown,I was born ... in Puerto Rico.,keep,Hometown,Clearly states where the narrator was born: Puerto Rico.
+Carla Roldos,5984-6088#0,Hobbies/Affinities,I took a couple of practice classes [in trapeze] from one of the girls,move,Career/Work,moved to Career/Work
+Carla Roldos,26096-26170#0,Hometown,"when my family moved here [to New York] from Puerto Rico, I was 3 years old at the time.",keep,Hometown,"Shows she left Puerto Rico at age 3 and grew up in New York, which completes where she is from."
+Carla Roldos,26389-26488#0,Hometown,I remember being stung by a bee [in Puerto Rico].,drop,Hometown,A single childhood memory of a bee sting. It does not say where she is from.
+Carla Roldos,30100-30196#0,Hometown,We [my mother and I] still live together.,drop,Hometown,"About her current living arrangement with her mother, not her hometown. It fits no other cluster."
+Carla Roldos,37869-37915#0,Hobbies/Affinities,we’d [my boyfriend V and I] go out to the movies,drop,Hobbies/Affinities,"Describes what she did on dates with a past boyfriend, not a hobby or interest of her own."
+Carla Roldos,37869-37915#1,Hobbies/Affinities,we’d [my boyfriend V and I] go to the bars,drop,Hobbies/Affinities,"Going to bars with a boyfriend is a dating activity, not a hobby or passion."
+Carolyn Connolly,840-894#0,Hometown,"I live in the Hudson Valley, in the town of New Paltz.",drop,Hometown,"This is where she lives now, not where she is from, and no other cluster fits current residence."
+Carolyn Connolly,1236-1283#0,Hometown,"I was born in Hialeah, Florida",keep,Hometown,Gives her birthplace.
+Carolyn Connolly,1284-1351#0,Hometown,I was adopted,drop,Hometown,"Being adopted is a family fact, not a place, and no cluster fits it."
+Carolyn Connolly,1284-1351#1,Hometown,I moved to Brooklyn when I was three days old,drop,Hometown,Extra Hometown note; the grew-up-in-South-Brooklyn note states this more clearly.
+Carolyn Connolly,1559-1625#0,Hometown,"that’s [Flatlands] where I grew up in South Brooklyn, or Southern Brooklyn",keep,Hometown,Clearest statement of where she grew up.
+Carolyn Connolly,1741-1806#0,Hometown,"I moved out of New York approximately when I was 38, 39 years old",drop,Hometown,"A later move away from New York, not where she is from."
+Carolyn Connolly,1811-1942#0,Hometown,I lived in Brooklyn most of my life,drop,Hometown,A summary of later residence that repeats the hometown information.
+Carolyn Connolly,1811-1942#1,Hometown,I lived ... a little bit in the Lower East Side,drop,Hometown,"A later place she lived, not her hometown."
+Carolyn Connolly,1811-1942#2,Hometown,I lived ... a little bit in Harlem in the late 90s,drop,Hometown,"A later place she lived, not her hometown."
+Carolyn Connolly,2149-2185#0,Hometown,I was a consummate Brooklynite,drop,Hometown,Describes her attachment to the place rather than where she is from; redundant.
+Carolyn Connolly,2382-2430#0,Hobbies/Affinities,what I remember [of Flatlands] is playing games in the streets.,keep,Hobbies/Affinities,Playing street games was a childhood pastime.
+Carolyn Connolly,2592-2697#0,Hometown,"I would describe it [Flatlands] as being an amalgam of Italian, Irish, and Jewish.",drop,Hometown,"Describes the neighborhood's demographics, not a fact about the narrator."
+Carolyn Connolly,3326-3625#1,Hometown,I grew up in a house where we listened to the Irish radio,drop,Hometown,Race already has a note of this narrator
+Carolyn Connolly,3326-3625#2,Hometown,I grew up in a house where ... we had the Irish newspaper delivered,drop,Hometown,Race already has a note of this narrator
+Carolyn Connolly,3326-3625#3,Hometown,I grew up in a house where ... we talked about Ireland as if it was part of where we were living growing up.,drop,Hometown,Race already has a note of this narrator
+Carolyn Connolly,19337-19396#0,Hobbies/Affinities,one of my initial identities was I became a metalhead.,keep,Hobbies/Affinities,A metal music passion.
+Carolyn Connolly,19594-19803#0,Hobbies/Affinities,"I dove deep into the water of listening, obsessing about music",keep,Hobbies/Affinities,Obsessing about music is a clear passion.
+Carolyn Connolly,19594-19803#1,Hobbies/Affinities,[I was] wanting to be in bands,keep,Hobbies/Affinities,Wanting to be in bands is a music interest.
+Carolyn Connolly,19594-19803#2,Hobbies/Affinities,[I was] wanting to just immerse myself in that culture [metal],keep,Hobbies/Affinities,Immersion in metal culture is a passion.
+Carolyn Connolly,28437-28512#0,Hometown,"I lived next to the bus depot, which is right off Flatbush and Utica Avenue",drop,Hometown,A street-level location detail; redundant beyond the best hometown notes.
+Carolyn Connolly,29777-29876#0,Hobbies/Affinities,I started to go to Manhattan and clubs in Manhattan.,keep,Hobbies/Affinities,Going to clubs was a leisure pursuit.
+Carolyn Connolly,45973-46032#0,Hobbies/Affinities,I went to Clit Club a lot.,move,Media/Entertainment,moved to Media/Entertainment
+Carolyn Connolly,46095-46151#0,Hobbies/Affinities,[Crazy Nanny’s] was a club I liked going to.,move,Media/Entertainment,moved to Media/Entertainment
+Carolyn Connolly,57790-57833#0,Hometown,I hung out in Bensonhurst,drop,Hometown,"A hangout spot, not where she is from."
+Carolyn Connolly,86697-86781#0,Hobbies/Affinities,"[I] Began reading and performing, talking about trans stuff in public for the first time",keep,Hobbies/Affinities,Reading and performing writing is a passion.
+Carolyn Connolly,89486-89556#0,Hometown,"I grew up in a very provincial, blue collar, Irish Catholic community.",drop,Hometown,more than 2 Hometown notes
+Carolyn Connolly,99990-100032#0,Hobbies/Affinities,I decided I wanted to be this trans writer,move,Career/Work,moved to Career/Work
+Carolyn Connolly,104234-104291#0,Hobbies/Affinities,I ended up co-hosting a trans reading series in New York.,move,Community,moved to Community
+Carolyn Connolly,104292-104378#0,Hobbies/Affinities,I did a trans tour of the United States and into Canada with three other trans writers,move,Career/Work,moved to Career/Work
+Carolyn Connolly,106225-106314#0,Identity Self-Description,"I was a transsexual woman, or trans woman",keep,Identity Self-Description,Her own words for her gender identity.
+Carolyn Connolly,122653-123030#1,Hobbies/Affinities,I try to come down [to New York City] and do some readings,move,Community,moved to Community
+Cayden Betzig,533-607#0,Hometown,"I was actually born in Washington, D.C.",keep,Hometown,States where the narrator was born.
+Cayden Betzig,762-827#0,Hometown,I was in Michigan from when I was three until I was seventeen.,keep,Hometown,"States where the narrator grew up (Michigan, from age three to seventeen)."
+Cayden Betzig,1821-1864#1,Identity Self-Description,[I'm] a ... trans person,keep,Identity Self-Description,The narrator's own words for their gender identity: trans person.
+Cayden Betzig,4426-4477#0,Hometown,I came to New York for college the year after that [City Year].,move,Academics,moved to Academics
+Cayden Betzig,13591-13707#0,Hometown,I was raised mostly by my mom and my grandma,drop,Hometown,"Says who raised the narrator, not where they are from."
+Cayden Betzig,38481-38512#0,Hobbies/Affinities,I got back involved with my art,keep,Hobbies/Affinities,Returning to making art is a personal creative pursuit.
+Cayden Betzig,39229-39257#0,Hobbies/Affinities,I’m a ceramic sculptor.,keep,Hobbies/Affinities,Ceramic sculpture is the narrator's ongoing creative hobby.
+Cayden Betzig,42718-42755#0,Hometown,I love New York,move,Media/Entertainment,moved to Media/Entertainment
+Cayden Betzig,42718-42755#1,Hometown,I want to stay [in New York].,drop,Hometown,"A future plan to stay in New York, not where the narrator is from, and it fits no other cluster."
+Cayden Betzig,43507-43589#0,Hometown,I really feel like I’ve found myself ... here [in New York].,drop,Hometown,"A vague feeling about the later home city, not where the narrator is from."
+Cayden Betzig,43507-43589#1,Hometown,[I've] built my life ... here [in New York].,drop,Hometown,"About the later home city, not where the narrator is from, and too vague for another cluster."
+Cayden Betzig,44690-44762#0,Hobbies/Affinities,I also really like the studio that I’m at right now ... in Williamsburg,move,Media/Entertainment,moved to Media/Entertainment
+Cecilia Gentili,1452-1537#0,Hometown,"I grew up in the city of Gálvez, in the state of Santa Fe in the nation of Argentina.",keep,Hometown,"Clearly states where the narrator grew up: Gálvez, Santa Fe, Argentina."
+Cecilia Gentili,2961-3091#1,Hometown,I would spend weekends and holidays [at my grandmother’s house],drop,Hometown,Spending weekends at her grandmother's house does not say where she is from.
+Cecilia Gentili,3117-3209#0,Hobbies/Affinities,[My first memory is] me playing under a tangerine tree and going up the tangerine tree and eating tangerines,drop,Hobbies/Affinities,"A first memory of childhood play, not an ongoing hobby or interest."
+Cecilia Gentili,4307-4335#0,Hobbies/Affinities,I was known for eating dirt [as a child].,move,Personality/Characteristics,moved to Personality/Characteristics
+Cecilia Gentili,10865-10962#0,Hometown,the area that I lived as a child in Argentina was known as an area where there was UFO activities,drop,Hometown,"Describes a feature of the area, not where she is from; the hometown is already covered."
+Cecilia Gentili,11065-11184#0,Hobbies/Affinities,"I remember jumping on my bike and going, trying to find... if there was any UFO activities",keep,Hobbies/Affinities,Riding her bike to hunt for UFO activity was a childhood interest and pastime.
+Cecilia Gentili,19837-19888#0,Hometown,I moved to a big city called Rosario at age 17,move,Transitioning,moved to Transitioning
+Cecilia Gentili,21499-21580#0,Hobbies/Affinities,I wasn’t really gifted with being talented at dancing or lip synching or singing.,move,Career/Work,moved to Career/Work
+Cecilia Gentili,26504-26555#0,Hometown,I moved there [to Rosario] on 1989,drop,Hometown,"Repeats the later move to Rosario, which is already covered; not her hometown."
+Cecilia Gentili,26693-26740#0,Hometown,I came to the United States in 1999.,move,Transitioning,moved to Transitioning
+Cecilia Gentili,39106-39206#0,Hometown,I sat in the steps of my apartment on 16 and Euclid in South Beach with my friend Bianca,drop,Hometown,"An anecdote about a later apartment in South Beach, not where she is from."
+Cecilia Gentili,42975-43035#0,Hobbies/Affinities,I did heroin,drop,Hobbies/Affinities,"Drug use is an addiction, not a hobby, and fits no listed cluster."
+Cecilia Gentili,42975-43035#1,Hobbies/Affinities,I loved drugs.,drop,Hobbies/Affinities,"Loving drugs refers to her addiction, not a hobby, and fits no listed cluster."
+Cecilia Gentili,43412-43488#0,Hometown,I had an apartment on fucking Mott Street,drop,Hometown,"A later residence in New York, not her hometown."
+Cecilia Gentili,54184-54207#0,Hometown,[I moved to New York] in 2004.,move,Transitioning,moved to Transitioning
+Cecilia Gentili,88836-88962#0,Hobbies/Affinities,I love doing that [talking to elected officials],move,Career/Work,moved to Career/Work
+Cecilia Gentili,96108-96154#0,Identity Self-Description,I say now I'm a trans woman,keep,Identity Self-Description,Her own words for her gender identity: a trans woman.
+Cerah Rowley,1092-1165#0,Identity Self-Description,I say both that I am a non-binary trans femme and I’m also a woman.,keep,Identity Self-Description,Her own words for her gender identity: non-binary trans femme and a woman.
+Cerah Rowley,2077-2108#0,Hometown,I remember we lived in a duplex [when I was three],drop,Hometown,"Says what kind of housing she lived in, not where she is from."
+Cerah Rowley,12191-12230#0,Hobbies/Affinities,"[Growing up, I was] being obsessed with spaceships and shit",keep,Hobbies/Affinities,A passionate interest in spaceships and sci-fi.
+Cerah Rowley,19168-19400#0,Hobbies/Affinities,It was after I was homeschooling that I was able to actually have any clarity of just what I seemed to find interesting and what seemed to be compelling to me,drop,Hobbies/Affinities,Vague; it names no specific interest.
+Cerah Rowley,27035-27063#0,Hometown,We lived in this mobile home,drop,Hometown,"Says what kind of housing she lived in, not where she is from."
+Cerah Rowley,27488-27534#0,Hometown,I was preparing to move up here to New York,move,Transitioning,moved to Transitioning
+Cerah Rowley,28691-28920#1,Hobbies/Affinities,at that point [age 14] I was passionate about modded “Star Wars: Dark Forces” levels.,keep,Hobbies/Affinities,A passion for modded Star Wars game levels.
+Cerah Rowley,45054-45121#0,Hobbies/Affinities,"I went to that dance floor [Death Guild] repeatedly, over and over and over again",keep,Hobbies/Affinities,Going dancing at a club repeatedly is a recreational activity.
+Cerah Rowley,52419-52487#0,Hometown,"2002, I’m still living with my parents",drop,Hometown,"Living situation in 2002, not where she is from."
+Cerah Rowley,52488-52586#0,Hobbies/Affinities,"[In 2002,] I’m starting to get into music",keep,Hobbies/Affinities,Getting into music.
+Cerah Rowley,52488-52586#1,Hobbies/Affinities,"I’m barely acknowledging that [music] to myself, even.",drop,Hobbies/Affinities,"Describes her feeling about music, not a hobby itself; vague."
+Cerah Rowley,55283-55318#0,Hometown,I’m attracted to cities.,move,Media/Entertainment,moved to Media/Entertainment
+Cerah Rowley,56931-56957#0,Hometown,I was 20 when I moved out [of my parents’ house].,drop,Hometown,Moving out of her parents' house is not where she is from and fits no cluster.
+Cerah Rowley,57223-57326#0,Hobbies/Affinities,I started going on road trips,keep,Hobbies/Affinities,Road trips are a leisure activity.
+Cerah Rowley,57223-57326#1,Hobbies/Affinities,[I started] finding how much I loved travel,keep,Hobbies/Affinities,A love of travel is an interest.
+Cerah Rowley,57223-57326#2,Hometown,[I started] finding how much I loved the Bay.,move,Media/Entertainment,moved to Media/Entertainment
+Cerah Rowley,57333-57424#0,Hometown,[I took] this opportunity to live a little bit closer to downtown Sacramento,drop,Hometown,"A later move within the Sacramento area, not her origin."
+Cerah Rowley,70006-70046#0,Hometown,I have my whole life back in California.,drop,Hometown,"About her life ties to California, not a clear statement of where she was born or raised."
+Cerah Rowley,70680-70783#0,Hometown,what I’ve seen here [New York] ... has not disappointed,drop,Hometown,"An impression of New York, not where she is from."
+Cerah Rowley,71179-71223#0,Hometown,I got to live in Germany for a little while.,drop,Hometown,"A later temporary stay abroad, not her hometown."
+Cerah Rowley,81108-81150#0,Hobbies/Affinities,"[On Ritalin,] I started getting seriously good at music.",keep,Hobbies/Affinities,Making music is a hobby.
+Cerah Rowley,81151-81192#0,Hobbies/Affinities,"[On Ritalin,] I was seriously getting good at graphics.",keep,Hobbies/Affinities,Graphics work is a hobby.
+Cerah Rowley,86692-86821#0,Hobbies/Affinities,[I made] a whole album on my SoundCloud—it’s the earliest one—called Learning to Greeble,keep,Hobbies/Affinities,Making music albums is a hobby.
+Cerah Rowley,87239-87382#0,Hobbies/Affinities,I got myself good at it [greeble in 3-D] over the course of that year.,keep,Hobbies/Affinities,3-D graphics work is a hobby.
+Cerah Rowley,88908-89044#0,Hobbies/Affinities,some [music pieces] I’m still writing that I started back in 2007,keep,Hobbies/Affinities,Ongoing music composition.
+Cerah Rowley,89045-89134#0,Hobbies/Affinities,Music was always that language and that magic that I always wanted to learn how to wield.,keep,Hobbies/Affinities,Expresses her passion for music.
+Cerah Rowley,90021-90094#0,Hobbies/Affinities,I didn’t have a band,drop,Hobbies/Affinities,"Negative statement, not a hobby."
+Cerah Rowley,90021-90094#1,Hobbies/Affinities,I couldn’t play guitar,drop,Hobbies/Affinities,"Negative statement, not a hobby."
+Cerah Rowley,90021-90094#2,Hobbies/Affinities,I wasn’t a keyboardist.,drop,Hobbies/Affinities,"Negative statement, not a hobby."
+Cerah Rowley,90095-90285#0,Hobbies/Affinities,I’d done drums,keep,Hobbies/Affinities,Played drums.
+Cerah Rowley,90095-90285#1,Hobbies/Affinities,I’d done a little bit of keyboard playing when I was younger in my church,keep,Hobbies/Affinities,Played keyboard when younger.
+Cerah Rowley,90095-90285#2,Hobbies/Affinities,I never got skilled the way Keith Emerson or Rick Wakeman is skilled.,drop,Hobbies/Affinities,"A comparison of skill level, not a hobby."
+Cerah Rowley,90286-90546#0,Hobbies/Affinities,I did center in on keyboards,keep,Hobbies/Affinities,Focused on playing keyboards.
+Cerah Rowley,94798-94854#0,Hobbies/Affinities,that’s [Learning to Greeble] like the seventh album I made in two years.,keep,Hobbies/Affinities,Making music albums.
+Cerah Rowley,96377-96474#0,Hobbies/Affinities,I went from doing electronic music in a DAW with VST synthesizers to building my own VSTs.,keep,Hobbies/Affinities,Electronic music production and building her own VST instruments.
+Cerah Rowley,96475-96513#0,Hobbies/Affinities,I still use that software [for building VSTs] to this day.,keep,Hobbies/Affinities,Continued use of her music software.
+Cerah Rowley,97716-97754#0,Hobbies/Affinities,I was obsessed with old string synths.,keep,Hobbies/Affinities,A passionate interest in old string synths.
+Ceyenne Doroshow,582-618#0,Hometown,"I was grown in Park Slope, Brooklyn.",keep,Hometown,"States where the narrator grew up: Park Slope, Brooklyn."
+Ceyenne Doroshow,619-736#0,Hometown,I moved to Bushwick as a child,keep,Hometown,"Bushwick is where she was raised as a child, so it is part of where she is from."
+Ceyenne Doroshow,619-736#1,Hometown,I moved to Bushwick ... which was a wonderful and family-oriented place,drop,Hometown,"Describes how she feels about Bushwick, not where she is from. Duplicates the kept Bushwick note."
+Ceyenne Doroshow,619-736#2,Hometown,I moved to Bushwick ... which was ... scary at the same time.,drop,Hometown,"Describes a feeling about the place, not where she is from. Extra Hometown note."
+Ceyenne Doroshow,1267-1317#0,Hometown,I remember a fire from our housing unit as a child,drop,Hometown,"A childhood memory of a fire, not a statement of where she is from."
+Ceyenne Doroshow,3296-3335#0,Hobbies/Affinities,I didn’t have the normal sense of play.,move,Alienation/Isolation/Bullying,moved to Alienation/Isolation/Bullying
+Ceyenne Doroshow,3336-3463#0,Hobbies/Affinities,I didn’t want to do things like stand outside in the rain or play football,move,Alienation/Isolation/Bullying,moved to Alienation/Isolation/Bullying
+Ceyenne Doroshow,4634-4676#0,Hobbies/Affinities,I wanted that little emblem on my sweater.,move,Fashion/Appearance,moved to Fashion/Appearance
+Ceyenne Doroshow,28684-28750#0,Hobbies/Affinities,I want to be an artist,move,Career/Work,moved to Career/Work
+Ceyenne Doroshow,28684-28750#1,Hobbies/Affinities,I want to be a dancer,move,Career/Work,moved to Career/Work
+Ceyenne Doroshow,28684-28750#2,Hobbies/Affinities,I want to be a cook,move,Career/Work,moved to Career/Work
+Ceyenne Doroshow,43568-43636#0,Hometown,"I live in Richmond Hill of Queens, in a beautiful neighborhood",drop,Hometown,"Her current residence, not where she is from. It fits no other cluster."
+Ceyenne Doroshow,44372-44432#0,Hometown,I never lived in a project.,drop,Hometown,"A negative statement about housing, not where she is from."
+Ceyenne Doroshow,47055-47174#0,Hometown,I can’t even afford to rub my feet up in that motherfucker [Bushwick],drop,Hometown,About not being able to afford the neighborhood now. Bushwick as her hometown is already covered.
+Ceyenne Doroshow,59908-59922#0,Identity Self-Description,I’m trans,keep,Identity Self-Description,Her own words for her gender identity.
+Ceyenne Doroshow,63503-63526#0,Hobbies/Affinities,I don’t like leftovers.,drop,Hobbies/Affinities,A trivial food dislike in an offhand remark. It is not a hobby and fits no cluster.
+Chanel Lopez,914-954#0,Hometown,I was born and raised here in Manhattan.,keep,Hometown,Clearest statement of where the narrator was born and raised: Manhattan.
+Chanel Lopez,1059-1095#0,Hometown,I was born in Metropolitan Hospital.,drop,Hometown,Extra birthplace detail (the hospital) beyond the best Hometown notes.
+Chanel Lopez,1177-1240#0,Hometown,"I was going back and forth to Boston, with my father.",drop,Hometown,"Later back-and-forth stays in Boston, not where the narrator is from; fits no other cluster."
+Chanel Lopez,1362-1412#0,Hometown,I lived for three years in the Dominican Republic.,drop,Hometown,"A later stay in the Dominican Republic, not the hometown."
+Chanel Lopez,1581-1665#0,Hometown,[I was] living... in Dominican Republic with my fathers’ family.,drop,Hometown,"Living situation with relatives abroad, not the hometown."
+Chanel Lopez,3825-3873#0,Hometown,"I lived in El Barrio up until, I want to say 11.",keep,Hometown,"Names the neighborhood where the narrator grew up, El Barrio."
+Chanel Lopez,3883-3958#0,Hometown,"between 11 and 13 I was back and forth; New York, Boston, Boston, New York.",drop,Hometown,"A later period of moving back and forth, not the hometown."
+Chanel Lopez,4055-4112#0,Hometown,"when I turned 13, I ended up going to Dominican Republic.",drop,Hometown,"A later move to the Dominican Republic, not the hometown."
+Chanel Lopez,4160-4197#0,Hometown,I ended up coming back [from Dominican Republic] when I was 16.,drop,Hometown,"A return move, not where the narrator is from."
+Chanel Lopez,8845-8906#0,Hometown,from the age of 18 to 22 I lived with my grandmother.,drop,Hometown,"A later living arrangement with the grandmother, not the hometown."
+Chanel Lopez,18251-18337#0,Hobbies/Affinities,I first started performing at; Pieces.,keep,Hobbies/Affinities,Performing is the narrator's passion.
+Chanel Lopez,19762-19875#0,Hobbies/Affinities,I had an album of me dressed up as a woman doing shows and stuff like that,move,Gender Expression/Social Experiments,moved to Gender Expression/Social Experiments
+Chanel Lopez,21094-21222#0,Hobbies/Affinities,I never mimic any artist [when performing],keep,Hobbies/Affinities,Describes the narrator's performing style.
+Chanel Lopez,23258-23302#0,Hobbies/Affinities,I love performing,keep,Hobbies/Affinities,Directly states a love of performing.
+Chanel Lopez,23931-23957#0,Hobbies/Affinities,Tuesdays’ I was at Splash [performing].,keep,Hobbies/Affinities,Part of the narrator's regular performing schedule.
+Chanel Lopez,36655-36698#0,Hometown,I spent a good 3 years in the shelter.,drop,Hometown,more than 2 Hometown notes
+Chanel Lopez,37560-37636#0,Hobbies/Affinities,back then I would go clubbing all night and get up the next day like nothing,keep,Hobbies/Affinities,Clubbing was a regular leisure activity the narrator enjoyed.
+Chanel Lopez,46087-46142#0,Hobbies/Affinities,I won two titles [in pageants],keep,Hobbies/Affinities,Competing in pageants is part of the narrator's performing passion.
+Chanel Lopez,52785-52855#0,Hobbies/Affinities,"I love to advocate, I love to be an activist",keep,Hobbies/Affinities,States a passion for advocacy and activism.
+Chanel Lopez,52785-52855#1,Hobbies/Affinities,I love... speaking,keep,Hobbies/Affinities,States a love of public speaking.
+Chanel Lopez,54692-54739#0,Hobbies/Affinities,I’ll go to a bar and I have a couple of drinks.,drop,Hobbies/Affinities,"A casual self-care routine, not a hobby or interest."
+Chanel Lopez,57609-57664#0,Identity Self-Description,[I am] an open trans woman,keep,Identity Self-Description,Self-identifies as an open trans woman.
+Chaya/Zoe Belinsky,1164-1189#0,Identity Self-Description,I am a transgender woman.,keep,Identity Self-Description,The narrator directly states her gender identity as a transgender woman.
+Chaya/Zoe Belinsky,1190-1432#0,Identity Self-Description,I am comfortable understanding myself as bigender,keep,Identity Self-Description,The narrator self-describes her gender identity as bigender.
+Chaya/Zoe Belinsky,3905-3982#0,Hometown,I come from a very large family,drop,Hometown,"This is about family size, not where she is from, and no other cluster fits."
+Chaya/Zoe Belinsky,7325-7355#0,Hometown,I come from a place of wealth.,drop,Hometown,"This is about class background, not a place of origin, and no other cluster fits."
+Chaya/Zoe Belinsky,8574-8658#0,Hometown,I feel very at home [in Philadelphia],drop,Hometown,"This is a feeling about Philadelphia, not a statement of where she was born or grew up."
+Chaya/Zoe Belinsky,8574-8658#1,Hometown,I feel ... very able to navigate it [Philadelphia].,drop,Hometown,"This is about how well she navigates Philadelphia, not where she is from."
+Chaya/Zoe Belinsky,8739-8774#0,Hometown,I do find it [New York] very overwhelming.,drop,Hometown,"This is a feeling about New York, which is not her hometown."
+Chaya/Zoe Belinsky,13960-14228#0,Hometown,I came here [New York City] when I was a kid with my family,drop,Hometown,"This is a one-off childhood visit to New York, not where she is from."
+Chaya/Zoe Belinsky,14468-14498#0,Hometown,I still feel very small in it [New York City].,drop,Hometown,"This is a feeling about New York, not a statement of origin."
+Chaya/Zoe Belinsky,38323-38412#0,Hobbies/Affinities,I'm very interested in the history of revolutionary China and revolutionary Soviet Union.,keep,Hobbies/Affinities,This is a sustained intellectual interest she pursues through reading for enjoyment.
+Chaya/Zoe Belinsky,52248-52271#0,Hobbies/Affinities,I've done a few [tattoos] myself.,move,Fashion/Appearance,moved to Fashion/Appearance
+Che Gossett,595-649#0,Hometown,I have been living in New York for the past five years,drop,Hometown,"This is where the narrator lives now, not where they are from, and it fits no other cluster."
+Che Gossett,1576-1695#0,Hometown,I grew up in Michigan Hill ... that’s part of Roxbury which is a part of Boston,keep,Hometown,It clearly states where the narrator grew up.
+Che Gossett,2808-2889#0,Hobbies/Affinities,"I did drama, I acted [at private school]",keep,Hobbies/Affinities,Drama and acting are an arts interest.
+Che Gossett,2808-2889#1,Hobbies/Affinities,I did photography [at private school],keep,Hobbies/Affinities,Photography is a hobby.
+Che Gossett,2808-2889#2,Hobbies/Affinities,I did ... ceramics [at private school],keep,Hobbies/Affinities,Ceramics is a craft hobby.
+Che Gossett,2808-2889#3,Hobbies/Affinities,I wrestled [at private school],keep,Hobbies/Affinities,Wrestling is a sport.
+Che Gossett,2932-3167#0,Hometown,it [private school] was ... my first experience being around ... middle-class people,move,Academics,moved to Academics
+Che Gossett,7470-7538#0,Hometown,we were evicted when ... I must have been in ... early teens,drop,Hometown,"An eviction is an event, not where the narrator is from, and it fits no other cluster."
+Che Gossett,7598-7665#0,Hometown,we moved into mixed-income housing,drop,Hometown,"This is about the family's housing after a move, not where the narrator is from."
+Che Gossett,9885-10115#0,Hobbies/Affinities,Tourmaline and I used to read a lot,keep,Hobbies/Affinities,Reading is a hobby.
+Che Gossett,9885-10115#2,Hobbies/Affinities,Tourmaline and I used to ... often have debates,keep,Hobbies/Affinities,Debating books with a sibling is an intellectual pastime the narrator enjoyed.
+Che Gossett,21350-21380#0,Hometown,I moved to California,move,Career/Work,moved to Career/Work
+Che Gossett,24982-25061#0,Hometown,[I was] living in the Bay Area for about 3 years,drop,Hometown,"This is a later place of residence, not where the narrator is from."
+Che Gossett,24982-25061#1,Hometown,I spent a summer in D.C,drop,Hometown,A later summer stay is not where the narrator is from.
+Che Gossett,27717-27732#0,Hobbies/Affinities,I loved archive,move,Academics,moved to Academics
+Che Gossett,32342-32403#0,Hometown,"I lived in Philadelphia from 2008 to 2014, summer of 2014",drop,Hometown,"This is a later place of residence, not where the narrator is from."
+Che Gossett,33391-33490#0,Hometown,it [moving to New York] was the first time I had lived in the same place with my siblings since I went to college,drop,Hometown,"This is about living near siblings later in life, not where the narrator is from."
+Che Gossett,34545-34591#0,Hobbies/Affinities,I’ve been writing more about art more recently,move,Career/Work,moved to Career/Work
+Che Gossett,36924-37001#0,Hobbies/Affinities,I also been working on a chat book that is actually a collection of my tweets,move,Career/Work,moved to Career/Work
+Che Gossett,44424-44871#2,Hobbies/Affinities,"[a] project that I’ve been doing recently has been ... Muay Thai, for the past two years",keep,Hobbies/Affinities,Muay Thai is a sport the narrator practices.
+Che Gossett,44424-44871#3,Hobbies/Affinities,that’s [Muay Thai] been really transformative for me,keep,Hobbies/Affinities,This expresses the narrator's passion for Muay Thai.
+Che Gossett,44424-44871#4,Hobbies/Affinities,I fought for the first time ... in an exhibition fight at my own gym,keep,Hobbies/Affinities,Fighting in an exhibition is part of the Muay Thai hobby.
+Che Gossett,44424-44871#5,Hobbies/Affinities,"[I fought] ... in a ring, like an amatuer fight.",keep,Hobbies/Affinities,An amateur fight is part of the Muay Thai hobby.
+Che Gossett,44872-45248#1,Hobbies/Affinities,I had done ... martial arts—jiu jitsu off and on for a long time,keep,Hobbies/Affinities,Jiu jitsu is a martial arts hobby.
+Che Gossett,44872-45248#2,Hobbies/Affinities,I never stayed with one gym [in jiu jitsu] ... long enough.,keep,Hobbies/Affinities,This describes how the narrator practiced the jiu jitsu hobby.
+Che Gossett,45249-45564#0,Hobbies/Affinities,I’ve actually been going [to Muay Thai] pretty frequently,keep,Hobbies/Affinities,Training regularly shows Muay Thai is an ongoing hobby.
+Che Gossett,45831-45851#0,Hobbies/Affinities,I love Muay Thai.,keep,Hobbies/Affinities,A direct statement of passion for Muay Thai.
+Che Gossett,45852-45937#0,Hobbies/Affinities,I’m going to wait till my dissertation’s over to think about fighting again,keep,Hobbies/Affinities,This is about the narrator's plans for the fighting hobby.
+Che Gossett,47076-47107#0,Identity Self-Description,generally I just say transfemme,keep,Identity Self-Description,The narrator names their gender identity as transfemme.
+Christian Appel,118-177#0,Identity Self-Description,I identify as trans-feminine and nonbinary and genderqueer.,keep,Identity Self-Description,"The narrator names their own gender identity: trans-feminine, nonbinary, genderqueer."
+Christian Appel,210-242#0,Identity Self-Description,[I describe] my gender ... [as] fairly¾fairly fluid,keep,Identity Self-Description,"The narrator describes their gender as fluid, which is a self-description of gender identity."
+Christian Appel,400-472#0,Hometown,I was born in New York on the Upper East Side at least the hospital,keep,Hometown,This is the narrator's birthplace.
+Christian Appel,499-640#0,Hometown,"I grew up in New Rochelle, New York",keep,Hometown,This is the clearest statement of where the narrator grew up.
+Christian Appel,901-962#0,Hometown,I’ve lived in New York City for the past two and a half years,drop,Hometown,"This is a later residence, not where the narrator is from, and it fits no other cluster."
+Christian Appel,974-1055#0,Hometown,I grew up until the age of 18 in New York,drop,Hometown,This is an extra Hometown note; the New Rochelle note already covers where they grew up.
+Christian Appel,974-1055#1,Hometown,"[growing up, I was] coming into New York City all the time",drop,Hometown,"Visiting the city often is not where the narrator is from; it is an extra, vague note."
+Christian Appel,6544-6586#0,Hobbies/Affinities,It took me a long time to like pink again.,move,Gender Discovery,moved to Gender Discovery
+Christian Appel,9619-9714#0,Hobbies/Affinities,"[I was interested in] performing, theater, dressing up, imagining things [as a child]",keep,Hobbies/Affinities,"Performing, theater, dressing up and imagining are childhood interests."
+Christian Appel,10673-11010#0,Hobbies/Affinities,I sucked at soccer,drop,Hobbies/Affinities,"This is about being bad at a sport the parents forced on them, not a hobby or interest."
+Christian Appel,10673-11010#1,Hobbies/Affinities,I sucked at baseball,drop,Hobbies/Affinities,"This is about being bad at a sport the parents forced on them, not a hobby or interest."
+Christian Appel,10673-11010#2,Hobbies/Affinities,I hated it [playing sports],drop,Hobbies/Affinities,Disliking forced sports is not a hobby and fits no other cluster.
+Christian Appel,10673-11010#3,Hobbies/Affinities,I finally got to stop [playing sports],drop,Hobbies/Affinities,"Stopping a forced activity is an event, not a hobby."
+Christian Appel,10673-11010#4,Hobbies/Affinities,I took up playing soccer again when I was a little older,keep,Hobbies/Affinities,The narrator chose to take up soccer again for enjoyment.
+Christian Appel,10673-11010#5,Hobbies/Affinities,[when I was a little older] I was a little bit more comfortable with my body,drop,Hobbies/Affinities,Feeling more comfortable with their body is vague and not a hobby.
+Christian Appel,10673-11010#6,Hobbies/Affinities,[When I was a little older] I was really good [at soccer],keep,Hobbies/Affinities,"The narrator was good at soccer, which they played as an enjoyable hobby."
+Dan Rosensweet,2385-2493#0,Hometown,I was born at Methodist Hospital in Park Slope Brooklyn New York,keep,Hometown,"States where the narrator was born (Park Slope, Brooklyn)."
+Dan Rosensweet,2385-2493#1,Hometown,I was raised in Sheepshead Bay Brooklyn,keep,Hometown,"States where the narrator was raised (Sheepshead Bay, Brooklyn), which they call the short answer."
+Dan Rosensweet,2503-2622#0,Hometown,when I was 8 years old my family moved to Marine Park,drop,Hometown,A later family move. It is an extra note beyond the two clearest Hometown notes.
+Dan Rosensweet,2503-2622#1,Hometown,that [Marine Park]... is currently where I’m residing,drop,Hometown,"Current residence, not where the narrator is from."
+Dan Rosensweet,5240-5417#0,Hometown,I was ostensibly an only child,drop,Hometown,"Family structure, not a place, and it fits no cluster."
+Dan Rosensweet,12651-13238#0,Hometown,"Sheepshead Bay and Marine Park where I live now, these are two politically red areas in Brooklyn",drop,Hometown,Describes the politics of the area rather than where the narrator is from. Extra Hometown note.
+Dan Rosensweet,21728-21786#0,Identity Self-Description,[I’m]... a trans person,keep,Identity Self-Description,The narrator's own words for their gender identity: a trans person.
+Dan Rosensweet,21936-22256#0,Hobbies/Affinities,I do have a lot of interests that would be probably traditionally defined as male,drop,Hobbies/Affinities,"Vague, as no specific hobby is named."
+Dan Rosensweet,32464-32801#1,Hobbies/Affinities,I love video games,keep,Hobbies/Affinities,Video games are a hobby the narrator loves.
+Dan Rosensweet,32464-32801#2,Hobbies/Affinities,"I have a weird, an absolutely ridiculous weird interest in sea shanties",keep,Hobbies/Affinities,Sea shanties are a stated passion.
+Dan Rosensweet,32464-32801#3,Hobbies/Affinities,I just love nautical culture.,keep,Hobbies/Affinities,Nautical culture is a stated interest.
+Dan Rosensweet,33803-34051#0,Hobbies/Affinities,"I also really, at the same time, like some very traditionally masculine things",drop,Hobbies/Affinities,"Vague, as no specific interest is named."
+Dan Rosensweet,41605-41662#0,Hobbies/Affinities,even now I don’t want to particularly do drag anymore,move,Gender Expression/Social Experiments,moved to Gender Expression/Social Experiments
+Dan Rosensweet,42455-42970#0,Hobbies/Affinities,The first time I ever did drag was in high school,move,Gender Expression/Social Experiments,moved to Gender Expression/Social Experiments
+Dan Rosensweet,42455-42970#1,Hobbies/Affinities,I basically was part of this student-driven showcase of comedy,drop,Hobbies/Affinities,A one-off school event that fits no cluster well.
+Dan Rosensweet,43427-43503#0,Hobbies/Affinities,the first time I actually did a drag show was for my friend’s senior project,move,Gender Expression/Social Experiments,moved to Gender Expression/Social Experiments
+Dan Rosensweet,43713-43987#1,Hobbies/Affinities,[I] basically lip-synched along to a song about having sex with literal flies and shit in a bowl,drop,Hobbies/Affinities,A one-off performance detail that fits no cluster.
+Dan Rosensweet,43988-44114#0,Hobbies/Affinities,I did my school’s drag ball [Fall Ball at Purchase],move,Gender Expression/Social Experiments,moved to Gender Expression/Social Experiments
+Dan Rosensweet,44558-44624#0,Hobbies/Affinities,I opened up [at Fall Ball] lip-synching to the bagpipe part in Scotland The Brave,drop,Hobbies/Affinities,A one-off performance detail that fits no cluster.
+Dan Rosensweet,45242-45336#0,Hobbies/Affinities,I decided to take up a performance art class,move,Academics,moved to Academics
+Dan Rosensweet,45669-45703#0,Hobbies/Affinities,I had this whole spoken-word piece [in performance art class],move,Academics,moved to Academics
+Dan Rosensweet,46250-46328#0,Hobbies/Affinities,I love drag culture,keep,Hobbies/Affinities,Drag culture is a stated passion.
+Dan Rosensweet,46250-46328#1,Hobbies/Affinities,I love going to those [drag] shows,keep,Hobbies/Affinities,Going to drag shows is a recurring enjoyment.
+Daphne Banks,2194-2269#0,Hobbies/Affinities,I wasn't going to do that [play basketball].,drop,Hobbies/Affinities,"A refusal of an activity others expected, not a hobby. Too vague on its own to place elsewhere."
+Daphne Banks,2338-2358#0,Hobbies/Affinities,"[As a child,] I wanted to do hair.",keep,Hobbies/Affinities,Doing hair was a childhood interest she pursued for enjoyment.
+Daphne Banks,2359-2376#0,Hobbies/Affinities,"[As a child,] I wanted to cook.",keep,Hobbies/Affinities,"Cooking was a childhood interest, and later in the interview she says she loves to cook."
+Daphne Banks,5063-5090#0,Hobbies/Affinities,"[As a kid,] I was part of a drill team.",keep,Hobbies/Affinities,Drill team was an activity she did for enjoyment as a kid.
+Daphne Banks,5234-5251#0,Hobbies/Affinities,I was good at it [the drill team].,keep,Hobbies/Affinities,Describes her engagement in the drill team hobby.
+Daphne Banks,9292-9366#0,Hometown,I'm originally from Buffalo,keep,Hometown,Clearest statement of where she is from (Buffalo).
+Daphne Banks,14761-14787#0,Hometown,"we moved to Tampa, Florida",drop,Hometown,"A later family move during high school, not where she was born or grew up. It fits no other cluster."
+Daphne Banks,16619-16672#0,Identity Self-Description,I was trans,keep,Identity Self-Description,Her own words for her gender identity: trans.
+Daphne Banks,17181-17379#0,Hometown,I moved out of my mom's house,drop,Hometown,Moving out of her mom's house is not where she is from and fits no cluster.
+Daphne Banks,17380-17404#0,Hobbies/Affinities,I loved to read,keep,Hobbies/Affinities,Reading is an interest she loved.
+Daphne Banks,17916-18003#0,Hometown,"I moved to Miami, Florida ... in August of 2013",move,Academics,moved to Academics
+Daphne Banks,18817-18949#0,Hometown,in March [2022] that's when I moved to L.A.,drop,Hometown,"A later move to L.A., not her hometown, and it fits no other cluster."
+Daphne Banks,19140-19198#1,Hometown,I was treated so nicely [in L.A.],drop,Hometown,"About how others treated her in L.A., not where she is from. It fits no cluster well."
+Daphne Banks,20371-20832#3,Hobbies/Affinities,I went to the library a few times [in L.A.],drop,Hobbies/Affinities,"Going to the library a few times is a vague one-off, not a hobby."
+Daphne Banks,20833-20882#0,Hometown,"from L.A., I came here, to New York.",drop,Hometown,"A later move to New York, not her hometown."
+Daphne Banks,20997-21066#0,Hometown,I love it [New York City],move,Media/Entertainment,moved to Media/Entertainment
+Daphne Banks,21138-21186#0,Hometown,The Bronx was the first borough that I lived in.,drop,Hometown,"Where she lived later in NYC, not her hometown."
+Daphne Banks,21894-21954#0,Hometown,when I came to New York ... [I was] going to the shelter system.,drop,Hometown,"Later housing situation in New York, not her hometown, and it fits no cluster."
+Daphne Banks,22064-22246#0,Hometown,"first I was in the Bronx, then it was Manhattan, then it was Brooklyn [in the shelter system]",drop,Hometown,"Later shelter locations, not her hometown."
+Daphne Banks,22064-22246#1,Hometown,I was able to get an apartment ... back in the Bronx.,drop,Hometown,"Later apartment location, not her hometown."
+Daphne Banks,22412-22488#0,Hometown,The only difficult borough that I've experienced ... would be Brooklyn,drop,Hometown,"An opinion about a borough she lived in later, not where she is from."
+Daphne Banks,32037-32050#0,Hobbies/Affinities,I love [to cook] pasta.,keep,Hobbies/Affinities,"Part of her love of cooking, a hobby."
+Daphne Banks,32051-32068#0,Hobbies/Affinities,I love [to cook] soul food.,keep,Hobbies/Affinities,"Part of her love of cooking, a hobby."
+Daphne Banks,32235-32267#0,Hobbies/Affinities,I'm actively revising what I eat,drop,Hobbies/Affinities,"A health-driven diet change, not a hobby, and it fits no cluster."
+Daphne Banks,32977-33025#0,Hobbies/Affinities,I used to love making cakes with a lot of butter,keep,Hobbies/Affinities,"Baking cakes was something she loved doing, a cooking hobby."
+Davey Davis,11955-12015#0,Hobbies/Affinities,I’ve contributed to a couple [zines],drop,Hobbies/Affinities,"A passing mention of contributing to a couple of zines, which the narrator plays down. It is not an ongoing hobby or interest."
+Davey Davis,11955-12015#1,Hobbies/Affinities,I was never a zine person.,drop,Hobbies/Affinities,"This says what the narrator is not into, so it is not a hobby and fits no other cluster well."
+Davey Davis,24692-24742#0,Hobbies/Affinities,I don’t like gore.,move,Media/Entertainment,moved to Media/Entertainment
+Davey Davis,24692-24742#1,Hobbies/Affinities,I don’t like violence.,move,Media/Entertainment,moved to Media/Entertainment
+Davey Davis,26562-26841#0,Hobbies/Affinities,I’d never been a genre writer,move,Career/Work,moved to Career/Work
+Davey Davis,26562-26841#1,Hobbies/Affinities,[I was] not really a very big genre reader,move,Media/Entertainment,moved to Media/Entertainment
+Davey Davis,27232-27298#0,Hobbies/Affinities,I don’t enjoy it [true crime].,move,Media/Entertainment,moved to Media/Entertainment
+Davey Davis,27303-27423#0,Hobbies/Affinities,"I definitely went through a period, especially when it [true crime] was really popular, where I listened to some true crime podcasts.",keep,Hobbies/Affinities,Listening to true crime podcasts for a period was something done for enjoyment.
+Davey Davis,30696-30843#0,Hobbies/Affinities,in preparation for my new book I was reading a lot of twentieth century gay male autofiction,move,Career/Work,moved to Career/Work
+Davey Davis,31405-31444#0,Hometown,I lived in the Bay [Area] for ten years,drop,Hometown,"This is a later place of residence, not where the narrator is from, and it fits no other cluster clearly."
+Davey Davis,32544-32605#0,Hometown,"I am from Chico, California",keep,Hometown,"The clearest statement of where the narrator is from: Chico, California."
+Davey Davis,33197-33310#0,Hometown,"[I am from Chico,] ... a small college town.",drop,Hometown,An extra Hometown note that only describes the town; the Chico note already covers where they are from.
+Davey Davis,33566-33599#0,Hometown,I would never want to live there [Chico].,drop,Hometown,"A feeling about the hometown, not where they are from."
+Davey Davis,33685-33731#0,Hometown,I miss it [Chico] a lot.,drop,Hometown,"A feeling about the hometown, not where they are from."
+Davey Davis,40583-40615#0,Hometown,I love it here [in New York].,move,Media/Entertainment,moved to Media/Entertainment
+Davey Davis,40876-40968#0,Hometown,I moved here [to New York] in January of that year [2019],drop,Hometown,"A later move to New York, not their hometown; it fits no other cluster."
+Davey Davis,40876-40968#1,Hometown,I got the last year of pre-Covid New York.,drop,Hometown,A vague remark about timing in New York that fits no cluster.
+Davey Davis,43196-43285#0,Hobbies/Affinities,I’m so captivated by people whose sexual life is dangerous,move,Media/Entertainment,moved to Media/Entertainment
+Davey Davis,46427-46523#0,Identity Self-Description,I disidentify with anything other than trans,keep,Identity Self-Description,The narrator describes their identity as trans in their own words.
+Davey Davis,47815-47864#0,Identity Self-Description,I’m just gay.,move,Sexual Orientation,moved to Sexual Orientation
+Dean Spade,384-407#0,Hometown,I was born in San Diego,keep,Hometown,Clear statement of birthplace.
+Dean Spade,743-824#0,Hometown,"that’s [Albemarle County, Virginia] where I actually grew up.",keep,Hometown,Clear statement of where the narrator grew up.
+Dean Spade,897-995#0,Hometown,We lived in a rural area [in Virginia],drop,Hometown,Extra Hometown note describing the area; the best two are already kept.
+Dean Spade,897-995#1,Hometown,the village we lived in was called Batesville,drop,Hometown,Extra Hometown note beyond the best two (birthplace and Albemarle County).
+Dean Spade,2163-2233#0,Hometown,race and class really defined my childhood understandings of the world,drop,Hometown,"A reflection on the childhood environment, not where the narrator is from or the narrator's own race."
+Dean Spade,2928-3006#0,Hometown,we live so far out [in rural Virginia] there’s no cable TV,drop,Hometown,"Describes the place (no cable TV), not where the narrator is from."
+Dean Spade,6010-6046#0,Hometown,we were on welfare a lot of the time,drop,Hometown,"About family finances, not hometown; no fitting cluster."
+Dean Spade,6235-6293#0,Hometown,we ended up having just kind of a rural Virginia lifestyle,drop,Hometown,"Describes the lifestyle; an extra, vague Hometown note."
+Dean Spade,14913-15415#2,Hometown,I was raised by an alcoholic,drop,Hometown,"About who raised the narrator, not where they are from; no fitting cluster."
+Dean Spade,19837-19905#0,Hometown,I lived with the first foster parents for about a year and a half,drop,Hometown,"Foster care living arrangement, not hometown; no fitting cluster."
+Dean Spade,30164-30204#0,Hobbies/Affinities,"[at my middle school] we organized a sit-in, when I was eleven",drop,Hobbies/Affinities,"A one-off event (a sit-in), not a hobby."
+Dean Spade,33443-33510#0,Hometown,most of my adolescence was just in this weird chaos of foster homes,drop,Hometown,"About foster homes during adolescence, not where the narrator is from."
+Dean Spade,34742-35112#0,Hometown,really not having the basic things I needed was a pretty consistent theme [at Barnard].,drop,Hometown,"Financial hardship during college, not hometown; no fitting cluster."
+Dean Spade,46715-46775#0,Hobbies/Affinities,we [Fuck the Mayor Collective] made a lot of stickers and wheat-pasting campaigns,move,Community,moved to Community
+Dean Spade,47238-47278#0,Hobbies/Affinities,we [Fuck the Mayor Collective] made a zine called Swallow Your Pride,keep,Hobbies/Affinities,Making zines is a creative pursuit the narrator was passionate about.
+Dean Spade,51448-51566#0,Hobbies/Affinities,"It was very, very amazing for me to write zines",keep,Hobbies/Affinities,Zine writing is a passion of the narrator.
+Dean Spade,51448-51566#1,Hobbies/Affinities,[writing zines was] very freeing of my writing,keep,Hobbies/Affinities,Describes the narrator's enjoyment of zine writing.
+Dean Spade,53324-53357#0,Hometown,Craig and I moved to Los Angeles.,move,Academics,moved to Academics
+Dean Spade,61605-61643#0,Hobbies/Affinities,I was really interested in drug policy,move,Career/Work,moved to Career/Work
+Dean Spade,63740-63796#0,Hobbies/Affinities,"I’m very interested in public benefits, always have been",move,Career/Work,moved to Career/Work
+Dean Spade,68282-68374#0,Identity Self-Description,"different versions of the word “boy” made sense for me, and more than the word “butch.",keep,Identity Self-Description,The narrator's own words for their gender identity (boy rather than butch).
+Dean Spade,73019-73100#0,Hometown,I went back to New York [in spring 2000],move,Academics,moved to Academics
+Dean Spade,73019-73100#1,Hometown,I stayed in New York for the rest of law school.,move,Academics,moved to Academics
+Dean Spade,86372-86431#0,Hometown,I went and kind of couch-surfed in the Bay Area for a while,drop,Hometown,"A temporary later living situation, not hometown; no fitting cluster."
+Denne Michele Norris,839-930#1,Hobbies/Affinities,I wrote a story that I wanted to be a long short story [in creative writing class],move,Academics,moved to Academics
+Denne Michele Norris,1928-1991#0,Hometown,I was living at home [after college],drop,Hometown,Living at home after college is not where the narrator is from and fits no other cluster.
+Denne Michele Norris,2745-2800#0,Hobbies/Affinities,we [my friends and I] would write stories to each other on the phone!,keep,Hobbies/Affinities,Writing stories with friends for fun as a child is a hobby.
+Denne Michele Norris,3508-3589#0,Hobbies/Affinities,I was also trying to go around and be like Harriet the Spy and do journalist work,keep,Hobbies/Affinities,Playing at being a journalist like Harriet the Spy is a childhood pastime.
+Denne Michele Norris,3738-3777#0,Hobbies/Affinities,I wrote my first novel in that notebook [a Mead notebook],keep,Hobbies/Affinities,Writing a 'novel' in a notebook as a child is a hobby.
+Denne Michele Norris,3899-4019#0,Hobbies/Affinities,I started writing probably when I was eleven.,keep,Hobbies/Affinities,Says when they started writing as a passion.
+Denne Michele Norris,13105-13156#0,Hometown,"I moved to Brooklyn, into the Parks Neighborhood",drop,Hometown,A later move to Brooklyn is not the hometown and fits no other cluster well.
+Denne Michele Norris,14888-14934#0,Hobbies/Affinities,music is a huge part of my life and always was,keep,Hobbies/Affinities,Music is a lifelong passion.
+Denne Michele Norris,15851-15976#0,Hobbies/Affinities,I said I wanted to play the violin,keep,Hobbies/Affinities,Wanting to play the violin is a musical interest.
+Denne Michele Norris,16528-16630#0,Hobbies/Affinities,I obviously did not end up becoming a professional violist,move,Career/Work,moved to Career/Work
+Denne Michele Norris,16775-16793#0,Hobbies/Affinities,I started on viola,keep,Hobbies/Affinities,Playing the viola is a musical hobby.
+Denne Michele Norris,17456-17652#0,Hobbies/Affinities,[I] grew up with a piano in the house,drop,Hobbies/Affinities,"Having a piano in the house is a household detail, not the narrator's own hobby."
+Denne Michele Norris,17838-17876#0,Hobbies/Affinities,I always play music when I am writing.,keep,Hobbies/Affinities,Habitually listening to music is an ongoing interest.
+Denne Michele Norris,22818-22907#0,Hobbies/Affinities,I had just recently started skating again,keep,Hobbies/Affinities,Figure skating is a hobby.
+Denne Michele Norris,22818-22907#1,Hobbies/Affinities,I have a coach [in skating],keep,Hobbies/Affinities,Having a coach is part of the skating hobby.
+Denne Michele Norris,22818-22907#2,Hobbies/Affinities,I take lessons once a week [in skating],keep,Hobbies/Affinities,Taking weekly skating lessons is part of the hobby.
+Denne Michele Norris,24384-24471#0,Hometown,"Cleveland Heights, Ohio ... is where I grew up.",keep,Hometown,Clearest statement of where they grew up.
+Denne Michele Norris,24384-24471#1,Hometown,"I have a love hate relationship with Cleveland Heights, Ohio",drop,Hometown,"A feeling about the place, not where they are from."
+Denne Michele Norris,24472-24540#0,Hometown,I was born in New Jersey in South Jersey near Philly [Philadelphia].,keep,Hometown,States their birthplace.
+Denne Michele Norris,24578-24658#0,Hometown,"when I was one and a half, my family and I moved to Cleveland Heights, Ohio.",drop,Hometown,Extra Hometown note beyond the best two.
+Denne Michele Norris,24768-24831#0,Hometown,"[I grew up in Cleveland Heights,] a very progression, suburban area of Ohio.",drop,Hometown,Describes the place rather than saying where they are from; extra Hometown note.
+Denne Michele Norris,25175-25346#0,Hometown,I was fortunate enough to grow up in a place [Cleveland Heights] where the idea of cutting funding for the arts and the public schools would have been unthinkable.,drop,Hometown,About the town's arts funding; extra Hometown note.
+Denne Michele Norris,25482-25629#0,Hometown,I grew up in this place [Cleveland Heights] where all of these interesting minds were supported and encouraged,drop,Hometown,A feeling about the town; extra Hometown note.
+Denne Michele Norris,32775-32827#0,Hometown,I was in New York often for a kid growing up in Ohio,drop,Hometown,"About visiting New York as a child, not where they are from."
+Denne Michele Norris,33797-33869#0,Hometown,I lived in Philadelphia for a year,drop,Hometown,"A later residence, not the hometown, and fits no other cluster."
+Denne Michele Norris,33797-33869#1,Hometown,I came here [New York] to graduate school,move,Academics,moved to Academics
+Denne Michele Norris,40119-40170#0,Hobbies/Affinities,"With books, I have a pretty wide taste for reading.",keep,Hobbies/Affinities,Reading is an interest.
+Denne Michele Norris,61273-61526#0,Hobbies/Affinities,I played the viola growing up,keep,Hobbies/Affinities,Playing the viola growing up is a musical hobby.
+Denne Michele Norris,65900-65926#0,Identity Self-Description,I am not a cisgendered man,keep,Identity Self-Description,The narrator's own words describing their gender.
+Dezi,483-527#0,Hometown,"I was born in Los Gatos, California",keep,Hometown,Clear birthplace statement.
+Dezi,528-629#0,Hometown,I have not spent a lot of time in Los Gatos tho,drop,Hometown,"Says they spent little time in Los Gatos, so it does not say where they are from."
+Dezi,670-727#0,Hometown,[I grew up in] Milpitas,keep,Hometown,Clear statement of where the narrator grew up.
+Dezi,1104-1271#0,Hometown,I particularly like that I grew up before there were cell phones,drop,Hometown,"A feeling about the era they grew up in, not a place of origin."
+Dezi,1104-1271#1,Hobbies/Affinities,I used to sort of wander after school,move,Personality/Characteristics,moved to Personality/Characteristics
+Dezi,1944-2040#0,Hobbies/Affinities,I used to go to the park near our house all the time,keep,Hobbies/Affinities,Regular childhood leisure activity: going to the park and climbing trees.
+Dezi,4523-4630#0,Hometown,"I had a good, close relationship with my parents when I still lived in California",drop,Hometown,"About family relationships, not where the narrator is from."
+Dezi,4790-4829#0,Hobbies/Affinities,I’ve been doing a lot of activism stuff,move,Community,moved to Community
+Dezi,6849-6890#0,Hobbies/Affinities,were [Sage and I] going to Burning Man again this year,keep,Hobbies/Affinities,Going to Burning Man again is a recurring passion and affinity.
+Dezi,14166-14200#0,Hobbies/Affinities,I was at a board gaming convention,drop,Hobbies/Affinities,A one-off event used as the setting for a story; the board game interest is covered elsewhere.
+Dezi,23360-23409#0,Hometown,I had never visited New York before I moved here.,drop,Hometown,"About New York before moving there, not where the narrator is from."
+Dezi,23824-23974#0,Hometown,I had kind of already fallen in love with the city [New York],drop,Hometown,"A feeling about a later city, not their origin."
+Dezi,25449-25479#0,Identity Self-Description,I am not a binary trans person,keep,Identity Self-Description,The narrator's own words for their gender identity.
+Dezi,27578-27650#1,Hobbies/Affinities,I love board games,keep,Hobbies/Affinities,Clear stated passion for board games.
+Dezi,28335-28423#0,Hobbies/Affinities,We [Sage and I] planned a day of playing the board game Game of Thrones,drop,Hobbies/Affinities,A one-off event (a date); the board game interest is already captured.
+Dezi,29653-29685#0,Hometown,I moved to the city [New York] in February.,drop,Hometown,A later move unrelated to schooling or transition; not hometown.
+Dezi,36119-36186#0,Hometown,I haven’t explored a lot of the parks in Brooklyn or whatever.,drop,Hometown,Says what they haven't explored; vague and not about origin.
+Dezi,36317-36407#0,Hobbies/Affinities,I would go sit on a big rock and read for hours [in Central Park].,keep,Hobbies/Affinities,Reading for hours is a leisure activity.
+Dezi,36666-36752#0,Hometown,I would spend a lot of time in Central Park,move,Media/Entertainment,moved to Media/Entertainment
+Dezi,36666-36752#1,Hometown,I explored quite a bit of it [Central Park].,move,Media/Entertainment,moved to Media/Entertainment
+Dezi,37299-37348#0,Hobbies/Affinities,we [a friend and I] whittled at sticks,drop,Hobbies/Affinities,A one-off activity to prepare for one LARP.
+Dezi,37299-37348#1,Hobbies/Affinities,we [a friend and I] made them [sticks] into wants [for a wizarding LARP],drop,Hobbies/Affinities,A one-off event detail.
+Dezi,37395-37492#0,Hobbies/Affinities,"LARP, live action role play, it hasn’t been a super big part of anything for me",keep,Hobbies/Affinities,LARP described as a fun hobby they take part in.
+Dezi,37546-37622#0,Hobbies/Affinities,that [the wizarding LARP] was the first time I’d ever LARPed,keep,Hobbies/Affinities,Marks the start of the LARP hobby.
+Dezi,37546-37622#1,Hobbies/Affinities,it [the wizarding LARP] was not a lot of fun for me.,drop,Hobbies/Affinities,A feeling about one specific event.
+Dezi,37772-37822#0,Hobbies/Affinities,We [Sage and I] did another LARP this year called Event Horizon,keep,Hobbies/Affinities,Shows ongoing participation in LARP.
+Dezi,37972-38077#0,Hobbies/Affinities,I was part of the militia [in Event Horizon],drop,Hobbies/Affinities,"An in-game role detail, not a fact about the narrator's interests."
+Dezi,37972-38077#1,Hobbies/Affinities,I was investigating things and tracking down people to arrest [in Event Horizon].,drop,Hobbies/Affinities,An in-game activity detail from one event.
+Dezi,40617-40721#0,Hobbies/Affinities,I spent several hours talking to him [Angelo],drop,Hobbies/Affinities,"A one-off conversation during an event, not a hobby."
+Dioganhdih,1450-1594#0,Hobbies/Affinities,"I use that [Dio] throughout my music, and just interactions with different people",drop,Hobbies/Affinities,"About how the narrator uses their name, not a hobby; the name is not gender-related, so no other cluster fits."
+Dioganhdih,2856-2889#0,Hometown,my name [Dioganhdih] is actually Onondaga,drop,Hometown,"Says the origin of the name, not where the narrator is from."
+Dioganhdih,3049-3104#0,Hometown,now I live in a Mohawk territory called Ahkwesahsne,drop,Hometown,"Current residence, not birthplace or where the narrator grew up."
+Dioganhdih,3806-3898#0,Hometown,I’ve spent time here [New York City] and in Oakland,drop,Hometown,"Places the narrator lived later, not their hometown."
+Dioganhdih,4278-4352#0,Hometown,I was born on Onondaga Nation,keep,Hometown,Clear statement of birthplace.
+Dioganhdih,4278-4352#1,Hometown,I have a Haudenosaunee birth certificate,drop,Hometown,"About a birth certificate, not where the narrator is from; not a gender-transition document."
+Dioganhdih,5769-5857#0,Hometown,I grew up off the reservation,keep,Hometown,States where the narrator grew up.
+Dioganhdih,9282-9392#0,Hometown,I speak with a lot of pride coming from there [Ahkwesahsne],drop,Hometown,A feeling of pride about a place and an extra Hometown note.
+Dioganhdih,14399-14446#0,Hometown,I like Cali for that [the Indigenous people there],move,Media/Entertainment,moved to Media/Entertainment
+Dioganhdih,14399-14446#1,Hometown,I like Cali for... the warm weather.,move,Media/Entertainment,moved to Media/Entertainment
+Dioganhdih,14740-14816#0,Hobbies/Affinities,Stretching is something that really allows me to connect to how I’m feeling.,move,Personality/Characteristics,moved to Personality/Characteristics
+Dioganhdih,15252-15302#0,Identity Self-Description,I always say my gender is “everything and nothing.,keep,Identity Self-Description,The narrator's own description of their gender.
+Dioganhdih,16143-16231#0,Identity Self-Description,I’m gender non-conforming,keep,Identity Self-Description,Self-identifies as gender non-conforming.
+Dioganhdih,16143-16231#1,Identity Self-Description,I feel like I’m two-spirit.,keep,Identity Self-Description,Self-identifies as two-spirit.
+Dioganhdih,20489-20567#0,Hobbies/Affinities,after that [hip-hop class] I would just be freestyling all the time.,keep,Hobbies/Affinities,Freestyling is an ongoing passion.
+Dioganhdih,20798-20880#0,Hobbies/Affinities,we [my friends and I] would rhyme together and rap all the time.,keep,Hobbies/Affinities,Rapping with friends for fun.
+Dioganhdih,21250-21333#0,Hobbies/Affinities,"[Hip hop allows me to] speak on different parts of my identity that never had exposure, like my queerness.",keep,Hobbies/Affinities,Describes what hip hop means to the narrator as an art they love.
+Dioganhdih,21843-21950#0,Hobbies/Affinities,[I wrote the song Pussy Vortex]... the summer that I got out of college.,move,Career/Work,moved to Career/Work
+Dioganhdih,23685-23753#0,Hobbies/Affinities,I just feel really proud of my former self for capturing that moment [of pain in Pussy Vortex],keep,Hobbies/Affinities,Pride and passion for their music making.
+Dioganhdih,24833-24971#0,Hobbies/Affinities,"if I’m freestyling or jamming with people, I’ll use my voice rather than me being on the keys or me being on the drum pad.",keep,Hobbies/Affinities,Jamming and freestyling with others.
+Dioganhdih,25157-25260#0,Hobbies/Affinities,that’s [the digital/audio workspace] allowed me to continue to translate my creativity into composing music and composing sounds.,keep,Hobbies/Affinities,Composing music as a creative interest.
+Dioganhdih,25261-25456#0,Hobbies/Affinities,"when I go back and I listen to... this music that I made that I’m not necessarily rapping on, I get... like, “Woah, I am so proud of myself for doing this!",keep,Hobbies/Affinities,Enjoyment of the music they create.
+Dioganhdih,26626-26745#0,Hobbies/Affinities,I wrote a Pussy Vortex 2.0 called Puff Puff Passion,move,Career/Work,moved to Career/Work
+Dioganhdih,28412-28456#0,Hobbies/Affinities,I want to know how to [mix and master],keep,Hobbies/Affinities,Interest in learning music production skills.
+Dioganhdih,33997-34098#0,Hometown,I live in a border town like the “Clanadian/ United Snakes” border goes through my territory.,drop,Hometown,"Current residence, not where the narrator is from."
+Dioganhdih,34099-34136#0,Hometown,I’ve moved home [Ahkwesahsne] the past couple years,drop,Hometown,"A later move, not birthplace or upbringing, and it fits no other cluster."
+Dioganhdih,35567-35613#0,Hobbies/Affinities,"for fun, I’ve recently got into beading.",keep,Hobbies/Affinities,Beading is a hobby done for fun.
+Dioganhdih,35614-35700#0,Hobbies/Affinities,It’s [beading] the type of productive chill that I like!,keep,Hobbies/Affinities,Enjoyment of beading.
+Dioganhdih,35701-35742#0,Hobbies/Affinities,"This summer, I was really into gardening.",keep,Hobbies/Affinities,Gardening as a hobby.
+Dioganhdih,35743-35795#0,Hobbies/Affinities,"I just love taking care of plants, little plantitas.",keep,Hobbies/Affinities,Loves caring for plants.
+Dioganhdih,35796-35930#0,Hobbies/Affinities,"it’s [gardening] a great way to just disperse the energy inside of me and just put it into plants, something living, put it into the soil.",keep,Hobbies/Affinities,Why the narrator enjoys gardening.
+Dioganhdih,35931-36018#0,Hobbies/Affinities,making music and making beats is pretty top-notch idea of fun for me.,keep,Hobbies/Affinities,Making music and beats for fun.
+Donna M. Cartwright,2188-2247#0,Hometown,"I was born in New Jersey, in the New York suburbs.",keep,Hometown,Clear statement of birthplace.
+Donna M. Cartwright,2252-2287#0,Hometown,I was raised in the Jersey suburbs.,keep,Hometown,Clear statement of where she grew up.
+Donna M. Cartwright,2292-2339#0,Hometown,I lived a fairly conventional middle class life,drop,Hometown,"Describes class and lifestyle, not a place; fits no cluster well."
+Donna M. Cartwright,18727-18802#0,Hometown,I got an apartment in the part of New Jersey that’s right along the Hudson.,drop,Hometown,"A later residence after taking a job, not where she is from."
+Donna M. Cartwright,23224-23273#0,Identity Self-Description,I really am transsexual.,keep,Identity Self-Description,Her own words for her gender identity: transsexual.
+Donna M. Cartwright,27931-28000#0,Hometown,"I was called for jury duty in Hudson County, New Jersey",drop,Hometown,"A one-off jury duty event at a later residence, not her hometown."
+Donna M. Cartwright,29620-29713#0,Hobbies/Affinities,[In 1995] I took whatever trans related books I had and I read them,move,Gender Discovery,moved to Gender Discovery
+Donna M. Cartwright,51105-51372#1,Hobbies/Affinities,I always read a lot of history,keep,Hobbies/Affinities,An ongoing interest: reading history.
+Donna M. Cartwright,51105-51372#2,Hobbies/Affinities,as I came out I also started reading all of the gay and lesbian history I could and whatever trans history there was,keep,Hobbies/Affinities,"Her passion for reading history, extended to gay, lesbian and trans history."
+Donna M. Cartwright,83318-83435#0,Hometown,We lived in my mother’s home town [Woodbridge] at first,drop,Hometown,An extra Hometown note; the birth and upbringing notes already cover where she is from.
+Donna M. Cartwright,83642-83725#0,Hometown,we went from a two bedroom house in Woodbridge to a four bedroom house in Maplewood,drop,Hometown,Describes a family move between houses; an extra Hometown note.
+Donna M. Cartwright,110569-110594#0,Hometown,I left Baltimore in 1977.,drop,Hometown,"About leaving a later residence, not where she is from."
+Donna M. Cartwright,144131-144197#0,Hometown,"I lived in Baltimore, right up 40 miles from Washington",drop,Hometown,"A later residence, not her hometown."
+Dr. T.J. Byron,1843-1902#0,Hometown,"[I grew up in] Columbus, Ohio, in the heart of the Midwest at the time",keep,Hometown,"Clearly states where the narrator grew up: Columbus, Ohio."
+Dr. T.J. Byron,2624-2703#0,Hobbies/Affinities,"when I was a kid, I was on stage as a musician.",keep,Hobbies/Affinities,Performing music on stage as a child reflects a passion for music.
+Dr. T.J. Byron,3360-3546#0,Hobbies/Affinities,we [the Novel Heirs] had costume changes,drop,Hobbies/Affinities,"Too vague: a performance detail about costume changes, not a hobby or interest in itself."
+Dr. T.J. Byron,4668-4697#0,Hobbies/Affinities,We [the Novel Heirs] entered a lot of contests.,drop,Hobbies/Affinities,"Vague detail about the band's contest entries, not a distinct hobby fact."
+Dr. T.J. Byron,5675-5713#0,Hobbies/Affinities,I still have those lists of songs [from the Novel Heirs].,move,Media/Entertainment,moved to Media/Entertainment
+Dr. T.J. Byron,6314-6332#0,Hobbies/Affinities,I was the drummer [in the Novel Heirs].,keep,Hobbies/Affinities,Playing drums in a band is a musical interest.
+Dr. T.J. Byron,7734-7800#0,Hobbies/Affinities,I started learning Yiddish,keep,Hobbies/Affinities,Learning Yiddish for fun out of interest counts as a pursuit for enjoyment.
+Dr. T.J. Byron,8473-8531#0,Hometown,I'm right over here at the hospital in ... Tacoma.,drop,Hometown,"Current location near a Tacoma hospital, not where the narrator is from; fits no cluster well."
+Dr. T.J. Byron,17003-17042#0,Hometown,I never did [live in New York].,drop,Hometown,Says where the narrator never lived; not a hometown fact.
+Dr. T.J. Byron,18717-18743#0,Hobbies/Affinities,I was playing every sport.,keep,Hobbies/Affinities,Playing sports is a hobby.
+Dr. T.J. Byron,26233-26340#0,Hometown,we live on the other side of the water [from Seattle],drop,Hometown,"Current residence relative to Seattle, not hometown."
+Dr. T.J. Byron,33885-33966#1,Hometown,we lived in Nashville for 10 years.,drop,Hometown,"Later residence in Nashville, not where the narrator is from."
+Dr. T.J. Byron,33967-34043#1,Hobbies/Affinities,we had a lot of events at our house [in Nashville].,drop,Hobbies/Affinities,"Hosting events at home is a vague activity, not a hobby or interest."
+Dr. T.J. Byron,41337-41480#0,Hobbies/Affinities,The only thing I wanted to do that I didn't get to— was to be Ringo in the band that plays ... on stage as the Beatle tribute band.,keep,Hobbies/Affinities,Shows a passion for drumming and Beatles music.
+Dylan Kapit,2260-2439#0,Hometown,I was born in New York at Colombia Medical Center,keep,Hometown,Says where the narrator was born.
+Dylan Kapit,2260-2439#1,Hometown,I left New York at about two and a half,drop,Hometown,Extra Hometown note about leaving New York. The birthplace and Maryland notes already cover it.
+Dylan Kapit,2260-2439#2,Hometown,[I] moved to Maryland where I spent the next sixteen years.,keep,Hometown,Says where the narrator grew up (Maryland for sixteen years).
+Dylan Kapit,2491-2563#0,Hometown,I moved back to New York for college,move,Academics,moved to Academics
+Dylan Kapit,2491-2563#1,Hometown,now I refuse to leave [New York].,drop,Hometown,"A feeling about a later residence, not the narrator's hometown."
+Dylan Kapit,5138-5177#0,Hometown,I grew up coming to New York a lot.,drop,Hometown,"About visiting New York while growing up, not where the narrator is from."
+Dylan Kapit,9056-9137#0,Hobbies/Affinities,I was part of the flute choir [at Columbia],keep,Hobbies/Affinities,Playing flute in a flute choir is a music hobby.
+Dylan Kapit,18940-19011#0,Hometown,"[I lived in] Bethesda...Rockville, Bethesda",drop,Hometown,Extra Hometown note. Maryland is already covered by the two kept notes.
+Dylan Kapit,19601-19672#0,Hobbies/Affinities,I liked to go to the park [in New York],keep,Hobbies/Affinities,Going to the park is something done for enjoyment.
+Dylan Kapit,19601-19672#1,Hobbies/Affinities,I like to eat here [in New York],keep,Hobbies/Affinities,"Enjoys eating out in New York, a leisure interest."
+Dylan Kapit,22224-22345#0,Hometown,I got my school supplies growing up [at Staples],drop,Hometown,"A trivial detail about where school supplies were bought, not a hometown statement."
+Dylan Kapit,26457-26539#0,Identity Self-Description,I identified as trans,keep,Identity Self-Description,The narrator's own word for their gender identity: trans.
+Dylan Kapit,39058-39133#0,Hobbies/Affinities,I have a blog that I haven't really been using,keep,Hobbies/Affinities,Keeping a blog is a writing interest.
+Dylan Kapit,39058-39133#1,Hobbies/Affinities,I’d like to use it [my blog] more.,drop,Hobbies/Affinities,A vague wish that repeats the blog note.
+Dylan Kapit,39134-39180#0,Hobbies/Affinities,I often write things on Instagram or Facebook.,keep,Hobbies/Affinities,Writing on social media is an ongoing interest and advocacy activity.
+Dylan Kapit,39224-39291#0,Hobbies/Affinities,[I have a blog] called Gender Transcender,keep,Hobbies/Affinities,"Gives the name of the narrator's blog, part of the writing interest."
+Dylan Kapit,40152-40205#0,Hobbies/Affinities,Anywhere that makes good gluten free food I will try.,keep,Hobbies/Affinities,"Enjoys trying restaurants, a food interest."
+Dylan Kapit,40577-40665#0,Hobbies/Affinities,"I really like to walk—Central Park, the High Line, along the rivers",keep,Hobbies/Affinities,Walking in parks for enjoyment is a hobby.
+Dylan Kapit,40691-40764#0,Hobbies/Affinities,when I first moved to the city I really missed being outside.,drop,Hobbies/Affinities,"A feeling of missing the outdoors, not a hobby."
+Dylan Kapit,40924-40969#0,Hobbies/Affinities,I like to walk when I can. It clears my head.,keep,Hobbies/Affinities,Walking for enjoyment is a hobby.
+Dylan Kapit,41034-41067#0,Hobbies/Affinities,I often walk alone with music on.,keep,Hobbies/Affinities,"Walks while listening to music, a leisure habit."
+Dylan Kapit,41483-41513#0,Hobbies/Affinities,I cannot sing to save my life.,drop,Hobbies/Affinities,A lack of singing ability is not a hobby.
+Dylan Kapit,41514-41645#0,Hobbies/Affinities,I don't do musical theatre,drop,Hobbies/Affinities,A negative statement about something the narrator does not do.
+Dylan Kapit,41711-41824#0,Hobbies/Affinities,I grew up around it [theatre].,move,Media/Entertainment,moved to Media/Entertainment
+Dylan Kapit,41885-41947#0,Hobbies/Affinities,[I've played flute] Since I was eight years old,keep,Hobbies/Affinities,"Has played flute since age eight, a long-term hobby."
+Ei Meeker,445-466#0,Hometown,[I was born in] St. Louis [Missouri].,keep,Hometown,"States the narrator's birthplace, St. Louis."
+Ei Meeker,4002-4071#0,Hometown,we moved back to Akron,keep,Hometown,"Akron is where the narrator grew up, after moving back as a child."
+Ei Meeker,4414-4501#0,Hobbies/Affinities,[I] played a lot of sports in high school,keep,Hobbies/Affinities,Playing a lot of sports is a hobby.
+Ei Meeker,4502-4555#0,Hometown,I didn’t appreciate it [Akron] as a kid growing up there.,drop,Hometown,"A feeling about the place, not where the narrator is from; Akron is already covered."
+Ei Meeker,4564-4689#0,Hometown,I was happy there [in Akron] growing up,drop,Hometown,A feeling about growing up there; extra beyond the best Hometown notes.
+Ei Meeker,5908-6012#0,Hobbies/Affinities,I mowed the lawn.,drop,Hobbies/Affinities,"Mowing the lawn is a chore, not a hobby."
+Ei Meeker,10546-10619#0,Hometown,I specifically wanted to move to New York,move,Academics,moved to Academics
+Ei Meeker,11523-11563#0,Hobbies/Affinities,[I would] just walk in circles around The Village.,drop,Hobbies/Affinities,"Getting lost walking around in the first year is vague, not a stated hobby or interest."
+Ei Meeker,21640-21686#0,Hometown,I moved to San Francisco,drop,Hometown,"A later move, not where the narrator is from; fits no other cluster."
+Ei Meeker,29955-30008#0,Hometown,[I lived in] Carol Gardens.,drop,Hometown,"Where the narrator lived later, not where they are from."
+Ei Meeker,30697-30801#0,Hometown,I’ve lived in Brooklyn my entire... New York experience,drop,Hometown,"An adult place of residence, not the hometown."
+Ei Meeker,30697-30801#1,Hometown,[I was] living in the Bronx for college,move,Academics,moved to Academics
+Ei Meeker,31811-31850#0,Hometown,we moved to the Lower Haight [in San Francisco] originally,drop,Hometown,"A later San Francisco residence, not the hometown."
+Ei Meeker,32057-32144#0,Hometown,I’d never witnessed so much crime... as I did in San Francisco,drop,Hometown,"An observation about San Francisco, not where the narrator is from."
+Ei Meeker,32057-32144#1,Hometown,I’d never witnessed so much... inequity in income as I did in San Francisco,drop,Hometown,"An observation about San Francisco's inequity, not a fact about the narrator's origin."
+Ei Meeker,35590-35623#0,Hometown,I’ve lived here [New York] thirty plus years,drop,Hometown,"Length of adult residence in New York, not the hometown."
+Ei Meeker,36802-36874#0,Hobbies/Affinities,"[I] Just hung out in The Village... and Chelsea, and the East Village [for fun].",keep,Hobbies/Affinities,Hanging out in these neighborhoods was explicitly what the narrator did for fun.
+Ei Meeker,56326-56420#0,Identity Self-Description,I am a feminine man,keep,Identity Self-Description,The narrator's own words for their gender identity: a feminine man.

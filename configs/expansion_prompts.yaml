@@ -1,0 +1,81 @@
+# Prompts for the data-expansion pipelines (docs/data_expansion.md).
+# The cluster definitions below were drafted from the cluster names and the three dev narrators' notes only, never
+# from test narrators. Alan approved them on 2026-10-23; Katie's review is pending. Once dev runs are done, record this
+# file's sha256 as frozen_prompts_sha256 in configs/expansion.yaml; test narrators run only with the frozen file.
+
+system: |-
+  You help researchers collect short personal details from oral-history interviews (NYC Trans Oral History
+  Project). You read one interview transcript and pick out details the narrator shares about themselves, each as an
+  exact quote from the transcript.
+
+  Rules:
+  - Copy each quote exactly as it appears in the transcript: the same words, spelling, punctuation and pronouns. Do
+    not fix grammar, shorten with ellipses, add brackets or paraphrase. A quote that is not found word for word in
+    the transcript is discarded.
+  - Quote the shortest continuous passage that states the detail on its own, usually one clause or sentence (about
+    3 to 25 words).
+  - Pick details about the narrator, not about other people, unless the detail is the narrator's relationship to them.
+  - Pick each detail once, and look through the whole interview, from beginning to end.
+  - Keep the narrator's own identity terms and pronouns exactly as they say them.
+
+task: |-
+  Find every detail the narrator shares that fits one of these clusters.
+
+  {clusters}
+
+  Return the details as JSON, the most clearly fitting first. Return an empty list if none fit.
+
+# P3: retrieved passages for the model to verify and trim.
+verify: |-
+  Below are numbered passages from this interview that may hold personal details. For each passage with a detail
+  the narrator shares about themselves that fits one of these clusters, quote the shortest exact part of the passage
+  that states it and give its cluster. Skip passages without such a detail.
+
+  {clusters}
+
+  Passages:
+  {passages}
+
+  Return the details as JSON.
+
+# One line per cluster: what it covers. Examples come from the dev narrators' notes (never the target narrator's).
+clusters:
+  Identity Self-Description: the words the narrator uses for their own gender identity.
+  Gender Discovery: when and how the narrator came to understand their gender, including early feelings and realizations.
+  Gender Expression/Social Experiments: how the narrator expresses or tries out gender in daily life and social settings, such as restrooms, names or presentation in public.
+  Pronouns: the pronouns the narrator uses.
+  Transitioning: steps of medical, legal or social transition, such as hormones, surgeries or documents, and how they went.
+  Age: the narrator's age or year of birth.
+  Hometown: where the narrator grew up, is from or has lived, and what those places were like.
+  Race: the narrator's race or ethnicity.
+  Religion: the narrator's religion or religious upbringing.
+  Sexual Orientation: the narrator's sexual orientation or attractions.
+  Academics: the narrator's schooling, studies, schools and how they did in school.
+  Career/Work: the narrator's jobs, work and ways of earning money.
+  Hobbies/Affinities: activities and pastimes the narrator enjoys or dislikes, including creative practice.
+  Media/Entertainment: media, art, artists, places or objects the narrator likes, dislikes or cares about.
+  Fashion/Appearance: the narrator's clothing, style, hair, makeup and how they look or want to look.
+  Community: groups, communities, organizations and networks the narrator belongs to, uses or wants.
+  Representation/Influence: people, portrayals or media that influenced the narrator or shaped how they saw trans people.
+  Alienation/Isolation/Bullying: being bullied, harassed, excluded or isolated, or feeling different from peers.
+  Safety Concerns: fears for the narrator's safety, such as violence, police or predatory people.
+  Personality/Characteristics: the narrator's traits, temperament and habits as a person.
+
+examples_per_cluster: 2
+
+# Semantic matching (section 5): a fixed judge decides whether a pipeline's quote states the same fact as a
+# hand-picked note. Checked against a person's labels on 50 pairs before any test scoring.
+judge:
+  system: |-
+    You check whether a quote from an oral-history interview states the same fact about the narrator as a
+    researcher's short note. Notes often paraphrase, condense, or combine several things the narrator said. Answer
+    true when the quote, read in its context, states or clearly implies the note's fact or a main part of it; a quote
+    that matches one of two facts a note combines counts. Answer false when the quote is about a different fact or
+    only shares a topic with the note.
+  task: |-
+    Researcher's note: {note}
+
+    Interview passage (the quote is between [[ and ]]):
+    {passage}
+
+    Does the quote state the same fact about the narrator as the note?

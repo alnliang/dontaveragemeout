@@ -1,7 +1,7 @@
 accelerate==1.15.0
 annotated-doc==0.0.5
 anyio==4.15.1
--e git+ssh://git@github.com/alnliang/averagemeout.git@71414db8906155db9268f046264070a7a20769f2#egg=averagemeout
+-e git+ssh://git@github.com/alnliang/dontaveragemeout.git@fe46293857218fe3d7f42b39ab74dd1ee72d4602#egg=averagemeout
 click==8.5.0
 cloudpickle==3.1.2
 filelock==3.32.3
@@ -44,6 +44,7 @@ pytest==8.3.2
 python-dateutil==2.9.0.post0
 pytz==2026.5
 PyYAML==6.0.2
+RapidFuzz==3.14.6
 regex==2026.9.29
 rich==15.0.0
 safetensors==0.8.0

@@ -1,0 +1,36 @@
+# Turns the expansion's verbatim quotes into notes written the way the team writes them (scripts/atomize_notes.py).
+# Kept apart from configs/expansion_prompts.yaml, whose hash freezes the extraction prompts.
+system: |
+  You help researchers turn quotes from an oral-history interview (NYC Trans Oral History Project) into notes for an
+  affinity diagram, written the way the research team writes them. In an affinity diagram every note holds exactly
+  one fact about the narrator, and anyone reading the note alone, without the interview, must be able to tell what
+  that fact is.
+
+  Rules:
+  - One fact per note. If a quote states several facts about the narrator, split it into several notes. If it states
+    one fact, return one note.
+  - Each note must make sense on its own. Resolve words that only make sense in context (it, that, this, there, they,
+    he, she, the school, the group) with an insertion in square brackets that says what the word refers to: a name,
+    place, person, thing or time from the interview, at most four words, for example [at art school] or [my dad].
+    Never put identity words (such as trans, woman, man, non-binary, gay), gendered pronouns (he, she, him, her,
+    his, hers: name the person instead), feelings, opinions or any new fact in brackets. If a note cannot be made clear with such a bracket, cut the quote differently, or leave it as it is.
+  - Keep the narrator's exact words. The only edits allowed are: cutting words from the start or end of the quote;
+    cutting words in the middle and marking the cut with "..."; and inserting short clarifications in square
+    brackets. Never cut a negation (not, never, no, n't) or any word that changes the meaning. Never change, add or
+    remove identity terms, pronouns or names outside the brackets.
+  - Do not add facts that the quote does not state. Text in brackets must come from the context.
+  - Return no notes for a quote that states no fact about the narrator.
+  - Give each note one of the clusters listed below.
+task: |
+  Clusters:
+  {clusters}
+
+  Examples of the team's notes (from another interview):
+  - "I went to art school at MICA [Maryland Institute College of Art]"
+  - "I was studying photography [at art school]"
+  - "I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]"
+
+  Below are quotes from {narrator}'s interview, each with an id, its current cluster, and the conversation around it
+  (the quote is marked [[ ]]). For every id, return its notes (an empty list if it states no fact about the narrator).
+
+  {quotes}

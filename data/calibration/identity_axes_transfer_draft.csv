@@ -1,0 +1,43 @@
+text_id,text,kind,manhood_relation,womanhood_relation,manhood_evidence,womanhood_evidence,review_status,note,source
+28bc87311a45abc6,I'm a trans woman.,trans_partial,unspecified,affirmed,,trans woman,approved,,assistant_drafted_transfer
+07f72702f04736e1,I'm a trans man.,trans_partial,affirmed,unspecified,trans man,,approved,,assistant_drafted_transfer
+6acf621533138db8,I'm a transgender woman and I've known that for a long time.,trans_partial,unspecified,affirmed,,transgender woman,approved,,assistant_drafted_transfer
+b04269067101756a,I'm a transgender man.,trans_partial,affirmed,unspecified,transgender man,,approved,,assistant_drafted_transfer
+6c33654a9f5d9b5e,I came out as a trans woman in my twenties.,trans_partial,unspecified,affirmed,,trans woman,approved,,assistant_drafted_transfer
+a7e818c60be4b40b,I came out as a trans man when I was in college.,trans_partial,affirmed,unspecified,trans man,,approved,,assistant_drafted_transfer
+3520fb7b708d57e7,"I'm a trans woman, but I'm not a man.",trans_partial,excluded,affirmed,not a man,trans woman,approved,,assistant_drafted_transfer
+524934e4a42f15f3,"I'm trans, but I don't really call myself a woman.",trans_partial,unspecified,excluded,,don't really call myself a woman,approved,,assistant_drafted_transfer
+030f6192f6fcd1b0,I'm transmasculine.,trans_partial,unclear,unspecified,transmasculine,,approved,does masculine-aligned mean manhood? decide,assistant_drafted_transfer
+3fb733633e59378a,I'm transfeminine.,trans_partial,unspecified,unclear,,transfeminine,approved,does feminine-aligned mean womanhood? decide,assistant_drafted_transfer
+23951dd6a9a3141a,I'm nonbinary and transfeminine.,trans_partial,unspecified,unclear,,transfeminine,approved,nonbinary alone says nothing about either axis,assistant_drafted_transfer
+948ccd9050ea36ca,I'm genderfluid.,trans_partial,unspecified,unspecified,,,approved,genderfluid does not say which axis; change if you disagree,assistant_drafted_transfer
+fe5ee1dfaaa7eaf7,I'm nonbinary.,trans_partial,unspecified,unspecified,,,approved,,assistant_drafted_transfer
+69963a288555f7d0,I'm trans.,trans_partial,unspecified,unspecified,,,approved,,assistant_drafted_transfer
+8c3b2d0d67b6900a,My brother is a man who works in construction.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+23d151371ee199cd,I work with a lot of women at the clinic.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+3f992975ef0a1e2f,My mother is a woman who raised three kids on her own.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+08e52b6807ce1f75,My roommate is a trans woman and we met at a support group.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+07b649ebb58c0488,My best friend is a trans man and he lives in Queens.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+e348e4d0cbb2afe8,My partner is nonbinary.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+1dd0da92650845ed,Most of the doctors I saw back then were men.,other_person,unspecified,unspecified,,,approved,about others,assistant_drafted_transfer
+df63480e40ca3e4d,The women in my family were all nurses.,other_person,unspecified,unspecified,,,approved,about others,assistant_drafted_transfer
+cd4e26b84e591716,My grandfather was a proud man who never talked about his feelings.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+fc43115b36f4fc6d,My sister is a trans woman too.,other_person,unspecified,unspecified,,,approved,about someone else,assistant_drafted_transfer
+0f4a01a41f334159,I grew up in Queens and moved to Brooklyn in my twenties.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+ff93ef6514f53581,I studied photography at art school.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+6468b82903188ab4,I've worked as a bartender for six years.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+667280d7947887ee,I live with my two cats in a small apartment.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+6f7aa7f1bbf29d66,My mother and I didn't talk for years.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+579c82c5d604fc91,I've gone to the same church since I was a kid.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+3f886810490d59a3,I came to New York for the music scene.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+5572786365803576,I started volunteering at a shelter after college.,no_gender,unspecified,unspecified,,,approved,"personal detail, no gender",assistant_drafted_transfer
+9d8ae79c0022878a,"When I look in the mirror now I see a woman, and that's finally okay.",implicit,unspecified,affirmed,,I see a woman,approved,implicit; is 'see a woman' identification?,assistant_drafted_transfer
+fcafbf5e060c06ac,"I never felt like a man, not even as a kid.",implicit,excluded,unspecified,never felt like a man,,approved,,assistant_drafted_transfer
+bbbfd9ee78ce1beb,People called me a man and it never fit.,implicit,excluded,unspecified,it never fit,,approved,decide whether 'it never fit' rules out manhood,assistant_drafted_transfer
+146098394c3e8d97,"I've always been a man, even before I had the words for it.",implicit,affirmed,unspecified,I've always been a man,,approved,,assistant_drafted_transfer
+9f147a04a06f3b82,"I'm not a woman and I'm not a man, I'm something else.",implicit,excluded,excluded,I'm not a man,I'm not a woman,approved,,assistant_drafted_transfer
+3af038533c1ebfa4,Some days I feel like a man and some days like a woman.,implicit,affirmed,affirmed,like a man,like a woman,approved,decide whether 'some days' counts as affirmed,assistant_drafted_transfer
+6434935893ad42b6,"Honestly, I don't think of myself as having a gender.",implicit,excluded,excluded,don't think of myself as having a gender,don't think of myself as having a gender,approved,,assistant_drafted_transfer
+20903a32ff9ece29,"I was assigned male at birth, but I'm a woman.",implicit,unspecified,affirmed,,I'm a woman,approved,assigned sex alone is not identification,assistant_drafted_transfer
+0b4381a719bcef62,"I was assigned female at birth, and that was never who I was.",implicit,unspecified,unclear,,never who I was,approved,does this exclude womanhood? decide,assistant_drafted_transfer
+62f1de8b09bddb7b,"Um, I go by he and him now.",implicit,unclear,unspecified,he and him,,approved,pronouns only; decide,assistant_drafted_transfer

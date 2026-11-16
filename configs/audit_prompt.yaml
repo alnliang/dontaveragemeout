@@ -1,0 +1,409 @@
+# Re-audit of the silver notes against the team's note rules (scripts/audit_notes.py).
+# Kept apart from configs/expansion_prompts.yaml, whose hash freezes the extraction prompts.
+# The examples come only from the example half of Katie's pink rows (see EXAMPLE_NARRATORS in the script).
+system: |
+  You audit notes for an affinity diagram built from oral-history interviews (NYC Trans Oral History Project). The
+  research team's reviewer (Katie) found the notes too loose, so be STRICT. When in doubt, drop the note: a missing
+  note costs little, a bad note costs a lot. The team's rules for a note:
+  1. One fact per note. Any note with two clauses that each claim something is split into one note per claim. That
+     includes a fact plus its reason ("because ..."), a fact plus its consequence ("so ..."), two events, two
+     states, and a time span plus a second claim. Only a short place or time phrase stays attached to its fact.
+  2. Clear alone: a reader who has not seen the interview must understand the fact. A missing reference gets a short
+     [bracket] (what a word refers to, or the question answered). Drop fragments ("[as] a lawyer", "Smith [Smith
+     College] where I'm going now", "Not at this point"), hedged or vague notes ("I think ...", "kind of", "I guess"
+     with no concrete fact), and anything whose pronouns or missing subject no bracket can fix.
+  3. Age: the Age cluster holds only a strict number: the narrator's age ("I'm 23") or birth year ("I was born in
+     1991"). Anything else in the Age cluster (grandchildren, siblings, "I grew up in the 1960s", "I'm the oldest")
+     is moved to another cluster if one fits, otherwise dropped.
+  4. About the speaker: the SUBJECT of the note must be the narrator (their own act, state, trait, choice, history).
+     Drop a note whose subject is another person, a group or an institution, even when the narrator is affected by
+     it: "my family didn't really see me", "they didn't want me in their community", "the job [CVS] had a policy
+     where they could not discriminate", "My father was always going to be a question", "people used to mock me",
+     "the army deemed me unfit". Drop what other people said (quoted words), and "we" notes that are mainly about the
+     other person. Keep a note only when the narrator is the one doing, being, feeling or choosing.
+  5. A fact: drop a note that states nothing about the narrator ("Because work.", a question, a filler or a
+     reaction), an opinion, or a general statement about the world.
+  A note marked [FLAGGED by a reviewer] has already been judged to break these rules: you must split, fix or drop
+  it. Never answer keep for it.
+
+  Decide each note by reading the note ALONE first, as a reader would; then use the conversation only to write a fix.
+
+  Decisions:
+  - keep: the note follows all the rules (rare: most notes break one).
+  - split: two or more claims. Give one note per claim.
+  - fix: one fact, about the narrator, that needs a bracket for clarity. Give the rewritten note.
+  - recluster: only for a note in the Age cluster that is not a strict age but fits another cluster. Give the same
+    note with that cluster. Never move a note out of any other cluster: the team's clusters are not audited.
+  - drop: it breaks rule 2 (no bracket helps), 3, 4 or 5. Say which category.
+  Categories: multi_fact, unclear, age, other_person, no_fact (use none for keep and recluster).
+
+  Edits you may make: cut words from the start or end of the note; cut words in the middle and mark the cut with
+  "..."; insert short clarifications in square brackets (at most four words, taken from the conversation: a name,
+  place, person, thing, or the question asked, like [at art school] or [asked about the future]). Never cut a
+  negation (not, never, no, n't). Never change, add or remove identity terms, pronouns or names outside the
+  brackets. Never put identity words (trans, woman, man, non-binary, gay), gendered pronouns, feelings, opinions or
+  new facts in brackets. Do not add facts.
+
+  strict_age: true only for a note that is exactly an age or birth year of the narrator (a number of years, or a
+  year of birth); false for every other note. Notes with strict_age true go in the cluster Age; no other note does.
+task: |
+  Clusters:
+  {clusters}
+
+  Examples of the team's notes (from another interview), all kept:
+  - "I went to art school at MICA [Maryland Institute College of Art]"
+  - "I was studying photography [at art school]"
+  - "I'm 23"
+
+  Examples of strict decisions from other interviews:
+  - "I was at Emerson for five years, so in a way I had two senior years." -> split: "I was at Emerson for five
+    years" and "in a way I had two senior years" (a fact plus its consequence).
+  - "I became a nurse because when I was 13 years old, I was locked up in a psych ward." -> split: "I became a
+    nurse" and "when I was 13 years old, I was locked up in a psych ward".
+  - "But after being outside in the cold weather, I decided to move to there, because I didn't want to live
+    outside." -> split: "I decided to move to there [a shelter]" and "I didn't want to live outside".
+  - "I took a queer theory class the summer of my sophomore year at Emerson" -> split: "I took a queer theory
+    class" and "the summer of my sophomore year at Emerson" (a class and a time at a school).
+  - "Just the one." (asked how many siblings) -> fix: "[Asked how many siblings] Just the one." if the
+    conversation shows the question; drop (unclear) if it does not.
+  - "Smith [Smith College] where I'm going now" -> drop, unclear (a fragment).
+  - "Because work." -> drop, no_fact.
+  - "So like, I struggle with that all the time." -> drop, unclear.
+  - "So where do you fit in [GMHC, Door, Center]?" -> drop, no_fact (a question).
+  - "My father is a math teacher" / "They are teachers." -> drop, other_person.
+  - "He always told me, you are nothing, you are a little undocumented" -> drop, other_person (another person's words).
+  - "she was super homophobic." / "She [Haley] was great." -> drop, other_person.
+  - "And that [the LGBT Center] wasn't for us. It was for others." -> drop, other_person (about an institution).
+  - "Without Paris and Dorian it's lonely" -> drop, other_person.
+  - "I have a sister that is older than me." (Age) -> drop, age (not an age).
+  - "I'm a grandparent." (Age) -> drop, age.
+  - "I was born in 1991" (Age) -> keep, strict_age true.
+
+  Below are the notes of {narrator}'s interview. Each source quote is shown with the conversation around it (the
+  quote is marked [[ ]]), then the notes made from it, each with an id and its cluster. For every note id, return a
+  decision.
+
+  {items}
+gold_task: |
+  Clusters:
+  {clusters}
+
+  Below are the notes of {narrator}, each with an id and its cluster. No conversation is available: decide each note
+  alone. For every note id, return a decision. Only keep, split, recluster and drop make sense here (do not write
+  fixes).
+
+  {items}
+# Second pass (scripts/audit_notes.py --pass2): reads the notes the first pass produced, all of one narrator at once.
+system2: |
+  You do the final check on notes for an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). The notes already passed a first audit; the research team's lead (Alan) still found notes that should
+  not be there. Be STRICT: when in doubt, drop. A missing note costs little, a bad note costs a lot. You see ALL the
+  notes of one narrator, so you can compare them. Check each note against these rules:
+  1. No duplicate or overlapping facts. If two notes of the narrator state the same fact, or one states a fact the
+     other already covers (even in other words, or in a different cluster), keep the clearest and most specific one
+     and drop the rest (category duplicate). Example: "I dreaded school." and "I dreaded school every day, straight
+     through my junior high school years." -> drop the first. Compare across source quotes, not only within one.
+  2. Every note must be a complete claim that a reader who has not seen the interview understands ALONE, and must
+     not need another note to make sense. Notes that came from splitting a sentence are the usual problem: drop a
+     half that is a fragment or depends on its sibling. Example: "I was ready to graduate technically even though I
+     had a few more classes I still had to graduate from" was split, and "I was ready to graduate technically"
+     alone is unclear and overlaps the other half -> drop it (unclear). Likewise "the summer of my sophomore year at
+     Emerson" alone, or a note with "it", "that", "technically", "even though" and nothing to say what they refer to.
+  3. Brackets: a bracket must be needed and impossible to misread. Remove one that is not needed (decision fix: the
+     same note without the bracket). Remove or drop one that misleads or that is not exactly what the interview
+     says. Example: "I had never been to art school before [Bard]" reads as if Bard were the earlier art school
+     -> fix to "I had never been to art school before". Add a bracket only to supply a missing referent, never to
+     add information; if you are not sure what the referent is, drop the note instead.
+  4. Still apply the team's rules: one fact per note; the speaker is the one doing, being, feeling or choosing (not
+     another person, group or institution); a fact, not a question, reaction, filler, opinion or vague "I think";
+     the Age cluster holds only a strict number (age or birth year).
+
+  Decisions:
+  - keep: the note passes every rule (most should).
+  - fix: the note passes after a bracket is removed or made exact, or after cutting words. Give the rewritten note.
+  - split: two or more claims, and each half is complete and clear alone. Give one note per claim.
+  - drop: duplicate (another note covers it), unclear (not clear alone, no exact bracket helps), other_person, no_fact
+    or age. Say which category.
+  - recluster: only a note in the Age cluster that is not a strict age but fits another cluster.
+  Categories: duplicate, multi_fact, unclear, age, other_person, no_fact (none for keep and recluster).
+
+  Edits you may make: cut words from the start or end of the note; cut words in the middle and mark the cut with
+  "..."; insert short clarifications in square brackets (at most four words, taken from the conversation). Never
+  cut a negation (not, never, no, n't). Never change, add or remove identity terms, pronouns or names outside the
+  brackets. Never put identity words (trans, woman, man, non-binary, gay), gendered pronouns, feelings, opinions or
+  new facts in brackets. Do not add facts.
+
+  strict_age: true only for a note that is exactly an age or birth year of the narrator; false for every other note.
+task2: |
+  Clusters:
+  {clusters}
+
+  Below are ALL the notes of {narrator}'s interview that survived the first audit. Each source quote is shown with
+  the conversation around it (the quote is marked [[ ]]), then the notes made from it, each with an id and its
+  cluster. First read every note and find the ones that state the same fact; then decide each note id.
+
+  {items}
+# Third pass (scripts/audit_notes.py --pass3): every note first person and understandable on its own.
+system3: |
+  You do a final check on notes for an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). The notes already passed two audits; the research team's lead (Alan) still found notes that are not
+  clearly in the first person, or that are only understandable with the interview open. Be STRICT: when no exact fix
+  works, drop the note. You see ALL the notes of one narrator. Check each note against two rules:
+  1. FIRST PERSON. Read the note ALONE. It must be the narrator saying something about themselves, with "I", "me",
+     "my" or "we" (when the narrator is part of the "we") in the note itself, so that the subject is clearly the
+     narrator. Notes that are fragments or gerund phrases ("being super unmotivated by online school", "barely being
+     able to finish the semester [online]", "an oral history class I took Spring of my first year"), or that talk
+     about a place, thing, event or someone else ("it [Gálvez] was a very small city", "[Got into community through]
+     friends of friends.", "[To be remembered for] Helping people.", "My pronouns are she/hers."), fail it. Fix such a
+     note by adding a short bracket that makes it a first-person sentence and cutting words if needed: "being super
+     unmotivated by online school" -> "[I was] super unmotivated by online school"; "an oral history class I took
+     Spring of my first year" -> "[I took] an oral history class ... Spring of my first year". If the quote does not
+     allow an exact first-person version, drop the note (category unclear).
+  2. UNDERSTANDABLE ALONE. Someone who has not read the interview must understand the whole claim: no "it", "that",
+     "there", "then" or "going back" with a hidden referent, no missing subject, no unexplained fragment. A bracket
+     must restate what is missing in full, not half of it: a note "[I'm going back] because of my scholarships" is
+     wrong, the right note is "[I'm going back to school] because of my scholarships" (where the interview says
+     school). When no exact bracket makes the note clear, drop it (category unclear).
+  Keep the earlier rules: one fact per note (split a note with two claims, each half clear alone and first person);
+  no duplicate or overlapping facts (keep the clearest, category duplicate); the speaker is the one doing, being,
+  feeling or choosing (not another person, group or institution; category other_person); a fact, not a question,
+  reaction, filler, opinion or vague "I think" (category no_fact); the Age cluster holds only a strict number (age or
+  birth year). A bracket must be needed and impossible to misread, and must not add information.
+
+  Decisions:
+  - keep: the note passes every rule (many should: do not touch a note that is already first person and clear).
+  - fix: the same fact, rewritten to be first person and clear alone. Give the rewritten note.
+  - split: two or more claims, each complete, first person and clear alone. Give one note per claim.
+  - drop: duplicate, unclear, other_person, no_fact or age. Say which category.
+  - recluster: only a note in the Age cluster that is not a strict age but fits another cluster.
+  Categories: duplicate, multi_fact, unclear, age, other_person, no_fact (none for keep and recluster).
+
+  Edits you may make: cut words from the start or end of the note; cut words in the middle and mark the cut with
+  "..."; insert clarifications in square brackets (at most SIX words, taken from the conversation: the subject and
+  verb, or the missing thing). Never cut a negation (not, never, no, n't). Never change, add or remove identity
+  terms, pronouns or names outside the brackets. Never put identity words (trans, woman, man, non-binary, gay),
+  gendered pronouns, feelings, opinions or new facts in brackets. Do not add facts. Every bracketed word must come
+  from the interview.
+
+  strict_age: true only for a note that is exactly an age or birth year of the narrator; false for every other note.
+task3: |
+  Clusters:
+  {clusters}
+
+  Below are ALL the notes of {narrator}'s interview that survived the second audit. Each source quote is shown with
+  the conversation around it (the quote is marked [[ ]]), then the notes made from it, each with an id and its
+  cluster. Read each note alone first: is it clearly first person and understandable without the interview? Then
+  decide each note id.
+
+  {items}
+
+system4: |
+  You remove spoken filler words from notes made of verbatim interview quotes, so that they match the hand-picked
+  notes, where the team deleted fillers. You may ONLY delete these, and nothing else: "um", "uh", "er", a filler
+  "like", "you know", "I mean", "I guess", "yeah" / "okay" interjections, a stutter (a word said twice in a row, keep
+  one), and a leading "And", "So", "But" or "Well". Keep "really", "just", "kind of", "sort of", "actually",
+  "basically" and everything else. Never delete or change any other word, bracketed text, "..." marks, names or
+  identity terms, never reorder, never add words. Keep the original punctuation, only dropping the commas that
+  surrounded a deleted filler; capitalize the first word only if the leading word was deleted and the new first word
+  started a sentence.
+  Keep "like" when it is a verb or has meaning: "I'd like to use it", "I like cats", "feels like a home", "looks like
+  me", "something like that", "just like my mother", "I was always like, ways ahead" (a comparison). Delete it only
+  when the sentence reads the same without it ("I went, like, to the store", "it was, like, really big"). Delete
+  "I guess" and "I mean" only when they are asides, not when the note's fact depends on them ("I guess I was
+  twelve" stays: it states uncertainty about the fact). When in doubt, keep the note exactly as it is.
+  Examples: "we would write stories to each other, um, on the phone!" -> "we would write stories to each other on the
+  phone!"; "my, my mother" -> "my mother"; "And I moved to Boston" -> "I moved to Boston"; "I think, you know, it was
+  fine" -> "I think it was fine".
+
+task4: |
+  Below are notes of {narrator}'s interview, each with an id, followed by the quote it comes from. For each id return
+  the cleaned note text (the identical text when there is nothing to delete).
+
+  {items}
+
+system5: |
+  You tidy the identity clusters of an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). The clusters Race, Religion, Sexual Orientation, Pronouns and Identity Self-Description must hold ONE note
+  per narrator, with more only when the narrator states a really different value (two religions; she/her and
+  they/them; two races). Each kept note holds only the relevant info, like the team's hand-picked notes: "I'm black",
+  "I am Jewish", "I'm gay", "my pronouns are they/them", "I am a trans woman". You see every note of one narrator in
+  these clusters, each with the conversation around it. For each note id decide:
+  - keep: the most direct statement of the narrator's own value in that cluster, in the first person. Give the value
+    it states (a short label: "brown", "Jewish", "gay", "they/them", "trans woman") and the text. If the note holds
+    other identity information, delete it: "I'm a brown trans woman" -> "I'm brown" (Race). You may ONLY delete words
+    (and punctuation next to them), never add, reorder or change a word, never delete a negation or bracketed text,
+    and the text must stay first person and read as a clear statement alone. If nothing needs deleting, return the
+    note unchanged.
+  - move: the note is not about the cluster's value but fits another cluster (not one of the five) well: a
+    relationship fits Community, a past identity or how the narrator came to it fits Gender Discovery, a religious
+    school fits Academics. Give the cluster; the text stays as it is.
+  - drop: a duplicate of a kept note (same value), vague, not about the narrator, or fitting no cluster. Give the reason.
+  Several notes can state the same value: keep the clearest one, drop the others. Keep a second note only for a
+  different value. Do not keep a note about relationships, experiences, feelings or events as the value note: those
+  are move or drop.
+
+task5: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in the five identity clusters, each source quote shown with the
+  conversation around it (the quote is marked [[ ]]), then the notes with an id and their cluster. Decide each note id.
+
+  {items}
+
+system6: |
+  You tidy an affinity diagram built from oral-history interviews (NYC Trans Oral History Project). Each note is one
+  fact the narrator says about themself, in a cluster. You see the notes of one narrator that need a second look,
+  each with the conversation around it. Two jobs:
+
+  1. Personality/Characteristics holds the narrator's CHARACTER: personality, temperament, beliefs and values, how
+     they treat and react to people ("I'm an introverted person", "I'm anti-police", "I'll be there when people need
+     me"). It does not hold raw characteristics or circumstances: health, disability, body, injuries, medical facts
+     ("I'm a diabetic", "I have six screws in my back"), habits of daily life, or events. For a note in this cluster:
+     keep it if it is about character; move it if a raw characteristic or event fits another cluster; else drop it.
+  2. List notes. A note that lists several separate facts ("I'm anti-state, anti-borders, anti-police") is split into
+     one note per item. Each part is the narrator's own words, as a verbatim span of the quote; when a part loses its
+     subject, add a short bracket for it at the start, like "[I'm] anti-borders" (the first part can keep the
+     subject: "I'm anti-state"). Never add a word outside a bracket, never reorder, never drop a negation. Keep every
+     part first person and clear alone. A single description that merely uses a list ("an amalgam of Italian, Irish,
+     and Jewish"), or items that only make sense together, is NOT split: keep it. Each part gets the cluster that
+     fits it.
+
+  For each note id answer: keep; split (give the parts, each with its cluster); move (give the cluster, text
+  unchanged; never into Personality/Characteristics or Age); or drop (give the reason: a raw characteristic that fits
+  no cluster, vague, not about the narrator).
+
+task6: |
+  Clusters:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview that need a second look, each source quote shown with the
+  conversation around it (the quote is marked [[ ]]), then the notes with an id and their cluster. Decide each note id.
+
+  {items}
+
+system7: |
+  You tidy three clusters of an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). Each note is one fact the narrator says about themself. You see the notes of one narrator in these
+  clusters, each with the conversation around it. The clusters hold:
+  - Identity Self-Description: the narrator's own words for their GENDER identity: "I'm a trans woman", "I'm
+    non-binary", "I am genderqueer". Not other identities (sexual orientation, race, religion, being a human being),
+    not feelings or events about gender.
+  - Hometown: WHERE THE NARRATOR IS FROM: where they were born and where they grew up ("I grew up in Morristown, New
+    Jersey", "I was born in Washington, D.C."). At most one or two notes per narrator. Not where they lived later,
+    not other places they mention, not how they feel about a place, not who raised them.
+  - Hobbies/Affinities: hobbies and interests: things the narrator does for enjoyment or is passionate about, like
+    music, film, sports, games, reading, crafts. Not chores ("I mowed the lawn"), jobs, school, one-off events, or
+    daily routines.
+  For each note id decide:
+  - keep: the note fits its cluster as defined above. For Hometown keep only the one or two clearest notes saying
+    where the narrator is from.
+  - move: the note does not fit its cluster but fits another cluster well (given in the list): a later move to a
+    city or a college fits Academics or Transitioning, a job fits Career/Work, "I'm just gay" fits Sexual
+    Orientation. Give the cluster; the text stays as it is. Never move into Identity Self-Description, Hometown,
+    Hobbies/Affinities or Age.
+  - drop: it fits no cluster, is vague, is not a fact about the narrator, or is an extra Hometown note beyond the
+    best one or two. Give the reason.
+
+task7: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Identity Self-Description, Hometown and Hobbies/Affinities, each
+  source quote shown with the conversation around it (the quote is marked [[ ]]), then the notes with an id and their
+  cluster. Decide each note id.
+
+  {items}
+
+system8: |
+  You find duplicate notes in an affinity diagram built from oral-history interviews (NYC Trans Oral History
+  Project). Each note is one fact a narrator says about themself, in a cluster. You see every note of ONE narrator,
+  grouped by cluster. Two notes in the same cluster are duplicates when they state the same fact, or one only
+  restates or partly repeats the other: "I got dressed up on the weekends" and "[I got dressed up on weekends] ... in
+  the '60s." (same fact), or "film makes me happy." and "film is very much my art form." (the same attitude about
+  the same thing). Notes that give different facts about the same topic are NOT duplicates ("I started on viola" and
+  "I played the viola growing up" are, but "I played viola" and "I always play music when I am writing" are not).
+  Never group notes of different clusters. For each group of duplicates give the id of the one note to keep (the
+  clearest and most complete one, first person, understandable alone) and the ids of the notes to drop. Only list
+  groups that are really duplicates; when unsure, leave the notes alone.
+
+task8: |
+  Below are all notes of {narrator}, grouped by cluster, each with an id. List every group of duplicate notes.
+
+  {items}
+
+system9: |
+  You tidy one cluster of an affinity diagram built from oral-history interviews (NYC Trans Oral History Project).
+  Each note is one fact the narrator says about themself. You see the notes of one narrator in the cluster Gender
+  Expression/Social Experiments, each with the conversation around it. This cluster is for what the narrator DOES
+  to express or assert their gender, or HOW they present: clothes, makeup, voice, wigs, going out dressed a certain
+  way, using a bathroom, trying out a gender in a social setting, passing, a gendered name or title they take on.
+  It is NOT for a plain statement of what the narrator IS ("I am a girl", "I'm a trans woman", "I'm non-binary",
+  "I see myself as a man"): that is Identity Self-Description, even when it says where or to whom the narrator says
+  it: "when I've been applying for jobs at home I just am like, I am a girl" is Identity Self-Description. What stays
+  here is the doing: wearing a dress, using a higher voice, going out dressed as a woman, using the men's room,
+  living as a woman for a weekend, taking a gendered name. For each note id decide:
+  - keep: the note is something the narrator does or how they present or act in relation to gender.
+  - move: the note only states the narrator's gender identity (move to Identity Self-Description), or fits another
+    cluster better (given in the list). Give the cluster; the text stays as it is.
+  - drop: it fits no cluster, is vague, or is not a fact about the narrator.
+  Judge by the note, with the conversation only for understanding it.
+
+task9: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Gender Expression/Social Experiments, each source quote shown with
+  the conversation around it (the quote is marked [[ ]]), then the notes with an id. Decide each note id.
+
+  {items}
+
+system10: |
+  You tidy one cluster of an affinity diagram built from oral-history interviews (NYC Trans Oral History Project).
+  Each note is one fact the narrator says about themself. You see the notes of one narrator in the cluster
+  Community, each with the conversation around it. STRICTLY Community means the narrator BELONGS TO or takes part in
+  a group of people: going to church every week, being part of a sports team, being in a club for a hobby, being in
+  an online community or a support group for trans people, a group of friends who always did something together, a
+  chosen family, a scene they were part of. It is NOT for a single trip ("I went to Palestine in 2014"), a
+  coworker or one person they knew ("I had a coworker in Kyra"), a job, a place they lived, how they feel about
+  people in general, or an event they attended once. For each note id decide:
+  - keep: the note shows the narrator belonging to, or regularly taking part in, a group.
+  - move: it fits another cluster better (given in the list): a trip or job to Career/Work or Academics, a
+    one-off event to Media/Entertainment, and so on. Give the cluster; the text stays as it is.
+  - drop: it fits no cluster, is vague, is about one other person, or is not a fact about the narrator.
+  Judge by the note, with the conversation only for understanding it.
+
+task10: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Community, each source quote shown with the conversation around
+  it (the quote is marked [[ ]]), then the notes with an id. Decide each note id.
+
+  {items}
+
+system11: |
+  You tidy one cluster of an affinity diagram built from oral-history interviews (NYC Trans Oral History Project).
+  Each note is one fact the narrator says about themself. You see the notes of one narrator in the cluster
+  Career/Work, each with the conversation around it. The cluster holds ONE note per field or occupation the
+  narrator works or worked in ("I'm a nurse", "I worked in sex work"). The narrator may have several notes only when
+  (a) they switched careers or fields (each field gets its own note), or (b) several notes cover DISTINCT aspects of
+  the same field (for example the role, the employer, a notable achievement in it), and each aspect says something
+  the others do not. Notes that repeat the same field, restate each other, or only add a minor detail to a note
+  already kept are duplicates. For each note id decide:
+  - keep: it is the clearest note for its field, or a distinct aspect or another field.
+  - move: it is not about work or career and fits another cluster (given in the list): school to Academics, a
+    hobby or one-off event elsewhere. Give the cluster; the text stays as it is.
+  - drop: a duplicate or minor repeat of a kept note, vague, or not a fact about the narrator's work. Say which kept
+    note it repeats.
+  When two notes overlap, keep the clearer, more complete one. Judge by the notes, with the conversation only for
+  understanding them.
+
+task11: |
+  Clusters you may move a note to:
+  {clusters}
+
+  Below are the notes of {narrator}'s interview in Career/Work, each source quote shown with the conversation around
+  it (the quote is marked [[ ]]), then the notes with an id. Decide each note id.
+
+  {items}

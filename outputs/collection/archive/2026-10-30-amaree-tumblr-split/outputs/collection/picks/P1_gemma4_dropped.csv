@@ -1,0 +1,34 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P1,gemma4,0,Alyssa Pariah,identity,Identity Self-Description,"I am Alyssa, fuck you. I’m beautiful, I know it, you know it.",1.0,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Identity Self-Description,"I’m and I’m beautiful, I know it, you know it.",0.8333333333333334,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Gender Expression/Social Experiments,I’m now playing with the big girls,0.5,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Transitioning,I’m obviously be on ‘mones and change my name and have an apartment.,0.41666666666666663,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Identity Self-Description,I’m a socialist revolutionary,0.08333333333333337,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,life,Fashion/Appearance,I remember having a head band that I would make out of a t-shirt,0.875,-1,-1,d0e0dfab55ed09ff
+P1,gemma4,0,Alyssa Pariah,social,Community,I’m a socialist revolutionary,0.75,-1,-1,599e7ef4ca1d1f09
+P1,gemma4,0,Alyssa Pariah,social,Alienation/Isolation/Bullying,"I was harassed and bullied a lot, a lot, a lot lot.",0.375,-1,-1,599e7ef4ca1d1f09
+P1,gemma4,1,Alyssa Pariah,identity,Gender Discovery,"I would’ve been like “Oh no, your great, there’s nothing wrong with how you are, at all",0.9333333333333333,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,identity,Gender Expression/Social Experiments,"I’m not spending my own money on boy clothes, No.",0.7333333333333334,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,identity,Identity Self-Description,"I’m a socialist revolutionary, capitalism MUST fall.",0.4666666666666667,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,identity,Gender Expression/Social Experiments,would go to the single stall bathroom that the cafeteria staff would let me use,0.06666666666666665,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,life,Academics,I’ve been exposed to people who did have my back,0.5555555555555556,-1,-1,d9a203d81b49ce67
+P1,gemma4,1,Alyssa Pariah,life,Career/Work,I’d do a lot of dirt to make it,0.16666666666666663,-1,-1,d9a203d81b49ce67
+P1,gemma4,1,Alyssa Pariah,social,Alienation/Isolation/Bullying,"I was harassed and bullied a lot, a lot, a lot lot.",0.8,-1,-1,a0513a861497fd94
+P1,gemma4,1,Alyssa Pariah,social,Community,I’m a socialist revolutionary,0.19999999999999996,-1,-1,a0513a861497fd94
+P1,gemma4,2,Alyssa Pariah,identity,Identity Self-Description,I’m a socialist revolutionary,0.9230769230769231,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,identity,Transitioning,obvious be on ‘mones and change my name and have an apartment.,0.6923076923076923,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,identity,Gender Expression/Social Experiments,I’d be in the hallway for more time than necessary so like bathroom was a problem for me in high school,0.3076923076923077,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,identity,Gender Expression/Social Experiments,"I’m not going to look like a little confused brick forever, so I didn’t take pictures",0.23076923076923073,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,life,Academics,"I would go home, read everything write about it and be so ready for the discussion.",0.5625,-1,-1,63d78ad50aa17390
+P1,gemma4,2,Alyssa Pariah,life,Career/Work,I’m a socialist revolutionary,0.5,-1,-1,63d78ad50aa17390
+P1,gemma4,2,Alyssa Pariah,social,Community,I’m a socialist revolutionary,0.8421052631578947,-1,-1,99aa0d77c6b9bc5f
+P1,gemma4,2,Alyssa Pariah,social,Community,"I’m an agitator, activist, organizer, revolutionary badass",0.7894736842105263,-1,-1,99aa0d77c6b9bc5f
+P1,gemma4,2,Alyssa Pariah,social,Alienation/Isolation/Bullying,I was harassed and bullied a lot,0.3157894736842105,-1,-1,99aa0d77c6b9bc5f
+P1,gemma4,0,Aiden Simon,identity,Gender Discovery,"I was like, “Wow, I’m such a big girl.”",0.36363636363636365,-1,-1,8d68a0eed0335b4e
+P1,gemma4,0,Aiden Simon,identity,Gender Discovery,"when I was abroad when I was seriously thinking about transitioning, which was when I was like, sixteen, seventeen",0.09090909090909094,-1,-1,8d68a0eed0335b4e
+P1,gemma4,1,Aiden Simon,life,Hobbies/Affinities,"I have a drawing practice, as well",0.4736842105263158,-1,-1,a1dbe4fd27ec07b7
+P1,gemma4,1,Aiden Simon,life,Career/Work,"a gallery called Callicoon FIne Arts, was looking for an assistant, and she recommended me",0.10526315789473684,-1,-1,a1dbe4fd27ec07b7
+P1,gemma4,2,Aiden Simon,identity,Identity Self-Description,"I identify sort of as like, a man, but also like, very much not",0.8181818181818181,-1,-1,6fac8a7b81b9128c
+P1,gemma4,2,Aiden Simon,identity,Transitioning,"I was like, seriously thinking about transitioning, which was when I was like, sixteen, seventeen",0.6363636363636364,-1,-1,6fac8a7b81b9128c
+P1,gemma4,2,Aiden Simon,identity,Gender Expression/Social Experiments,"I have like, a fairly gender-neutral nickname growing up",0.4545454545454546,-1,-1,6fac8a7b81b9128c
+P1,gemma4,2,Aiden Simon,social,Community,"I think I really needed to have a support group that wasn’t just people who were like, talking about the process of like, getting all of their things taken care of",0.75,-1,-1,bff49d6cd263c54a

@@ -7,3 +7,7 @@ __pycache__/
 slurm-*.out
 *.xlsx
 .DS_Store
+data/transcripts/pdf/
+.venv-infer/
+outputs/collection/embeddings/
+outputs/collection/selector/

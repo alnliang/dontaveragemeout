@@ -1,0 +1,221 @@
+{
+ "runs": {
+  "P0_opus": {
+   "scored_picks": 793,
+   "off_narrator": 13,
+   "identity_picks": 58,
+   "identity_off_narrator": 3,
+   "semantic_recall": "0.759 [0.668, 0.840]",
+   "strict_recall": 0.498,
+   "kappa": 0.726,
+   "kappa_strict_only": 0.758,
+   "kappa_resamples_under_0_6": 0.0,
+   "stability": null,
+   "gated_semantic_lower_bound": 0.771,
+   "gated_strict": 0.51,
+   "needs_carc": "",
+   "opus_usd_per_narrator": 0.208
+  },
+  "P1_gemma4": {
+   "scored_picks": 538,
+   "off_narrator": 12,
+   "identity_picks": 48,
+   "identity_off_narrator": 2,
+   "semantic_recall": "0.597 [0.480, 0.686]",
+   "strict_recall": 0.395,
+   "kappa": 0.627,
+   "kappa_strict_only": 0.705,
+   "kappa_resamples_under_0_6": 0.172,
+   "stability": 0.629,
+   "gated_semantic_lower_bound": 0.609,
+   "gated_strict": 0.407,
+   "needs_carc": "Gemma",
+   "opus_usd_per_narrator": 0.0
+  },
+  "P1_opus": {
+   "scored_picks": 1072,
+   "off_narrator": 6,
+   "identity_picks": 68,
+   "identity_off_narrator": 2,
+   "semantic_recall": "0.763 [0.695, 0.825]",
+   "strict_recall": 0.525,
+   "kappa": 0.697,
+   "kappa_strict_only": 0.713,
+   "kappa_resamples_under_0_6": 0.0,
+   "stability": 0.795,
+   "gated_semantic_lower_bound": 0.775,
+   "gated_strict": 0.537,
+   "needs_carc": "",
+   "opus_usd_per_narrator": 0.85
+  },
+  "P2": {
+   "scored_picks": 615,
+   "off_narrator": 8,
+   "identity_picks": 43,
+   "identity_off_narrator": 2,
+   "semantic_recall": "0.692 [0.592, 0.772]",
+   "strict_recall": 0.461,
+   "kappa": 0.707,
+   "kappa_strict_only": 0.747,
+   "kappa_resamples_under_0_6": 0.0,
+   "stability": null,
+   "gated_semantic_lower_bound": 0.692,
+   "gated_strict": 0.461,
+   "needs_carc": "Gemma",
+   "opus_usd_per_narrator": 0.85
+  },
+  "P3_opus": {
+   "scored_picks": 493,
+   "off_narrator": 12,
+   "identity_picks": 43,
+   "identity_off_narrator": 1,
+   "semantic_recall": "0.524 [0.437, 0.610]",
+   "strict_recall": 0.307,
+   "kappa": 0.709,
+   "kappa_strict_only": 0.741,
+   "kappa_resamples_under_0_6": 0.0,
+   "stability": null,
+   "gated_semantic_lower_bound": 0.536,
+   "gated_strict": 0.319,
+   "needs_carc": "",
+   "opus_usd_per_narrator": 0.168
+  },
+  "P4-selector_opus": {
+   "scored_picks": 1106,
+   "off_narrator": 24,
+   "identity_picks": 90,
+   "identity_off_narrator": 5,
+   "semantic_recall": "0.746 [0.689, 0.796]",
+   "strict_recall": 0.593,
+   "kappa": 0.454,
+   "kappa_strict_only": 0.446,
+   "kappa_resamples_under_0_6": 1.0,
+   "stability": null,
+   "gated_semantic_lower_bound": 0.752,
+   "gated_strict": 0.599,
+   "needs_carc": "selector",
+   "opus_usd_per_narrator": 0.35
+  },
+  "P5": {
+   "scored_picks": 1118,
+   "off_narrator": 13,
+   "identity_picks": 84,
+   "identity_off_narrator": 2,
+   "semantic_recall": "0.820 [0.768, 0.870]",
+   "strict_recall": 0.621,
+   "kappa": 0.608,
+   "kappa_strict_only": 0.59,
+   "kappa_resamples_under_0_6": 0.381,
+   "stability": null,
+   "gated_semantic_lower_bound": 0.82,
+   "gated_strict": 0.621,
+   "needs_carc": "Gemma and selector",
+   "opus_usd_per_narrator": 1.017
+  }
+ },
+ "p1_opus_one_sample_usd_per_narrator": 0.35,
+ "top": "P5",
+ "tie_set_rule_text": [
+  "P0_opus",
+  "P1_opus",
+  "P2",
+  "P5"
+ ],
+ "tie_set_5_points_only": [
+  "P5"
+ ],
+ "chosen": "P0_opus",
+ "reading": "cheapest run of the tie set by the rule's text (stability unmeasured for single-sample runs, so cost alone decides; a reading made after seeing the scores)",
+ "sensitivity": {
+  "P0_opus": {
+   "p=1": 0.061,
+   "p=0.8": 0.073,
+   "p=0.64": 0.083,
+   "p=0.45": 0.095,
+   "p=0.3": 0.104,
+   "p=0": 0.123
+  },
+  "P1_gemma4": {
+   "p=1": 0.222,
+   "p=0.8": 0.223,
+   "p=0.64": 0.223,
+   "p=0.45": 0.224,
+   "p=0.3": 0.224,
+   "p=0": 0.225
+  },
+  "P1_opus": {
+   "p=1": 0.057,
+   "p=0.8": 0.065,
+   "p=0.64": 0.071,
+   "p=0.45": 0.079,
+   "p=0.3": 0.084,
+   "p=0": 0.096
+  },
+  "P2": {
+   "p=1": 0.128,
+   "p=0.8": 0.135,
+   "p=0.64": 0.14,
+   "p=0.45": 0.146,
+   "p=0.3": 0.15,
+   "p=0": 0.16
+  },
+  "P3_opus": {
+   "p=1": 0.295,
+   "p=0.8": 0.299,
+   "p=0.64": 0.302,
+   "p=0.45": 0.305,
+   "p=0.3": 0.308,
+   "p=0": 0.313
+  },
+  "P4-selector_opus": {
+   "p=1": 0.074,
+   "p=0.8": 0.065,
+   "p=0.64": 0.057,
+   "p=0.45": 0.048,
+   "p=0.3": 0.041,
+   "p=0": 0.027
+  }
+ },
+ "worst_case_lead": {
+  "P0_opus": -0.03,
+  "P1_opus": -0.009,
+  "P2": 0.085
+ },
+ "p6_post_hoc": {
+  "semantic_recall": 0.851,
+  "strict_recall": 0.658,
+  "kappa": 0.642,
+  "trans_woman_recall": 0.789,
+  "picks": 1992,
+  "found_by_both": 779
+ },
+ "recall_by_group": {
+  "nonbinary_other": {
+   "P0_opus": 0.785,
+   "P1_gemma4": 0.628,
+   "P1_opus": 0.798,
+   "P2": 0.684,
+   "P3_opus": 0.42,
+   "P4-selector_opus": 0.737,
+   "P5": 0.807
+  },
+  "trans_masc": {
+   "P0_opus": 0.843,
+   "P1_gemma4": 0.53,
+   "P1_opus": 0.851,
+   "P2": 0.608,
+   "P3_opus": 0.674,
+   "P4-selector_opus": 0.815,
+   "P5": 0.884
+  },
+  "trans_woman": {
+   "P0_opus": 0.637,
+   "P1_gemma4": 0.619,
+   "P1_opus": 0.622,
+   "P2": 0.786,
+   "P3_opus": 0.531,
+   "P4-selector_opus": 0.689,
+   "P5": 0.775
+  }
+ }
+}

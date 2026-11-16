@@ -1,0 +1,203 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P1,gemma4,0,Abigail Thomas,demographics,Hometown,I’ve been living in New York City since 2000,0.4285714285714286,-1,-1,2a74850a3b5d611e
+P1,gemma4,0,Abigail Thomas,life,Media/Entertainment,"I’m reading a lot of good trans literature, watching a lot of good trans media and trans acting",0.0625,-1,-1,b4cde828645ab043
+P1,gemma4,0,Abigail Thomas,social,Alienation/Isolation/Bullying,I’ve been incessantly bullied,1.0,-1,-1,7afc24ebb5a1251c
+P1,gemma4,0,Abigail Thomas,social,Representation/Influence,"I’ve been reading a lot of good trans literature, watching a lot of good trans media and trans acting",0.4444444444444444,-1,-1,7afc24ebb5a1251c
+P1,gemma4,0,Abigail Thomas,social,Community,"I think the trans community play a role in my life? A lot, actually.",0.11111111111111116,-1,-1,7afc24ebb5a1251c
+P1,gemma4,1,Abigail Thomas,demographics,Hometown,So I spent down there between ’87 and 2000.,0.5714285714285714,-1,-1,7436b385bcdd94e3
+P1,gemma4,1,Abigail Thomas,demographics,Hometown,So you’ve been living in New York City since 2000? 2000.,0.4285714285714286,-1,-1,7436b385bcdd94e3
+P1,gemma4,1,Abigail Thomas,social,Representation/Influence,"I’ve been reading a lot of good trans literature, watching a lot of good trans media and trans acting",0.5454545454545454,-1,-1,1a55685695512fde
+P1,gemma4,2,Abigail Thomas,demographics,Hometown,I’ve been living in New York City since 2000,0.4285714285714286,-1,-1,fe65b89df155f456
+P1,gemma4,2,Abigail Thomas,life,Media/Entertainment,"I’m reading a lot of good trans literature, watching a lot of good trans media and trans acting",0.4,-1,-1,145c83921c145b84
+P1,gemma4,2,Abigail Thomas,social,Representation/Influence,"I’ve been reading a lot of good trans literature, watching a lot of good trans media and trans acting",0.5,-1,-1,d08b239736cec6ad
+P1,gemma4,0,Aelita Parizek,life,Fashion/Appearance,I’m a trans masculine person,1.0,-1,-1,9993479214fa8fb9
+P1,gemma4,0,Aelita Parizek,life,Academics,"I went to a pretty, like, I guess you could say conservative private school",0.6086956521739131,-1,-1,9993479214fa8fb9
+P1,gemma4,1,Aelita Parizek,life,Fashion/Appearance,I’m a trans masculine person,1.0,-1,-1,ffcdb1bbdb517750
+P1,gemma4,1,Aelita Parizek,life,Academics,"I went to a pretty, like, I guess you could say conservative private school",0.64,-1,-1,ffcdb1bbdb517750
+P1,gemma4,1,Aelita Parizek,life,Hobbies/Affinities,I’m not really sure how to format these performances,0.19999999999999996,-1,-1,ffcdb1bbdb517750
+P1,gemma4,2,Aelita Parizek,life,Academics,"I went to a pretty, like, I guess you could say conservative private school",0.631578947368421,-1,-1,945a991deaca477f
+P1,gemma4,2,Aelita Parizek,social,Community,I’m just not interested in going the route of the Doctor persona.,0.7857142857142857,-1,-1,be03ecc4d6d7c9ef
+P1,gemma4,2,Aelita Parizek,social,Community,I went to Parsons School of Design,0.5714285714285714,-1,-1,be03ecc4d6d7c9ef
+P1,gemma4,2,Aelita Parizek,social,Alienation/Isolation/Bullying,I’m inherently an extremely anxious person,0.0714285714285714,-1,-1,be03ecc4d6d7c9ef
+P1,gemma4,0,Aiden Simon,identity,Gender Discovery,"I was like, “Wow, I’m such a big girl.”",0.36363636363636365,-1,-1,8d68a0eed0335b4e
+P1,gemma4,0,Aiden Simon,identity,Gender Discovery,"when I was abroad when I was seriously thinking about transitioning, which was when I was like, sixteen, seventeen",0.09090909090909094,-1,-1,8d68a0eed0335b4e
+P1,gemma4,1,Aiden Simon,life,Hobbies/Affinities,"I have a drawing practice, as well",0.4736842105263158,-1,-1,a1dbe4fd27ec07b7
+P1,gemma4,1,Aiden Simon,life,Career/Work,"a gallery called Callicoon FIne Arts, was looking for an assistant, and she recommended me",0.10526315789473684,-1,-1,a1dbe4fd27ec07b7
+P1,gemma4,2,Aiden Simon,identity,Identity Self-Description,"I identify sort of as like, a man, but also like, very much not",0.8181818181818181,-1,-1,6fac8a7b81b9128c
+P1,gemma4,2,Aiden Simon,identity,Transitioning,"I was like, seriously thinking about transitioning, which was when I was like, sixteen, seventeen",0.6363636363636364,-1,-1,6fac8a7b81b9128c
+P1,gemma4,2,Aiden Simon,identity,Gender Expression/Social Experiments,"I have like, a fairly gender-neutral nickname growing up",0.4545454545454546,-1,-1,6fac8a7b81b9128c
+P1,gemma4,0,Akasha Barker,identity,Transitioning,"I went and got my, um, surgery—went to Thailand",0.6666666666666667,-1,-1,9fccccee237cb51f
+P1,gemma4,0,Akasha Barker,identity,Transitioning,"I got street silicone placed in my—not literally off the streets, but I went to a underground street market for silicone to feel more… to be what guys wanted",0.5833333333333333,-1,-1,9fccccee237cb51f
+P1,gemma4,0,Akasha Barker,identity,Gender Expression/Social Experiments,I was arrested for going inside of a women’s bathroom.,0.08333333333333337,-1,-1,9fccccee237cb51f
+P1,gemma4,0,Akasha Barker,life,Academics,"I got my GED, on my own.",0.8695652173913043,-1,-1,7f80a844b1dbc536
+P1,gemma4,0,Akasha Barker,life,Fashion/Appearance,I just grew my hair,0.13043478260869568,-1,-1,7f80a844b1dbc536
+P1,gemma4,0,Akasha Barker,social,Alienation/Isolation/Bullying,I didn’t really have an interest for other people.,0.7916666666666666,-1,-1,75274fc1426d8e0c
+P1,gemma4,0,Akasha Barker,personality,Personality/Characteristics,I was socially awkward in general,0.09090909090909094,-1,-1,6901b7afdf63c1f2
+P1,gemma4,1,Akasha Barker,identity,Gender Expression/Social Experiments,I was arrested for going inside of a women’s bathroom.,0.2142857142857143,-1,-1,994ef528e507b58c
+P1,gemma4,1,Akasha Barker,identity,Transitioning,"I went and got my, um, surgery—went to Thailand",0.0714285714285714,-1,-1,994ef528e507b58c
+P1,gemma4,1,Akasha Barker,life,Career/Work,I worked in the financial district as a workforce analyst,0.6818181818181819,-1,-1,5eaa8707e4b7b472
+P1,gemma4,1,Akasha Barker,life,Fashion/Appearance,"I was androgynous, and I was just the androgynous look.",0.5454545454545454,-1,-1,5eaa8707e4b7b472
+P1,gemma4,1,Akasha Barker,life,Hobbies/Affinities,"I would do art, or do, um, play with the computer and stuff like that.",0.4545454545454546,-1,-1,5eaa8707e4b7b472
+P1,gemma4,1,Akasha Barker,social,Community,I finally found the LGBT Center,0.56,-1,-1,3e9d2aefece14fc9
+P1,gemma4,1,Akasha Barker,social,Community,I was a teen facilitator by the age of fifteen.,0.48,-1,-1,3e9d2aefece14fc9
+P1,gemma4,1,Akasha Barker,personality,Personality/Characteristics,I was socially awkward in general,0.09999999999999998,-1,-1,5dea33ae157386d4
+P1,gemma4,2,Akasha Barker,identity,Transitioning,"I went and got my, um, surgery—went to Thailand",0.7777777777777778,-1,-1,c0c3dff37cf0f7ac
+P1,gemma4,2,Akasha Barker,identity,Gender Discovery,"I was also smart, so people would try to have me do their homework and stuff. It was a big bullying time. It was a, you know—I’m a little traumatized by a lot of my growing up so this is kind of a first for me, like try to remember everything. But um, my gender was… I was molested, at five, by relatives—my cousins.",0.7222222222222222,-1,-1,c0c3dff37cf0f7ac
+P1,gemma4,2,Akasha Barker,identity,Gender Expression/Social Experiments,I was arrested for going inside of a women’s bathroom.,0.05555555555555558,-1,-1,c0c3dff37cf0f7ac
+P1,gemma4,2,Akasha Barker,life,Career/Work,I worked as a workforce analyst in the financial district,0.6086956521739131,-1,-1,399d6a32fb2696e3
+P1,gemma4,2,Akasha Barker,social,Community,"I basicly became an emancipated minor by the age of sixteen. Through the help of the court and through The Door, The Door organization over by Spring Street",0.6153846153846154,-1,-1,7c55effd63ea5971
+P1,gemma4,0,Alexandra Burrus,life,Academics,"I got a film degree, cinematography.",0.375,-1,-1,30d1a8afaf4630da
+P1,gemma4,0,Alexandra Burrus,social,Community,I'm a non-binary person,0.23529411764705888,-1,-1,3e365237b72d8868
+P1,gemma4,1,Alexandra Burrus,life,Academics,I got a film degree,0.33333333333333337,-1,-1,0ae54f4b9cbe72ca
+P1,gemma4,1,Alexandra Burrus,life,Academics,cinematography.,0.2222222222222222,-1,-1,0ae54f4b9cbe72ca
+P1,gemma4,1,Alexandra Burrus,social,Community,"I've been involved with Brooklyn TransCore, I guess now would be about a year",0.6363636363636364,-1,-1,de832e277df8f42a
+P1,gemma4,1,Alexandra Burrus,social,Community,I'm a non-binary person,0.2727272727272727,-1,-1,de832e277df8f42a
+P1,gemma4,1,Alexandra Burrus,social,Community,I'm in a band,0.18181818181818177,-1,-1,de832e277df8f42a
+P1,gemma4,2,Alexandra Burrus,life,Academics,I got a film degree,0.2727272727272727,-1,-1,644bb642cb997622
+P1,gemma4,2,Alexandra Burrus,life,Academics,cinematography,0.18181818181818177,-1,-1,644bb642cb997622
+P1,gemma4,2,Alexandra Burrus,social,Community,I'm non-binary,0.5,-1,-1,fa04ce8fdd72e1d8
+P1,gemma4,2,Alexandra Burrus,social,Alienation/Isolation/Bullying,I was afraid of finding something out about myself.,0.0625,-1,-1,fa04ce8fdd72e1d8
+P1,gemma4,0,Allison Charde,life,Fashion/Appearance,"I identify as, like, masc (masculine) of center dyke, you know, masculine of center dyke.",0.9411764705882353,-1,-1,45809a337f574f37
+P1,gemma4,0,Allison Charde,life,Fashion/Appearance,"I identify as a woman, you know.",0.8235294117647058,-1,-1,45809a337f574f37
+P1,gemma4,0,Allison Charde,life,Academics,I went to Purchase (University),0.47058823529411764,-1,-1,45809a337f574f37
+P1,gemma4,0,Allison Charde,social,Community,I just dove into the queer internet community.,0.8461538461538461,-1,-1,5c47aa6124826ddd
+P1,gemma4,1,Allison Charde,demographics,Race,I’m a white person,0.09090909090909094,-1,-1,d31223e722ea46b9
+P1,gemma4,1,Allison Charde,life,Academics,I went to Purchase (University),0.5384615384615384,-1,-1,5fc31327a662013a
+P1,gemma4,1,Allison Charde,social,Community,I dove into the queer internet community.,0.8636363636363636,-1,-1,558ae6e4b0490e91
+P1,gemma4,2,Allison Charde,identity,Pronouns,I’m using she/her pronouns.,0.3125,-1,-1,258bcd08b62b223c
+P1,gemma4,2,Allison Charde,identity,Pronouns,I remember using they/them pronouns for like five minutes because that’s truly how I feel.,0.25,-1,-1,258bcd08b62b223c
+P1,gemma4,2,Allison Charde,demographics,Race,I’m a white person,0.18181818181818177,-1,-1,26db35b10aad1ee6
+P1,gemma4,2,Allison Charde,life,Hobbies/Affinities,"I’m writing a gender forward piece, I like theatrical viennets.",0.3529411764705882,-1,-1,ad0a6883d59fcab1
+P1,gemma4,2,Allison Charde,life,Academics,"I went to Purchase (University), right?",0.17647058823529416,-1,-1,ad0a6883d59fcab1
+P1,gemma4,0,Alyssa Pariah,identity,Identity Self-Description,"I am Alyssa, fuck you. I’m beautiful, I know it, you know it.",1.0,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Identity Self-Description,"I’m and I’m beautiful, I know it, you know it.",0.8333333333333334,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Gender Expression/Social Experiments,I’m now playing with the big girls,0.5,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Transitioning,I’m obviously be on ‘mones and change my name and have an apartment.,0.41666666666666663,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,identity,Identity Self-Description,I’m a socialist revolutionary,0.08333333333333337,-1,-1,ea6490a4df152ac9
+P1,gemma4,0,Alyssa Pariah,life,Fashion/Appearance,I remember having a head band that I would make out of a t-shirt,0.875,-1,-1,d0e0dfab55ed09ff
+P1,gemma4,0,Alyssa Pariah,social,Alienation/Isolation/Bullying,"I was harassed and bullied a lot, a lot, a lot lot",0.4444444444444444,-1,-1,6b52c3ee4934aa96
+P1,gemma4,1,Alyssa Pariah,identity,Gender Discovery,"I would’ve been like “Oh no, your great, there’s nothing wrong with how you are, at all",0.9333333333333333,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,identity,Gender Expression/Social Experiments,"I’m not spending my own money on boy clothes, No.",0.7333333333333334,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,identity,Identity Self-Description,"I’m a socialist revolutionary, capitalism MUST fall.",0.4666666666666667,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,identity,Gender Expression/Social Experiments,would go to the single stall bathroom that the cafeteria staff would let me use,0.06666666666666665,-1,-1,b9dcdb7298828ec8
+P1,gemma4,1,Alyssa Pariah,life,Academics,I’ve been exposed to people who did have my back,0.5555555555555556,-1,-1,d9a203d81b49ce67
+P1,gemma4,1,Alyssa Pariah,life,Career/Work,I’d do a lot of dirt to make it,0.16666666666666663,-1,-1,d9a203d81b49ce67
+P1,gemma4,1,Alyssa Pariah,social,Alienation/Isolation/Bullying,"I was harassed and bullied a lot, a lot, a lot lot.",0.8695652173913043,-1,-1,270f29de0087bc04
+P1,gemma4,1,Alyssa Pariah,social,Community,I’m a socialist revolutionary,0.04347826086956519,-1,-1,270f29de0087bc04
+P1,gemma4,2,Alyssa Pariah,identity,Identity Self-Description,I’m a socialist revolutionary,0.9230769230769231,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,identity,Transitioning,obvious be on ‘mones and change my name and have an apartment.,0.6923076923076923,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,identity,Gender Expression/Social Experiments,I’d be in the hallway for more time than necessary so like bathroom was a problem for me in high school,0.3076923076923077,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,identity,Gender Expression/Social Experiments,"I’m not going to look like a little confused brick forever, so I didn’t take pictures",0.23076923076923073,-1,-1,dc612020149a3918
+P1,gemma4,2,Alyssa Pariah,life,Academics,"I would go home, read everything write about it and be so ready for the discussion.",0.5625,-1,-1,63d78ad50aa17390
+P1,gemma4,2,Alyssa Pariah,life,Career/Work,I’m a socialist revolutionary,0.5,-1,-1,63d78ad50aa17390
+P1,gemma4,2,Alyssa Pariah,social,Community,"I had a mother, Nicoletta Extravaganza",0.7777777777777778,-1,-1,60892f8688ee4916
+P1,gemma4,2,Alyssa Pariah,social,Alienation/Isolation/Bullying,I was harassed and bullied a lot,0.4444444444444444,-1,-1,60892f8688ee4916
+P1,gemma4,0,Amanda Armstrong,identity,Gender Expression/Social Experiments,I started like experimenting with what would become my name,0.7272727272727273,-1,-1,c6034341cf8785fb
+P1,gemma4,0,Amanda Armstrong,social,Community,I got really involved in anti-war work at that time.,0.9047619047619048,-1,-1,b5c6098e9312fe0d
+P1,gemma4,0,Amanda Armstrong,social,Community,I was working as like the professional transsexual at the LGBT Center at University of Chicago,0.5952380952380952,-1,-1,b5c6098e9312fe0d
+P1,gemma4,0,Amanda Armstrong,social,Community,I was involved in a statewide education movement that year against these austerity measures,0.5714285714285714,-1,-1,b5c6098e9312fe0d
+P1,gemma4,0,Amanda Armstrong,social,Community,I was really involved in the Occupy movement,0.5,-1,-1,b5c6098e9312fe0d
+P1,gemma4,0,Amanda Armstrong,social,Safety Concerns,"I have a ton of unprocessed trauma from these sort of waves of police violence. Arrests, the tear gassings, the baton—I mean just seeing like dear friends and comrades being really violently attacked by the police.",0.023809523809523836,-1,-1,b5c6098e9312fe0d
+P1,gemma4,1,Amanda Armstrong,identity,Gender Expression/Social Experiments,I started like experimenting with what would become my name,0.7857142857142857,-1,-1,4c95c3016dddca3b
+P1,gemma4,1,Amanda Armstrong,social,Community,I got really involved in anti-war work at that time.,0.8518518518518519,-1,-1,45dbbcf6fcb1a41d
+P1,gemma4,1,Amanda Armstrong,social,Community,I went to a support group.,0.7407407407407407,-1,-1,45dbbcf6fcb1a41d
+P1,gemma4,1,Amanda Armstrong,social,Community,I was really involved in the Occupy movement,0.33333333333333337,-1,-1,45dbbcf6fcb1a41d
+P1,gemma4,2,Amanda Armstrong,identity,Gender Expression/Social Experiments,I started like experimenting with what would become my name,0.5,-1,-1,54f163b96dbfab58
+P1,gemma4,2,Amanda Armstrong,identity,Transitioning,stopped taking hormones for a while,0.25,-1,-1,54f163b96dbfab58
+P1,gemma4,2,Amanda Armstrong,social,Community,I got really involved in anti-war work at that time.,0.8620689655172413,-1,-1,879961a0e073a435
+P1,gemma4,2,Amanda Armstrong,social,Community,went to the Chicago Divinity School,0.5172413793103448,-1,-1,879961a0e073a435
+P1,gemma4,2,Amanda Armstrong,social,Community,I was really involved in the Occupy movement,0.31034482758620685,-1,-1,879961a0e073a435
+P1,gemma4,0,Andrea Long Chu,identity,Identity Self-Description,"I was a very goody two shoes, kind of rule following",0.7631578947368421,-1,-1,0803ab91cb1e2bf7
+P1,gemma4,0,Andrea Long Chu,identity,Gender Discovery,I just couldn’t stand having to be a man for another man.,0.39473684210526316,-1,-1,0803ab91cb1e2bf7
+P1,gemma4,0,Andrea Long Chu,identity,Gender Discovery,I’d had the intellectual architecture for understanding what was going on.,0.368421052631579,-1,-1,0803ab91cb1e2bf7
+P1,gemma4,0,Andrea Long Chu,identity,Transitioning,I was not on estrogen yet,0.3157894736842105,-1,-1,0803ab91cb1e2bf7
+P1,gemma4,0,Andrea Long Chu,life,Academics,"I was a PhD program in comparative literature at NYU, where I am now.",0.7916666666666666,-1,-1,4002ef974380136c
+P1,gemma4,0,Andrea Long Chu,life,Academics,I’m a card-carrying phenomenologist now.,0.25,-1,-1,4002ef974380136c
+P1,gemma4,0,Andrea Long Chu,life,Fashion/Appearance,I’m just a white girl,0.20833333333333337,-1,-1,4002ef974380136c
+P1,gemma4,0,Andrea Long Chu,social,Community,I was a PhD program in comparative literature at NYU,0.7222222222222222,-1,-1,c96c7eab2d5b2789
+P1,gemma4,0,Andrea Long Chu,personality,Personality/Characteristics,"I’ve developed like a diet soda addiction very, like, I don’t know in middle school, that like still exists today.",0.16666666666666663,-1,-1,7209edf1d7431040
+P1,gemma4,1,Andrea Long Chu,identity,Transitioning,"I’m not on estrogen yet, of course",0.040000000000000036,-1,-1,6ff4e535b590e48b
+P1,gemma4,1,Andrea Long Chu,life,Fashion/Appearance,I’m wearing this deep matte purple lipstick,0.050000000000000044,-1,-1,3f20b20b762dce30
+P1,gemma4,1,Andrea Long Chu,social,Alienation/Isolation/Bullying,"I was very, I was very very shy. I was really painfully shy and really socially awkward.",0.8333333333333334,-1,-1,bbbdb64d005ccf41
+P1,gemma4,1,Andrea Long Chu,social,Representation/Influence,it demands you to imagine your experience of porn as something that’s turning you into a woman.,0.33333333333333337,-1,-1,bbbdb64d005ccf41
+P1,gemma4,1,Andrea Long Chu,social,Community,I’m a card-carrying phenomenologist now.,0.08333333333333337,-1,-1,bbbdb64d005ccf41
+P1,gemma4,2,Andrea Long Chu,identity,Gender Expression/Social Experiments,"do you wan tto try on some of my clothes? Which I had been, on some level, waiting for her to ask me for years. And, so I did",0.23529411764705888,-1,-1,a60f6326e67b09ee
+P1,gemma4,2,Andrea Long Chu,social,Community,I’m a card-carrying phenomenologist now.,0.4,-1,-1,d81f42dfdf721199
+P1,gemma4,0,Angal Field,identity,Identity Self-Description,"I identify as a writer, a filmmaker, and photographer, or just like as an artist in general",0.8181818181818181,-1,-1,847201e490cd0aed
+P1,gemma4,0,Angal Field,demographics,Hometown,I had lived in New York for a couple of years,0.625,-1,-1,0cce365cee18dd67
+P1,gemma4,0,Angal Field,life,Hobbies/Affinities,I'm a queer show maker and I am a queer artist.,0.8461538461538461,-1,-1,b86b7129af14f463
+P1,gemma4,0,Angal Field,life,Academics,I'm pursuing studying film,0.6153846153846154,-1,-1,b86b7129af14f463
+P1,gemma4,0,Angal Field,life,Media/Entertainment,"I think my inciting instance, so to speak, in terms of like a trans awakening was watching Celina Sciamma.",0.3076923076923077,-1,-1,b86b7129af14f463
+P1,gemma4,1,Angal Field,identity,Identity Self-Description,"I identify as a writer, a filmmaker, and photographer, or just like as an artist in general",0.8461538461538461,-1,-1,6a2cf0d715fa89a7
+P1,gemma4,1,Angal Field,life,Hobbies/Affinities,I'm a queer show maker and I am a queer artist.,0.6666666666666667,-1,-1,eaa05c2b1d937b3a
+P1,gemma4,1,Angal Field,social,Community,I'm a queer show maker and I am a queer artist.,0.8,-1,-1,ed12d07c357f3e23
+P1,gemma4,1,Angal Field,social,Alienation/Isolation/Bullying,I didn't even know really what trans meant or didn't have any trans friends.,0.19999999999999996,-1,-1,ed12d07c357f3e23
+P1,gemma4,1,Angal Field,social,Safety Concerns,"I think like, really digs into this moment of what we're thinking of as hyper trans visibility and undercutting that and evaluating like, if that is what's going on, is that actually a good thing? Or does that actually like... yeah... What are the dangers of that and -?",0.09999999999999998,-1,-1,ed12d07c357f3e23
+P1,gemma4,2,Angal Field,identity,Identity Self-Description,"I identify as a writer, a filmmaker, and photographer, or just like as an artist in general",0.8461538461538461,-1,-1,ed17b0f68501e61c
+P1,gemma4,2,Angal Field,life,Academics,I'm pursuing studying film,0.4444444444444444,-1,-1,14782b52a83741d6
+P1,gemma4,0,Ari Brostoff,identity,Gender Expression/Social Experiments,I actually think I like actually think I actually sort of enjoy educating people,0.11111111111111116,-1,-1,0e1dfcb21d1d81b7
+P1,gemma4,0,Ari Brostoff,life,Career/Work,I took the job that I have now as an editor at Jewish Currents,0.5,-1,-1,20c402c73b44e667
+P1,gemma4,0,Ari Brostoff,life,Media/Entertainment,I love like Hedwig and the Angry Inch and when I was in High school,0.050000000000000044,-1,-1,20c402c73b44e667
+P1,gemma4,0,Ari Brostoff,social,Representation/Influence,I love like Hedwig and the Angry Inch and when I was in High school,0.4545454545454546,-1,-1,ffeac7b85b0f04fa
+P1,gemma4,0,Ari Brostoff,social,Alienation/Isolation/Bullying,I think it was not an environment where it was particularly possible to be a queer kid,0.18181818181818177,-1,-1,ffeac7b85b0f04fa
+P1,gemma4,1,Ari Brostoff,social,Community,I think my family is not political but they are very Jewish,0.8125,-1,-1,a08e93337468bdaa
+P1,gemma4,1,Ari Brostoff,social,Representation/Influence,I was like love like Hedwig and the Angry Inch and when I was in High school,0.3125,-1,-1,a08e93337468bdaa
+P1,gemma4,1,Ari Brostoff,social,Alienation/Isolation/Bullying,I felt totally alienated and rebelled against it,0.25,-1,-1,a08e93337468bdaa
+P1,gemma4,2,Ari Brostoff,demographics,Sexual Orientation,"I was like terribly resentful that I like couldn't actually be one of them, you know and I was like in love with my gay best friend",0.2142857142857143,-1,-1,f625bb7c869ce833
+P1,gemma4,2,Ari Brostoff,life,Career/Work,I took the job that I have now as an editor at Jewish Currents,0.5,-1,-1,e819196deb5615ae
+P1,gemma4,2,Ari Brostoff,social,Alienation/Isolation/Bullying,I felt totally alienated and rebelled against it.,0.23529411764705888,-1,-1,36fa6752a5bc169c
+P1,gemma4,0,Armani Dae,identity,Identity Self-Description,I am a visible trans person,0.8333333333333334,-1,-1,99c8a10c57155296
+P1,gemma4,0,Armani Dae,social,Alienation/Isolation/Bullying,I was the only trans guy there or knowing that,0.5,-1,-1,7eaa7c98250fe683
+P1,gemma4,0,Armani Dae,social,Alienation/Isolation/Bullying,I was a very shy person,0.125,-1,-1,7eaa7c98250fe683
+P1,gemma4,1,Armani Dae,identity,Identity Self-Description,I am a visible trans person,0.8181818181818181,-1,-1,c18bc8a99b3352b7
+P1,gemma4,1,Armani Dae,social,Alienation/Isolation/Bullying,I was a very shy person,0.33333333333333337,-1,-1,fbe858951f1e7dce
+P1,gemma4,2,Armani Dae,identity,Identity Self-Description,I am a visible trans person,0.8461538461538461,-1,-1,7cc6ff74a6192cb5
+P1,gemma4,2,Armani Dae,identity,Identity Self-Description,I am a trans guy,0.7692307692307692,-1,-1,7cc6ff74a6192cb5
+P1,gemma4,2,Armani Dae,social,Community,I've been around other trans people and he knows what it is like,0.9090909090909091,-1,-1,2303d2bd16287849
+P1,gemma4,2,Armani Dae,social,Representation/Influence,the only visibility that I had was when I saw boys don't cry,0.8181818181818181,-1,-1,2303d2bd16287849
+P1,gemma4,2,Armani Dae,social,Alienation/Isolation/Bullying,"I struggle learning. I was always the last one to finish a test, like for a while I cheated in school because I just I couldn't learn certain things",0.09090909090909094,-1,-1,2303d2bd16287849
+P1,gemma4,0,Ash,life,Career/Work,"I worked in—mostly recently started to work a lot around—both like not just an analysis like a thought—I was thinking like—how can I say this? Sort of like how to—I don’t—I live in, like living with somebody, we pay rent based on our income right.",0.5625,-1,-1,44d7f5a514771df2
+P1,gemma4,0,Ash,social,Community,"I’ve laerned a lot just politically and I had, I was challenged a lot around many things",0.7619047619047619,-1,-1,3a571df270b5802d
+P1,gemma4,0,Ash,social,Community,I’ve laerned a lot about [sniffs] just how to get to know a new city,0.7142857142857143,-1,-1,3a571df270b5802d
+P1,gemma4,0,Ash,social,Alienation/Isolation/Bullying,"I’m just a stranger, and I’m just here, and I’m not related to anyone",0.6190476190476191,-1,-1,3a571df270b5802d
+P1,gemma4,0,Ash,social,Safety Concerns,I feel I have to and unfortunately have to just be looking out for any possibility,0.2857142857142857,-1,-1,3a571df270b5802d
+P1,gemma4,0,Ash,social,Representation/Influence,"I’m just like, “I don’t know what’s happening, but this is fun and everybody is excited”",0.19047619047619047,-1,-1,3a571df270b5802d
+P1,gemma4,1,Ash,demographics,Race,I’m a Black queer person,0.09999999999999998,-1,-1,2d8c9ff0c3ca88e6
+P1,gemma4,1,Ash,life,Academics,undergrad for me was trash I didn’t learn nothing.,0.5,-1,-1,0d73a745a36fdf29
+P1,gemma4,2,Ash,social,Representation/Influence,I think I’ve been feeling that way this week.,0.7894736842105263,-1,-1,58ede969bf41d99a
+P1,gemma4,2,Ash,social,Representation/Influence,"I’m just like, “I’m going to strictly wear pants!”",0.6842105263157895,-1,-1,58ede969bf41d99a
+P1,gemma4,2,Ash,social,Alienation/Isolation/Bullying,I feel like I’ve been thinking a lot about how to have conversations about class with my parents.,0.631578947368421,-1,-1,58ede969bf41d99a
+P1,gemma4,2,Ash,social,Community,"I just walk in because they had some blues music playing, so I’m just going to go and I was like the youngest person in there at least by 30 years.",0.4736842105263158,-1,-1,58ede969bf41d99a
+P1,gemma4,2,Ash,social,Community,it’s just like any of the weird shit that I’m part of.,0.3157894736842105,-1,-1,58ede969bf41d99a
+P1,gemma4,0,B. Hawk Snipes,identity,Gender Expression/Social Experiments,"I’ve had a mohawk, I’ve had dreadlocks.",0.2727272727272727,-1,-1,807a35a5781c336c
+P1,gemma4,0,B. Hawk Snipes,life,Fashion/Appearance,I identify comfortably as a non-binary person,1.0,-1,-1,8c7afdfcb3f3d619
+P1,gemma4,0,B. Hawk Snipes,life,Academics,I went to catholic school that I went to from kindergarten to eighth grade,0.5714285714285714,-1,-1,8c7afdfcb3f3d619
+P1,gemma4,0,B. Hawk Snipes,life,Career/Work,I’ve worked at Patricia Fields,0.5238095238095238,-1,-1,8c7afdfcb3f3d619
+P1,gemma4,0,B. Hawk Snipes,life,Career/Work,I’m now SAG eligible,0.23809523809523814,-1,-1,8c7afdfcb3f3d619
+P1,gemma4,0,B. Hawk Snipes,social,Community,I’m a non-binary person,1.0,-1,-1,1ed6b3baeec2597c
+P1,gemma4,0,B. Hawk Snipes,social,Alienation/Isolation/Bullying,I didn’t want to feel ostracized because I’m not catholic’,0.19999999999999996,-1,-1,1ed6b3baeec2597c
+P1,gemma4,0,B. Hawk Snipes,personality,Personality/Characteristics,feisty,0.25,-1,-1,95cd18f0bdfe33a5
+P1,gemma4,1,B. Hawk Snipes,identity,Identity Self-Description,I identify comfortably as a non-binary person.,0.9166666666666666,-1,-1,0a2c36e5c9502d79
+P1,gemma4,1,B. Hawk Snipes,identity,Gender Discovery,"I think that when I saw Jack I was like, ‘Whoa. Like, there’s a possibility that I can share this same experience’",0.6666666666666667,-1,-1,0a2c36e5c9502d79
+P1,gemma4,1,B. Hawk Snipes,life,Career/Work,I’m now SAG eligible.,0.38095238095238093,-1,-1,68b16097de85d9e6
+P1,gemma4,1,B. Hawk Snipes,social,Representation/Influence,"I think that when I saw that I was like, ‘Wow, this is amazing.’",0.33333333333333337,-1,-1,613be112af620bab
+P1,gemma4,1,B. Hawk Snipes,social,Alienation/Isolation/Bullying,"I’m a 6’3”. I’m not the shortest person on the spectrum so that’s also very, very fun. A lot of people kind of see my height as overwhelming for them",0.08333333333333337,-1,-1,613be112af620bab
+P1,gemma4,2,B. Hawk Snipes,identity,Gender Discovery,I just didn’t know what trans was.,0.75,-1,-1,c802ed7bf6c56756
+P1,gemma4,2,B. Hawk Snipes,identity,Gender Discovery,"I think when I saw Jack I was like, ‘Whoa. Like, there’s a possibility that I can share this same experience’",0.6666666666666667,-1,-1,c802ed7bf6c56756
+P1,gemma4,2,B. Hawk Snipes,identity,Gender Expression/Social Experiments,I would dress up like I was pregnant when I was little,0.25,-1,-1,c802ed7bf6c56756
+P1,gemma4,2,B. Hawk Snipes,identity,Gender Expression/Social Experiments,I would literally scratch them both out and I’ll put non-binary right underneath it and write it out.,0.08333333333333337,-1,-1,c802ed7bf6c56756
+P1,gemma4,2,B. Hawk Snipes,life,Academics,I went to a predominately catholic school,0.8260869565217391,-1,-1,5c0b2d10271ade7e
+P1,gemma4,2,B. Hawk Snipes,life,Academics,I went to catholic school that I went to from kindergarten to eighth grade,0.782608695652174,-1,-1,5c0b2d10271ade7e
+P1,gemma4,2,B. Hawk Snipes,life,Career/Work,I’ve been—I was a featured actor on Pose on FX,0.4782608695652174,-1,-1,5c0b2d10271ade7e
+P1,gemma4,2,B. Hawk Snipes,life,Fashion/Appearance,"I’m a glam, edgy person.",0.26086956521739135,-1,-1,5c0b2d10271ade7e
+P1,gemma4,2,B. Hawk Snipes,life,Fashion/Appearance,I’m an androgynous person,0.21739130434782605,-1,-1,5c0b2d10271ade7e
+P1,gemma4,2,B. Hawk Snipes,social,Community,I’m now SAG eligible.,0.8461538461538461,-1,-1,ddc4a938b6438ff6
+P1,gemma4,2,B. Hawk Snipes,social,Alienation/Isolation/Bullying,I didn’t want to feel ostracized because I’m not catholic’ [laughter].,0.23076923076923073,-1,-1,ddc4a938b6438ff6
+P1,gemma4,2,B. Hawk Snipes,personality,Personality/Characteristics,"I was like, ‘Oh, I’m just this walking dinosaur’",0.33333333333333337,-1,-1,f1a2a0fa48908ff1
+P1,gemma4,2,B. Hawk Snipes,personality,Personality/Characteristics,"I was like, ‘Oh, I’m just this walking dinosaur’",0.11111111111111116,-1,-1,f1a2a0fa48908ff1
+P1,gemma4,0,Capri Kasai,social,Representation/Influence,"I think that a lot of my family members really supported my tomboyness, and just being in to sports and stuff like that.",0.7647058823529411,-1,-1,241e95805d93df49
+P1,gemma4,0,Capri Kasai,social,Representation/Influence,I think I adopted and adapted that as my own voice.,0.6470588235294117,-1,-1,241e95805d93df49
+P1,gemma4,0,Capri Kasai,social,Alienation/Isolation/Bullying,I think I have an addictive personality.,0.4117647058823529,-1,-1,241e95805d93df49
+P1,gemma4,1,Capri Kasai,social,Community,I also think that Queer is a huge identifier for me as well,0.8333333333333334,-1,-1,27cb4a6e3ddeb181
+P1,gemma4,1,Capri Kasai,personality,Personality/Characteristics,I think I have an addictive personality.,0.75,-1,-1,e7408d704b54c5a0
+P1,gemma4,2,Capri Kasai,personality,Personality/Characteristics,I think I have an addictive personality.,0.75,-1,-1,161ec8c82dbd77ab

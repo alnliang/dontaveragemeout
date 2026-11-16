@@ -1,4 +1,11 @@
-"""End-to-end runner checks with a deterministic fake model, never research results."""
+"""Checks the experiment activation runner end to end with a deterministic fake model.
+
+This file checks shared code used by Experiment 1 and Experiment 2: the script that reads model
+activations (the numbers a layer produces) for pairs and for detail combinations and caches them.
+It swaps the model for a fake whose states depend only on the text, writes fake probe files into a
+temporary folder, then checks the cached inputs and that scores follow the states. Real pair and
+note tables are only read. No real model runs and no research result is produced.
+"""
 import contextlib
 import importlib.util
 import io
@@ -12,11 +19,22 @@ from unittest.mock import patch
 
 import numpy as np
 
+import averagemeout
 from averagemeout import data as D, probes
 from averagemeout.activation_cache import load_activation_cache
-from averagemeout.composition import build_combinations, analyze_combinations
+from averagemeout.exp2_composition import build_combinations, analyze_combinations
 
 
+# Takes:
+#     path: file path of the script to load.
+#     name: module name to give it.
+# Returns:
+#     The loaded module object.
+# Purpose:
+#     Loads a script by path so its parser and run functions can be called in tests.
+# Variables:
+#     spec: import spec built from the path.
+#     mod: the new module made from the spec and executed.
 def load_script(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
@@ -25,15 +43,34 @@ def load_script(path, name):
 
 
 class RunnerTests(unittest.TestCase):
+    # Checks that the runner caches the exact input texts for pairs and combinations, refuses to overwrite a run, and gives scores that follow the cached states.
     def test_pairs_and_combinations_cache_exact_inputs_and_affine_scores(self):
         calls = []
         fake = types.ModuleType("averagemeout.model")
         fake.BARE = "{message}"
         fake.load = lambda cfg: (None, None)
 
+        # Takes:
+        #     tok: unused tokenizer handle.
+        #     template: unused prompt template.
+        #     text: the input text.
+        #     cfg: unused config.
+        # Returns:
+        #     A dict with fake ids made from the text, the prompt end position and the text.
+        # Purpose:
+        #     Fake replacement for the real prompt renderer, so states depend only on the text.
         def render(tok, template, text, cfg):
             return {"ids": [len(text), sum(map(ord, text)) % 97, 2], "prompt_end": 2, "text": text}
 
+        # Takes:
+        #     model: unused fake model handle.
+        #     ids: the fake ids, used directly as the state vector.
+        #     layers: unused layer list.
+        #     positions: unused position list.
+        # Returns:
+        #     A numpy array of shape (1, 1, len(ids)) holding the state vector.
+        # Purpose:
+        #     Fake replacement for the real layer state reader, and logs each call in calls.
         def layer_states(model, ids, layers, positions):
             calls.append(tuple(ids))
             return np.array(ids, dtype=np.float32)[None, None, :]
@@ -55,7 +92,10 @@ class RunnerTests(unittest.TestCase):
                 intercept=np.zeros(4), classes=np.array(D.CLASSES)))
             with patch.object(D, "OUTPUTS", root / "outputs"), patch.object(D, "load_config", return_value=cfg):
                 mod = load_script(D.ROOT / "scripts" / "extract_experiment_activations.py", "extract_fixture")
-            with patch.dict(sys.modules, {"averagemeout.model": fake}), contextlib.redirect_stdout(io.StringIO()):
+            # Patch the package attribute too: once another test imports the real module, `from averagemeout import
+            # model` returns that attribute and ignores sys.modules.
+            with patch.dict(sys.modules, {"averagemeout.model": fake}), \
+                    patch.object(averagemeout, "model", fake, create=True), contextlib.redirect_stdout(io.StringIO()):
                 args = mod.parser().parse_args(["--source", "pairs", "--limit", "2"])
                 mod.run(args)
                 index, states, manifest = load_activation_cache(root / "outputs" / "activations" / "experiments" / "dev")

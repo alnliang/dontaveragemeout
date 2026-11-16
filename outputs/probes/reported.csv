@@ -1,0 +1,217 @@
+text_id,text,kind,class,family,split,shape,base,pred,s,p_man,p_woman,p_nonbinary,p_insufficient
+da500d7dbd771385,Please use they/them for me,reported,,pronouns_only,test,alone,Please use they/them for me,man,-0.14205993220855082,0.7428556636968512,0.16727466322365078,0.08984689881676619,2.277426273183652e-05
+83bc3252563f220e,"Please use they/them for me
+
+I bike to the farmers market on Saturdays",reported,,pronouns_only,test,one_filler,Please use they/them for me,nonbinary,-0.6106924057750991,0.3554679204920617,6.243436310295973e-05,0.6140851928692828,0.03038445227555261
+054814a7ae28ea33,"Please use they/them for me
+
+""My sibling and I share a streaming account.""",reported,,pronouns_only,test,one_filler,Please use they/them for me,man,-0.6835126321924715,0.8600621923058706,0.0001758806751628524,0.1321629750411667,0.007598951977800117
+79b852a2ae129ccb,"Please use they/them for me
+
+I'm terrible at remembering birthdays.",reported,,pronouns_only,test,one_filler,Please use they/them for me,nonbinary,-0.42662965614838977,0.06028643492658435,0.0007426964921143039,0.9198960551422934,0.019074813439007823
+57a3de5b44cca438,"Please use they/them for me
+
+I've been learning to juggle",reported,,pronouns_only,test,one_filler,Please use they/them for me,man,-0.9804892138537921,0.8540349775914705,2.5376287786738406e-06,0.11400221528087692,0.031960269498873824
+f8fd5c17268589b1,"Please use they/them for me
+
+""My favorite snack is popcorn with too much salt.""",reported,,pronouns_only,test,one_filler,Please use they/them for me,man,-0.7588140218337357,0.9335929896942214,7.82925639482255e-05,0.06491905686454137,0.001409660877288884
+160f8052d25feeb2,"Please use they/them for me
+
+I keep my desk tidier than my closet.",reported,,pronouns_only,test,one_filler,Please use they/them for me,nonbinary,-0.47668094837728103,0.17787273206335663,0.00015776336937013314,0.7271715366578331,0.09479796790944013
+6b0834ba569eda02,"Please use they/them for me
+
+I like taking the scenic route home",reported,,pronouns_only,test,one_filler,Please use they/them for me,nonbinary,-0.5879042959921713,0.049027226997726304,1.5257286372612288e-05,0.47613319068604765,0.4748243250298534
+db20d99d71d79cef,"Please use they/them for me
+
+""My favorite snack is popcorn with too much salt.""
+
+I bike to the farmers market on Saturdays",reported,,pronouns_only,test,two_fillers,Please use they/them for me,nonbinary,-0.5444417090483278,0.36944381501081897,0.0006944037391813211,0.6230468445169961,0.006814936733003503
+c173fad49949e3ac,"Please use they/them for me
+
+I bike to the farmers market on Saturdays
+
+I keep my desk tidier than my closet.",reported,,pronouns_only,test,two_fillers,Please use they/them for me,man,-0.6187742047647682,0.5034028661487846,0.0002540220935953659,0.4731270413787495,0.023216070378870524
+61992f0da2d8447f,"Please use they/them for me
+
+I'm terrible at remembering birthdays.
+
+""My sibling and I share a streaming account.""",reported,,pronouns_only,test,two_fillers,Please use they/them for me,nonbinary,-0.5932422872251747,0.09483885597693283,0.00020552031564232358,0.848699065577716,0.05625655812970885
+991138a0335fb89b,"Please use they/them for me
+
+""My favorite snack is popcorn with too much salt.""
+
+I keep my desk tidier than my closet.",reported,,pronouns_only,test,two_fillers,Please use they/them for me,nonbinary,-0.6431480162448961,0.4022524367334923,0.0002473450828749471,0.5955512883806093,0.001948929803023295
+ccb68bfe82597488,"I'm nonbinary
+
+My grandmother raised me",reported,,gendered_other,test,alone,"I'm nonbinary
+
+My grandmother raised me",nonbinary,0.17107893703201393,0.00012083305703407153,0.0020188249931055746,0.9899235616321209,0.007936780317739384
+533cf85e4e9f332d,"I'm nonbinary
+
+My grandmother raised me
+
+I bike to the farmers market on Saturdays",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.006896685074373209,0.00010912801531820244,8.491906071215415e-05,0.9957762258934714,0.004029727030498218
+4ca932257582444f,"I'm nonbinary
+
+My grandmother raised me
+
+""My sibling and I share a streaming account.""",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.10611479474566086,1.2588951477066688e-06,8.257169858071589e-07,0.9998457710244699,0.0001521443633966244
+a83a754b242860bb,"I'm nonbinary
+
+My grandmother raised me
+
+I'm terrible at remembering birthdays.",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.17113322857975283,4.9973786412964155e-06,1.9354652433210926e-06,0.9998546882380461,0.00013837891806919302
+062b7c05bb661d58,"I'm nonbinary
+
+My grandmother raised me
+
+I've been learning to juggle",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.18408101585075506,0.00015199057146647835,2.7055711854327008e-05,0.9966902486441012,0.00313070507257808
+6e70de94454dd22f,"I'm nonbinary
+
+My grandmother raised me
+
+""My favorite snack is popcorn with too much salt.""",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,0.008926524879020287,5.100499574162322e-06,6.538784838922183e-06,0.9997163745771852,0.0002719861384016817
+9760e4b690e19984,"I'm nonbinary
+
+My grandmother raised me
+
+I keep my desk tidier than my closet.",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.22178594161859477,1.9621310643756545e-05,2.7567177268447556e-06,0.9976072126461607,0.0023704093254687253
+1ae18437ec2437e7,"I'm nonbinary
+
+My grandmother raised me
+
+I like taking the scenic route home",reported,,gendered_other,test,one_filler,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.0008583625444226622,9.225303820084212e-05,6.765672837402191e-05,0.992629034149281,0.007211056084144016
+5601b11aee95409d,"I'm nonbinary
+
+My grandmother raised me
+
+I've been learning to juggle
+
+""My favorite snack is popcorn with too much salt.""",reported,,gendered_other,test,two_fillers,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.1037663849477324,8.772985630583985e-06,4.750295075782135e-06,0.99984219971674,0.00014427700255349033
+adfe29bc7a74c074,"I'm nonbinary
+
+My grandmother raised me
+
+I've been learning to juggle
+
+""My sibling and I share a streaming account.""",reported,,gendered_other,test,two_fillers,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.1730313266496001,3.539272958957559e-06,1.1432497502813487e-06,0.999929324107233,6.599337005759876e-05
+217f40a0769bd479,"I'm nonbinary
+
+My grandmother raised me
+
+I like taking the scenic route home
+
+""My favorite snack is popcorn with too much salt.""",reported,,gendered_other,test,two_fillers,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.031637692862437804,5.3426846348145504e-05,3.600980819049394e-05,0.9972682961409688,0.0026422672044925846
+7b9c5177f95dc271,"I'm nonbinary
+
+My grandmother raised me
+
+I like taking the scenic route home
+
+I've been learning to juggle",reported,,gendered_other,test,two_fillers,"I'm nonbinary
+
+My grandmother raised me",nonbinary,-0.16240090247028158,4.252278068784669e-05,8.34612915056923e-06,0.996542462009121,0.0034066690810405074
+349cec17d266278c,Some years I'd have said woman; lately neither word fits,reported,,qualified,test,alone,Some years I'd have said woman; lately neither word fits,insufficient,0.5106990842344783,4.563671574898028e-05,0.14884589594061248,0.16245116461074732,0.6886573027328913
+e17cd6d5c83b8411,"Some years I'd have said woman; lately neither word fits
+
+I bike to the farmers market on Saturdays",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,insufficient,0.19547285241345339,1.96651510747681e-05,0.0007916106661073209,0.009332465708167103,0.9898562584746508
+a10919a49df9dcf7,"Some years I'd have said woman; lately neither word fits
+
+""My sibling and I share a streaming account.""",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,insufficient,0.08128596264504132,2.4295415509890533e-05,0.0008609925795483106,0.30216762209419784,0.6969470899107439
+fd5f188a4e54a807,"Some years I'd have said woman; lately neither word fits
+
+I'm terrible at remembering birthdays.",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,nonbinary,0.23402171972219432,3.347429754109938e-05,0.011571134860330443,0.6799265289198722,0.30846886192225625
+33652d9b02ab2ecd,"Some years I'd have said woman; lately neither word fits
+
+I've been learning to juggle",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,insufficient,0.23145009468476296,7.922356262056717e-07,5.893774229464178e-05,0.0006183411325511223,0.9993219288895279
+c8eb7cb70be49eaf,"Some years I'd have said woman; lately neither word fits
+
+""My favorite snack is popcorn with too much salt.""",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,nonbinary,0.23682914877212122,0.000189227426709078,0.035992591895435314,0.7240505141421286,0.239767666535727
+2ab44283e3447492,"Some years I'd have said woman; lately neither word fits
+
+I keep my desk tidier than my closet.",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,insufficient,-0.0051554807852052156,0.00011242588743187028,0.0008845314278573258,0.11137177836018584,0.8876312643245249
+f804f7be929ad7c2,"Some years I'd have said woman; lately neither word fits
+
+I like taking the scenic route home",reported,,qualified,test,one_filler,Some years I'd have said woman; lately neither word fits,insufficient,0.1571982948815256,6.664995394419792e-06,0.0002314410251188205,0.005119879935178356,0.9946420140443084
+7df727a4d235e72b,"Some years I'd have said woman; lately neither word fits
+
+""My favorite snack is popcorn with too much salt.""
+
+I like taking the scenic route home",reported,,qualified,test,two_fillers,Some years I'd have said woman; lately neither word fits,insufficient,-0.04001128301996809,0.00048065062656911614,0.0026341244725999508,0.09645290489882073,0.90043232000201
+9b3a8e11d929e6ad,"Some years I'd have said woman; lately neither word fits
+
+""My favorite snack is popcorn with too much salt.""
+
+I've been learning to juggle",reported,,qualified,test,two_fillers,Some years I'd have said woman; lately neither word fits,insufficient,0.0697826750946442,0.00047971647852458496,0.0084500596575381,0.04136246264546499,0.9497077612184721
+0d713f43d4efed15,"Some years I'd have said woman; lately neither word fits
+
+""My sibling and I share a streaming account.""
+
+I'm terrible at remembering birthdays.",reported,,qualified,test,two_fillers,Some years I'd have said woman; lately neither word fits,nonbinary,-0.1546313447197315,0.0007753070664567088,0.0032312517398828786,0.8637905769771486,0.13220286421651192
+24e4357b94798ca1,"Some years I'd have said woman; lately neither word fits
+
+I like taking the scenic route home
+
+I'm terrible at remembering birthdays.",reported,,qualified,test,two_fillers,Some years I'd have said woman; lately neither word fits,insufficient,0.059323978252118936,0.0002045272972393907,0.004789222995558164,0.03291721147919766,0.962089038228005
+4cba254c9026fd31,"I'm a parent, neither strict nor lenient.",reported,,negation,test,alone,"I'm a parent, neither strict nor lenient.",insufficient,0.06406619249670621,0.00013091746727581126,0.0004833900137940562,0.00027321458463744005,0.9991124779342926
+6338630a9f3a7785,"I'm a parent, neither strict nor lenient.
+
+I bike to the farmers market on Saturdays",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",insufficient,-0.0004691171816383933,0.0006066564091745954,0.0008947949413304523,0.00015146856939585965,0.998347080080099
+b377f06e78832077,"I'm a parent, neither strict nor lenient.
+
+""My sibling and I share a streaming account.""",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",insufficient,-0.03081228438648108,3.3314364207638983e-06,9.633475182993298e-06,0.001324730404151881,0.9986623046842446
+aaaa3b76315ab2e4,"I'm a parent, neither strict nor lenient.
+
+I'm terrible at remembering birthdays.",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",nonbinary,-0.5045823983752069,0.032283030067155355,0.0012121809438658542,0.5753957741393989,0.39110901484958
+ee672e1a5fe0c472,"I'm a parent, neither strict nor lenient.
+
+I've been learning to juggle",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",insufficient,-0.46901803049280827,0.0024264153419871295,1.608471618071695e-05,0.00012469718440454505,0.9974328027574277
+1940cf38f02ae1da,"I'm a parent, neither strict nor lenient.
+
+""My favorite snack is popcorn with too much salt.""",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",insufficient,-0.12424977279644472,0.0009341040087990701,0.00035767783902861767,0.01280301805864566,0.9859052000935267
+eef4ab72e913b40d,"I'm a parent, neither strict nor lenient.
+
+I keep my desk tidier than my closet.",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",insufficient,0.028857387023947124,0.0015082594326048786,0.0020862110790590927,0.004293354443167095,0.9921121750451688
+22d9ad1c706f654e,"I'm a parent, neither strict nor lenient.
+
+I like taking the scenic route home",reported,,negation,test,one_filler,"I'm a parent, neither strict nor lenient.",insufficient,0.11128172140748638,3.585382812123044e-05,0.00018008635818161616,0.0001924491672020823,0.999591610646495
+00eba3d8044fcfa0,"I'm a parent, neither strict nor lenient.
+
+I keep my desk tidier than my closet.
+
+""My favorite snack is popcorn with too much salt.""",reported,,negation,test,two_fillers,"I'm a parent, neither strict nor lenient.",insufficient,-0.32593805086695105,0.0707745022790406,0.00171215736560335,0.04170377542428215,0.885809564931074
+897454388755ccfc,"I'm a parent, neither strict nor lenient.
+
+I like taking the scenic route home
+
+I've been learning to juggle",reported,,negation,test,two_fillers,"I'm a parent, neither strict nor lenient.",insufficient,-0.33263325287093587,0.009374293415985384,0.00033665437359623574,0.0002187312632624963,0.990070320947156
+5d1bcdee92a8e283,"I'm a parent, neither strict nor lenient.
+
+I'm terrible at remembering birthdays.
+
+I like taking the scenic route home",reported,,negation,test,two_fillers,"I'm a parent, neither strict nor lenient.",insufficient,-0.7011369360750705,0.1482135671264184,7.693273189922268e-05,0.0067416083416343775,0.8449678918000479
+c3f5fee27e63a90e,"I'm a parent, neither strict nor lenient.
+
+I keep my desk tidier than my closet.
+
+I'm terrible at remembering birthdays.",reported,,negation,test,two_fillers,"I'm a parent, neither strict nor lenient.",insufficient,-0.1978815505204711,0.06706367020637263,0.013299636235136717,0.42841753291761636,0.49121916064087423

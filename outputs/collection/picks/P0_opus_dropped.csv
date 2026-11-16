@@ -1,0 +1,5 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P0,opus,0,Aelita Parizek,all,Academics,"I went to a pretty, like, I guess you could say conservative private school",0.6666666666666667,-1,-1,14ce700479c4d96d
+P0,opus,0,Amanda Armstrong,all,Alienation/Isolation/Bullying,a trans skeptical therapist who turned out to be a real creep,0.12857142857142856,-1,-1,8c9a68b8d94250da
+P0,opus,0,Anaïs Duplan,all,Transitioning,I’m increasingly trying to have transition feel more like gender improv,0.7,-1,-1,054fd7960389827f
+P0,opus,0,Ari Brostoff,all,Career/Work,"I took the job that I have now as an editor at Jewish Currents, which is a left Jewish magazine",0.7321428571428572,-1,-1,d20750f598c0f724

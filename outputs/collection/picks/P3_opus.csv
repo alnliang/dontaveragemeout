@@ -1,0 +1,604 @@
+pipeline,model,sample,narrator,group,cluster,quote,score,start,end,request
+P3,opus,0,Abigail Thomas,all,Age,I am 46—I’ll be 47 this August.,0.526613712310791,725,756,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Pronouns,"My gender pronoun traditionally is she/her, but I can also go by they/them and xie/xem/xir.",0.6510404348373413,930,1021,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Identity Self-Description,"my gender is basically developed from a trans girl, transfeminine.",0.6838947534561157,1091,1157,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Identity Self-Description,sort of like a non-binary transfeminine,0.6504923105239868,1220,1259,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Identity Self-Description,So I’m still in many ways a trans woman.,0.7178682088851929,1284,1324,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Fashion/Appearance,I’m not doing the makeup,0.5036495327949524,2016,2040,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Hometown,"I was originally born in Brooklyn, New York, over at Victor Morrow Hospital.",0.6881781220436096,2289,2365,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Hometown,"in 1987 I moved with my mother and my sister down to Miami, Florida.",0.5267153382301331,2674,2742,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Academics,I went through special ed most of my youth,0.5669063329696655,4126,4168,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Hometown,"Miami Beach, where we had moved to, okay, they have a lot of people who were Spanish and Latin in origin, but at the same time it was mostly whitewashed.",0.5292328000068665,4671,4824,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Hometown,since most of my childhood ended up in New York,0.5517936944961548,5564,5611,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Representation/Influence,"Um, Carl Sagan I always liked.",0.7410274147987366,6576,6606,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Alienation/Isolation/Bullying,"in my first eight years basically I was like, tormented, set on fire once, raped",0.6644753217697144,7992,8072,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Gender Discovery,"I had held back on transitioning not because the desire wasn’t there, because I felt it was something in me that was put there by traumatic events rather than what it was.",0.5535804629325867,9325,9496,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Transitioning,"I’ve gotten SRS, my hormones, I’m transitioning well.",0.5288330316543579,12336,12389,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Gender Expression/Social Experiments,I loved coming into work for that reason.,0.5077087879180908,14771,14812,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Safety Concerns,he used to hit me.,0.47696658968925476,15288,15306,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Sexual Orientation,"no, I’m not gay.",0.6078058481216431,17065,17081,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Alienation/Isolation/Bullying,at the time I was very much a loner.,0.5044577717781067,18056,18092,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Alienation/Isolation/Bullying,I was already being incessantly bullied.,0.5904991626739502,18538,18578,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Community,"But for me, community is more like what I build with other people.",0.519019603729248,21997,22063,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Media/Entertainment,"reading a lot of good trans literature, watching a lot of good trans media and trans acting",0.5862863063812256,22723,22814,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Community,"I hijacked the transgender community page on Facebook, and I put editors on it",0.5791865587234497,25228,25306,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Hobbies/Affinities,I started getting back to my writing and writing a lot more,0.5567716956138611,26326,26385,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Hobbies/Affinities,"I do YouTube, too.",0.5067559480667114,26682,26700,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Gender Discovery,"the first time I was where I was girly, if you want to call it that, was when I was like four or five",0.6048865914344788,27062,27163,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Sexual Orientation,"I had my first orgasm when I was 12, off a boy",0.48622414469718933,27582,27628,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Sexual Orientation,my sexuality is in a constant state of fluidity.,0.5754513740539551,28148,28196,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Sexual Orientation,"Sometimes I wake up gay, sometimes I wake up bi, pan, aromantic, asexual, homoromantic asexual",0.5126917958259583,28197,28291,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Safety Concerns,it’s better for me that they mind their own business rather than take a baseball be able to to me,0.5259259343147278,29301,29398,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Personality/Characteristics,The outgoing part was always affected by my disability and not hearing a lot,0.5540713667869568,36584,36660,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Personality/Characteristics,but I wasn’t as expressive.,0.6491010785102844,36849,36876,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Age,I come from the 70s.,0.5793529748916626,37167,37187,1a550a662898843a
+P3,opus,0,Abigail Thomas,all,Representation/Influence,the one thing I took from Janet Mock’s thing,0.5030502080917358,37381,37425,1a550a662898843a
+P3,opus,0,Aelita Parizek,all,Hometown,"I was born in Manhattan, Kansas",0.6850634813308716,2583,2614,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Hometown,"my mom moved me and my family to Oahu, Hawaii when I was ten.",0.680797815322876,2794,2855,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Hometown,I consider myself from there cause those were all my formative years were spent.,0.5205644369125366,2961,3041,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,"now I’m back in New York and finishing my degree, my B.F.A.",0.5949137806892395,3392,3451,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,my focus is literally just called “Fine Arts” [laughter] at Parsons,0.5321531891822815,3456,3523,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Media/Entertainment,"I was not tapped into any sort of art world at all, I thought the art world was Flickr.com and occasionally Tumblr.",0.46809303760528564,3888,4003,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Career/Work,When I was in high school I wanted to be a photographer,0.6603081822395325,4004,4059,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Alienation/Isolation/Bullying,I thought that I would automatically fit in to New York but that’s just not true,0.556125819683075,4605,4685,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Career/Work,I want to be involved in the art scene on a sort of community outreach level at some point,0.43739449977874756,5664,5754,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,I did film animation video,0.49715501070022583,6603,6629,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,"I also went to a pretty, like, I guess you could say conservative private school",0.6180821657180786,7360,7440,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Alienation/Isolation/Bullying,"I had, like, three friends I was kind of a freak I guess—I don’t know, people just thought I was weird.",0.6180821657180786,7504,7607,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Fashion/Appearance,I was the one wearing shitty clothes from Hot Topic and everyone else was wearing Hollister,0.48728594183921814,7748,7839,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Sexual Orientation,I came out as “bisexual’ when I was fourteen.,0.6623331308364868,7969,8014,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Personality/Characteristics,I didn’t know how to go out and meet people and be sociable really,0.5719995498657227,8186,8252,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,I spent all my time at school doing school.,0.5733518600463867,8458,8501,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,I took the SAT twice.,0.5153414011001587,8502,8523,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Personality/Characteristics,I never went to a single party.,0.6535000205039978,8695,8726,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Community,I actually started coming back to do DIY [Do It Yourself] art shows with a friend,0.522756814956665,9440,9521,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Personality/Characteristics,really all it was was me trying to make friends with people.,0.45944708585739136,12090,12150,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Age,I’m twenty-two,0.5695003271102905,12486,12500,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Personality/Characteristics,I just can’t shut up,0.4985658526420593,13392,13412,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Hobbies/Affinities,I’ve been putting them on my skin recently and trying to make realistic looking flesh around it,0.4421272575855255,15682,15777,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Gender Discovery,at the time I was not out as trans,0.5912376642227173,20552,20586,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Fashion/Appearance,I like having this T bottle around my neck,0.484707236289978,28380,28422,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Community,Most of the time other trans people clock me,0.5630431175231934,28506,28550,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Community,mostly like my other queer and trans friends want to support me and buy my necklaces,0.4819515347480774,30146,30230,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Hobbies/Affinities,since I did high school theater,0.5382975935935974,31410,31441,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Hobbies/Affinities,I performed at the bar Flowers For All Occasions in Bushwick.,0.4615219235420227,33650,33711,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Hobbies/Affinities,I love writing.,0.43985995650291443,34925,34940,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,I always wanted to go to school for writing.,0.5138057470321655,34941,34985,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Academics,I was a dual degree student for like a year,0.4791133999824524,34986,35029,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Career/Work,well I was a cam girl,0.6012864112854004,35906,35927,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Pronouns,my pronouns [laughter] are they/them,0.6012864112854004,36388,36424,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Identity Self-Description,I am a trans masculine person,0.6012864112854004,36429,36458,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Identity Self-Description,I’m nonbinary and I don’t necessarily think that there’s no girl in me,0.5409680604934692,36699,36769,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Fashion/Appearance,She didn’t let me get my ears double pierced until I was eighteen,0.4372538924217224,37088,37153,2682d3f4403651d0
+P3,opus,0,Aelita Parizek,all,Career/Work,I don’t know what my career path is going to be,0.44431212544441223,37830,37877,2682d3f4403651d0
+P3,opus,0,Aiden Simon,all,Age,I am 28,0.5932226181030273,498,505,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Pronouns,I go by he or they,0.5932226181030273,511,529,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hometown,I grew up primarily in Stanford,0.48857399821281433,1718,1749,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hometown,"outside LA when I was really little, and then Palo Alto for a little while.",0.6349520683288574,1937,2012,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hometown,I grew up in a pretty liberal area,0.485955148935318,4111,4145,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Personality/Characteristics,"I'm like, not someone who like, exercises.",0.5246248245239258,7349,7391,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Sexual Orientation,"I stayed on the track team, because I was like, totally infatuated with this girl.",0.5151830315589905,7483,7565,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Gender Expression/Social Experiments,I've—I've always been pretty femme,0.5197243690490723,9080,9114,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Transitioning,it pretty much just stuck until I changed my name.,0.497006893157959,10727,10777,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Academics,"I went to art school at MICA [Maryland Institute College of Art], which is in Baltimore.",0.6684058308601379,11582,11670,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Community,"There was this, um, trans support group that I started going to",0.5656671524047852,12871,12934,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Transitioning,I started taking hormones when I was a freshman,0.5599881410598755,13790,13837,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Gender Expression/Social Experiments,"I was like, very, very normatively “boy” for a long time.",0.6403814554214478,14779,14836,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Academics,I was studying photography.,0.697284460067749,17591,17618,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Academics,"I went to grad school, um, in Chicago, at SAIC [School of the Art Institute of Chicago] to do photography",0.5703379511833191,17790,17895,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hobbies/Affinities,"I ended up, um, really changing to drawing and sculpture",0.5703379511833191,17691,17747,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hobbies/Affinities,really falling in love with cameras and photography,0.5512762069702148,18791,18842,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hobbies/Affinities,I—I started making a series of self-portraits when I was in high school,0.5292119979858398,18848,18919,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Personality/Characteristics,"when I was really little, I didn't think of myself as a creative.",0.5585523843765259,19391,19456,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Career/Work,"I hate thinking about like, the art market all the time when I'm making things.",0.49208009243011475,21544,21623,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Career/Work,I—I worked at this gallery for about nine months,0.5903096795082092,22445,22493,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hometown,I briefly moved in with my partner in Bed-Stuy,0.5399475693702698,25157,25203,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Personality/Characteristics,I've become a much less social New Yorker,0.5168745517730713,31631,31672,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Hobbies/Affinities,"I also have like, a—a drawing practice, as well.",0.49204036593437195,37335,37383,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Identity Self-Description,"I most frequently like, outwardly identify myself as like, queer and trans",0.5619062185287476,44147,44221,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Religion,culturally Jewish,0.5619062185287476,44236,44253,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Identity Self-Description,"identifying sort of as like, a man, but also like, very much not",0.5634509325027466,44993,45057,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Fashion/Appearance,primarily wearing women's clothes,0.5634509325027466,45069,45102,d97781e34aaaff2b
+P3,opus,0,Aiden Simon,all,Media/Entertainment,"My first girlfriend gave this to me, and I used to live it—listen to it all the time",0.49606043100357056,47488,47572,d97781e34aaaff2b
+P3,opus,0,Akasha Barker,all,Age,"I was born in Boston, Massachusetts, um, year 1979",0.6392791867256165,680,730,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hometown,"I basically grew up here in, uh, Brooklyn New York and New Jersey",0.6855658292770386,800,865,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Personality/Characteristics,I really stayed to myself a lot and kind of just paid attention to certain things,0.5960617065429688,2395,2476,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Alienation/Isolation/Bullying,But I was not interactive with other kids.,0.6162866353988647,2478,2520,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Personality/Characteristics,I really didn’t have an interest for other people.,0.581043004989624,2539,2589,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Alienation/Isolation/Bullying,I was pointed out in class by some boys for being different,0.5726574659347534,3869,3928,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hometown,"my mom moved around a lot, in the beginning years",0.5581594705581665,4802,4851,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Alienation/Isolation/Bullying,"I was bullied because I was a nerd, from third grade on up.",0.7129266262054443,6013,6072,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Personality/Characteristics,I was pretty anti-social.,0.6272784471511841,6328,6353,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Race,I’m coming from a Caribbean background,0.5931010246276855,9316,9354,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Academics,"I was also smart, so people would try to have me do their homework and stuff.",0.626477837562561,12300,12377,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Safety Concerns,"I was molested, at five, by relatives—my cousins.",0.5768208503723145,12624,12673,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Gender Expression/Social Experiments,boys didn’t understand why I would hang out with girls and play double dutch,0.6707704067230225,13743,13819,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hobbies/Affinities,I did not really want to play sports.,0.6461513042449951,14599,14636,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Gender Discovery,"that was the point where I became more aware that I don’t want to go, you know, that I don’t like masculine things too much",0.7015672922134399,14935,15058,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Academics,I excelled at education though.,0.5742796063423157,15905,15936,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Religion,I was becoming more close with spirituality,0.5735679864883423,16639,16682,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hobbies/Affinities,I would read a lot of books,0.5735679864883423,16702,16729,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hobbies/Affinities,I would write a lot of poetry but the poetry started to get dark.,0.5758516192436218,17071,17136,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hobbies/Affinities,I started playing instruments in elementary school,0.6720137000083923,18585,18635,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hobbies/Affinities,"I learned knitting, I’ve learned sewing",0.6225237250328064,18859,18898,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Gender Discovery,I started to put pieces together bit by bit,0.6097065806388855,19695,19738,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Academics,I graduated at thirteen,0.5553387403488159,23862,23885,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Sexual Orientation,That was when I started to learn more about sexual orientation.,0.6301240921020508,24150,24213,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Sexual Orientation,"that person became my boyfriend and that person I had sex with, and I did not like it.",0.613815188407898,25703,25789,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Representation/Influence,I still had never saw a girl like myself at that time,0.6696054935455322,27109,27162,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Career/Work,I got certified to be a teen facilitator by the age of fifteen,0.6831943988800049,35087,35149,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Gender Expression/Social Experiments,I only used to get dressed at night.,0.5900790691375732,36460,36496,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Career/Work,I was working for the organization as an outreach worker,0.5645169615745544,37093,37149,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Identity Self-Description,I used to call myself androgynous,0.5633212327957153,37877,37910,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Fashion/Appearance,I was just the androgynous look,0.5633212327957153,37916,37947,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Safety Concerns,"he threatened to hurt my mom, or my dad",0.5651494264602661,43394,43433,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Personality/Characteristics,and so I was quiet through that,0.5658236742019653,47072,47103,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Academics,"I studied one month, on my own, and got my GED.",0.5767005681991577,53525,53572,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Fashion/Appearance,I shaved all my hair off,0.687345564365387,54163,54187,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Career/Work,"finished the school for hair, and I went into the hair industry but it wasn’t working out",0.5721203088760376,72546,72635,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Alienation/Isolation/Bullying,nobody understands what it is to be trans or be the way that I am,0.582030177116394,74261,74326,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Hometown,I found my apartment in [yawns] New Jersey,0.5612635612487793,76125,76167,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Community,I was around the girls again.,0.5796985626220703,82090,82119,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Career/Work,I worked as a dancer and moved my way up as an assistant for one of the promoters for the parties,0.628103494644165,82547,82644,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Community,I started to go to club kid parties,0.6571235656738281,82788,82823,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Career/Work,I’ve also had a piece written on me in Vice.,0.5571234822273254,85265,85309,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Career/Work,"I became a promoter for my community, for trans, for LGBT",0.6023191809654236,85543,85600,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Personality/Characteristics,"I am still the same person, gender or no gender.",0.6472879648208618,87668,87716,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Identity Self-Description,And I am trans.,0.8026461005210876,88928,88943,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Media/Entertainment,"Yeah, I love sci-fi.",0.6513551473617554,106614,106634,22c62bbf1ed28c41
+P3,opus,0,Akasha Barker,all,Media/Entertainment,"I love X-Men, I love comic books, anime",0.5758403539657593,106796,106835,22c62bbf1ed28c41
+P3,opus,0,Alexandra Burrus,all,Career/Work,I am a drag artist in the New York drag scene.,0.49447470903396606,1340,1386,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Career/Work,"I also kind of do film work on the side as like sometimes camera operator, video editor",0.48625648021698,1415,1502,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Career/Work,"currently I work in a high school, but I am transitioning out of that right now to hopefully pursue drag more full time.",0.5186270475387573,1574,1694,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Personality/Characteristics,I guess my energy was really radiating to everybody else,0.515661358833313,2114,2170,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,"I had already been doing some uh, volunteer work with Dave's Lesbian Bar and trying to tap into my queer community a lot more.",0.5837631225585938,2319,2445,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Media/Entertainment,"growing up,I listened to a lot of like, screamo, hard metal stuff.",0.6084442138671875,5818,5884,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Alienation/Isolation/Bullying,I didn't have like a community of group of people that I could like be around.,0.700419545173645,5957,6035,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,I know that everybody around here cares about me in some interesting way.,0.5356706380844116,6605,6678,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,And I really love having other trans people.,0.6697454452514648,8294,8338,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,And I was deeply in need of community.,0.5702134370803833,12926,12964,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Hobbies/Affinities,And I was very thankful that my first mosh pit that I was in was around queer and trans people.,0.5499510765075684,14451,14546,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,"Just, like, I wouldn't say I'm an organizer.",0.48724883794784546,24005,24049,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Pronouns,"They, them.",0.5213491320610046,24922,24933,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Pronouns,"Uh, she, her.",0.5456666946411133,25091,25104,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Hobbies/Affinities,"I've never been to a skate punk show or, like, a generator show, so that was a,I thought that would be cool to experience.",0.5678436756134033,25772,25894,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,"I think that was one of the first times I really, like, um, started to get into that community.",0.583442211151123,26045,26140,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Hobbies/Affinities,I play bass and I sing.,0.6252236366271973,28444,28467,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Hobbies/Affinities,"I had been in, like, a two-piece kind of thing in high school, but we never played any shows.",0.6147823929786682,28848,28941,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Hobbies/Affinities,music as a creative outlet is the most freeing for me.,0.5481573343276978,29537,29591,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Academics,"I grew up taking like, art classes, drawing classes",0.4865502715110779,29596,29647,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Hobbies/Affinities,I'm self-taught.,0.5003117322921753,29801,29817,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Identity Self-Description,as a non-binary person,0.605002224445343,31488,31510,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Transitioning,I'm getting top surgery in a month and a huge reason I'm doing that is because I have a lot of dysphoria about that.,0.47504645586013794,31777,31893,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Community,that was the first kind of queer community that we found,0.5806443691253662,32510,32566,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Gender Discovery,I started to like think about who I was and a lot of feelings about gender.,0.5831090211868286,33172,33247,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Gender Discovery,I guess that was when I realized I was non-binary,0.5620551109313965,33389,33438,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Age,I was 19.,0.5824437141418457,34531,34540,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Career/Work,I'm trying to get into color grading as a career.,0.5515315532684326,37443,37492,d619d6274724e4f8
+P3,opus,0,Alexandra Burrus,all,Academics,I went to the School of Visual Arts for film.,0.6398088335990906,37656,37701,d619d6274724e4f8
+P3,opus,0,Allison Charde,all,Hometown,I only knew like three towns till I was like 14.,0.6021809577941895,1294,1342,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Personality/Characteristics,I was always a really weird kid.,0.6072551608085632,1804,1836,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Alienation/Isolation/Bullying,"I didn’t have, like, friends till I got to high school.",0.5711239576339722,1992,2047,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Personality/Characteristics,I’d like talk at them for like 20 minutes,0.5385884046554565,2575,2616,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Community,my high schools “gay/straight alliance”,0.6128528714179993,3807,3845,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Community,"my first sense of community/queer community, outside of myself.",0.6210796236991882,4213,4276,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Hobbies/Affinities,"My writing is still ON, like all my adolescent, like queer feelings",0.5493454933166504,5581,5648,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Fashion/Appearance,a haircut that I got after taking scissors to one side of my head,0.5594433546066284,6423,6488,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Gender Discovery,by the time it was evened out I had just truly looked like a little boy.,0.5643383860588074,6617,6689,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Alienation/Isolation/Bullying,"there was gender stuff towards me being a girl from like, my boy cousins.",0.5752758979797363,7148,7221,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Personality/Characteristics,I was popular in high school,0.5712690353393555,15501,15529,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Sexual Orientation,I’m gay.,0.7725719809532166,19221,19229,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Identity Self-Description,"I’m gender queer, genderless, but also identify as, like, masc (masculine) of center dyke",0.656936526298523,17056,17145,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Identity Self-Description,"I also identify as boy, young man—never man.",0.5550494194030762,17183,17227,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Identity Self-Description,I also identify occasionally as a woman,0.6230224370956421,17228,17267,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Gender Discovery,I had to start accepting who I was,0.5420143008232117,19980,20014,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Academics,Theatre and performance.,0.5928565263748169,26840,26864,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Academics,"Concentration on playwriting, I did a lot of acting.",0.6343504786491394,26865,26917,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Hobbies/Affinities,I did a little directing and stage designing.,0.5878957509994507,26918,26963,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Academics,And I was good at it in high school.,0.5866084098815918,27124,27160,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Hobbies/Affinities,"I started writing a gender forward piece, I like theatrical viennets.",0.5766919851303101,27540,27609,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Academics,there were a lot of acting classes that just became completely about my gender.,0.5343500375747681,28380,28459,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Representation/Influence,"She, she and Kelsey were both queer in the way that I wanted to be queer.",0.5505350232124329,30792,30865,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Identity Self-Description,"Gender nonconforming, gender fluid, gender fuck.",0.5577532052993774,35124,35172,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Pronouns,trying to use they/them pronouns was I think my most complicated relationship,0.6608891487121582,35376,35453,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Pronouns,one of the other reasons for she/her pronouns,0.5544937252998352,36404,36449,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Identity Self-Description,I am Trans.,0.9759986400604248,39652,39663,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Personality/Characteristics,I talk a lot…,0.6136513352394104,43552,43565,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Alienation/Isolation/Bullying,I literally did not identify with the queer community at all.,0.5736246705055237,47248,47309,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Academics,I took a black American drama class,0.576453685760498,55540,55575,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Hobbies/Affinities,I’m writing a play,0.5706545114517212,57627,57645,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Hometown,"Growing up, especially in the Hamptons, is like, such a void of people of color",0.5342864990234375,64859,64938,30b23089b462dfe5
+P3,opus,0,Allison Charde,all,Gender Discovery,Someone who feels like a different degree of gender confusion every day and like every hour.,0.5397415161132812,67427,67519,30b23089b462dfe5
+P3,opus,0,Alyssa Pariah,all,Personality/Characteristics,how is it that I know and like perceive and understand deeply everything around me and they don’t,0.5320389270782471,4514,4611,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,cause I was a Pariah back then,0.5320389270782471,4387,4417,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Personality/Characteristics,I don’t like children cause I didn’t like them when I was a child,0.48438525199890137,4745,4810,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Hometown,"mostly back and Puerto Rican, and some…uh white Italians that’s mostly it.",0.4883902668952942,5483,5557,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Race,my mom’s Puerto Rican,0.593354344367981,5619,5640,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Academics,I went from my first day of middle school right so like 12 or 11 going into 12 in 6th grade.,0.5564923286437988,5797,5889,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,"a group of boys heard me, registered what I said and immediately mocked me and called me a fag for the way that I was talking",0.5298113226890564,7664,7789,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,"I knew full well, always that my personality was off-putting to a lot of people",0.5371795296669006,9199,9278,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Safety Concerns,all these kids wanted to jump me and no one around will do anything about it,0.5371795296669006,10420,10496,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Hobbies/Affinities,I had a lot of girlfriends who I knew from dance and choir and drama,0.5371795296669006,10570,10638,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Personality/Characteristics,I’m never gonna really feel close to you,0.5371795296669006,11208,11248,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Representation/Influence,"I remember watching Richard Bay, Jerry Springer, Ricky Lake on TV and I would see transsexuals some of them were really beautiful but none of them were respected",0.6278256177902222,12141,12302,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,the boys in there cant help themselves but to attack me,0.48106491565704346,14044,14099,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Identity Self-Description,looking at this gender breaking queen,0.48106491565704346,14165,14202,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,"So, to this day I only speak to one, count it, one person from high school my one friend James Saunders.",0.5248664021492004,18028,18132,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Fashion/Appearance,"My curls were poppin, um I used to use Ampro protein gel",0.48029494285583496,18851,18907,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Gender Expression/Social Experiments,I am not spending my own money on boy clothes,0.48029494285583496,19156,19201,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Transitioning,my face is flawless now thank you very much estrogen,0.5141490697860718,20080,20132,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Fashion/Appearance,"I had really, really, really bad acne",0.5141490697860718,20041,20078,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Community,I used to go to the LGBT center on 13th street for the Yes program,0.6047003269195557,21131,21197,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Academics,the Harvey Milk High School which I wanted to go to so bad,0.5494779348373413,21703,21761,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Academics,"which is why I would skip school, come to the city",0.48332029581069946,22795,22845,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Hometown,I couldn’t do it cause I’m in New Jersey,0.48332029581069946,22234,22274,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Career/Work,try to find sugar daddies to take care of me,0.5267640352249146,24754,24798,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Safety Concerns,would learn very quickly that the influx of men suddenly who are like looking at me sexually,0.5267640352249146,25107,25199,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Sexual Orientation,"I didn’t have the experience of flirting, dating, talking about boys",0.5267640352249146,25291,25359,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Community,We were like the naughty queer kids who didn’t have any connections to get into clubs.,0.5639524459838867,29350,29436,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Media/Entertainment,"But Madonna is garbage, sorry.",0.5199881792068481,33442,33472,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Hometown,"I live in Jersey City, in the hood",0.5824196934700012,38348,38382,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Career/Work,I was being an assistant to a producer who had a production company called Complete World Domination,0.4834716320037842,39242,39342,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Community,I had already been to a few of these protests,0.4760662913322449,58590,58635,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Alienation/Isolation/Bullying,I know that most people think trans people are disgusting and revolting and don’t want us around,0.5350455045700073,59925,60021,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Career/Work,"I now know how to table at events, speak in public, definitely know how to lead a protest",0.4805874228477478,61197,61286,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Personality/Characteristics,"I get laryngitis at every action, STILL.",0.4805874228477478,61384,61424,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Hobbies/Affinities,protests are better than any therapy session ever,0.5551009178161621,61537,61586,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Personality/Characteristics,your fury that you have is being fueled by your trauma that you’re not addressing,0.48781895637512207,61811,61892,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Community,when I am doing racial justice or trans justice work,0.49380895495414734,74069,74121,6b40af4787da00ac
+P3,opus,0,Alyssa Pariah,all,Community,So that was some of the stuff that I was working on in the Socialist Alternative when I was here.,0.4743856191635132,88823,88920,6b40af4787da00ac
+P3,opus,0,Amanda Armstrong,all,Age,I was born in 1982.,0.7806457281112671,682,701,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Age,somewhere in the range of 35 or 36,0.6070044040679932,741,775,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hometown,I just moved to New York this past August,0.5618433952331543,810,851,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Career/Work,I got a job at Fordham University,0.49681568145751953,980,1013,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hometown,"I was born in Gettysburg, Pennsylvania.",0.5975703001022339,1127,1166,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hometown,"we moved to a suburban part of the area, after kindergarten",0.5734395384788513,1504,1563,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Academics,I went through the public-school system there.,0.5871806740760803,1565,1611,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Gender Discovery,"One of my early memories is looking at grown-ups at a party and trying to figure out, whether they had changed their gender yet",0.6076756119728088,1986,2113,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Gender Discovery,"I wouldn’t say that, I kind of had gender dysphoria as a very young child",0.6944544315338135,2749,2822,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Alienation/Isolation/Bullying,somebody on the team found a sanitary pad in the locker room and sort of plastered it on my back,0.6301988363265991,3091,3187,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Alienation/Isolation/Bullying,"people taunted me in the ways that, you know, people get taunted who are gender variant",0.5396039485931396,3242,3329,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Media/Entertainment,I was interested in gay liberationist stuff,0.5656659007072449,3369,3412,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Representation/Influence,"it was a time where you could grow up, at least where I did and kind of not know that transness was a thing",0.5936441421508789,4007,4114,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Gender Discovery,coming to terms with being trans in college,0.6570044159889221,4270,4313,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hobbies/Affinities,I read a lot.,0.49831774830818176,4487,4500,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hobbies/Affinities,I ran cross country for a few years,0.570073664188385,4595,4630,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hobbies/Affinities,"I joined the theater, like I was in a musical, and joined the debate team.",0.6242751479148865,4822,4896,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Personality/Characteristics,"I was not terribly happy, in high school",0.5095406770706177,4983,5023,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Gender Discovery,dissatisfaction with being asked to occupy a masculine role,0.7273929119110107,5159,5218,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Religion,my mom took us to an—to a mainline Lutheran church growing up.,0.5580768585205078,5789,5851,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Community,I got involved with the Queer-Straight Alliance,0.49965551495552063,7271,7318,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Representation/Influence,"I read Bell Hooks in high school, a number of her works, that were pretty influential.",0.5070942640304565,10345,10431,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Academics,I went to Swarthmore.,0.6495746374130249,10908,10929,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Hobbies/Affinities,I joined the men’s ultimate frisbee team,0.5694689154624939,11556,11596,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Safety Concerns,"had a really horrible and scary experience kind of, trying to like intervene against what I saw as like a sexual assault",0.5236219763755798,12021,12141,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Fashion/Appearance,I started wearing skirts like pretty much all the time.,0.5740840435028076,12881,12936,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Gender Expression/Social Experiments,I was like the boy who wears skirts on campus and people were cool about it mostly,0.6170719265937805,12996,13078,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Gender Discovery,"thinking more seriously about, like tran—my trans experience or transness",0.5982716083526611,13260,13333,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Community,I went to some like events in Philly.,0.5372939109802246,13501,13538,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Representation/Influence,"reading a lot of stuff that was being published at the time about trans—trans life, like some Dean Spade’s writings",0.6137149333953857,14388,14503,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Transitioning,at some point came out to my parents,0.5601792931556702,15164,15200,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Transitioning,was off hormones for a couple years,0.6072604656219482,15451,15486,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Community,close trans friends in college,0.5610313415527344,16164,16194,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Community,was working with Books Through Bars,0.4988493323326111,16241,16276,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Academics,I was a religious studies major.,0.5825430154800415,17819,17851,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Career/Work,I did some work for them—editorial stuff,0.5179493427276611,23314,23354,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Academics,I ended up studying a lot with Bruce Lipkin,0.4937812387943268,24863,24906,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Transitioning,I was not back on hormones.,0.5516998767852783,25666,25693,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Pronouns,"I was, you know, Amanda, “she” pronouns.",0.5623745918273926,25694,25734,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Career/Work,one of the jobs I had there was as like the professional transsexual at the LGBT Center at University of Chicago,0.5921313166618347,25748,25860,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Academics,"started doing a lot more reading on 19th century, classical historiography",0.5152166485786438,27040,27114,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Identity Self-Description,I was a trans woman.,0.613029956817627,35969,35989,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Alienation/Isolation/Bullying,I was oppressed on the basis of gender.,0.5896188616752625,35990,36029,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Alienation/Isolation/Bullying,I felt sort of like an outsider,0.5399246215820312,56834,56865,29da2cffd0666c95
+P3,opus,0,Amanda Armstrong,all,Representation/Influence,"Sandy Stone, the Posttranssexual Manifesto, which I think I was pretty influenced by",0.5925061106681824,64477,64561,29da2cffd0666c95
+P3,opus,0,Amaree Jael,all,Identity Self-Description,trans male,0.6174278259277344,374,384,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Hometown,from the Bronx,0.6174278259277344,385,399,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Identity Self-Description,"Male and aporagender, which means that, basically, you have a gender but it's non-specified.",0.6473658084869385,517,609,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Pronouns,I use He or They pronouns.,0.7387624979019165,654,680,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Hometown,"I was born and raised on, um, 125th, near, between Lenox and 5th.",0.5666495561599731,871,936,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Hometown,I live in the Bronx.,0.5028521418571472,1056,1076,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Race,"Uh, black.",0.6366211771965027,1586,1596,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Safety Concerns,I was just really scared of the cops and I didn't want them asking questions,0.49324244260787964,2742,2818,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Safety Concerns,I always knew that they made me uncomfortable.,0.580769419670105,3882,3928,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Hometown,we lived in a little four-floor apartment complex.,0.4950729310512543,4790,4840,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Personality/Characteristics,I was a pretty chill kid,0.5752965807914734,7236,7260,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,I didn't really get along with the kids on my block.,0.5752965807914734,7294,7346,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Personality/Characteristics,I realized from a young age I was a lot more intellectual than the kids I went to school with,0.6038974523544312,7374,7467,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,my elementary school was a lot of black and latinx kids and I didn't really fit in.,0.5660492181777954,7736,7819,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Hobbies/Affinities,I loved to read,0.5370720624923706,7985,8000,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Hobbies/Affinities,I liked to stay inside and read books in the AC.,0.5414586067199707,8056,8104,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,"Uh, I got bullied a lot.",0.8485993146896362,8917,8941,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,"there was a girl who, like bullied me relentlessly for 2, 3 years.",0.6943898797035217,11395,11461,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,"I was too white for the black kids and too black for the white kids, so where the hell do I fit in?",0.5204679369926453,13029,13128,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,I definitely tried to fit in with the black kids,0.5411849021911621,16615,16663,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Gender Discovery,"from a very young age I always knew that I wasn't straight, or sort of cis, I knew I identified more with the boys than the girls.",0.6966352462768555,23062,23192,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Sexual Orientation,I knew I liked girls,0.5681252479553223,23193,23213,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Academics,"Um, no I lied, the ninth grade.",0.5371204614639282,24105,24136,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Alienation/Isolation/Bullying,I realized that I was more alone than I actually thought I was,0.5553481578826904,25823,25885,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Sexual Orientation,"I just like girls, the way boys like girls",0.6319061517715454,26921,26963,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Personality/Characteristics,I sort of had to develop this thicker skin about me being who I was,0.5299516916275024,27452,27519,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Personality/Characteristics,I do a lot of that for myself in terms of being very open about my transness and my queerness,0.5893619656562805,30474,30567,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Community,"Black Tumblr community, the trans community, transmasculine community, queer community, LGBTQ community in general, um.",0.5658339262008667,33289,33408,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Community,"a bunch of my friends we have this group chat going on, and so that's sort of our little community",0.5077770352363586,33626,33724,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Identity Self-Description,"I'll tell a random person on the street like, ""Yeah I'm trans how are you?""",0.5524352788925171,34808,34882,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Transitioning,I assumed that somehow being on testosterone and doing all these things were gonna do that for you but they don't,0.4990198612213135,36661,36774,dae6351a3bd96244
+P3,opus,0,Amaree Jael,all,Community,I'm a huge advocate for the transfeminine community,0.5993021726608276,40326,40377,dae6351a3bd96244
+P3,opus,0,Anaïs Duplan,all,Age,I am 27,0.46966618299484253,2083,2090,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Pronouns,My pronouns are he/him/they/them.,0.8094149827957153,2825,2858,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hometown,"I was born in Jacmel, Haiti.",0.6700857281684875,3418,3446,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hometown,"I have lived in Boston, and Brooklyn, and Long Island, and Cuba, and Vermont, and Iowa, and Rhode Island, and Brooklyn again.",0.6813321113586426,3447,3572,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hometown,I lived in Harlem for a short stint,0.5263367891311646,3573,3608,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hobbies/Affinities,I had a little blog [laughter] and I would write short things but I didn’t call them poems.,0.6686006784439087,6689,6780,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hobbies/Affinities,I think the first time I wrote a poem and called it a poem was like junior year of college,0.5827012062072754,6781,6871,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hobbies/Affinities,I was sick of visual art,0.5827012062072754,6938,6962,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hobbies/Affinities,"I feel a way when I write poems, a sense of immediacy and urgency that has never gone away.",0.5782683491706848,7131,7222,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Career/Work,The Center for Afrofuturist Studies is an artist residency program for artists of color who are dealing in some way with black futurity.,0.42934364080429077,8436,8572,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Career/Work,I feel like my practices like bifurcated between the things I produce myself as an artist/writer,0.4510102868080139,8921,9017,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Hometown,"knew I was moving to this weird place, Iowa, without ever having gone there",0.4510102868080139,9212,9287,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Transitioning,it’s like too painful to exist in the mindstate of what is going to happen to my body,0.4957950711250305,12255,12340,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Transitioning,"Everytime I hear the word transition even outside of a gender context, my eyes go like this.",0.4681197702884674,19926,20018,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Gender Expression/Social Experiments,he was like well at least your gender performance is working,0.4905538856983185,20760,20820,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Representation/Influence,It like makes me think also about how Louis Sullivan—do you know Louis Sullivan—a gay trans man,0.42525506019592285,21085,21180,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Identity Self-Description,"when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that",0.5356298089027405,22011,22183,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Alienation/Isolation/Bullying,And it was sort of met with a lot of blank stares or something.,0.5356298089027405,22184,22247,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Transitioning,I’m like increasingly trying to have transition feel more like gender improv,0.4309190511703491,22430,22506,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Personality/Characteristics,I think that it will always be really important to me to create—like support other people’s work and to hold space for it,0.4582175016403198,23135,23256,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Personality/Characteristics,"I think that when I was younger, I was very concerned with keeping—keeping others around me",0.5110660195350647,25015,25106,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Gender Discovery,like the earliest information that I was getting myself was coming from them and a lot of it is information that I’ve had to discard.,0.46750491857528687,29226,29359,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Personality/Characteristics,And I think that that process of having to rework how I think of myself is like this endlessly generative and generating activity.,0.5063947439193726,29397,29527,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Personality/Characteristics,And I’m trying to appreciate both of those things equally,0.428056538105011,30360,30417,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Career/Work,Brooklyn Arts Press in 2017.,0.4315301775932312,31024,31052,45f806f85b6e0805
+P3,opus,0,Anaïs Duplan,all,Career/Work,It’s the most interdisciplinary thing I’ve tried to do.,0.4492883086204529,32315,32370,45f806f85b6e0805
+P3,opus,0,Andrea Long Chu,all,Career/Work,"And I’m a writer these days, so I’m doing a lot of freelance writing",0.6989079713821411,890,958,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Identity Self-Description,"I’ve written a number of things about, from a sort of personal perspective, about being a trans woman.",0.6664340496063232,1394,1496,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Career/Work,I’ve written some book reviews.,0.6407104730606079,1799,1830,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hometown,"I was born in Chapel Hill, North Carolina.",0.5546326637268066,3874,3916,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hometown,"then we moved to Asheville, North Carolina in the mountains.",0.5349080562591553,4138,4198,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Religion,I was raised pretty Christian and I was sent to a small Christian school,0.6150699853897095,4778,4850,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Personality/Characteristics,"I was like a very goody two shoes, kind of rule following",0.5697015523910522,6037,6094,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Religion,it seemed obvious that anything that wasn’t Christianity was just wrong,0.5775481462478638,8239,8310,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,"in like probably high school, it became my first, sort of, encounters with philosophy.",0.5584559440612793,8393,8479,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Personality/Characteristics,I was really painfully shy and really socially awkward.,0.5918713808059692,12105,12160,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Alienation/Isolation/Bullying,I kept to myself a lot.,0.5345312356948853,12264,12287,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hobbies/Affinities,I read a lot as a kid.,0.5991838574409485,12402,12424,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hobbies/Affinities,"was a fan of video games, continue to be a fan of video games.",0.5709835290908813,13652,13714,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hobbies/Affinities,I did soccer when I was younger,0.6298304796218872,13752,13783,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Personality/Characteristics,my conception of myself was that I was a nerd.,0.5316773056983948,15627,15673,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Discovery,"I don’t have like a sort of Jan Morris sort of like whatever, I knew since I was like three kind of thing",0.5310969352722168,16559,16664,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Discovery,"sideways disidentification with masculinity, but I also just, I mean I loved being around girls.",0.6274632811546326,17180,17276,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hobbies/Affinities,I started doing theatre.,0.7030209898948669,18255,18279,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Sexual Orientation,"Of course, like, spoiler alert, I was gay.",0.5333475470542908,18995,19037,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hobbies/Affinities,"I played the piano and took piano lessons since I was, from like six to sixteen",0.6393979787826538,19527,19606,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,"I went to Duke, in Durham",0.5646920800209045,20174,20199,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,I was a theatre major for three years,0.6848207712173462,20427,20464,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Personality/Characteristics,"I never just wanted to like, go to a party, it just sounded like the worst thing.",0.5540666580200195,22735,22816,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Alienation/Isolation/Bullying,there always seemed to be a kind of intimacy that I would like in a friendship that I hadn’t been able to achieve in high school,0.6895233392715454,23130,23258,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Identity Self-Description,We are now both trans.,0.6998265981674194,24542,24564,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,wrote a senior thesis in literature.,0.5517603158950806,24927,24963,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,I was there from 2010 to 2014.,0.5440813302993774,25946,25976,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Religion,beginning of college I was in the process of sloughing off Christianity.,0.5912337303161621,30562,30634,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,So I went straight from college to grad school.,0.7405167818069458,33193,33240,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Fashion/Appearance,"as a trans person I’m constantly like “let me sit you down with this picture of my face, and show you all the different details that are wrong about it,”",0.5452556610107422,43381,43533,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,"In college I did a semester in New York, it was like an Arts Semester.",0.5500775575637817,44346,44416,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Hobbies/Affinities,"soon thereafter I stopped doing theatre, and started doing theory.",0.5987718105316162,52673,52739,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Discovery,transition came out of a place of hating men.,0.62412029504776,53705,53750,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Discovery,"I didn’t really have a closeted phase, so when I finally kind of figured it out it was like “oh this is very obvious,” and I just started being a woman.",0.6739180684089661,54995,55147,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Transitioning,this was in summer of 2016,0.5328804850578308,58836,58862,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Expression/Social Experiments,I had been painting my nails for at least a year by that point,0.5967267155647278,59153,59215,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Discovery,I think this gender stuff has been a thing that has been in the back of my mind,0.5958287715911865,60779,60858,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Gender Expression/Social Experiments,"I had thought about trying on her clothes without saying anything to her, but I never did.",0.534044086933136,62087,62177,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Fashion/Appearance,I was just going to the store and buying clothes,0.5265485048294067,62961,63009,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Academics,"I took several classes at CUNY, actually.",0.5929086208343506,67620,67661,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Race,I’m a white Asian American,0.572597324848175,73602,73628,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Community,I wanted a space for talking about dysphoria,0.586085319519043,78339,78383,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Community,I can totally be a transexual separatist on some days,0.656364917755127,78598,78651,7225c4d5cb934162
+P3,opus,0,Andrea Long Chu,all,Transitioning,I knew I wanted to get bottom surgery,0.5493663549423218,86261,86298,7225c4d5cb934162
+P3,opus,0,Angal Field,all,Hometown,"I moved out to California, to the Bay Area, to have to be closer to my family in Portland, Oregon",0.4735409617424011,1212,1309,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Hobbies/Affinities,"my show, of course, was visualizing queer people and like solidifying queer people in image",0.49969738721847534,4341,4432,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Identity Self-Description,I am trans and was transit transitioning through this,0.5061774253845215,5257,5310,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Transitioning,"for me, it was very uncomfortable and much like my first puberty, like, very awkward.",0.4645530581474304,6811,6896,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Career/Work,I did a video with Condé Nast or Vogue or some something along those lines with my partner,0.46604037284851074,8043,8133,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Hometown,"I grew up in Portland, Oregon",0.4677787721157074,9779,9808,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Age,I was born in 1994,0.4677787721157074,9814,9832,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Gender Expression/Social Experiments,I grew up mostly presenting as a boy and wearing boys clothes,0.5775421261787415,10061,10122,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Hometown,"I had a pretty ideal childhood, all things considered.",0.5539281368255615,10354,10408,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Gender Discovery,I don't think I knew what trans was until I had heard murmurs of it in high school.,0.6328710317611694,11098,11181,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Representation/Influence,"I think my earliest experiences with queerness were my lesbian, very butch neighbors who I adored from afar",0.6764636039733887,11388,11495,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Representation/Influence,I just like stuck to this kid and was so obsessed with him,0.5371822118759155,11939,11997,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Academics,having studied writing like it's kind of the natural confluence of my photo practice and writing practice,0.46026769280433655,17245,17350,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Gender Discovery,"Still female, identified at the time and didn't even know really what trans meant or didn't have any trans friends.",0.6740696430206299,17978,18093,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Fashion/Appearance,"After that, I chopped off all my hair.",0.6131421327590942,19846,19884,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Representation/Influence,It's actually been through image that I've seen the ways to inhabit a body.,0.5011281967163086,20488,20563,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Transitioning,"I started hormones about three years ago when in 2016, when I moved to the Bay Area.",0.6448290348052979,20925,21009,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Identity Self-Description,"I think not even I'm trans, but I am a boy.",0.6618527173995972,21436,21479,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Gender Discovery,It's like my deepest desire is to be a boy.,0.6123212575912476,21525,21568,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Sexual Orientation,I relate to people differently sexually.,0.4976910948753357,24164,24204,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Career/Work,"I very strongly identify as a writer, a filmmaker, and photographer, or just like as an artist in general",0.6294280886650085,25570,25675,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Identity Self-Description,I'm like a trans filmmaker.,0.6196333765983582,26271,26298,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Sexual Orientation,I am a queer show maker and I am a queer artist.,0.5430018901824951,26829,26877,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Academics,"I went to Barnard [University] so, for four years",0.5485142469406128,27397,27446,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Alienation/Isolation/Bullying,I did not find like a lot of queer friends there.,0.5485142469406128,27541,27590,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Gender Expression/Social Experiments,I was not out as trans there except for a little bit my senior year.,0.6207091212272644,27595,27663,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Community,the art world has provided that and opened up communities for me,0.5171410441398621,27830,27894,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Personality/Characteristics,"I'm, you know, slowly trying to loosen my privilege and part with all the things that I have carried with me or been taught.",0.48826947808265686,29328,29452,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Religion,"I was baptized Catholic, but then at age 10, I threw a fit and would not...refused to go to church.",0.6320923566818237,30147,30246,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Community,I have come to understand my trans potential as like really linked to abolition,0.6039445996284485,31126,31205,6bb3e3a5f08de05b
+P3,opus,0,Angal Field,all,Community,"I think like a big thing in my trans community is like seeing how many people, how many people...how so many so my trans friends like don't have access to capital.",0.601974606513977,31266,31429,6bb3e3a5f08de05b
+P3,opus,0,Ari Brostoff,all,Career/Work,I also am a journalist,0.48712098598480225,948,970,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Religion,I was think alternately into really to my Jewish education and and and Jewish upbringing,0.5428361296653748,5475,5563,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Alienation/Isolation/Bullying,felt totally alienated and rebelled against it,0.5428361296653748,5572,5618,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Alienation/Isolation/Bullying,it was not an environment where it was particularly possible to be a queer kid,0.49005791544914246,6356,6434,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Academics,I did keep going to this like kind of Hebrew intensive Hebrew school like after school program like all the way through high school,0.4895396828651428,6596,6727,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Academics,I always went to public school,0.5538418292999268,8071,8101,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Sexual Orientation,I spent a lot of time in middle school announcing that I was Bisexual,0.5652499198913574,8490,8559,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Representation/Influence,"A small handful of kids, also mostly trans mask that I met like at the very beginning of college",0.5259733200073242,9260,9356,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Identity Self-Description,identify as as as trans masculine,0.7066416144371033,10577,10610,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Identity Self-Description,I would say that I'm non nonbinary,0.7066416144371033,10649,10683,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Transitioning,I started transitioning three years ago,0.4815950095653534,10841,10880,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Hometown,I moved here right away after I graduated and have been here ever since.,0.7217121720314026,14381,14453,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Academics,I went to Wesleyan in Connecticut.,0.6671530604362488,14495,14529,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Gender Discovery,"I think gender wise I think it was like a really, really strange experience",0.5022152662277222,15024,15099,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Academics,I started College in 2003.,0.48014310002326965,15300,15326,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Academics,I graduated in 2007.,0.631674587726593,15327,15347,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Alienation/Isolation/Bullying,the dyke scene at my college was like very much organized around the rugby team and I was lik I could never.,0.48607662320137024,17998,18106,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Community,"I became like you know, like a self identified fag hag",0.5745673179626465,18219,18273,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Sexual Orientation,I was like in love with my gay best friend,0.5745673179626465,18584,18626,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Gender Discovery,"I was like cursed to be a woman because like really, I'm a gay man",0.5745673179626465,18694,18760,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Gender Discovery,I felt very stuck and very like illegible to myself,0.5694589614868164,19687,19738,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Gender Expression/Social Experiments,I just kind of became like a like a vaguely straight girl.,0.6336759328842163,19853,19911,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Hometown,I moved here in 2007,0.5361496210098267,20837,20857,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Community,we started taking these weekend trips every summer that we called Queer Summer Camp,0.516716718673706,21240,21323,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Community,I always felt very accepted within it,0.6243031024932861,23318,23355,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Sexual Orientation,"I felt for a long time, like I didn't know how to be queer",0.6937956213951111,23450,23508,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Community,I do a lot of organizing work.,0.5829073190689087,26629,26659,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Personality/Characteristics,being on the left just kind of guides the way that I think and move through the world,0.48919451236724854,27480,27565,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Community,I'm like sometimes like the first trans person that they've met,0.5711166858673096,31409,31472,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Race,being a white person,0.49766862392425537,31840,31860,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Transitioning,someone that started transitioning in my 30s,0.6258086562156677,36014,36058,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Representation/Influence,she was actually like my first really close Trans friend,0.4891743063926697,38495,38551,8049de3ca9fb4d16
+P3,opus,0,Ari Brostoff,all,Identity Self-Description,Landing in a kind of indeterminate gender that feels good is like is really hard,0.5001148581504822,42003,42083,8049de3ca9fb4d16
+P3,opus,0,Armani Dae,all,Pronouns,"my pronouns are he, him.",0.5778957605361938,1124,1148,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Hometown,"So I was born and raised in Philadelphia, southwest to be exact",0.610057532787323,1308,1371,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Hometown,I have been coming to New York on and off since 2011,0.610057532787323,1375,1427,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Community,"Everyone is very supportive of me with my art, with my transition, my relationships, me traveling and being a parent",0.5595776438713074,2864,2980,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Race,"Black, Caribbean at that!",0.5717697143554688,3176,3201,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Sexual Orientation,I don't really discriminate based on someone's gender.,0.5219771862030029,7411,7465,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Sexual Orientation,as far as my sexuality goes it is no label or pansexual,0.5534840822219849,7675,7730,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Representation/Influence,really I didn't have visibility that I was aware of of trans men until maybe age 13.,0.6424738168716431,8326,8410,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Representation/Influence,"So yeah at 13 was my first time going into a club and seeing people vogue for the first time, seeing you know visible trans people",0.5325479507446289,9461,9591,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Gender Discovery,"from age 5 up until 13 like I knew that I was that I wasn't a women, I wasn't a female.",0.6323342323303223,10397,10484,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Community,that's when I actually started to see trans men and I befriended a few of them actually and they were teaching me things.,0.6047759056091309,10890,11011,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Identity Self-Description,I am living in my truth and being a visible trans person,0.5638463497161865,11550,11606,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Transitioning,"I wasn't on hormones for a long time, um you know I didn't have surgery for a long time",0.5966767072677612,11686,11773,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Community,"Absolutely, I found community, extended family, whatever you want to call it",0.5871620178222656,12871,12947,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Gender Expression/Social Experiments,I was presenting as a butch,0.5960292816162109,14051,14078,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Gender Expression/Social Experiments,"I was just butchy in nature, like just everything about me was very butchy very tomboyish.",0.7901535034179688,14312,14402,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,I was very mature but I was also doing a lot of very immature things too,0.5130964517593384,15846,15918,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Hobbies/Affinities,I think this was around the time I started in on photography,0.5224330425262451,19151,19211,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,Cause I have always been my own person,0.566226601600647,19584,19622,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,"I was very mellow, very chill.",0.546583890914917,19961,19991,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Identity Self-Description,my kid he knows that I am I am a trans man he knows that.,0.544994056224823,23027,23084,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Career/Work,I am an author slash artist.,0.5315786600112915,30955,30983,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Career/Work,I have four published books that were published by Hope After 20 Publications,0.6429615020751953,30984,31061,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Hobbies/Affinities,"I paint, I do photography, I have apparel with some of my art work",0.5949803590774536,31087,31153,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Career/Work,I've acted as a background actor in a few things also.,0.5835480690002441,32041,32095,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Hobbies/Affinities,music is my first love,0.5215821266174316,32178,32200,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,I am just a shy and nervous person,0.5384888648986816,33399,33433,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Career/Work,I used to leave house parties with 3-400 dollars just taking pictures at a house parties,0.5337516069412231,36856,36944,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Career/Work,my first book which was Exposed Truth that celebrates the bodies of TG and C people,0.5227797031402588,37884,37967,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Alienation/Isolation/Bullying,it's something about my trans-ness that just it it just I guess it doesn't sit well with them.,0.6149182319641113,44285,44379,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Hometown,The most comfortable place that I've lived in I want to say is New York.,0.5875146389007568,45812,45884,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Gender Expression/Social Experiments,having to use public restrooms or having jobs where they knew that I was trans I've been respected.,0.5815716981887817,46181,46280,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,"I'm constantly evolving, constantly trying new things, traveling to new places, meeting different people, doing different things.",0.5533928871154785,49074,49203,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Academics,I was that kid I struggled learning.,0.5903068780899048,49607,49643,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Transitioning,I went to therapy and I had a therapist and it wasn't just to get my letter to get surgery,0.5304238796234131,54139,54229,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Fashion/Appearance,I have long hair now.,0.5492957830429077,55537,55558,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Race,I love being black,0.5505580902099609,57675,57693,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,I am shy although that I tend to be by myself and that I am quiet,0.5161039233207703,62701,62766,bd0013d6717c21da
+P3,opus,0,Armani Dae,all,Personality/Characteristics,I am also a people person and I'm outgoing,0.5171704292297363,63621,63663,bd0013d6717c21da
+P3,opus,0,Ash,all,Age,I’m 30.,0.9324005246162415,495,502,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Pronouns,So I use He/Him/They/Them.,0.7346959114074707,558,584,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,I lived in Atlanta when I was still in college.,0.5522365570068359,2240,2287,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,"I was born sort of like—if I take it back—in a small town called Warner Robins, Georgia.",0.6276028156280518,2288,2376,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,"Then we moved closer to Atlanta when I was younger, I mean overall I say I’m from Georgia.",0.5941308736801147,2496,2586,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Community,"I think in high school I had a really tight group of queer friends, Black queer friends that were like really down from me.",0.544837474822998,3295,3418,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Identity Self-Description,I mostly identify as trans masculine.,0.6352257132530212,4862,4899,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Representation/Influence,"I just remember a crew of like trans femmes, like Black trans femmes being out and I sort of was like “okay like people can do gender in so many ways.”",0.5600095987319946,5377,5527,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Academics,2003 and then I graduated like 2007,0.5549638867378235,6608,6643,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Community,"I was in both like loving, and like great but like a really particular queer community.",0.6025865077972412,7521,7608,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Gender Discovery,"I felt like I got more options, that I could explore for myself in a way that I didn’t have before.",0.5526442527770996,9022,9121,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Academics,undergrad for me was trash I didn’t learn anything.,0.5344854593276978,11380,11431,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Pronouns,let me try these pronouns as we are doing shit so that was also a part of my process.,0.5714864730834961,13058,13143,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Academics,"I went from an all Black school as a kid to a more mixed school, to mostly white high school because of where we moved",0.750648021697998,15846,15964,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,"I was mostly in a Black school and then I moved to Texas, and it was mostly White but also a lot of Latin mixed folks and some Black folks.",0.7032880783081055,17612,17751,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Alienation/Isolation/Bullying,moving into one that was mostly white and high school was not at all what I wanted.,0.5373511910438538,18910,18993,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Alienation/Isolation/Bullying,I had moved to Texas as a kid and I really didn’t have friends but it was alright I’ll play soccer right.,0.6115728616714478,21210,21315,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hobbies/Affinities,I think I was in the band for a minute in middle school too.,0.7350155115127563,22230,22290,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hobbies/Affinities,I really liked the clarinet.,0.593758761882782,22363,22391,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Alienation/Isolation/Bullying,I can’t play the drums,0.6130245923995972,23103,23125,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,those connections to me have always felt important just because of where I’m from.,0.5852856636047363,28197,28279,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,I loved Chicago so much,0.57506263256073,29622,29645,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Academics,I was trying to go to grad school I think I did make that—which is the best decision I ever made.,0.57506263256073,29678,29775,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Personality/Characteristics,I was challenged a lot around many things.,0.5794615149497986,33319,33361,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Community,Chicago gave me both language and also actual chosen family.,0.5332757234573364,35257,35317,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Personality/Characteristics,I hate talking in front of people.,0.6242418885231018,43590,43624,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Academics,Yeah so I’m supposed to be getting a Ph.D.,0.5780290961265564,44976,45018,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Hometown,I think I’m just more in a groove and more comfortable being,0.6061884164810181,52607,52667,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Community,figuring out which ones I want to fit in or I can fit in has still felt a little like “I don’t know.”,0.5602830648422241,53797,53897,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Identity Self-Description,"“how do I feel like I want to show up as like a, a like a trans man?”",0.5722734332084656,62528,62595,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Gender Expression/Social Experiments,Right and I’m always like “how can I cultivate masculinity?”,0.5994570851325989,62597,62656,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Safety Concerns,he would use multiple pronouns of me in conversations,0.6193140745162964,68353,68406,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Transitioning,now like my voice is a little different I’ve got some hair on my face,0.5575100183486938,69330,69399,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Community,"I had a crew of Black, mostly lesbian identified like queer community at the time",0.6330317258834839,78157,78238,2e9b0ebb960ea718
+P3,opus,0,Ash,all,Personality/Characteristics,"I don’t want to just be cool trans all the time, that shit is like annoying",0.5394837856292725,80042,80117,2e9b0ebb960ea718
+P3,opus,0,B. Hawk Snipes,all,Hometown,"I am from the Bronx, New York born and raised.",0.6113431453704834,954,1000,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Hometown,Technically born in New York city in upper Manhattan and then raised in the Bronx.,0.7219699025154114,1001,1083,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Race,But it wasn’t the easiest thing growing up kind of representing as a black and more feminine cis-male.,0.5879310369491577,2434,2536,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Personality/Characteristics,"Um, feisty [laughter]",0.5799328684806824,12214,12235,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Academics,I went to LaGuardia High School for performing art for dance and art,0.5799328684806824,12236,12304,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Religion,catholic school that I went to from kindergarten to eighth grade,0.5799328684806824,12320,12384,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Alienation/Isolation/Bullying,I don’t want to feel ostracized because I’m not catholic’,0.5579366683959961,13100,13157,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Religion,And I had never been baptized so I don’t know how that goes.,0.6510909795761108,13264,13324,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Fashion/Appearance,"Oh, we get to wear regular clothes everyday.",0.5975441932678223,15259,15303,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Gender Discovery,"I mean, I think that at that time, I didn’t know what trans was.",0.5814154148101807,16256,16320,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Representation/Influence,"More people that felt free and there was this one friend that I knew, Jack.",0.5782626867294312,17244,17319,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Community,I didn’t get into the other parts of the LGBTQ+ community until probably senior year.,0.6696454286575317,17921,18006,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Academics,I went to FIT [Fashion Institute of Technology],0.5505568981170654,22430,22477,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Career/Work,"So then I went into styling, I went into more entertainment work and tried to do more things in front of the camera.",0.5855512022972107,23090,23206,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Fashion/Appearance,"I had a mohawk, I’ve had dreadlocks.",0.5791575908660889,27503,27539,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Hobbies/Affinities,being a stylist and dressing up other people made me happy as well.,0.5432289838790894,28539,28606,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Sexual Orientation,"I knew, one, was queer for sure.",0.6250995397567749,31793,31825,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Personality/Characteristics,I just did and I knew I was very feminine.,0.6154087781906128,31826,31868,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Career/Work,I was also doing some modeling gigs.,0.613610565662384,31912,31948,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Fashion/Appearance,You have a very feminine but masculine type look to you.,0.6210768818855286,32136,32192,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Gender Discovery,Maybe I’m just this queer androgynous person and that’s the end of that.,0.5480508804321289,32613,32685,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Gender Discovery,"I started to hear this rumble of a title of gender non-conforming and gender non-binary and I was like, ‘I’m too old to be changing my titles now.’",0.5799259543418884,32786,32933,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Pronouns,And a lot of people for a long period of time would use she pronouns for me but I would get so offended.,0.5864361524581909,33769,33873,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Gender Discovery,"I was like, ‘That’s not me cause at the end of the day I’m still a man.’",0.5246198773384094,34011,34083,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Identity Self-Description,"So I didn't really start identifying as non-binary until probably towards the end of last year, maybe.",0.5258448123931885,34783,34885,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Gender Expression/Social Experiments,"So I didn’t identify as a drag queen but I was like, ‘I could, you know, I could possibly play one.’",0.5625036954879761,35227,35327,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Identity Self-Description,I think that was a great way for me to then identify comfortably as a non-binary person.,0.6200921535491943,36333,36421,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Community,"Like, that was the first time I had ever been around so many people of trans experiences",0.7011969089508057,36557,36645,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Media/Entertainment,being obsessed with television growing up,0.5297114849090576,39673,39714,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Career/Work,So then I just started to go on auditions and started going to different castings and got a lot of no’s.,0.6052017211914062,40233,40337,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Career/Work,"And I was like, ‘But mom, I want to be an artist.",0.6033181548118591,45333,45382,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Hobbies/Affinities,I played with dolls and express and I played with like G.I.,0.6186621785163879,61499,61558,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Sexual Orientation,I started to really get into who I was love-wise when I started to then date men of trans experiences,0.6528322100639343,65389,65490,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Hometown,I grew up mostly in a Hispanic neighborhood but my group of friends were all different nationalities in a way.,0.5686197876930237,69513,69623,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Alienation/Isolation/Bullying,"I didn’t hang out with a lot of black people because I always just felt like they wouldn’t understand me, they would judge me",0.5655654668807983,70405,70530,c6fddf00186718a4
+P3,opus,0,B. Hawk Snipes,all,Community,I think someone asked on a panel that I was a part of for Pride last year,0.5696795582771301,75541,75614,c6fddf00186718a4
+P3,opus,0,Capri Kasai,all,Hometown,"Then after my parents got divorced when I was ten, my Mom got back into the military.",0.5856640338897705,848,933,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Hometown,"It was different, it was nice to move around, but also all the places I went kind of sucked.",0.5138092637062073,1157,1249,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Hometown,"my hometown is Centralia, Illinois.",0.5245498418807983,1617,1652,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Personality/Characteristics,"I was just always that kid that was very snarky, and bratty, and had a lot of attitude.",0.6157950162887573,8322,8409,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Hobbies/Affinities,"I liked going to church because of Sunday School, and also there's a basketball court and I would just play there.",0.5925902128219604,9723,9837,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Religion,"But yeah, I was raised religious for the most part.",0.7746529579162598,10480,10531,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Gender Discovery,I just kind of knew that indirectly in some type of way that it wasn't normal.,0.5429114699363708,12130,12208,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Gender Discovery,"the first time I probably about being trans and stuff was being on fucking OkCupid, when I was 20 or something like that.",0.5444039106369019,12354,12475,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Community,"And I also think being on Tumblr has opened so many doors and just…I don’t know, it’s just been so informative.",0.6063214540481567,13367,13478,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Media/Entertainment,"But, I love the memes and the funny part of Tumblr.",0.655377209186554,13620,13671,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Representation/Influence,But they have really helped me kind of stepped into being myself.,0.5331254005432129,14059,14124,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Safety Concerns,"If I’m in the fucking country or something like that, I think I just feel unsafe in general.",0.5529327988624573,16341,16433,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Race,In my Black skin and also in my queer skin.,0.5060888528823853,16434,16477,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Fashion/Appearance,I wore a crop top for the first time which is super liberating.,0.5045112371444702,16872,16935,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Safety Concerns,"I was so afraid to go outside wearing, that because I knew that, I was going to be attracting more attention from men.",0.5777870416641235,16966,17084,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Identity Self-Description,I would describe my gender; I mean as not really having one.,0.58732008934021,17827,17887,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Identity Self-Description,I do identify as non-binary and gender non-conforming.,0.6583315134048462,17888,17942,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Identity Self-Description,I just feel gender for me is just kind of a bit of an irrelevant concept.,0.6116673946380615,18100,18173,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Race,But just being Black I think is a very big identity for me.,0.5157629251480103,18692,18751,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Sexual Orientation,Also just being queer is a huge identifier for me as well,0.5472300052642822,19184,19241,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Academics,I'll be getting a Master’s in Public Health.,0.5394102334976196,23661,23705,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Academics,"I hope to get my Masters, and to get into Medical School.",0.4989280104637146,24605,24662,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Pronouns,"Or just telling people about my pronouns, but usually I chicken out.",0.5080589652061462,26264,26332,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Career/Work,I coach right now,0.4984801113605499,26344,26361,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Personality/Characteristics,But I'm still kind of a bit in that crook where I’m still shy as well.,0.6073870062828064,27417,27487,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Representation/Influence,New York and then internet have been incredibly responsible for shaping me.,0.5664286613464355,27898,27973,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Gender Discovery,"And prior to moving here, I did identify as a cis woman.",0.5402309894561768,28121,28177,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Community,I think being around a lot of queer people has helped me to accept myself and allow me to come more into myself.,0.5761853456497192,28919,29031,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Hobbies/Affinities,"I’ve written poetry for a very long time, and I used to share things with people.",0.6492582559585571,31050,31131,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Hobbies/Affinities,"I write lyrics, I rap.",0.535341203212738,31597,31619,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Personality/Characteristics,I edit things to shit.,0.5188111066818237,31897,31919,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Personality/Characteristics,I talk a lot about stuff.,0.5148047804832458,32633,32658,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Career/Work,I’ve thought about modeling more.,0.5654841661453247,32880,32913,52744b0f75c7e1d7
+P3,opus,0,Capri Kasai,all,Hobbies/Affinities,"I mean I want to start shooting film, or staring in it, or directing things.",0.6189089417457581,32914,32990,52744b0f75c7e1d7

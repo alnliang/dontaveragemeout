@@ -17,12 +17,12 @@ generation:
 calibration:
   seed: 618
   filler_pairs: 4
-  approved_sha256: 9e49d213bee4c3369774c54b8d4467a75137ec31244c94b069efdf0941a79146
+  approved_sha256: 535c225f0962d622007d96cc78dcc8db99a30e3ba12517fbb0aec7afb80230f7
   approved_by: Alan Liang
-  approved_on: "2026-10-17"
+  approved_on: "2026-10-20"
 
 probes:
-  C: [0.01, 0.1, 1.0]
+  C: [0.001, 0.01, 0.1, 1.0]
   top_k: 5
 
 # Fixed 2026-10-18 by Alan Liang, before any probe was trained. Rates are over test texts (base sentence x 12 shapes);

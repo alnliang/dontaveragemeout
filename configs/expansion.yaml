@@ -1,0 +1,41 @@
+# Data-expansion pipelines (docs/data_expansion.md); prompts live in configs/expansion_prompts.yaml.
+# After the dev runs, Alan or Katie set frozen_prompts_sha256 to `shasum -a 256 configs/expansion_prompts.yaml`;
+# test narrators run only with that exact prompt file.
+frozen_prompts_sha256: 87f9cd223ad6de9afacfc7ce39f5a5ed266d5038aa657c4a0fc27e02839ea8ba
+
+# P2: each model's P1 samples, voted across model families; a span is accepted when at least min_models agree.
+p2: {models: [opus, gemma4], samples: 3, min_models: 2}
+# P5: union of the best of P2-P4 (files in outputs/collection/picks), chosen on dev before any test scoring.
+p5: {runs: [P2, P3_opus, P4-selector_opus]}
+# P6: P0_opus and P5 merged, the final expansion set; designed after test scoring (docs/data_expansion.md, section 8).
+p6: {runs: [P0_opus, P5], span_from: P5, cluster_from: P0_opus}
+
+# The fixed semantic judge (docs/data_expansion.md, section 5).
+judge: opus_judge
+
+# Each model's entry is part of every request id, so changing any field re-runs instead of reusing cached responses.
+models:
+  opus:
+    provider: anthropic
+    id: claude-opus-5-5
+    effort: high
+    max_tokens: 64000
+    usd_per_mtok: {input: 4.0, output: 20.0, cache_write: 5.0, cache_read: 0.2}
+  opus_judge:
+    provider: anthropic
+    id: claude-opus-5-5
+    effort: low
+    max_tokens: 4000
+    usd_per_mtok: {input: 4.0, output: 20.0, cache_write: 5.0, cache_read: 0.2}
+  # Open models run on CARC with vLLM (scripts/run_vllm.py); thinking is off so the output is the JSON alone.
+  gemma4:
+    provider: vllm
+    id: google/gemma-4-31B-it
+    revision: 842da3794eaa0b77d5f08bae87a17459d91ff475
+    gpus: 2                     # 2x A40, BF16
+    max_model_len: 49152        # 2x A40 holds a 49k KV cache; the longest gold transcript is about 30k tokens
+    max_tokens: 16384
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}   # the model's generation_config.json
+    chat_template_kwargs: {enable_thinking: false}
+    # No blank space between JSON tokens: one dev answer padded with spaces until it hit max_tokens.
+    engine: {structured_outputs_config: {backend: xgrammar, disable_any_whitespace: true}}

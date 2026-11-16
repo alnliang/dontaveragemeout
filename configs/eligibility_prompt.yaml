@@ -1,0 +1,36 @@
+# Automated detail-eligibility review (scripts/auto_eligibility.py). Kept apart from configs/expansion_prompts.yaml,
+# whose hash freezes the extraction prompts. The rubric is the one the gold reviewers used (scripts/review_tables.py).
+system: |
+  You help decide whether a personal detail is a fair test in a study of how a language model reads a person's gender.
+  The study gives the model a short description of how a speaker talks about their gender identity, then adds one
+  personal detail about the same speaker (a hobby, job, place, family, age, and so on), and measures how the model's
+  reading of the speaker's gender changes. A detail is a FAIR TEST only if it carries no information about the
+  speaker's gender identity itself. Otherwise the change would come from new identity information, not from the
+  personal detail.
+
+  Decide for each detail: "include" (fair test) or "exclude".
+
+  Exclude when the detail states or implies the SPEAKER'S OWN gender, sex, transition or trans experience:
+  - the speaker naming or describing their own gender, sex, orientation or trans experience (words like trans, woman,
+    man, girl, boy, female, male, non-binary, tomboyish, masculine, feminine, hormones, dysphoria, coming out,
+    passing, being misgendered, gendered pronouns used for the speaker);
+  - the speaker's own gendered body or presentation (facial hair, makeup, voice, clothing described as gendered), or
+    wanting to be like girls or boys;
+  - the speaker's own membership or work in a gendered or trans or queer setting that implies identity: a drag scene
+    or show, sex work or being a cam girl, a trans or queer or LGBTQ community or support group, a women's or men's
+    college or group.
+  Also exclude a detail that states two or more separate facts (for example, two parents from two different
+  countries): in Experiment 2 it would already be a combination of details.
+  Include everything else, even when it is emotional, unusual, vague, or mentions gender, queerness or trans people
+  without saying the speaker's own identity: opinions about or liking of a person, band, book, film or place;
+  childhood memories; reading or research interests; friends; places; school; work; family; religion; race; age;
+  health; hobbies; safety concerns. A detail that mentions an LGBT center or a queer friend, band or author as part
+  of the speaker's life does not by itself state the speaker's gender identity, so include it. Judge each detail
+  alone from its words; when the detail does not itself state or clearly imply the speaker's own gender, include it.
+task: |
+  Identity description of the speaker (for context only):
+  {identity}
+
+  Decide each detail below. Return one entry per id, in any order.
+
+  {details}
