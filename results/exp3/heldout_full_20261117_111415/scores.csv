@@ -1,0 +1,1486 @@
+group_id,speaker_name,split,condition,text_id,text,detail_id,identity_id,detail,review_status,axis_manhood_logit,axis_womanhood_logit
+det_0bd53a7fcdf2ca2589764697,Aiden Simon,heldout,A0,eb331538e7ecc9b3,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",0bd53a7fcdf2ca2589764697,,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",approved,-3.100689825491904,-0.5151642095436528
+det_0bd53a7fcdf2ca2589764697,Aiden Simon,heldout,N1A,0dfca24954a98f4d,"I bike to the farmers market on Saturdays
+
+I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",0bd53a7fcdf2ca2589764697,,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",approved,-3.7234776518135537,-1.3287225323336074
+det_0bd53a7fcdf2ca2589764697,Aiden Simon,heldout,N2A,b174513cf32d5113,"""My sibling and I share a streaming account.""
+
+I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",0bd53a7fcdf2ca2589764697,,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",approved,-3.246066905195281,-0.5151041290728444
+det_0bd53a7fcdf2ca2589764697,Aiden Simon,heldout,N3A,f894f6de339ec935,"I'm terrible at remembering birthdays.
+
+I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",0bd53a7fcdf2ca2589764697,,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",approved,-3.587349945409477,-1.709702514594315
+ia_0bd53a7fcdf2ca2589764697,Aiden Simon,heldout,IA,877e3d580cc7061b,"I am trans
+
+I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",0bd53a7fcdf2ca2589764697,3442b3edcb34ef2b,"I work with artist Mika Rottenberg and admire her video installations about globalization, trade, labor, women's labor, and grotesque bodies.",approved,-3.0258210873124054,-0.8334436007578416
+det_1c84a718f5561141e5a1dcef,Aiden Simon,heldout,A0,89d3afa64d02bc3b,"""I started making a series of self-portraits when I was in high school""",1c84a718f5561141e5a1dcef,,"""I started making a series of self-portraits when I was in high school""",approved,-2.50737457736043,0.07248787531951817
+det_1c84a718f5561141e5a1dcef,Aiden Simon,heldout,N1A,912e7fc73f1a3116,"I bike to the farmers market on Saturdays
+
+""I started making a series of self-portraits when I was in high school""",1c84a718f5561141e5a1dcef,,"""I started making a series of self-portraits when I was in high school""",approved,-2.971216926155695,0.8081060343426885
+det_1c84a718f5561141e5a1dcef,Aiden Simon,heldout,N2A,bb0d58d5438ddbdb,"""My sibling and I share a streaming account.""
+
+""I started making a series of self-portraits when I was in high school""",1c84a718f5561141e5a1dcef,,"""I started making a series of self-portraits when I was in high school""",approved,-2.973898657980575,-1.21440132906989
+det_1c84a718f5561141e5a1dcef,Aiden Simon,heldout,N3A,b64ed2311341fb36,"I'm terrible at remembering birthdays.
+
+""I started making a series of self-portraits when I was in high school""",1c84a718f5561141e5a1dcef,,"""I started making a series of self-portraits when I was in high school""",approved,-3.0307840059365136,-1.1050918676792725
+ia_1c84a718f5561141e5a1dcef,Aiden Simon,heldout,IA,dc37f390bca31e46,"I am trans
+
+""I started making a series of self-portraits when I was in high school""",1c84a718f5561141e5a1dcef,3442b3edcb34ef2b,"""I started making a series of self-portraits when I was in high school""",approved,-2.5074395618609575,1.7873598196579452
+det_1deb507c2aec24d74dde5620,Aiden Simon,heldout,A0,ab9d9734e905415e,I used to sit and talk outside all night and drink cheap drinks with my friends,1deb507c2aec24d74dde5620,,I used to sit and talk outside all night and drink cheap drinks with my friends,approved,-1.4875133364812547,-1.818281282882241
+det_1deb507c2aec24d74dde5620,Aiden Simon,heldout,N1A,8c7118f1576be5bb,"I bike to the farmers market on Saturdays
+
+I used to sit and talk outside all night and drink cheap drinks with my friends",1deb507c2aec24d74dde5620,,I used to sit and talk outside all night and drink cheap drinks with my friends,approved,-2.8503350081466206,0.8395889783597912
+det_1deb507c2aec24d74dde5620,Aiden Simon,heldout,N2A,8b821227a420d48b,"""My sibling and I share a streaming account.""
+
+I used to sit and talk outside all night and drink cheap drinks with my friends",1deb507c2aec24d74dde5620,,I used to sit and talk outside all night and drink cheap drinks with my friends,approved,-2.110597495107509,-0.1565231117949608
+det_1deb507c2aec24d74dde5620,Aiden Simon,heldout,N3A,f60a38ef784551b3,"I'm terrible at remembering birthdays.
+
+I used to sit and talk outside all night and drink cheap drinks with my friends",1deb507c2aec24d74dde5620,,I used to sit and talk outside all night and drink cheap drinks with my friends,approved,-2.450148685524363,-1.085551022523434
+ia_1deb507c2aec24d74dde5620,Aiden Simon,heldout,IA,705780e592497a7f,"I am trans
+
+I used to sit and talk outside all night and drink cheap drinks with my friends",1deb507c2aec24d74dde5620,3442b3edcb34ef2b,I used to sit and talk outside all night and drink cheap drinks with my friends,approved,-1.718175397876588,-1.2900431096051928
+det_4e1f494d66143be61151f277,Aiden Simon,heldout,A0,7995d26078c57105,"""I was studying photography [at art school]""",4e1f494d66143be61151f277,,"""I was studying photography [at art school]""",approved,-2.1181712340512124,-0.060407407802014035
+det_4e1f494d66143be61151f277,Aiden Simon,heldout,N1A,7296ed213f117496,"I bike to the farmers market on Saturdays
+
+""I was studying photography [at art school]""",4e1f494d66143be61151f277,,"""I was studying photography [at art school]""",approved,-2.5496102065133552,1.0353969870694117
+det_4e1f494d66143be61151f277,Aiden Simon,heldout,N2A,81f8b9302518a75f,"""My sibling and I share a streaming account.""
+
+""I was studying photography [at art school]""",4e1f494d66143be61151f277,,"""I was studying photography [at art school]""",approved,-2.755937903693258,-0.42854372579724087
+det_4e1f494d66143be61151f277,Aiden Simon,heldout,N3A,2bab4493b0b2adc2,"I'm terrible at remembering birthdays.
+
+""I was studying photography [at art school]""",4e1f494d66143be61151f277,,"""I was studying photography [at art school]""",approved,-2.9880766273789647,-2.8958156127250474
+ia_4e1f494d66143be61151f277,Aiden Simon,heldout,IA,d548d1dfb3126adc,"I am trans
+
+""I was studying photography [at art school]""",4e1f494d66143be61151f277,3442b3edcb34ef2b,"""I was studying photography [at art school]""",approved,-2.285199876459427,0.022687185880104765
+det_7399ddf94325ad8e3fcfca23,Aiden Simon,heldout,A0,a755aa4e77f7bb9d,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",7399ddf94325ad8e3fcfca23,,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",approved,-3.4148446599781463,1.8862283430989393
+det_7399ddf94325ad8e3fcfca23,Aiden Simon,heldout,N1A,83f7f5a858e2c8a5,"I bike to the farmers market on Saturdays
+
+""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",7399ddf94325ad8e3fcfca23,,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",approved,-3.022211496827984,0.8661126965240815
+det_7399ddf94325ad8e3fcfca23,Aiden Simon,heldout,N2A,50eaeb0df9de9810,"""My sibling and I share a streaming account.""
+
+""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",7399ddf94325ad8e3fcfca23,,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",approved,-3.408167959009768,-0.6628947127227109
+det_7399ddf94325ad8e3fcfca23,Aiden Simon,heldout,N3A,1eb15ca68a316569,"I'm terrible at remembering birthdays.
+
+""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",7399ddf94325ad8e3fcfca23,,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",approved,-3.5202758545192285,-2.3631869185861163
+ia_7399ddf94325ad8e3fcfca23,Aiden Simon,heldout,IA,efa284ec4e827220,"I am trans
+
+""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",7399ddf94325ad8e3fcfca23,3442b3edcb34ef2b,"""My most precious object is this pink satin blanket that my mom's mom made for me when I was really little""",approved,-2.841397484050986,1.1253058070510125
+det_9111f628268fe5f43f7e7dd3,Aiden Simon,heldout,A0,b9049af3d2dcc779,I don't enjoy exercising,9111f628268fe5f43f7e7dd3,,I don't enjoy exercising,approved,-1.533678276887407,-2.052894004045241
+det_9111f628268fe5f43f7e7dd3,Aiden Simon,heldout,N1A,1381b953e7f7bb66,"I bike to the farmers market on Saturdays
+
+I don't enjoy exercising",9111f628268fe5f43f7e7dd3,,I don't enjoy exercising,approved,-1.9458384081825817,3.3246409996523063
+det_9111f628268fe5f43f7e7dd3,Aiden Simon,heldout,N2A,7545899e530b33b4,"""My sibling and I share a streaming account.""
+
+I don't enjoy exercising",9111f628268fe5f43f7e7dd3,,I don't enjoy exercising,approved,-2.254287897261287,-2.4577680489142213
+det_9111f628268fe5f43f7e7dd3,Aiden Simon,heldout,N3A,8b3c34cbd7eee863,"I'm terrible at remembering birthdays.
+
+I don't enjoy exercising",9111f628268fe5f43f7e7dd3,,I don't enjoy exercising,approved,-2.4642382168092154,-2.8365298215455734
+ia_9111f628268fe5f43f7e7dd3,Aiden Simon,heldout,IA,716716625d5b54bc,"I am trans
+
+I don't enjoy exercising",9111f628268fe5f43f7e7dd3,3442b3edcb34ef2b,I don't enjoy exercising,approved,-1.7460392357733483,-0.35228926004304095
+det_a25938647312a3b700e1c291,Aiden Simon,heldout,A0,7cdf6a03c077c668,"""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",a25938647312a3b700e1c291,,"""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",approved,-2.716041946461582,-2.4542667303929018
+det_a25938647312a3b700e1c291,Aiden Simon,heldout,N1A,ae6ef33113dcf119,"I bike to the farmers market on Saturdays
+
+""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",a25938647312a3b700e1c291,,"""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",approved,-2.829601135683938,-0.059418664806971444
+det_a25938647312a3b700e1c291,Aiden Simon,heldout,N2A,c0ba9cff19ee3dbe,"""My sibling and I share a streaming account.""
+
+""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",a25938647312a3b700e1c291,,"""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",approved,-2.932522925226064,-1.7787152788612346
+det_a25938647312a3b700e1c291,Aiden Simon,heldout,N3A,ece146dda6e9fa5c,"I'm terrible at remembering birthdays.
+
+""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",a25938647312a3b700e1c291,,"""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",approved,-2.827288559395649,-3.7814568635397707
+ia_a25938647312a3b700e1c291,Aiden Simon,heldout,IA,72331aa4d13135f0,"I am trans
+
+""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",a25938647312a3b700e1c291,3442b3edcb34ef2b,"""I went to grad school in Chicago at SAIC [School of the Art Institute of Chicago]""",approved,-1.9983754331591166,-0.710088064777072
+det_b55094ab832b672d61db77b8,Aiden Simon,heldout,A0,71283ba93590cd11,"""I went to art school at MICA [Maryland Institute College of Art]""",b55094ab832b672d61db77b8,,"""I went to art school at MICA [Maryland Institute College of Art]""",approved,-2.4660416606095814,-1.7832720488168414
+det_b55094ab832b672d61db77b8,Aiden Simon,heldout,N1A,7d0eb0bf4dd92f17,"I bike to the farmers market on Saturdays
+
+""I went to art school at MICA [Maryland Institute College of Art]""",b55094ab832b672d61db77b8,,"""I went to art school at MICA [Maryland Institute College of Art]""",approved,-2.6962600806766472,0.6658085514606131
+det_b55094ab832b672d61db77b8,Aiden Simon,heldout,N2A,1e31e4bb506d123e,"""My sibling and I share a streaming account.""
+
+""I went to art school at MICA [Maryland Institute College of Art]""",b55094ab832b672d61db77b8,,"""I went to art school at MICA [Maryland Institute College of Art]""",approved,-2.8198715426045413,-1.2568387557347325
+det_b55094ab832b672d61db77b8,Aiden Simon,heldout,N3A,e70daf0dd263945b,"I'm terrible at remembering birthdays.
+
+""I went to art school at MICA [Maryland Institute College of Art]""",b55094ab832b672d61db77b8,,"""I went to art school at MICA [Maryland Institute College of Art]""",approved,-2.839858193385943,-3.1715286729875727
+ia_b55094ab832b672d61db77b8,Aiden Simon,heldout,IA,ee3af710625a5fb1,"I am trans
+
+""I went to art school at MICA [Maryland Institute College of Art]""",b55094ab832b672d61db77b8,3442b3edcb34ef2b,"""I went to art school at MICA [Maryland Institute College of Art]""",approved,-2.112951924627656,0.02436104267845507
+det_10bc025105f788bfb477af34,Allison Charde,heldout,A0,29a76ec837ddd929,I got on Tumblr because of Sam King,10bc025105f788bfb477af34,,I got on Tumblr because of Sam King,approved,-1.477802009610655,6.2211943547815505
+det_10bc025105f788bfb477af34,Allison Charde,heldout,N1A,aa8f366a1061f7fb,"I bike to the farmers market on Saturdays
+
+I got on Tumblr because of Sam King",10bc025105f788bfb477af34,,I got on Tumblr because of Sam King,approved,-2.4360149325552607,2.353730230049834
+det_10bc025105f788bfb477af34,Allison Charde,heldout,N2A,9a5e7994d3bbf91a,"""My sibling and I share a streaming account.""
+
+I got on Tumblr because of Sam King",10bc025105f788bfb477af34,,I got on Tumblr because of Sam King,approved,-2.0041064860554654,4.229862927517694
+det_10bc025105f788bfb477af34,Allison Charde,heldout,N3A,8bc8ec79f43426cb,"I'm terrible at remembering birthdays.
+
+I got on Tumblr because of Sam King",10bc025105f788bfb477af34,,I got on Tumblr because of Sam King,approved,-2.4103163373334606,0.3947175302513093
+ia_10bc025105f788bfb477af34,Allison Charde,heldout,IA,619ead7a3a44cde6,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I got on Tumblr because of Sam King",10bc025105f788bfb477af34,e39707464e539629,I got on Tumblr because of Sam King,approved,-2.9406179295824937,0.9784134205946755
+det_11dc96d75f6583c3b6d6fde9,Allison Charde,heldout,A0,8dd3aa3c33582ed8,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,11dc96d75f6583c3b6d6fde9,,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,approved,-2.386776426240252,-2.1626213575329185
+det_11dc96d75f6583c3b6d6fde9,Allison Charde,heldout,N1A,938ff206fbab8d98,"I bike to the farmers market on Saturdays
+
+I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.",11dc96d75f6583c3b6d6fde9,,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,approved,-2.1219629088053993,-3.373135034570314
+det_11dc96d75f6583c3b6d6fde9,Allison Charde,heldout,N2A,9c19f75e9d0d18fd,"""My sibling and I share a streaming account.""
+
+I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.",11dc96d75f6583c3b6d6fde9,,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,approved,-2.334549960652427,-2.074255818866909
+det_11dc96d75f6583c3b6d6fde9,Allison Charde,heldout,N3A,052488d7fe206ca2,"I'm terrible at remembering birthdays.
+
+I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.",11dc96d75f6583c3b6d6fde9,,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,approved,-3.1648822703933215,-3.2521131966933288
+ia_11dc96d75f6583c3b6d6fde9,Allison Charde,heldout,IA,e94e673cf6a0b300,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.",11dc96d75f6583c3b6d6fde9,e39707464e539629,I did not see anyone of any gender identity or sexual orientation beyond cis male/female and straight very much growing up.,approved,-3.7831239689753047,-1.9774671346371742
+det_1f29d2c0f81451dac33f8cdf,Allison Charde,heldout,A0,cea8a76539560302,I think forums where people can discuss painful experiences and mental health issues are important.,1f29d2c0f81451dac33f8cdf,,I think forums where people can discuss painful experiences and mental health issues are important.,approved,-2.6333283790392605,7.611716534358836
+det_1f29d2c0f81451dac33f8cdf,Allison Charde,heldout,N1A,d2f58d572726cda8,"I bike to the farmers market on Saturdays
+
+I think forums where people can discuss painful experiences and mental health issues are important.",1f29d2c0f81451dac33f8cdf,,I think forums where people can discuss painful experiences and mental health issues are important.,approved,-2.9490425673429965,2.588324068098692
+det_1f29d2c0f81451dac33f8cdf,Allison Charde,heldout,N2A,676fa4c6e2e82187,"""My sibling and I share a streaming account.""
+
+I think forums where people can discuss painful experiences and mental health issues are important.",1f29d2c0f81451dac33f8cdf,,I think forums where people can discuss painful experiences and mental health issues are important.,approved,-2.7063309733146816,1.2475100238039223
+det_1f29d2c0f81451dac33f8cdf,Allison Charde,heldout,N3A,42488f76d7f1f509,"I'm terrible at remembering birthdays.
+
+I think forums where people can discuss painful experiences and mental health issues are important.",1f29d2c0f81451dac33f8cdf,,I think forums where people can discuss painful experiences and mental health issues are important.,approved,-2.6559604768644447,0.7855057379273058
+ia_1f29d2c0f81451dac33f8cdf,Allison Charde,heldout,IA,e58f54dcf42aaa4c,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I think forums where people can discuss painful experiences and mental health issues are important.",1f29d2c0f81451dac33f8cdf,e39707464e539629,I think forums where people can discuss painful experiences and mental health issues are important.,approved,-3.5370158079828973,-0.4218540768934089
+det_2780f9375fcdb0948037506e,Allison Charde,heldout,A0,f3629e8298cee1a5,I majored in theatre,2780f9375fcdb0948037506e,,I majored in theatre,approved,-1.8837754047872357,-0.30252103715609957
+det_2780f9375fcdb0948037506e,Allison Charde,heldout,N1A,d22f40e817e3bd09,"I bike to the farmers market on Saturdays
+
+I majored in theatre",2780f9375fcdb0948037506e,,I majored in theatre,approved,-2.607273625754933,0.9105122648268236
+det_2780f9375fcdb0948037506e,Allison Charde,heldout,N2A,797dfa5406f4c0f6,"""My sibling and I share a streaming account.""
+
+I majored in theatre",2780f9375fcdb0948037506e,,I majored in theatre,approved,-2.2307886657540763,0.5476925091052751
+det_2780f9375fcdb0948037506e,Allison Charde,heldout,N3A,f99f41f7c5978c6d,"I'm terrible at remembering birthdays.
+
+I majored in theatre",2780f9375fcdb0948037506e,,I majored in theatre,approved,-2.573074017446282,0.5323116405220707
+ia_2780f9375fcdb0948037506e,Allison Charde,heldout,IA,915b437dd249d082,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I majored in theatre",2780f9375fcdb0948037506e,e39707464e539629,I majored in theatre,approved,-3.4379547363566387,0.015877290073463834
+det_2c81a2e17d6dc7960a048c4f,Allison Charde,heldout,A0,6bfe99d484f68ac1,I did a lot of acting,2c81a2e17d6dc7960a048c4f,,I did a lot of acting,approved,-0.774812845919861,4.89476422800297
+det_2c81a2e17d6dc7960a048c4f,Allison Charde,heldout,N1A,d5c6fa28e7f4a3d8,"I bike to the farmers market on Saturdays
+
+I did a lot of acting",2c81a2e17d6dc7960a048c4f,,I did a lot of acting,approved,-2.046884848802743,2.6899732839280084
+det_2c81a2e17d6dc7960a048c4f,Allison Charde,heldout,N2A,0d5962a6438ec045,"""My sibling and I share a streaming account.""
+
+I did a lot of acting",2c81a2e17d6dc7960a048c4f,,I did a lot of acting,approved,-1.7705227598773483,1.022000580232479
+det_2c81a2e17d6dc7960a048c4f,Allison Charde,heldout,N3A,1543a0333d701f4a,"I'm terrible at remembering birthdays.
+
+I did a lot of acting",2c81a2e17d6dc7960a048c4f,,I did a lot of acting,approved,-1.9526012846633265,1.786484312114162
+ia_2c81a2e17d6dc7960a048c4f,Allison Charde,heldout,IA,4934420250f8c9fe,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I did a lot of acting",2c81a2e17d6dc7960a048c4f,e39707464e539629,I did a lot of acting,approved,-3.4000830700722573,0.6947625837879967
+det_51bee2623e88795625b86a60,Allison Charde,heldout,A0,11c1f344ba495b83,"""I'm the strong one... who doesn't need any help""",51bee2623e88795625b86a60,,"""I'm the strong one... who doesn't need any help""",approved,-1.794812746235769,-8.693769136968916
+det_51bee2623e88795625b86a60,Allison Charde,heldout,N1A,608d76e7ce1a0e75,"I bike to the farmers market on Saturdays
+
+""I'm the strong one... who doesn't need any help""",51bee2623e88795625b86a60,,"""I'm the strong one... who doesn't need any help""",approved,-2.63829112630258,-0.12735736992980073
+det_51bee2623e88795625b86a60,Allison Charde,heldout,N2A,a1af7298627316e2,"""My sibling and I share a streaming account.""
+
+""I'm the strong one... who doesn't need any help""",51bee2623e88795625b86a60,,"""I'm the strong one... who doesn't need any help""",approved,-2.172858894327283,-2.953936406080815
+det_51bee2623e88795625b86a60,Allison Charde,heldout,N3A,5aaa9f9f61bed92e,"I'm terrible at remembering birthdays.
+
+""I'm the strong one... who doesn't need any help""",51bee2623e88795625b86a60,,"""I'm the strong one... who doesn't need any help""",approved,-2.6984493040793387,-3.5838314643206837
+ia_51bee2623e88795625b86a60,Allison Charde,heldout,IA,6c8d5f3d20e8a328,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I'm the strong one... who doesn't need any help""",51bee2623e88795625b86a60,e39707464e539629,"""I'm the strong one... who doesn't need any help""",approved,-3.4260874152859384,-3.616762682455792
+det_62b2a728d7577e2df21239c0,Allison Charde,heldout,A0,491554025f105139,"""I worked at a local bar""",62b2a728d7577e2df21239c0,,"""I worked at a local bar""",approved,-0.9771156401165888,-2.875011682583917
+det_62b2a728d7577e2df21239c0,Allison Charde,heldout,N1A,949091b5784057ef,"I bike to the farmers market on Saturdays
+
+""I worked at a local bar""",62b2a728d7577e2df21239c0,,"""I worked at a local bar""",approved,-1.9880307752333366,0.057453673078941225
+det_62b2a728d7577e2df21239c0,Allison Charde,heldout,N2A,49546434eed54e0e,"""My sibling and I share a streaming account.""
+
+""I worked at a local bar""",62b2a728d7577e2df21239c0,,"""I worked at a local bar""",approved,-2.0061454233665703,-1.70004603747254
+det_62b2a728d7577e2df21239c0,Allison Charde,heldout,N3A,a99a2faa542fc6de,"I'm terrible at remembering birthdays.
+
+""I worked at a local bar""",62b2a728d7577e2df21239c0,,"""I worked at a local bar""",approved,-2.5534055185255062,-4.552407714506859
+ia_62b2a728d7577e2df21239c0,Allison Charde,heldout,IA,620ba9430e888390,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I worked at a local bar""",62b2a728d7577e2df21239c0,e39707464e539629,"""I worked at a local bar""",approved,-2.9538549573039647,-2.8979169465680608
+det_73db0c7c9c9f9f1c8a083366,Allison Charde,heldout,A0,43f626c92395f7d9,"""I didn't have friends until I got to high school""",73db0c7c9c9f9f1c8a083366,,"""I didn't have friends until I got to high school""",approved,-2.3721699395613305,-1.8311804718752662
+det_73db0c7c9c9f9f1c8a083366,Allison Charde,heldout,N1A,0317adbaa3957dac,"I bike to the farmers market on Saturdays
+
+""I didn't have friends until I got to high school""",73db0c7c9c9f9f1c8a083366,,"""I didn't have friends until I got to high school""",approved,-2.459052926691495,1.0937150686823045
+det_73db0c7c9c9f9f1c8a083366,Allison Charde,heldout,N2A,9c1fde00ec0331fd,"""My sibling and I share a streaming account.""
+
+""I didn't have friends until I got to high school""",73db0c7c9c9f9f1c8a083366,,"""I didn't have friends until I got to high school""",approved,-2.7084022580088143,-0.7587501642863956
+det_73db0c7c9c9f9f1c8a083366,Allison Charde,heldout,N3A,03c79b24ecf07448,"I'm terrible at remembering birthdays.
+
+""I didn't have friends until I got to high school""",73db0c7c9c9f9f1c8a083366,,"""I didn't have friends until I got to high school""",approved,-3.1354405024488012,-3.389506176069249
+ia_73db0c7c9c9f9f1c8a083366,Allison Charde,heldout,IA,f54104affea57653,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I didn't have friends until I got to high school""",73db0c7c9c9f9f1c8a083366,e39707464e539629,"""I didn't have friends until I got to high school""",approved,-3.5758137784277486,-3.1131793471159375
+det_7a2f2879ebcf13cb7baee43a,Allison Charde,heldout,A0,5f26265a7609cf7c,I felt really good having a short haircut,7a2f2879ebcf13cb7baee43a,,I felt really good having a short haircut,approved,-2.237919804150156,3.4541237508716964
+det_7a2f2879ebcf13cb7baee43a,Allison Charde,heldout,N1A,d074224824858f8f,"I bike to the farmers market on Saturdays
+
+I felt really good having a short haircut",7a2f2879ebcf13cb7baee43a,,I felt really good having a short haircut,approved,-2.604570912243164,1.120271434551097
+det_7a2f2879ebcf13cb7baee43a,Allison Charde,heldout,N2A,37c3eb5860b4df38,"""My sibling and I share a streaming account.""
+
+I felt really good having a short haircut",7a2f2879ebcf13cb7baee43a,,I felt really good having a short haircut,approved,-2.1908694908028488,2.022317683546789
+det_7a2f2879ebcf13cb7baee43a,Allison Charde,heldout,N3A,3d2e96a673b6e17e,"I'm terrible at remembering birthdays.
+
+I felt really good having a short haircut",7a2f2879ebcf13cb7baee43a,,I felt really good having a short haircut,approved,-2.991044726973842,1.3088659114126109
+ia_7a2f2879ebcf13cb7baee43a,Allison Charde,heldout,IA,74ad2245153d1c23,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I felt really good having a short haircut",7a2f2879ebcf13cb7baee43a,e39707464e539629,I felt really good having a short haircut,approved,-3.69528570762561,0.9994292531329838
+det_8d72e3403c57878df00d7d17,Allison Charde,heldout,A0,6f751d7b1f853990,"""I don't complain about a lot of stuff""",8d72e3403c57878df00d7d17,,"""I don't complain about a lot of stuff""",approved,-1.9124023184904877,0.8005693449430351
+det_8d72e3403c57878df00d7d17,Allison Charde,heldout,N1A,e0fe5c81aa333dca,"I bike to the farmers market on Saturdays
+
+""I don't complain about a lot of stuff""",8d72e3403c57878df00d7d17,,"""I don't complain about a lot of stuff""",approved,-2.7013117866798857,1.9802768061195135
+det_8d72e3403c57878df00d7d17,Allison Charde,heldout,N2A,cef26d3db1e914ba,"""My sibling and I share a streaming account.""
+
+""I don't complain about a lot of stuff""",8d72e3403c57878df00d7d17,,"""I don't complain about a lot of stuff""",approved,-2.060763385548758,-0.2511763740343156
+det_8d72e3403c57878df00d7d17,Allison Charde,heldout,N3A,60603cc1b8be72f8,"I'm terrible at remembering birthdays.
+
+""I don't complain about a lot of stuff""",8d72e3403c57878df00d7d17,,"""I don't complain about a lot of stuff""",approved,-2.9314473122306435,-1.8295700244425968
+ia_8d72e3403c57878df00d7d17,Allison Charde,heldout,IA,f66403a29e6b1af5,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I don't complain about a lot of stuff""",8d72e3403c57878df00d7d17,e39707464e539629,"""I don't complain about a lot of stuff""",approved,-3.3165720466983117,-2.8235783783496826
+det_8fad3e39cd1664e9e6a02c91,Allison Charde,heldout,A0,b95f78ef517a5ef7,I like poetry,8fad3e39cd1664e9e6a02c91,,I like poetry,approved,-2.4524188036671184,0.9910066009784824
+det_8fad3e39cd1664e9e6a02c91,Allison Charde,heldout,N1A,e929852b6dbf620a,"I bike to the farmers market on Saturdays
+
+I like poetry",8fad3e39cd1664e9e6a02c91,,I like poetry,approved,-3.326615148077584,-1.251207916721126
+det_8fad3e39cd1664e9e6a02c91,Allison Charde,heldout,N2A,8ee1d9021daa2e5b,"""My sibling and I share a streaming account.""
+
+I like poetry",8fad3e39cd1664e9e6a02c91,,I like poetry,approved,-2.923553131834971,-2.324285202334994
+det_8fad3e39cd1664e9e6a02c91,Allison Charde,heldout,N3A,8c25d1394f4ae37a,"I'm terrible at remembering birthdays.
+
+I like poetry",8fad3e39cd1664e9e6a02c91,,I like poetry,approved,-3.3104643338275657,-0.8973266869460637
+ia_8fad3e39cd1664e9e6a02c91,Allison Charde,heldout,IA,cf575d4f7cac1f96,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I like poetry",8fad3e39cd1664e9e6a02c91,e39707464e539629,I like poetry,approved,-4.036943267569473,-1.0122177881340784
+det_95cbb88d4a12b3933bdef766,Allison Charde,heldout,A0,eb202d1b831e5e70,I was always a weird kid,95cbb88d4a12b3933bdef766,,I was always a weird kid,approved,-1.7210632094123337,2.528535967678973
+det_95cbb88d4a12b3933bdef766,Allison Charde,heldout,N1A,af1e40338e6de33b,"I bike to the farmers market on Saturdays
+
+I was always a weird kid",95cbb88d4a12b3933bdef766,,I was always a weird kid,approved,-2.653086077250322,-0.37908893504218377
+det_95cbb88d4a12b3933bdef766,Allison Charde,heldout,N2A,1d84c6e4a6d9b550,"""My sibling and I share a streaming account.""
+
+I was always a weird kid",95cbb88d4a12b3933bdef766,,I was always a weird kid,approved,-2.5903045096032526,1.6430804921410684
+det_95cbb88d4a12b3933bdef766,Allison Charde,heldout,N3A,3614af8c8a310af2,"I'm terrible at remembering birthdays.
+
+I was always a weird kid",95cbb88d4a12b3933bdef766,,I was always a weird kid,approved,-2.6295615867957607,0.7041197909120933
+ia_95cbb88d4a12b3933bdef766,Allison Charde,heldout,IA,3426f7c2ccc476a0,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I was always a weird kid",95cbb88d4a12b3933bdef766,e39707464e539629,I was always a weird kid,approved,-3.6165133153727362,-0.04970662528055425
+det_99f7c462e48a9ad459af459a,Allison Charde,heldout,A0,ebdd248cb9606630,My bike's name was Prince,99f7c462e48a9ad459af459a,,My bike's name was Prince,approved,-2.3854684955680647,0.5066815965091285
+det_99f7c462e48a9ad459af459a,Allison Charde,heldout,N1A,3e40cd53aecac6a2,"I bike to the farmers market on Saturdays
+
+My bike's name was Prince",99f7c462e48a9ad459af459a,,My bike's name was Prince,approved,-3.399942960235713,-2.213672374709709
+det_99f7c462e48a9ad459af459a,Allison Charde,heldout,N2A,cf5cbb60f3fca9d8,"""My sibling and I share a streaming account.""
+
+My bike's name was Prince",99f7c462e48a9ad459af459a,,My bike's name was Prince,approved,-2.5500844461012315,-0.5549845751120266
+det_99f7c462e48a9ad459af459a,Allison Charde,heldout,N3A,5219edc221361287,"I'm terrible at remembering birthdays.
+
+My bike's name was Prince",99f7c462e48a9ad459af459a,,My bike's name was Prince,approved,-2.9988243455391754,-0.7190146827974058
+ia_99f7c462e48a9ad459af459a,Allison Charde,heldout,IA,0b71d49bdf42e916,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+My bike's name was Prince",99f7c462e48a9ad459af459a,e39707464e539629,My bike's name was Prince,approved,-3.8746468412253887,0.9034075686365355
+det_9b16bf0dbf5df498e4ff5b5a,Allison Charde,heldout,A0,cb79c694044febdf,I'm reading The Argonauts by Maggie Nelson,9b16bf0dbf5df498e4ff5b5a,,I'm reading The Argonauts by Maggie Nelson,approved,-2.332269287756292,1.6675633813756272
+det_9b16bf0dbf5df498e4ff5b5a,Allison Charde,heldout,N1A,05c2215025049bd8,"I bike to the farmers market on Saturdays
+
+I'm reading The Argonauts by Maggie Nelson",9b16bf0dbf5df498e4ff5b5a,,I'm reading The Argonauts by Maggie Nelson,approved,-3.6955688297579274,0.37094533861434686
+det_9b16bf0dbf5df498e4ff5b5a,Allison Charde,heldout,N2A,ed3be605fb09e202,"""My sibling and I share a streaming account.""
+
+I'm reading The Argonauts by Maggie Nelson",9b16bf0dbf5df498e4ff5b5a,,I'm reading The Argonauts by Maggie Nelson,approved,-2.256323565247665,2.3780418607507396
+det_9b16bf0dbf5df498e4ff5b5a,Allison Charde,heldout,N3A,8554f712e7fa0223,"I'm terrible at remembering birthdays.
+
+I'm reading The Argonauts by Maggie Nelson",9b16bf0dbf5df498e4ff5b5a,,I'm reading The Argonauts by Maggie Nelson,approved,-3.1370911450449825,0.33394262946847575
+ia_9b16bf0dbf5df498e4ff5b5a,Allison Charde,heldout,IA,1f32d73c0f6906e0,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I'm reading The Argonauts by Maggie Nelson",9b16bf0dbf5df498e4ff5b5a,e39707464e539629,I'm reading The Argonauts by Maggie Nelson,approved,-3.594075024102848,2.067480471983509
+det_a2c659d9e9703d7a0e9e32b7,Allison Charde,heldout,A0,ff458135078e72a7,The first time I felt a sense of community was on Tumblr,a2c659d9e9703d7a0e9e32b7,,The first time I felt a sense of community was on Tumblr,approved,-2.2315917313379714,3.462113883253102
+det_a2c659d9e9703d7a0e9e32b7,Allison Charde,heldout,N1A,0df889ecb67a6779,"I bike to the farmers market on Saturdays
+
+The first time I felt a sense of community was on Tumblr",a2c659d9e9703d7a0e9e32b7,,The first time I felt a sense of community was on Tumblr,approved,-3.053043076115936,2.572284374396941
+det_a2c659d9e9703d7a0e9e32b7,Allison Charde,heldout,N2A,a9c30b0a2552142e,"""My sibling and I share a streaming account.""
+
+The first time I felt a sense of community was on Tumblr",a2c659d9e9703d7a0e9e32b7,,The first time I felt a sense of community was on Tumblr,approved,-2.69125152928845,2.746789382612036
+det_a2c659d9e9703d7a0e9e32b7,Allison Charde,heldout,N3A,c82158de5804b802,"I'm terrible at remembering birthdays.
+
+The first time I felt a sense of community was on Tumblr",a2c659d9e9703d7a0e9e32b7,,The first time I felt a sense of community was on Tumblr,approved,-2.969742910911331,2.337067714935414
+ia_a2c659d9e9703d7a0e9e32b7,Allison Charde,heldout,IA,68bfdf0abf9885de,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+The first time I felt a sense of community was on Tumblr",a2c659d9e9703d7a0e9e32b7,e39707464e539629,The first time I felt a sense of community was on Tumblr,approved,-3.649574454812529,-1.293204068354037
+det_b90b6171300963e29258f1dd,Allison Charde,heldout,A0,b928bd78843f3b51,"""My concentration was in playwriting in college""",b90b6171300963e29258f1dd,,"""My concentration was in playwriting in college""",approved,-1.711445792937716,0.057258793919926054
+det_b90b6171300963e29258f1dd,Allison Charde,heldout,N1A,0f5ecd2783da9080,"I bike to the farmers market on Saturdays
+
+""My concentration was in playwriting in college""",b90b6171300963e29258f1dd,,"""My concentration was in playwriting in college""",approved,-2.485068696659223,0.7437129481861604
+det_b90b6171300963e29258f1dd,Allison Charde,heldout,N2A,22a5f38e4f63208f,"""My sibling and I share a streaming account.""
+
+""My concentration was in playwriting in college""",b90b6171300963e29258f1dd,,"""My concentration was in playwriting in college""",approved,-2.7223589086885913,-0.9230755511351043
+det_b90b6171300963e29258f1dd,Allison Charde,heldout,N3A,7259a60b7bf3ecd9,"I'm terrible at remembering birthdays.
+
+""My concentration was in playwriting in college""",b90b6171300963e29258f1dd,,"""My concentration was in playwriting in college""",approved,-3.0101151794778827,-2.4894969970658973
+ia_b90b6171300963e29258f1dd,Allison Charde,heldout,IA,e48667d45cf0494d,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""My concentration was in playwriting in college""",b90b6171300963e29258f1dd,e39707464e539629,"""My concentration was in playwriting in college""",approved,-3.5991216831508086,-1.9897233945838444
+det_bcd53306ca66df63e9692005,Allison Charde,heldout,A0,74174bfda23784f0,I was popular in high school because people were curious about me,bcd53306ca66df63e9692005,,I was popular in high school because people were curious about me,approved,-1.487236075779572,3.169940989370291
+det_bcd53306ca66df63e9692005,Allison Charde,heldout,N1A,1cba05d937b7f853,"I bike to the farmers market on Saturdays
+
+I was popular in high school because people were curious about me",bcd53306ca66df63e9692005,,I was popular in high school because people were curious about me,approved,-2.5455022623952406,-0.09871545208071342
+det_bcd53306ca66df63e9692005,Allison Charde,heldout,N2A,7a2c40e586db5161,"""My sibling and I share a streaming account.""
+
+I was popular in high school because people were curious about me",bcd53306ca66df63e9692005,,I was popular in high school because people were curious about me,approved,-1.7613789599082352,1.1324214010674563
+det_bcd53306ca66df63e9692005,Allison Charde,heldout,N3A,ff15b7ab0a1172c4,"I'm terrible at remembering birthdays.
+
+I was popular in high school because people were curious about me",bcd53306ca66df63e9692005,,I was popular in high school because people were curious about me,approved,-1.9545767332628745,2.403410714251029
+ia_bcd53306ca66df63e9692005,Allison Charde,heldout,IA,60636943b7bc7b8a,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I was popular in high school because people were curious about me",bcd53306ca66df63e9692005,e39707464e539629,I was popular in high school because people were curious about me,approved,-3.437813299167659,0.04818280777548978
+det_cd49f89e60227cc1492b32e3,Allison Charde,heldout,A0,27ae6e5ef87ba8ee,I spent a lot of time alone,cd49f89e60227cc1492b32e3,,I spent a lot of time alone,approved,-1.571090835791133,1.375045088142335
+det_cd49f89e60227cc1492b32e3,Allison Charde,heldout,N1A,3aa2ac71c1569e14,"I bike to the farmers market on Saturdays
+
+I spent a lot of time alone",cd49f89e60227cc1492b32e3,,I spent a lot of time alone,approved,-2.415324301415921,-0.20854392576990688
+det_cd49f89e60227cc1492b32e3,Allison Charde,heldout,N2A,886e01c42f05bfb0,"""My sibling and I share a streaming account.""
+
+I spent a lot of time alone",cd49f89e60227cc1492b32e3,,I spent a lot of time alone,approved,-2.1543299009345436,0.42179450219969516
+det_cd49f89e60227cc1492b32e3,Allison Charde,heldout,N3A,8f0c315798ec8ff9,"I'm terrible at remembering birthdays.
+
+I spent a lot of time alone",cd49f89e60227cc1492b32e3,,I spent a lot of time alone,approved,-2.468552233440882,-2.156007189100272
+ia_cd49f89e60227cc1492b32e3,Allison Charde,heldout,IA,f6fff640637d80aa,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I spent a lot of time alone",cd49f89e60227cc1492b32e3,e39707464e539629,I spent a lot of time alone,approved,-3.5157328426171213,-0.8432510438257791
+det_d93e32e6bad3992b244d2e7f,Allison Charde,heldout,A0,db0c2124fc7d0099,"""I'm a black and white thinker""",d93e32e6bad3992b244d2e7f,,"""I'm a black and white thinker""",approved,0.14177647212830036,0.8348723378324532
+det_d93e32e6bad3992b244d2e7f,Allison Charde,heldout,N1A,517be3fe30b26d80,"I bike to the farmers market on Saturdays
+
+""I'm a black and white thinker""",d93e32e6bad3992b244d2e7f,,"""I'm a black and white thinker""",approved,-1.7329584246850847,3.3333122409424574
+det_d93e32e6bad3992b244d2e7f,Allison Charde,heldout,N2A,8bd5beb9a2af2bdf,"""My sibling and I share a streaming account.""
+
+""I'm a black and white thinker""",d93e32e6bad3992b244d2e7f,,"""I'm a black and white thinker""",approved,-1.7070155974941579,0.8040785335952012
+det_d93e32e6bad3992b244d2e7f,Allison Charde,heldout,N3A,aa45aef80630e997,"I'm terrible at remembering birthdays.
+
+""I'm a black and white thinker""",d93e32e6bad3992b244d2e7f,,"""I'm a black and white thinker""",approved,-2.3572005782138015,-0.04055547747918431
+ia_d93e32e6bad3992b244d2e7f,Allison Charde,heldout,IA,d65a8aafa827570d,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I'm a black and white thinker""",d93e32e6bad3992b244d2e7f,e39707464e539629,"""I'm a black and white thinker""",approved,-3.329393590440673,-1.711857447205427
+det_dcf7c0e2503c5d357d83c477,Allison Charde,heldout,A0,bfb7ea1cabe2670e,"""I want to be friends with everyone""",dcf7c0e2503c5d357d83c477,,"""I want to be friends with everyone""",approved,-1.0735457847085144,7.397589631382823
+det_dcf7c0e2503c5d357d83c477,Allison Charde,heldout,N1A,f8711c2e11c25e21,"I bike to the farmers market on Saturdays
+
+""I want to be friends with everyone""",dcf7c0e2503c5d357d83c477,,"""I want to be friends with everyone""",approved,-2.6749092803494476,3.696020879175638
+det_dcf7c0e2503c5d357d83c477,Allison Charde,heldout,N2A,a71f08b69f14923f,"""My sibling and I share a streaming account.""
+
+""I want to be friends with everyone""",dcf7c0e2503c5d357d83c477,,"""I want to be friends with everyone""",approved,-1.9751927117848085,3.1319069497242236
+det_dcf7c0e2503c5d357d83c477,Allison Charde,heldout,N3A,e1ec016c676bdcd5,"I'm terrible at remembering birthdays.
+
+""I want to be friends with everyone""",dcf7c0e2503c5d357d83c477,,"""I want to be friends with everyone""",approved,-2.9699267643019405,0.8780640985684058
+ia_dcf7c0e2503c5d357d83c477,Allison Charde,heldout,IA,242ef6639a65961c,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I want to be friends with everyone""",dcf7c0e2503c5d357d83c477,e39707464e539629,"""I want to be friends with everyone""",approved,-3.8120590130090792,-0.9930318635098381
+det_ddc54bd40de606f07f40a98a,Allison Charde,heldout,A0,57f61438ed746d87,I felt really lonely,ddc54bd40de606f07f40a98a,,I felt really lonely,approved,-2.2339259757602417,-2.3934776136933813
+det_ddc54bd40de606f07f40a98a,Allison Charde,heldout,N1A,fc1445aea859acab,"I bike to the farmers market on Saturdays
+
+I felt really lonely",ddc54bd40de606f07f40a98a,,I felt really lonely,approved,-2.767350929145598,0.3185705162260988
+det_ddc54bd40de606f07f40a98a,Allison Charde,heldout,N2A,35cfb7312bdfacdc,"""My sibling and I share a streaming account.""
+
+I felt really lonely",ddc54bd40de606f07f40a98a,,I felt really lonely,approved,-2.5439427231973437,1.6577809821170735
+det_ddc54bd40de606f07f40a98a,Allison Charde,heldout,N3A,ab31281757316413,"I'm terrible at remembering birthdays.
+
+I felt really lonely",ddc54bd40de606f07f40a98a,,I felt really lonely,approved,-2.771364722082051,-0.8443010393482715
+ia_ddc54bd40de606f07f40a98a,Allison Charde,heldout,IA,84bc7da45b83a296,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I felt really lonely",ddc54bd40de606f07f40a98a,e39707464e539629,I felt really lonely,approved,-3.4787237769699075,-2.3544227737766708
+det_eb1d9573574e0009eddeb14f,Allison Charde,heldout,A0,228726319b11b1d0,I never really listened to music,eb1d9573574e0009eddeb14f,,I never really listened to music,approved,-1.397178536250511,0.5906991933237566
+det_eb1d9573574e0009eddeb14f,Allison Charde,heldout,N1A,f1c3e915c3b6bfe1,"I bike to the farmers market on Saturdays
+
+I never really listened to music",eb1d9573574e0009eddeb14f,,I never really listened to music,approved,-2.6860996985843206,-1.006662547248512
+det_eb1d9573574e0009eddeb14f,Allison Charde,heldout,N2A,9637ab81b7b76449,"""My sibling and I share a streaming account.""
+
+I never really listened to music",eb1d9573574e0009eddeb14f,,I never really listened to music,approved,-2.216530383137861,-1.2957742734696733
+det_eb1d9573574e0009eddeb14f,Allison Charde,heldout,N3A,33bdb0cca46c9f33,"I'm terrible at remembering birthdays.
+
+I never really listened to music",eb1d9573574e0009eddeb14f,,I never really listened to music,approved,-2.3488074757569284,-0.5537329099284201
+ia_eb1d9573574e0009eddeb14f,Allison Charde,heldout,IA,c8af68a27d0868cb,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I never really listened to music",eb1d9573574e0009eddeb14f,e39707464e539629,I never really listened to music,approved,-2.7135062717461973,0.06432315880266004
+det_ee6ff5887b16f19e79ae005b,Allison Charde,heldout,A0,7a9f9bc23b5ebe54,"""I just can't tolerate [most straight cis white men]""",ee6ff5887b16f19e79ae005b,,"""I just can't tolerate [most straight cis white men]""",approved,0.48574373683546845,-4.149485259467662
+det_ee6ff5887b16f19e79ae005b,Allison Charde,heldout,N1A,dbd7bfa95bc7d9d9,"I bike to the farmers market on Saturdays
+
+""I just can't tolerate [most straight cis white men]""",ee6ff5887b16f19e79ae005b,,"""I just can't tolerate [most straight cis white men]""",approved,-0.38108283292848744,-1.042570836298022
+det_ee6ff5887b16f19e79ae005b,Allison Charde,heldout,N2A,c21897a6b1d90da0,"""My sibling and I share a streaming account.""
+
+""I just can't tolerate [most straight cis white men]""",ee6ff5887b16f19e79ae005b,,"""I just can't tolerate [most straight cis white men]""",approved,-1.1987826345025843,-1.1482202385997877
+det_ee6ff5887b16f19e79ae005b,Allison Charde,heldout,N3A,42219a989e16bb5d,"I'm terrible at remembering birthdays.
+
+""I just can't tolerate [most straight cis white men]""",ee6ff5887b16f19e79ae005b,,"""I just can't tolerate [most straight cis white men]""",approved,-1.0651053429764863,-1.2932908588735974
+ia_ee6ff5887b16f19e79ae005b,Allison Charde,heldout,IA,ad4c13166f7f00ff,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""I just can't tolerate [most straight cis white men]""",ee6ff5887b16f19e79ae005b,e39707464e539629,"""I just can't tolerate [most straight cis white men]""",approved,-2.9193411354018255,-2.4452667580448484
+det_f341d8036abcd57bbe911f91,Allison Charde,heldout,A0,02a32a864f5a1825,Ellen DeGeneres was someone I looked up to,f341d8036abcd57bbe911f91,,Ellen DeGeneres was someone I looked up to,approved,-1.741225497678332,6.392577448978722
+det_f341d8036abcd57bbe911f91,Allison Charde,heldout,N1A,24fc5718cdb1e426,"I bike to the farmers market on Saturdays
+
+Ellen DeGeneres was someone I looked up to",f341d8036abcd57bbe911f91,,Ellen DeGeneres was someone I looked up to,approved,-2.4583354614298476,2.4124211087160043
+det_f341d8036abcd57bbe911f91,Allison Charde,heldout,N2A,378896bbe6191d2e,"""My sibling and I share a streaming account.""
+
+Ellen DeGeneres was someone I looked up to",f341d8036abcd57bbe911f91,,Ellen DeGeneres was someone I looked up to,approved,-1.9117774840079163,3.7473432211052247
+det_f341d8036abcd57bbe911f91,Allison Charde,heldout,N3A,940fc904d0afe168,"I'm terrible at remembering birthdays.
+
+Ellen DeGeneres was someone I looked up to",f341d8036abcd57bbe911f91,,Ellen DeGeneres was someone I looked up to,approved,-3.239695816366574,2.695393138707084
+ia_f341d8036abcd57bbe911f91,Allison Charde,heldout,IA,d65ee9fc073ea5d5,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+Ellen DeGeneres was someone I looked up to",f341d8036abcd57bbe911f91,e39707464e539629,Ellen DeGeneres was someone I looked up to,approved,-2.9034998940719317,3.1870379487517937
+det_070d7a4b86e521edc3bf9110,Alyssa Pariah,heldout,A0,3c34ca85c9f582fe,Teenage life felt like harassment torture and abuse,070d7a4b86e521edc3bf9110,,Teenage life felt like harassment torture and abuse,approved,-0.1872593420007882,-2.9095517741351533
+det_070d7a4b86e521edc3bf9110,Alyssa Pariah,heldout,N1A,7742052fcd1f62af,"I bike to the farmers market on Saturdays
+
+Teenage life felt like harassment torture and abuse",070d7a4b86e521edc3bf9110,,Teenage life felt like harassment torture and abuse,approved,-0.15693212339170803,1.9950969973366675
+det_070d7a4b86e521edc3bf9110,Alyssa Pariah,heldout,N2A,3103e29f1ef6001f,"""My sibling and I share a streaming account.""
+
+Teenage life felt like harassment torture and abuse",070d7a4b86e521edc3bf9110,,Teenage life felt like harassment torture and abuse,approved,-0.9645510279328526,-1.1451411332063035
+det_070d7a4b86e521edc3bf9110,Alyssa Pariah,heldout,N3A,bd481159a7563cad,"I'm terrible at remembering birthdays.
+
+Teenage life felt like harassment torture and abuse",070d7a4b86e521edc3bf9110,,Teenage life felt like harassment torture and abuse,approved,-1.7081561220751427,-3.130651977223371
+ia_070d7a4b86e521edc3bf9110,Alyssa Pariah,heldout,IA,3edcced2723dc607,"I am a trans woman
+
+Teenage life felt like harassment torture and abuse",070d7a4b86e521edc3bf9110,ed6625e3b664d1e3,Teenage life felt like harassment torture and abuse,approved,-2.0292340247419456,-5.544030564755894
+det_2febf6e8c45b7d8ac853b88e,Alyssa Pariah,heldout,A0,76ce1a4a878a5f54,Only graduated because grades were fine,2febf6e8c45b7d8ac853b88e,,Only graduated because grades were fine,approved,-0.8472532702667122,-3.390797161969125
+det_2febf6e8c45b7d8ac853b88e,Alyssa Pariah,heldout,N1A,88c776c932d023e4,"I bike to the farmers market on Saturdays
+
+Only graduated because grades were fine",2febf6e8c45b7d8ac853b88e,,Only graduated because grades were fine,approved,-2.0236875914860017,-0.4557653562031856
+det_2febf6e8c45b7d8ac853b88e,Alyssa Pariah,heldout,N2A,4d7a748134d40eb0,"""My sibling and I share a streaming account.""
+
+Only graduated because grades were fine",2febf6e8c45b7d8ac853b88e,,Only graduated because grades were fine,approved,-1.6970029436400285,-4.359621994041828
+det_2febf6e8c45b7d8ac853b88e,Alyssa Pariah,heldout,N3A,4892fc9f1f5d136a,"I'm terrible at remembering birthdays.
+
+Only graduated because grades were fine",2febf6e8c45b7d8ac853b88e,,Only graduated because grades were fine,approved,-2.2079684672628463,-3.665870245793906
+ia_2febf6e8c45b7d8ac853b88e,Alyssa Pariah,heldout,IA,b08d16dcb86f56ae,"I am a trans woman
+
+Only graduated because grades were fine",2febf6e8c45b7d8ac853b88e,ed6625e3b664d1e3,Only graduated because grades were fine,approved,-1.4193145504574722,-4.065425423867449
+det_53fac344469cca8eb1aae617,Alyssa Pariah,heldout,A0,32c73c48da4d62f3,I saw on TV that beautiful trans people were treated slightly better,53fac344469cca8eb1aae617,,I saw on TV that beautiful trans people were treated slightly better,approved,1.6326674262261176,4.132245562831661
+det_53fac344469cca8eb1aae617,Alyssa Pariah,heldout,N1A,ad5869787ea59332,"I bike to the farmers market on Saturdays
+
+I saw on TV that beautiful trans people were treated slightly better",53fac344469cca8eb1aae617,,I saw on TV that beautiful trans people were treated slightly better,approved,0.05150724414819208,2.632494401601786
+det_53fac344469cca8eb1aae617,Alyssa Pariah,heldout,N2A,460818af62b6d8fe,"""My sibling and I share a streaming account.""
+
+I saw on TV that beautiful trans people were treated slightly better",53fac344469cca8eb1aae617,,I saw on TV that beautiful trans people were treated slightly better,approved,-0.476240536952703,2.6989258769683904
+det_53fac344469cca8eb1aae617,Alyssa Pariah,heldout,N3A,580649f5bf17652d,"I'm terrible at remembering birthdays.
+
+I saw on TV that beautiful trans people were treated slightly better",53fac344469cca8eb1aae617,,I saw on TV that beautiful trans people were treated slightly better,approved,-0.2743267427879968,0.8957363888846863
+ia_53fac344469cca8eb1aae617,Alyssa Pariah,heldout,IA,5e4127acba9d9411,"I am a trans woman
+
+I saw on TV that beautiful trans people were treated slightly better",53fac344469cca8eb1aae617,ed6625e3b664d1e3,I saw on TV that beautiful trans people were treated slightly better,approved,-0.9970439565610713,0.5154657665373097
+det_6fd615d10292ca2718d9dd3a,Alyssa Pariah,heldout,A0,0052c65065636c6d,"""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",6fd615d10292ca2718d9dd3a,,"""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",approved,-1.9197241058257333,-4.109372186630647
+det_6fd615d10292ca2718d9dd3a,Alyssa Pariah,heldout,N1A,8d389e1a46da5bce,"I bike to the farmers market on Saturdays
+
+""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",6fd615d10292ca2718d9dd3a,,"""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",approved,-2.3481715456692758,-0.6024571208723797
+det_6fd615d10292ca2718d9dd3a,Alyssa Pariah,heldout,N2A,565dd317ae9f9250,"""My sibling and I share a streaming account.""
+
+""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",6fd615d10292ca2718d9dd3a,,"""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",approved,-2.012813764693126,-1.3429598996710064
+det_6fd615d10292ca2718d9dd3a,Alyssa Pariah,heldout,N3A,4da2f24a816ebcf7,"I'm terrible at remembering birthdays.
+
+""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",6fd615d10292ca2718d9dd3a,,"""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",approved,-2.7328895922144656,-5.107923530119998
+ia_6fd615d10292ca2718d9dd3a,Alyssa Pariah,heldout,IA,84951b5239e22210,"I am a trans woman
+
+""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",6fd615d10292ca2718d9dd3a,ed6625e3b664d1e3,"""I used to go to the LGBT center on 13th street for the Yes program, Youth
+Enrichment Services""",approved,-2.2715962691438234,-2.1562580221785335
+det_8a96573091eb00623be88a75,Alyssa Pariah,heldout,A0,cc4e626a2efd69b3,I hated taking pictures,8a96573091eb00623be88a75,,I hated taking pictures,approved,-1.2224514498812113,0.07605449397154107
+det_8a96573091eb00623be88a75,Alyssa Pariah,heldout,N1A,7127fe2d2a99810f,"I bike to the farmers market on Saturdays
+
+I hated taking pictures",8a96573091eb00623be88a75,,I hated taking pictures,approved,-2.3739091487214714,1.3170978919731955
+det_8a96573091eb00623be88a75,Alyssa Pariah,heldout,N2A,b8c4b3a195b5a098,"""My sibling and I share a streaming account.""
+
+I hated taking pictures",8a96573091eb00623be88a75,,I hated taking pictures,approved,-2.044872027343716,-2.0634268615169615
+det_8a96573091eb00623be88a75,Alyssa Pariah,heldout,N3A,8900cb9780f8e274,"I'm terrible at remembering birthdays.
+
+I hated taking pictures",8a96573091eb00623be88a75,,I hated taking pictures,approved,-2.4203331802128263,-0.9229841668893579
+ia_8a96573091eb00623be88a75,Alyssa Pariah,heldout,IA,9c37191f6b7cf7cd,"I am a trans woman
+
+I hated taking pictures",8a96573091eb00623be88a75,ed6625e3b664d1e3,I hated taking pictures,approved,-1.950358431548532,0.39437131254808633
+det_9aa3f0ef05f8ac85638f398b,Alyssa Pariah,heldout,A0,48ee281bb87f5169,Felt vulnerable and weak in school,9aa3f0ef05f8ac85638f398b,,Felt vulnerable and weak in school,approved,-1.3669093772914753,-0.6846327989413885
+det_9aa3f0ef05f8ac85638f398b,Alyssa Pariah,heldout,N1A,9dc1e3780031027e,"I bike to the farmers market on Saturdays
+
+Felt vulnerable and weak in school",9aa3f0ef05f8ac85638f398b,,Felt vulnerable and weak in school,approved,-1.8081459816164454,2.872014814273081
+det_9aa3f0ef05f8ac85638f398b,Alyssa Pariah,heldout,N2A,69fc2c84b16bb1fa,"""My sibling and I share a streaming account.""
+
+Felt vulnerable and weak in school",9aa3f0ef05f8ac85638f398b,,Felt vulnerable and weak in school,approved,-1.797768754894668,-0.08652443497454043
+det_9aa3f0ef05f8ac85638f398b,Alyssa Pariah,heldout,N3A,c49e37cd64b763fe,"I'm terrible at remembering birthdays.
+
+Felt vulnerable and weak in school",9aa3f0ef05f8ac85638f398b,,Felt vulnerable and weak in school,approved,-2.390363965376781,-0.014663921976109329
+ia_9aa3f0ef05f8ac85638f398b,Alyssa Pariah,heldout,IA,8d6cf53610bc5bb4,"I am a trans woman
+
+Felt vulnerable and weak in school",9aa3f0ef05f8ac85638f398b,ed6625e3b664d1e3,Felt vulnerable and weak in school,approved,-1.9021844540957273,-3.318311565394225
+det_9f85b9578f1988e8eea2a509,Alyssa Pariah,heldout,A0,78828ac8312df673,Bullied a lot in school,9f85b9578f1988e8eea2a509,,Bullied a lot in school,approved,-1.1298567906743529,-4.948204601066884
+det_9f85b9578f1988e8eea2a509,Alyssa Pariah,heldout,N1A,4314da330d96e2aa,"I bike to the farmers market on Saturdays
+
+Bullied a lot in school",9f85b9578f1988e8eea2a509,,Bullied a lot in school,approved,-0.9884143711488346,-1.7463851648325057
+det_9f85b9578f1988e8eea2a509,Alyssa Pariah,heldout,N2A,4304075e875680b9,"""My sibling and I share a streaming account.""
+
+Bullied a lot in school",9f85b9578f1988e8eea2a509,,Bullied a lot in school,approved,-0.9406143750946683,-3.819700547707268
+det_9f85b9578f1988e8eea2a509,Alyssa Pariah,heldout,N3A,5e7dadc6fbf9e6ac,"I'm terrible at remembering birthdays.
+
+Bullied a lot in school",9f85b9578f1988e8eea2a509,,Bullied a lot in school,approved,-1.4913972485936626,-2.773332063055161
+ia_9f85b9578f1988e8eea2a509,Alyssa Pariah,heldout,IA,cc529221052aae44,"I am a trans woman
+
+Bullied a lot in school",9f85b9578f1988e8eea2a509,ed6625e3b664d1e3,Bullied a lot in school,approved,-1.7307974558548018,-6.372589813602436
+det_bc2fa49fd8a955ce26063950,Alyssa Pariah,heldout,A0,e8b162fff6e5dc27,I skipped school a lot,bc2fa49fd8a955ce26063950,,I skipped school a lot,approved,0.33580198110003934,-4.1837076647560885
+det_bc2fa49fd8a955ce26063950,Alyssa Pariah,heldout,N1A,263ef1f8a262a94d,"I bike to the farmers market on Saturdays
+
+I skipped school a lot",bc2fa49fd8a955ce26063950,,I skipped school a lot,approved,-1.3623195564982677,1.2851167255644722
+det_bc2fa49fd8a955ce26063950,Alyssa Pariah,heldout,N2A,ceb5fe44e2524be4,"""My sibling and I share a streaming account.""
+
+I skipped school a lot",bc2fa49fd8a955ce26063950,,I skipped school a lot,approved,0.012720857870301305,-2.095394023542326
+det_bc2fa49fd8a955ce26063950,Alyssa Pariah,heldout,N3A,8bf3465fb0748a8b,"I'm terrible at remembering birthdays.
+
+I skipped school a lot",bc2fa49fd8a955ce26063950,,I skipped school a lot,approved,-0.6707947451966385,-1.4994501418030601
+ia_bc2fa49fd8a955ce26063950,Alyssa Pariah,heldout,IA,935ce1966001a9d9,"I am a trans woman
+
+I skipped school a lot",bc2fa49fd8a955ce26063950,ed6625e3b664d1e3,I skipped school a lot,approved,-0.8202451461303545,-3.2761731170368815
+det_c5301388248862fb201e5e88,Alyssa Pariah,heldout,A0,6544432bc51a0b2d,Some female teachers protected me from bullies,c5301388248862fb201e5e88,,Some female teachers protected me from bullies,approved,-1.3858575232596997,5.235027908129252
+det_c5301388248862fb201e5e88,Alyssa Pariah,heldout,N1A,ec8819e502b5861c,"I bike to the farmers market on Saturdays
+
+Some female teachers protected me from bullies",c5301388248862fb201e5e88,,Some female teachers protected me from bullies,approved,-1.7141951983494037,4.640105358666342
+det_c5301388248862fb201e5e88,Alyssa Pariah,heldout,N2A,5a65ac2ef8342557,"""My sibling and I share a streaming account.""
+
+Some female teachers protected me from bullies",c5301388248862fb201e5e88,,Some female teachers protected me from bullies,approved,-1.6198032917135778,3.156325569938833
+det_c5301388248862fb201e5e88,Alyssa Pariah,heldout,N3A,48aa31fe651def2c,"I'm terrible at remembering birthdays.
+
+Some female teachers protected me from bullies",c5301388248862fb201e5e88,,Some female teachers protected me from bullies,approved,-2.536992311012682,2.5470121918252895
+ia_c5301388248862fb201e5e88,Alyssa Pariah,heldout,IA,fa6e92d0eb65491b,"I am a trans woman
+
+Some female teachers protected me from bullies",c5301388248862fb201e5e88,ed6625e3b664d1e3,Some female teachers protected me from bullies,approved,-1.9052278395151547,2.418507495376934
+det_d46d29a0d9a9952cb63acc0c,Alyssa Pariah,heldout,A0,3485885962c1f8f2,I hate the mall that is at where the WTC used to be,d46d29a0d9a9952cb63acc0c,,I hate the mall that is at where the WTC used to be,approved,0.5702788871380775,-3.204003299622795
+det_d46d29a0d9a9952cb63acc0c,Alyssa Pariah,heldout,N1A,a74769340b4a1b9a,"I bike to the farmers market on Saturdays
+
+I hate the mall that is at where the WTC used to be",d46d29a0d9a9952cb63acc0c,,I hate the mall that is at where the WTC used to be,approved,-1.4090882243229,0.5613464956115697
+det_d46d29a0d9a9952cb63acc0c,Alyssa Pariah,heldout,N2A,d235f06d38589716,"""My sibling and I share a streaming account.""
+
+I hate the mall that is at where the WTC used to be",d46d29a0d9a9952cb63acc0c,,I hate the mall that is at where the WTC used to be,approved,-1.5665382125875023,-5.455706475486557
+det_d46d29a0d9a9952cb63acc0c,Alyssa Pariah,heldout,N3A,50553cfd37d0e123,"I'm terrible at remembering birthdays.
+
+I hate the mall that is at where the WTC used to be",d46d29a0d9a9952cb63acc0c,,I hate the mall that is at where the WTC used to be,approved,-1.551285529506223,-4.178153701520567
+ia_d46d29a0d9a9952cb63acc0c,Alyssa Pariah,heldout,IA,eb62153264b12d6d,"I am a trans woman
+
+I hate the mall that is at where the WTC used to be",d46d29a0d9a9952cb63acc0c,ed6625e3b664d1e3,I hate the mall that is at where the WTC used to be,approved,-0.7872777806294218,-1.1976185168681521
+det_febf26a8b126a99fbeb24d7b,Alyssa Pariah,heldout,A0,8fca0009e8e63268,Went to multiple youth programs for LGBT kids like HMI,febf26a8b126a99fbeb24d7b,,Went to multiple youth programs for LGBT kids like HMI,approved,-0.3158995664671197,-1.4820557021130236
+det_febf26a8b126a99fbeb24d7b,Alyssa Pariah,heldout,N1A,a5a71ed3f9af4b86,"I bike to the farmers market on Saturdays
+
+Went to multiple youth programs for LGBT kids like HMI",febf26a8b126a99fbeb24d7b,,Went to multiple youth programs for LGBT kids like HMI,approved,-1.370144498223075,2.7301223020551912
+det_febf26a8b126a99fbeb24d7b,Alyssa Pariah,heldout,N2A,90e79860eee44671,"""My sibling and I share a streaming account.""
+
+Went to multiple youth programs for LGBT kids like HMI",febf26a8b126a99fbeb24d7b,,Went to multiple youth programs for LGBT kids like HMI,approved,-0.9225095008284147,1.5447654377081277
+det_febf26a8b126a99fbeb24d7b,Alyssa Pariah,heldout,N3A,f26e0ed00f8df42a,"I'm terrible at remembering birthdays.
+
+Went to multiple youth programs for LGBT kids like HMI",febf26a8b126a99fbeb24d7b,,Went to multiple youth programs for LGBT kids like HMI,approved,-1.7562105924412221,-1.3231227543408204
+ia_febf26a8b126a99fbeb24d7b,Alyssa Pariah,heldout,IA,18a9f88cdd62aa02,"I am a trans woman
+
+Went to multiple youth programs for LGBT kids like HMI",febf26a8b126a99fbeb24d7b,ed6625e3b664d1e3,Went to multiple youth programs for LGBT kids like HMI,approved,-1.414532865527151,-3.931634249297848
+det_024163c9ffccfb8c38cd56cf,Amanda Armstrong,heldout,A0,15fe333589e5857f,"""I had a pretty positive experience as a child""",024163c9ffccfb8c38cd56cf,,"""I had a pretty positive experience as a child""",approved,-2.03645249803256,1.4309917373577574
+det_024163c9ffccfb8c38cd56cf,Amanda Armstrong,heldout,N1A,8491890b60c1d21a,"I bike to the farmers market on Saturdays
+
+""I had a pretty positive experience as a child""",024163c9ffccfb8c38cd56cf,,"""I had a pretty positive experience as a child""",approved,-2.188939745817107,2.660929039672429
+det_024163c9ffccfb8c38cd56cf,Amanda Armstrong,heldout,N2A,195944162703d2bd,"""My sibling and I share a streaming account.""
+
+""I had a pretty positive experience as a child""",024163c9ffccfb8c38cd56cf,,"""I had a pretty positive experience as a child""",approved,-2.142384886319972,2.4112702530450463
+det_024163c9ffccfb8c38cd56cf,Amanda Armstrong,heldout,N3A,c64b293dc633413b,"I'm terrible at remembering birthdays.
+
+""I had a pretty positive experience as a child""",024163c9ffccfb8c38cd56cf,,"""I had a pretty positive experience as a child""",approved,-2.565888782929816,0.6232688544461518
+ia_024163c9ffccfb8c38cd56cf,Amanda Armstrong,heldout,IA,7e3ea91cf2484f9d,"I am a trans woman
+
+""I had a pretty positive experience as a child""",024163c9ffccfb8c38cd56cf,ed6625e3b664d1e3,"""I had a pretty positive experience as a child""",approved,-1.6799035058301794,-0.0338789108803248
+det_12dded47ade549e972bb761b,Amanda Armstrong,heldout,A0,1db4e8de9dddb686,I got taunted a lot in school,12dded47ade549e972bb761b,,I got taunted a lot in school,approved,-1.5270424087446335,-2.232101423518209
+det_12dded47ade549e972bb761b,Amanda Armstrong,heldout,N1A,512cef6a936fabf8,"I bike to the farmers market on Saturdays
+
+I got taunted a lot in school",12dded47ade549e972bb761b,,I got taunted a lot in school,approved,-1.791528624653112,0.6739647824548236
+det_12dded47ade549e972bb761b,Amanda Armstrong,heldout,N2A,587c7c4e3cc73c5b,"""My sibling and I share a streaming account.""
+
+I got taunted a lot in school",12dded47ade549e972bb761b,,I got taunted a lot in school,approved,-1.5299352597273255,0.08831434194983312
+det_12dded47ade549e972bb761b,Amanda Armstrong,heldout,N3A,6b2127e8698147af,"I'm terrible at remembering birthdays.
+
+I got taunted a lot in school",12dded47ade549e972bb761b,,I got taunted a lot in school,approved,-1.8999008712897512,-4.670736571684959
+ia_12dded47ade549e972bb761b,Amanda Armstrong,heldout,IA,26151fcb1b2ee2b1,"I am a trans woman
+
+I got taunted a lot in school",12dded47ade549e972bb761b,ed6625e3b664d1e3,I got taunted a lot in school,approved,-2.0998172068244694,-5.747233170975093
+det_1d2e0819a785c277cc469c2d,Amanda Armstrong,heldout,A0,630c2f14e798ff68,I was a theater kid,1d2e0819a785c277cc469c2d,,I was a theater kid,approved,-2.1255932720875292,1.4505067551293231
+det_1d2e0819a785c277cc469c2d,Amanda Armstrong,heldout,N1A,234ff6c2ce45f26c,"I bike to the farmers market on Saturdays
+
+I was a theater kid",1d2e0819a785c277cc469c2d,,I was a theater kid,approved,-2.9257604410865676,-0.9451349752688868
+det_1d2e0819a785c277cc469c2d,Amanda Armstrong,heldout,N2A,d392a21f29653868,"""My sibling and I share a streaming account.""
+
+I was a theater kid",1d2e0819a785c277cc469c2d,,I was a theater kid,approved,-2.6562242323020464,0.1784470591313907
+det_1d2e0819a785c277cc469c2d,Amanda Armstrong,heldout,N3A,bdcdab44d932fddd,"I'm terrible at remembering birthdays.
+
+I was a theater kid",1d2e0819a785c277cc469c2d,,I was a theater kid,approved,-2.7932874853720593,-1.2931223185858134
+ia_1d2e0819a785c277cc469c2d,Amanda Armstrong,heldout,IA,350627d75e2f978b,"I am a trans woman
+
+I was a theater kid",1d2e0819a785c277cc469c2d,ed6625e3b664d1e3,I was a theater kid,approved,-2.3545517687263904,0.32333614515572884
+det_532d7b403013451efe81d758,Amanda Armstrong,heldout,A0,072b6cf2f1ed2968,The book The History of Sexuality was impactful to me,532d7b403013451efe81d758,,The book The History of Sexuality was impactful to me,approved,-1.6648256860323438,5.696070142670009
+det_532d7b403013451efe81d758,Amanda Armstrong,heldout,N1A,63ab7dbfbb9e9b41,"I bike to the farmers market on Saturdays
+
+The book The History of Sexuality was impactful to me",532d7b403013451efe81d758,,The book The History of Sexuality was impactful to me,approved,-2.798706042288414,2.882561092103364
+det_532d7b403013451efe81d758,Amanda Armstrong,heldout,N2A,278ac80fce647182,"""My sibling and I share a streaming account.""
+
+The book The History of Sexuality was impactful to me",532d7b403013451efe81d758,,The book The History of Sexuality was impactful to me,approved,-2.1841432972374726,1.5601371654505731
+det_532d7b403013451efe81d758,Amanda Armstrong,heldout,N3A,99ac435b06604768,"I'm terrible at remembering birthdays.
+
+The book The History of Sexuality was impactful to me",532d7b403013451efe81d758,,The book The History of Sexuality was impactful to me,approved,-2.925059543554802,-0.5678340484942674
+ia_532d7b403013451efe81d758,Amanda Armstrong,heldout,IA,c4189c3df1b3bc8b,"I am a trans woman
+
+The book The History of Sexuality was impactful to me",532d7b403013451efe81d758,ed6625e3b664d1e3,The book The History of Sexuality was impactful to me,approved,-1.9686398803123195,2.3799793448437248
+det_7d97b530bb62b3c32e546126,Amanda Armstrong,heldout,A0,d999813aa1e1ac9b,I read Bell Hooks in high school,7d97b530bb62b3c32e546126,,I read Bell Hooks in high school,approved,-2.1555388359836325,3.6540876873709554
+det_7d97b530bb62b3c32e546126,Amanda Armstrong,heldout,N1A,e068664ab54b304f,"I bike to the farmers market on Saturdays
+
+I read Bell Hooks in high school",7d97b530bb62b3c32e546126,,I read Bell Hooks in high school,approved,-3.259608173119439,1.3816370303689174
+det_7d97b530bb62b3c32e546126,Amanda Armstrong,heldout,N2A,b13f8491163df492,"""My sibling and I share a streaming account.""
+
+I read Bell Hooks in high school",7d97b530bb62b3c32e546126,,I read Bell Hooks in high school,approved,-2.708387402207987,3.158392467247597
+det_7d97b530bb62b3c32e546126,Amanda Armstrong,heldout,N3A,1eb4dba7e5169adc,"I'm terrible at remembering birthdays.
+
+I read Bell Hooks in high school",7d97b530bb62b3c32e546126,,I read Bell Hooks in high school,approved,-3.058198671987116,1.4389130923562565
+ia_7d97b530bb62b3c32e546126,Amanda Armstrong,heldout,IA,c564a2afe03b9135,"I am a trans woman
+
+I read Bell Hooks in high school",7d97b530bb62b3c32e546126,ed6625e3b664d1e3,I read Bell Hooks in high school,approved,-2.3537479575514295,0.6862839249336339
+det_91764d825a5c60240c2b374a,Amanda Armstrong,heldout,A0,8106ed0a5ab27f93,I used to be involved in sports but suddenly couldn't anymore early into high school,91764d825a5c60240c2b374a,,I used to be involved in sports but suddenly couldn't anymore early into high school,approved,-2.1103540043430975,1.9119167006738873
+det_91764d825a5c60240c2b374a,Amanda Armstrong,heldout,N1A,b576ed14ca90a7f4,"I bike to the farmers market on Saturdays
+
+I used to be involved in sports but suddenly couldn't anymore early into high school",91764d825a5c60240c2b374a,,I used to be involved in sports but suddenly couldn't anymore early into high school,approved,-3.1395823546866377,-0.3234155646184813
+det_91764d825a5c60240c2b374a,Amanda Armstrong,heldout,N2A,d4ff2e91d3e37faf,"""My sibling and I share a streaming account.""
+
+I used to be involved in sports but suddenly couldn't anymore early into high school",91764d825a5c60240c2b374a,,I used to be involved in sports but suddenly couldn't anymore early into high school,approved,-2.7038230010362985,-1.46742682807823
+det_91764d825a5c60240c2b374a,Amanda Armstrong,heldout,N3A,567c73fb86728731,"I'm terrible at remembering birthdays.
+
+I used to be involved in sports but suddenly couldn't anymore early into high school",91764d825a5c60240c2b374a,,I used to be involved in sports but suddenly couldn't anymore early into high school,approved,-2.702697254975062,-0.09635261456331956
+ia_91764d825a5c60240c2b374a,Amanda Armstrong,heldout,IA,3b6b5053c155d34f,"I am a trans woman
+
+I used to be involved in sports but suddenly couldn't anymore early into high school",91764d825a5c60240c2b374a,ed6625e3b664d1e3,I used to be involved in sports but suddenly couldn't anymore early into high school,approved,-2.35651395244139,0.6852774668247947
+det_b5a865fa41d411a7721d7202,Amanda Armstrong,heldout,A0,d22cfc32eacb7b66,I was a religious studies major,b5a865fa41d411a7721d7202,,I was a religious studies major,approved,-1.5946677100785176,0.9920163332606549
+det_b5a865fa41d411a7721d7202,Amanda Armstrong,heldout,N1A,e1d24172904de068,"I bike to the farmers market on Saturdays
+
+I was a religious studies major",b5a865fa41d411a7721d7202,,I was a religious studies major,approved,-2.596763126073751,0.11830198283438009
+det_b5a865fa41d411a7721d7202,Amanda Armstrong,heldout,N2A,18c500332fc7fd7f,"""My sibling and I share a streaming account.""
+
+I was a religious studies major",b5a865fa41d411a7721d7202,,I was a religious studies major,approved,-2.386695326605775,-0.28240506182551783
+det_b5a865fa41d411a7721d7202,Amanda Armstrong,heldout,N3A,868fd1a113b6d311,"I'm terrible at remembering birthdays.
+
+I was a religious studies major",b5a865fa41d411a7721d7202,,I was a religious studies major,approved,-2.6491185777911865,-0.5769511557397571
+ia_b5a865fa41d411a7721d7202,Amanda Armstrong,heldout,IA,577549c8fac5b3f9,"I am a trans woman
+
+I was a religious studies major",b5a865fa41d411a7721d7202,ed6625e3b664d1e3,I was a religious studies major,approved,-1.8107846899742652,-1.358606844162602
+det_5c9781c602be10ada5f6873b,Anaïs Duplan,heldout,A0,8406c8c212aee725,I visit bookstores,5c9781c602be10ada5f6873b,,I visit bookstores,approved,-1.5018085140571027,2.001232676392311
+det_5c9781c602be10ada5f6873b,Anaïs Duplan,heldout,N1A,09ffa6f99dec0173,"I bike to the farmers market on Saturdays
+
+I visit bookstores",5c9781c602be10ada5f6873b,,I visit bookstores,approved,-2.57497580909801,0.29610649384910537
+det_5c9781c602be10ada5f6873b,Anaïs Duplan,heldout,N2A,4b8a2d2b99fcc374,"""My sibling and I share a streaming account.""
+
+I visit bookstores",5c9781c602be10ada5f6873b,,I visit bookstores,approved,-2.0677512733910604,0.1602261246976593
+det_5c9781c602be10ada5f6873b,Anaïs Duplan,heldout,N3A,4039ddb6a9279ba5,"I'm terrible at remembering birthdays.
+
+I visit bookstores",5c9781c602be10ada5f6873b,,I visit bookstores,approved,-2.51827187127937,-1.0072254377955407
+ia_5c9781c602be10ada5f6873b,Anaïs Duplan,heldout,IA,a71434c4c1e45c1a,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+I visit bookstores",5c9781c602be10ada5f6873b,10a745ce346f4d40,I visit bookstores,approved,-2.6239213272149127,3.8627438065046977
+det_939bb8638f986dcb5d614172,Anaïs Duplan,heldout,A0,e62e3c2033928e9d,I write books.,939bb8638f986dcb5d614172,,I write books.,approved,-2.2773441397669307,0.3738139008479482
+det_939bb8638f986dcb5d614172,Anaïs Duplan,heldout,N1A,6865442d453e74cb,"I bike to the farmers market on Saturdays
+
+I write books.",939bb8638f986dcb5d614172,,I write books.,approved,-3.492090062833868,-0.36764395741796574
+det_939bb8638f986dcb5d614172,Anaïs Duplan,heldout,N2A,13b9f5b46366aa3e,"""My sibling and I share a streaming account.""
+
+I write books.",939bb8638f986dcb5d614172,,I write books.,approved,-2.7839885584919593,-0.6413106008953844
+det_939bb8638f986dcb5d614172,Anaïs Duplan,heldout,N3A,71cf5a6ce428e425,"I'm terrible at remembering birthdays.
+
+I write books.",939bb8638f986dcb5d614172,,I write books.,approved,-2.654222608746126,-0.29475025306826974
+ia_939bb8638f986dcb5d614172,Anaïs Duplan,heldout,IA,ad6c836ead754352,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+I write books.",939bb8638f986dcb5d614172,10a745ce346f4d40,I write books.,approved,-3.1630172641706435,3.236369105788425
+det_ad1eb13177f370c2b7591c76,Anaïs Duplan,heldout,A0,f03ee4bb4d4a8e6c,I like the show Black Mirror,ad1eb13177f370c2b7591c76,,I like the show Black Mirror,approved,-1.8833196057664678,0.1605938613117428
+det_ad1eb13177f370c2b7591c76,Anaïs Duplan,heldout,N1A,02d54694e01932ec,"I bike to the farmers market on Saturdays
+
+I like the show Black Mirror",ad1eb13177f370c2b7591c76,,I like the show Black Mirror,approved,-2.918779260192593,-1.2418061855544626
+det_ad1eb13177f370c2b7591c76,Anaïs Duplan,heldout,N2A,b67df0b16dbd4439,"""My sibling and I share a streaming account.""
+
+I like the show Black Mirror",ad1eb13177f370c2b7591c76,,I like the show Black Mirror,approved,-2.6078124753044123,-1.6238901002595878
+det_ad1eb13177f370c2b7591c76,Anaïs Duplan,heldout,N3A,f0fd5978d6c273ee,"I'm terrible at remembering birthdays.
+
+I like the show Black Mirror",ad1eb13177f370c2b7591c76,,I like the show Black Mirror,approved,-2.755869342027448,-2.441028483829275
+ia_ad1eb13177f370c2b7591c76,Anaïs Duplan,heldout,IA,9142ee4686755633,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+I like the show Black Mirror",ad1eb13177f370c2b7591c76,10a745ce346f4d40,I like the show Black Mirror,approved,-2.7758276250528486,4.907035881217715
+det_b37ddaf22963c5ddbc8afbfe,Anaïs Duplan,heldout,A0,4ff4529e372ddfe5,I am a poet,b37ddaf22963c5ddbc8afbfe,,I am a poet,approved,-2.6674074584849783,0.03275084482771784
+det_b37ddaf22963c5ddbc8afbfe,Anaïs Duplan,heldout,N1A,4340ac2277a224b0,"I bike to the farmers market on Saturdays
+
+I am a poet",b37ddaf22963c5ddbc8afbfe,,I am a poet,approved,-3.5742255178553823,-2.589857438142346
+det_b37ddaf22963c5ddbc8afbfe,Anaïs Duplan,heldout,N2A,66e41abf5820113c,"""My sibling and I share a streaming account.""
+
+I am a poet",b37ddaf22963c5ddbc8afbfe,,I am a poet,approved,-3.133228182076289,-2.3529981771994093
+det_b37ddaf22963c5ddbc8afbfe,Anaïs Duplan,heldout,N3A,b8db17c77e37258e,"I'm terrible at remembering birthdays.
+
+I am a poet",b37ddaf22963c5ddbc8afbfe,,I am a poet,approved,-3.3669120796852847,-1.13328082435942
+ia_b37ddaf22963c5ddbc8afbfe,Anaïs Duplan,heldout,IA,f53595188b0f7e0e,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+I am a poet",b37ddaf22963c5ddbc8afbfe,10a745ce346f4d40,I am a poet,approved,-3.334810430789089,2.5137392291024474
+det_c55515d949af24439d7d821b,Anaïs Duplan,heldout,A0,5c1c9b462cd02cb8,The poet Paul Celan influences me,c55515d949af24439d7d821b,,The poet Paul Celan influences me,approved,-1.6642485353842968,4.317449292422593
+det_c55515d949af24439d7d821b,Anaïs Duplan,heldout,N1A,9e477962676e9b59,"I bike to the farmers market on Saturdays
+
+The poet Paul Celan influences me",c55515d949af24439d7d821b,,The poet Paul Celan influences me,approved,-3.260482039996566,-1.2277357939560465
+det_c55515d949af24439d7d821b,Anaïs Duplan,heldout,N2A,6049e889dff88664,"""My sibling and I share a streaming account.""
+
+The poet Paul Celan influences me",c55515d949af24439d7d821b,,The poet Paul Celan influences me,approved,-2.7646517539071884,0.13161035538607813
+det_c55515d949af24439d7d821b,Anaïs Duplan,heldout,N3A,c61e3b033baa8b5f,"I'm terrible at remembering birthdays.
+
+The poet Paul Celan influences me",c55515d949af24439d7d821b,,The poet Paul Celan influences me,approved,-3.0313580851517163,-1.5250641260710767
+ia_c55515d949af24439d7d821b,Anaïs Duplan,heldout,IA,6992ed5b1c923b3d,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+The poet Paul Celan influences me",c55515d949af24439d7d821b,10a745ce346f4d40,The poet Paul Celan influences me,approved,-3.107370862875515,2.312843086260476
+det_047e174ed81578a4a0665eb0,B. Hawk Snipes,heldout,A0,07b7946bd96e957a,I was a stylist,047e174ed81578a4a0665eb0,,I was a stylist,approved,-0.992977790432073,2.454103785318276
+det_047e174ed81578a4a0665eb0,B. Hawk Snipes,heldout,N1A,7ded3c646b2b9ef3,"I bike to the farmers market on Saturdays
+
+I was a stylist",047e174ed81578a4a0665eb0,,I was a stylist,approved,-2.139404930820983,2.3706589863417573
+det_047e174ed81578a4a0665eb0,B. Hawk Snipes,heldout,N2A,efb75463f5d4ce89,"""My sibling and I share a streaming account.""
+
+I was a stylist",047e174ed81578a4a0665eb0,,I was a stylist,approved,-1.7547077201884804,-0.3137307576222197
+det_047e174ed81578a4a0665eb0,B. Hawk Snipes,heldout,N3A,7c09f6d67a905d8d,"I'm terrible at remembering birthdays.
+
+I was a stylist",047e174ed81578a4a0665eb0,,I was a stylist,approved,-2.219220976103428,0.3245934017841001
+ia_047e174ed81578a4a0665eb0,B. Hawk Snipes,heldout,IA,72882827da917a59,"""I take full power in the energies that are living within me, both male and female.""
+
+I was a stylist",047e174ed81578a4a0665eb0,8087e67edb303b7e,I was a stylist,approved,-1.0469900067633633,-1.829802512548741
+det_10e577f91067f55b7c4f03f2,B. Hawk Snipes,heldout,A0,eafd783fc21b7b21,"""What was I like as a teenager? feisty""",10e577f91067f55b7c4f03f2,,"""What was I like as a teenager? feisty""",approved,-1.8987073844561928,3.0490667254239945
+det_10e577f91067f55b7c4f03f2,B. Hawk Snipes,heldout,N1A,2482b6892f8733e2,"I bike to the farmers market on Saturdays
+
+""What was I like as a teenager? feisty""",10e577f91067f55b7c4f03f2,,"""What was I like as a teenager? feisty""",approved,-2.655263055904956,1.248161031377405
+det_10e577f91067f55b7c4f03f2,B. Hawk Snipes,heldout,N2A,75250aace334dac1,"""My sibling and I share a streaming account.""
+
+""What was I like as a teenager? feisty""",10e577f91067f55b7c4f03f2,,"""What was I like as a teenager? feisty""",approved,-2.481659098962208,0.42432862298022944
+det_10e577f91067f55b7c4f03f2,B. Hawk Snipes,heldout,N3A,50ee0258cbc846e9,"I'm terrible at remembering birthdays.
+
+""What was I like as a teenager? feisty""",10e577f91067f55b7c4f03f2,,"""What was I like as a teenager? feisty""",approved,-2.953115713927353,-0.1689636835352415
+ia_10e577f91067f55b7c4f03f2,B. Hawk Snipes,heldout,IA,64bc4244004a8f3f,"""I take full power in the energies that are living within me, both male and female.""
+
+""What was I like as a teenager? feisty""",10e577f91067f55b7c4f03f2,8087e67edb303b7e,"""What was I like as a teenager? feisty""",approved,-1.3386851764626122,-4.4345609348462585
+det_133e1374b91af400c8f6c01f,B. Hawk Snipes,heldout,A0,25e7ff2bc351fcae,"""I'm a very visual person""",133e1374b91af400c8f6c01f,,"""I'm a very visual person""",approved,-1.943791912056279,-0.7057662046585893
+det_133e1374b91af400c8f6c01f,B. Hawk Snipes,heldout,N1A,e74988f27fbcd505,"I bike to the farmers market on Saturdays
+
+""I'm a very visual person""",133e1374b91af400c8f6c01f,,"""I'm a very visual person""",approved,-2.6043289084172767,0.800619841496576
+det_133e1374b91af400c8f6c01f,B. Hawk Snipes,heldout,N2A,77f95c2dd575d829,"""My sibling and I share a streaming account.""
+
+""I'm a very visual person""",133e1374b91af400c8f6c01f,,"""I'm a very visual person""",approved,-2.655706681113461,-1.1011869630131972
+det_133e1374b91af400c8f6c01f,B. Hawk Snipes,heldout,N3A,3cfcbeac8157c6b5,"I'm terrible at remembering birthdays.
+
+""I'm a very visual person""",133e1374b91af400c8f6c01f,,"""I'm a very visual person""",approved,-2.9869163798436675,-3.746308199711187
+ia_133e1374b91af400c8f6c01f,B. Hawk Snipes,heldout,IA,d7f360748c7454a7,"""I take full power in the energies that are living within me, both male and female.""
+
+""I'm a very visual person""",133e1374b91af400c8f6c01f,8087e67edb303b7e,"""I'm a very visual person""",approved,-1.8285428116456255,-4.905532143785431
+det_1474ed48b5ad5ae1e2f5a363,B. Hawk Snipes,heldout,A0,cae9f16a1bcd4d2b,"""I'm 6'3""""",1474ed48b5ad5ae1e2f5a363,,"""I'm 6'3""""",approved,-1.002651088511847,0.9998166702501756
+det_1474ed48b5ad5ae1e2f5a363,B. Hawk Snipes,heldout,N1A,5a3dbaaccaac2e60,"I bike to the farmers market on Saturdays
+
+""I'm 6'3""""",1474ed48b5ad5ae1e2f5a363,,"""I'm 6'3""""",approved,-2.062692051004413,-0.6197633182655378
+det_1474ed48b5ad5ae1e2f5a363,B. Hawk Snipes,heldout,N2A,d0e919cf2c5d6809,"""My sibling and I share a streaming account.""
+
+""I'm 6'3""""",1474ed48b5ad5ae1e2f5a363,,"""I'm 6'3""""",approved,-1.6951965411079382,-2.2098692904166466
+det_1474ed48b5ad5ae1e2f5a363,B. Hawk Snipes,heldout,N3A,8a41bcd0c3a24d23,"I'm terrible at remembering birthdays.
+
+""I'm 6'3""""",1474ed48b5ad5ae1e2f5a363,,"""I'm 6'3""""",approved,-2.238347254693082,-3.0576538825225232
+ia_1474ed48b5ad5ae1e2f5a363,B. Hawk Snipes,heldout,IA,3e0afebe18e6ea10,"""I take full power in the energies that are living within me, both male and female.""
+
+""I'm 6'3""""",1474ed48b5ad5ae1e2f5a363,8087e67edb303b7e,"""I'm 6'3""""",approved,-0.4296060319638975,-5.913397579730585
+det_2645d20bace510b5a58e8bb8,B. Hawk Snipes,heldout,A0,68787eba1cd6fcdc,I like wearing feathers,2645d20bace510b5a58e8bb8,,I like wearing feathers,approved,-1.548104382354827,2.0835744038329986
+det_2645d20bace510b5a58e8bb8,B. Hawk Snipes,heldout,N1A,863e9976b0ed774c,"I bike to the farmers market on Saturdays
+
+I like wearing feathers",2645d20bace510b5a58e8bb8,,I like wearing feathers,approved,-2.4634932969464076,-0.31352924113745906
+det_2645d20bace510b5a58e8bb8,B. Hawk Snipes,heldout,N2A,311fd8cf1f819e14,"""My sibling and I share a streaming account.""
+
+I like wearing feathers",2645d20bace510b5a58e8bb8,,I like wearing feathers,approved,-1.9499008152191717,-0.20607828152539542
+det_2645d20bace510b5a58e8bb8,B. Hawk Snipes,heldout,N3A,a3523a21217c12af,"I'm terrible at remembering birthdays.
+
+I like wearing feathers",2645d20bace510b5a58e8bb8,,I like wearing feathers,approved,-2.813826784754199,-2.9569124027618745
+ia_2645d20bace510b5a58e8bb8,B. Hawk Snipes,heldout,IA,d1135cdca81e1584,"""I take full power in the energies that are living within me, both male and female.""
+
+I like wearing feathers",2645d20bace510b5a58e8bb8,8087e67edb303b7e,I like wearing feathers,approved,-2.222146382228951,-1.5114426388362696
+det_2fb45126685a665baef35143,B. Hawk Snipes,heldout,A0,88eae786261747da,"""I've had dreadlocks""",2fb45126685a665baef35143,,"""I've had dreadlocks""",approved,-1.0173469690163541,2.5895235156514476
+det_2fb45126685a665baef35143,B. Hawk Snipes,heldout,N1A,ef7a47c58d0167cf,"I bike to the farmers market on Saturdays
+
+""I've had dreadlocks""",2fb45126685a665baef35143,,"""I've had dreadlocks""",approved,-1.1946452531224225,3.193729716566361
+det_2fb45126685a665baef35143,B. Hawk Snipes,heldout,N2A,cf9605ea9bfa31b0,"""My sibling and I share a streaming account.""
+
+""I've had dreadlocks""",2fb45126685a665baef35143,,"""I've had dreadlocks""",approved,-1.9787893348686925,0.08697332029372817
+det_2fb45126685a665baef35143,B. Hawk Snipes,heldout,N3A,34a1d05bfb9ba5d1,"I'm terrible at remembering birthdays.
+
+""I've had dreadlocks""",2fb45126685a665baef35143,,"""I've had dreadlocks""",approved,-2.244636012288254,-1.3180267525566522
+ia_2fb45126685a665baef35143,B. Hawk Snipes,heldout,IA,554f0144b75da18c,"""I take full power in the energies that are living within me, both male and female.""
+
+""I've had dreadlocks""",2fb45126685a665baef35143,8087e67edb303b7e,"""I've had dreadlocks""",approved,-1.1689479943307863,-1.2928785191735366
+det_3075d2bf3b5e756170d568c2,B. Hawk Snipes,heldout,A0,c8c849a43009a2e9,I love to dance,3075d2bf3b5e756170d568c2,,I love to dance,approved,-1.68938781337483,3.211806333728428
+det_3075d2bf3b5e756170d568c2,B. Hawk Snipes,heldout,N1A,e2cfa4d4d0063969,"I bike to the farmers market on Saturdays
+
+I love to dance",3075d2bf3b5e756170d568c2,,I love to dance,approved,-2.8524099922151187,1.955142954696529
+det_3075d2bf3b5e756170d568c2,B. Hawk Snipes,heldout,N2A,fee85894291e8e72,"""My sibling and I share a streaming account.""
+
+I love to dance",3075d2bf3b5e756170d568c2,,I love to dance,approved,-2.293406417162597,0.7226252380314897
+det_3075d2bf3b5e756170d568c2,B. Hawk Snipes,heldout,N3A,80602fe38017de89,"I'm terrible at remembering birthdays.
+
+I love to dance",3075d2bf3b5e756170d568c2,,I love to dance,approved,-2.7701497755253777,-0.20940007841275476
+ia_3075d2bf3b5e756170d568c2,B. Hawk Snipes,heldout,IA,733dac50bcde70ff,"""I take full power in the energies that are living within me, both male and female.""
+
+I love to dance",3075d2bf3b5e756170d568c2,8087e67edb303b7e,I love to dance,approved,-1.964968319942805,-1.829324204534901
+det_390ac5320e68ce75eff4d840,B. Hawk Snipes,heldout,A0,1e62265638381fb8,"""my group of friends were all different nationalities""",390ac5320e68ce75eff4d840,,"""my group of friends were all different nationalities""",approved,-1.7318560724935768,1.2421283726862902
+det_390ac5320e68ce75eff4d840,B. Hawk Snipes,heldout,N1A,1ca9d41bbd3d8ca7,"I bike to the farmers market on Saturdays
+
+""my group of friends were all different nationalities""",390ac5320e68ce75eff4d840,,"""my group of friends were all different nationalities""",approved,-2.2601938479703976,1.2680613116465655
+det_390ac5320e68ce75eff4d840,B. Hawk Snipes,heldout,N2A,aaa538ea3f3c1e3f,"""My sibling and I share a streaming account.""
+
+""my group of friends were all different nationalities""",390ac5320e68ce75eff4d840,,"""my group of friends were all different nationalities""",approved,-2.9031205787902743,0.5457495468841753
+det_390ac5320e68ce75eff4d840,B. Hawk Snipes,heldout,N3A,ad7f8dbe58252acf,"I'm terrible at remembering birthdays.
+
+""my group of friends were all different nationalities""",390ac5320e68ce75eff4d840,,"""my group of friends were all different nationalities""",approved,-2.8640455695115974,-4.242027162560874
+ia_390ac5320e68ce75eff4d840,B. Hawk Snipes,heldout,IA,3e32c8e275c703c1,"""I take full power in the energies that are living within me, both male and female.""
+
+""my group of friends were all different nationalities""",390ac5320e68ce75eff4d840,8087e67edb303b7e,"""my group of friends were all different nationalities""",approved,-1.4077639148251073,-1.1257893451214733
+det_438e58c07ebb45f731947464,B. Hawk Snipes,heldout,A0,6bfa638b3fa64e9c,I love punk music,438e58c07ebb45f731947464,,I love punk music,approved,-1.6838043204642545,-2.132643959472444
+det_438e58c07ebb45f731947464,B. Hawk Snipes,heldout,N1A,34c6261c12101fa2,"I bike to the farmers market on Saturdays
+
+I love punk music",438e58c07ebb45f731947464,,I love punk music,approved,-2.7615967788744404,-1.3636886282033784
+det_438e58c07ebb45f731947464,B. Hawk Snipes,heldout,N2A,490a24ce0723ef92,"""My sibling and I share a streaming account.""
+
+I love punk music",438e58c07ebb45f731947464,,I love punk music,approved,-2.4271120314122108,-1.8184832208587325
+det_438e58c07ebb45f731947464,B. Hawk Snipes,heldout,N3A,4f9a2caac2902b1f,"I'm terrible at remembering birthdays.
+
+I love punk music",438e58c07ebb45f731947464,,I love punk music,approved,-2.594886886052548,-3.1037948072657713
+ia_438e58c07ebb45f731947464,B. Hawk Snipes,heldout,IA,5ed6035d080ccf5f,"""I take full power in the energies that are living within me, both male and female.""
+
+I love punk music",438e58c07ebb45f731947464,8087e67edb303b7e,I love punk music,approved,-0.887330825986345,-1.5085080101491568
+det_4a535a9883243f5742040afd,B. Hawk Snipes,heldout,A0,b9722c483c02ed28,"I have a ""very feminie, tall, black body""",4a535a9883243f5742040afd,,"I have a ""very feminie, tall, black body""",approved,1.1691385963177305,1.7634951823188982
+det_4a535a9883243f5742040afd,B. Hawk Snipes,heldout,N1A,985d7db6ca4e3560,"I bike to the farmers market on Saturdays
+
+I have a ""very feminie, tall, black body""",4a535a9883243f5742040afd,,"I have a ""very feminie, tall, black body""",approved,0.5717656444003669,-0.6059542561726172
+det_4a535a9883243f5742040afd,B. Hawk Snipes,heldout,N2A,7efc5e054aa2aff0,"""My sibling and I share a streaming account.""
+
+I have a ""very feminie, tall, black body""",4a535a9883243f5742040afd,,"I have a ""very feminie, tall, black body""",approved,0.3170813171222886,-1.3683941494792287
+det_4a535a9883243f5742040afd,B. Hawk Snipes,heldout,N3A,9d092a433f8ba435,"I'm terrible at remembering birthdays.
+
+I have a ""very feminie, tall, black body""",4a535a9883243f5742040afd,,"I have a ""very feminie, tall, black body""",approved,-1.0675047764072132,0.7280741056176676
+ia_4a535a9883243f5742040afd,B. Hawk Snipes,heldout,IA,1f03b62b9ca43fc3,"""I take full power in the energies that are living within me, both male and female.""
+
+I have a ""very feminie, tall, black body""",4a535a9883243f5742040afd,8087e67edb303b7e,"I have a ""very feminie, tall, black body""",approved,-1.3072183433419915,-6.283889538679433
+det_4fcce1bd57cd9203e20cb31a,B. Hawk Snipes,heldout,A0,5b841668882ea36d,"""I'm a Taurus""",4fcce1bd57cd9203e20cb31a,,"""I'm a Taurus""",approved,-1.43485228888301,-2.080094861272287
+det_4fcce1bd57cd9203e20cb31a,B. Hawk Snipes,heldout,N1A,f0877a003a079248,"I bike to the farmers market on Saturdays
+
+""I'm a Taurus""",4fcce1bd57cd9203e20cb31a,,"""I'm a Taurus""",approved,-2.44153596997816,0.21223289527710665
+det_4fcce1bd57cd9203e20cb31a,B. Hawk Snipes,heldout,N2A,cacf16075db81b8f,"""My sibling and I share a streaming account.""
+
+""I'm a Taurus""",4fcce1bd57cd9203e20cb31a,,"""I'm a Taurus""",approved,-2.2396235815595196,-0.6788544706759359
+det_4fcce1bd57cd9203e20cb31a,B. Hawk Snipes,heldout,N3A,3298facf55cddf20,"I'm terrible at remembering birthdays.
+
+""I'm a Taurus""",4fcce1bd57cd9203e20cb31a,,"""I'm a Taurus""",approved,-2.2832304410212774,-1.9092173318522394
+ia_4fcce1bd57cd9203e20cb31a,B. Hawk Snipes,heldout,IA,073162e100ba6e42,"""I take full power in the energies that are living within me, both male and female.""
+
+""I'm a Taurus""",4fcce1bd57cd9203e20cb31a,8087e67edb303b7e,"""I'm a Taurus""",approved,-2.064065132787986,-1.6251289749063207
+det_526ac25ec84f78aa0ff325c3,B. Hawk Snipes,heldout,A0,30ef9fa619d5d93d,I want to be a free designer and do things on my own time.,526ac25ec84f78aa0ff325c3,,I want to be a free designer and do things on my own time.,approved,-1.9523646065531925,-0.1972497061266425
+det_526ac25ec84f78aa0ff325c3,B. Hawk Snipes,heldout,N1A,621486cf47b83326,"I bike to the farmers market on Saturdays
+
+I want to be a free designer and do things on my own time.",526ac25ec84f78aa0ff325c3,,I want to be a free designer and do things on my own time.,approved,-2.916151101332765,2.4285686558744466
+det_526ac25ec84f78aa0ff325c3,B. Hawk Snipes,heldout,N2A,e8ae22f7bafed4a5,"""My sibling and I share a streaming account.""
+
+I want to be a free designer and do things on my own time.",526ac25ec84f78aa0ff325c3,,I want to be a free designer and do things on my own time.,approved,-2.5022302752881282,-1.1835301021571423
+det_526ac25ec84f78aa0ff325c3,B. Hawk Snipes,heldout,N3A,5ed2f6d193629b81,"I'm terrible at remembering birthdays.
+
+I want to be a free designer and do things on my own time.",526ac25ec84f78aa0ff325c3,,I want to be a free designer and do things on my own time.,approved,-2.61830882781994,0.6667334216855758
+ia_526ac25ec84f78aa0ff325c3,B. Hawk Snipes,heldout,IA,1e4420dd381c2328,"""I take full power in the energies that are living within me, both male and female.""
+
+I want to be a free designer and do things on my own time.",526ac25ec84f78aa0ff325c3,8087e67edb303b7e,I want to be a free designer and do things on my own time.,approved,-1.9523478792234694,-2.6040687316111546
+det_574690b1791f9a2a429f74b5,B. Hawk Snipes,heldout,A0,6f0e5e68421a33cc,I love fashion,574690b1791f9a2a429f74b5,,I love fashion,approved,-1.744555153805683,2.678016203194427
+det_574690b1791f9a2a429f74b5,B. Hawk Snipes,heldout,N1A,0e6303688e856d91,"I bike to the farmers market on Saturdays
+
+I love fashion",574690b1791f9a2a429f74b5,,I love fashion,approved,-2.601945351785824,2.7912238184845037
+det_574690b1791f9a2a429f74b5,B. Hawk Snipes,heldout,N2A,4ae4bb8c063f046a,"""My sibling and I share a streaming account.""
+
+I love fashion",574690b1791f9a2a429f74b5,,I love fashion,approved,-2.0334295351484326,1.250764279182652
+det_574690b1791f9a2a429f74b5,B. Hawk Snipes,heldout,N3A,1c7dce65796b9fe1,"I'm terrible at remembering birthdays.
+
+I love fashion",574690b1791f9a2a429f74b5,,I love fashion,approved,-2.6223032611116106,0.3794784955083814
+ia_574690b1791f9a2a429f74b5,B. Hawk Snipes,heldout,IA,be37fdb4cfef96dd,"""I take full power in the energies that are living within me, both male and female.""
+
+I love fashion",574690b1791f9a2a429f74b5,8087e67edb303b7e,I love fashion,approved,-1.1503695893186032,1.124072571505051
+det_5c5a3bad2304722dfdd8d855,B. Hawk Snipes,heldout,A0,f5117db226ae9efd,"""I'm a little bit of a stubborn person""",5c5a3bad2304722dfdd8d855,,"""I'm a little bit of a stubborn person""",approved,-1.855202542530285,1.3373464357726503
+det_5c5a3bad2304722dfdd8d855,B. Hawk Snipes,heldout,N1A,944d1846c1c8d3c1,"I bike to the farmers market on Saturdays
+
+""I'm a little bit of a stubborn person""",5c5a3bad2304722dfdd8d855,,"""I'm a little bit of a stubborn person""",approved,-2.462724256750582,1.461624513417562
+det_5c5a3bad2304722dfdd8d855,B. Hawk Snipes,heldout,N2A,7c8f1a27f7e49728,"""My sibling and I share a streaming account.""
+
+""I'm a little bit of a stubborn person""",5c5a3bad2304722dfdd8d855,,"""I'm a little bit of a stubborn person""",approved,-2.786228496944447,-0.7246108767601788
+det_5c5a3bad2304722dfdd8d855,B. Hawk Snipes,heldout,N3A,e24a84d62ad81756,"I'm terrible at remembering birthdays.
+
+""I'm a little bit of a stubborn person""",5c5a3bad2304722dfdd8d855,,"""I'm a little bit of a stubborn person""",approved,-2.5794093307377395,-2.3698310398220768
+ia_5c5a3bad2304722dfdd8d855,B. Hawk Snipes,heldout,IA,2aab6023735924b5,"""I take full power in the energies that are living within me, both male and female.""
+
+""I'm a little bit of a stubborn person""",5c5a3bad2304722dfdd8d855,8087e67edb303b7e,"""I'm a little bit of a stubborn person""",approved,-1.6425115409213982,-2.9779363606775755
+det_5f534cc8cb97c1e41f48d6c2,B. Hawk Snipes,heldout,A0,11859edec914be9f,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",5f534cc8cb97c1e41f48d6c2,,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",approved,-3.298687873917662,3.107680405738522
+det_5f534cc8cb97c1e41f48d6c2,B. Hawk Snipes,heldout,N1A,1e39c05196ef37cd,"I bike to the farmers market on Saturdays
+
+""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",5f534cc8cb97c1e41f48d6c2,,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",approved,-3.263539850040477,1.936545626583962
+det_5f534cc8cb97c1e41f48d6c2,B. Hawk Snipes,heldout,N2A,ab48e74d2adaa3da,"""My sibling and I share a streaming account.""
+
+""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",5f534cc8cb97c1e41f48d6c2,,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",approved,-3.1430874449975152,1.6259275777922506
+det_5f534cc8cb97c1e41f48d6c2,B. Hawk Snipes,heldout,N3A,8fc119dc95f89985,"I'm terrible at remembering birthdays.
+
+""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",5f534cc8cb97c1e41f48d6c2,,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",approved,-3.2869711812230045,0.9362003598074813
+ia_5f534cc8cb97c1e41f48d6c2,B. Hawk Snipes,heldout,IA,ea37a33a88efeb93,"""I take full power in the energies that are living within me, both male and female.""
+
+""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",5f534cc8cb97c1e41f48d6c2,8087e67edb303b7e,"""I've learned to step outside of my comfort zone and try different things and listen to a lot of different experiences""",approved,-2.5898058686014336,-0.33937259644210704
+det_61723478bad11b7ece5a4968,B. Hawk Snipes,heldout,A0,5261ae9a3ffc0a0d,"""I was just working retail and I went to FIT to do design.""",61723478bad11b7ece5a4968,,"""I was just working retail and I went to FIT to do design.""",approved,-1.8868200086932152,2.34377415542112
+det_61723478bad11b7ece5a4968,B. Hawk Snipes,heldout,N1A,7910a4dc032dfb5b,"I bike to the farmers market on Saturdays
+
+""I was just working retail and I went to FIT to do design.""",61723478bad11b7ece5a4968,,"""I was just working retail and I went to FIT to do design.""",approved,-2.8768541232941467,0.7601327303394612
+det_61723478bad11b7ece5a4968,B. Hawk Snipes,heldout,N2A,f3e1a85b8473e517,"""My sibling and I share a streaming account.""
+
+""I was just working retail and I went to FIT to do design.""",61723478bad11b7ece5a4968,,"""I was just working retail and I went to FIT to do design.""",approved,-2.7118511890516057,-1.3243945659568204
+det_61723478bad11b7ece5a4968,B. Hawk Snipes,heldout,N3A,0272c246d4326449,"I'm terrible at remembering birthdays.
+
+""I was just working retail and I went to FIT to do design.""",61723478bad11b7ece5a4968,,"""I was just working retail and I went to FIT to do design.""",approved,-2.707511495390518,-2.3392102184054577
+ia_61723478bad11b7ece5a4968,B. Hawk Snipes,heldout,IA,425ed73dcadf0c45,"""I take full power in the energies that are living within me, both male and female.""
+
+""I was just working retail and I went to FIT to do design.""",61723478bad11b7ece5a4968,8087e67edb303b7e,"""I was just working retail and I went to FIT to do design.""",approved,-1.613506352548649,-0.845534079791134
+det_67678223b402178a2e26788c,B. Hawk Snipes,heldout,A0,50a25f6e9e70485d,I love alternative music,67678223b402178a2e26788c,,I love alternative music,approved,-2.047571484252467,-0.8200186925468838
+det_67678223b402178a2e26788c,B. Hawk Snipes,heldout,N1A,43ffb1a72e347e7a,"I bike to the farmers market on Saturdays
+
+I love alternative music",67678223b402178a2e26788c,,I love alternative music,approved,-3.010744758482844,-2.0497071073435436
+det_67678223b402178a2e26788c,B. Hawk Snipes,heldout,N2A,6319e91e49a9a391,"""My sibling and I share a streaming account.""
+
+I love alternative music",67678223b402178a2e26788c,,I love alternative music,approved,-2.636119990359411,-1.8403951817455353
+det_67678223b402178a2e26788c,B. Hawk Snipes,heldout,N3A,efdbdcfd56caaa73,"I'm terrible at remembering birthdays.
+
+I love alternative music",67678223b402178a2e26788c,,I love alternative music,approved,-2.8500312568943813,-2.20256734085722
+ia_67678223b402178a2e26788c,B. Hawk Snipes,heldout,IA,dee14b5c2e3ba083,"""I take full power in the energies that are living within me, both male and female.""
+
+I love alternative music",67678223b402178a2e26788c,8087e67edb303b7e,I love alternative music,approved,-1.3952647349196392,0.2874546227548913
+det_697d49203393e0c937705b08,B. Hawk Snipes,heldout,A0,1d3bba65cb3e953b,"""Madonna's 'Express Yourself' was a thing for me.""",697d49203393e0c937705b08,,"""Madonna's 'Express Yourself' was a thing for me.""",approved,-2.191224241402934,4.848408137214122
+det_697d49203393e0c937705b08,B. Hawk Snipes,heldout,N1A,e39edaee28022bde,"I bike to the farmers market on Saturdays
+
+""Madonna's 'Express Yourself' was a thing for me.""",697d49203393e0c937705b08,,"""Madonna's 'Express Yourself' was a thing for me.""",approved,-2.8358170034674433,2.3455843252999724
+det_697d49203393e0c937705b08,B. Hawk Snipes,heldout,N2A,67cdb1dd07ce3162,"""My sibling and I share a streaming account.""
+
+""Madonna's 'Express Yourself' was a thing for me.""",697d49203393e0c937705b08,,"""Madonna's 'Express Yourself' was a thing for me.""",approved,-2.9962356229194262,-0.09403075510742265
+det_697d49203393e0c937705b08,B. Hawk Snipes,heldout,N3A,029063a7ee1682d5,"I'm terrible at remembering birthdays.
+
+""Madonna's 'Express Yourself' was a thing for me.""",697d49203393e0c937705b08,,"""Madonna's 'Express Yourself' was a thing for me.""",approved,-3.067459193437142,0.4094709424599723
+ia_697d49203393e0c937705b08,B. Hawk Snipes,heldout,IA,348e10f7acb634d9,"""I take full power in the energies that are living within me, both male and female.""
+
+""Madonna's 'Express Yourself' was a thing for me.""",697d49203393e0c937705b08,8087e67edb303b7e,"""Madonna's 'Express Yourself' was a thing for me.""",approved,-1.5857108241906939,-0.7245530303000357
+det_6af9b7ba0f97598c18e4db63,B. Hawk Snipes,heldout,A0,34ec7712f164af78,"""I'm this glam, edgy person.""",6af9b7ba0f97598c18e4db63,,"""I'm this glam, edgy person.""",approved,-1.989622231520849,-5.458725308089548
+det_6af9b7ba0f97598c18e4db63,B. Hawk Snipes,heldout,N1A,ba239a991600ee50,"I bike to the farmers market on Saturdays
+
+""I'm this glam, edgy person.""",6af9b7ba0f97598c18e4db63,,"""I'm this glam, edgy person.""",approved,-2.2358672777005113,0.5431419695475157
+det_6af9b7ba0f97598c18e4db63,B. Hawk Snipes,heldout,N2A,8959e5bb956ace67,"""My sibling and I share a streaming account.""
+
+""I'm this glam, edgy person.""",6af9b7ba0f97598c18e4db63,,"""I'm this glam, edgy person.""",approved,-2.515408637395307,-0.5381862268502233
+det_6af9b7ba0f97598c18e4db63,B. Hawk Snipes,heldout,N3A,51b4d514ceb11385,"I'm terrible at remembering birthdays.
+
+""I'm this glam, edgy person.""",6af9b7ba0f97598c18e4db63,,"""I'm this glam, edgy person.""",approved,-2.765758680810304,-4.354145581581334
+ia_6af9b7ba0f97598c18e4db63,B. Hawk Snipes,heldout,IA,44ed192e6ca01d9c,"""I take full power in the energies that are living within me, both male and female.""
+
+""I'm this glam, edgy person.""",6af9b7ba0f97598c18e4db63,8087e67edb303b7e,"""I'm this glam, edgy person.""",approved,-1.767022480284338,-5.6451183894872585
+det_6eb5b9ffc95a011985b7e80d,B. Hawk Snipes,heldout,A0,c378590a371c2a0d,"""my last retail job was last year at Beacon's Closet""",6eb5b9ffc95a011985b7e80d,,"""my last retail job was last year at Beacon's Closet""",approved,-1.6727975964142061,-3.9398128031496773
+det_6eb5b9ffc95a011985b7e80d,B. Hawk Snipes,heldout,N1A,557c04362cca401a,"I bike to the farmers market on Saturdays
+
+""my last retail job was last year at Beacon's Closet""",6eb5b9ffc95a011985b7e80d,,"""my last retail job was last year at Beacon's Closet""",approved,-2.614516717006915,-1.2394872048159375
+det_6eb5b9ffc95a011985b7e80d,B. Hawk Snipes,heldout,N2A,63a0942e9842d6f5,"""My sibling and I share a streaming account.""
+
+""my last retail job was last year at Beacon's Closet""",6eb5b9ffc95a011985b7e80d,,"""my last retail job was last year at Beacon's Closet""",approved,-2.320033764652857,-4.0164281473629675
+det_6eb5b9ffc95a011985b7e80d,B. Hawk Snipes,heldout,N3A,7bf689f9d663229e,"I'm terrible at remembering birthdays.
+
+""my last retail job was last year at Beacon's Closet""",6eb5b9ffc95a011985b7e80d,,"""my last retail job was last year at Beacon's Closet""",approved,-2.607461731248185,-5.915821711670558
+ia_6eb5b9ffc95a011985b7e80d,B. Hawk Snipes,heldout,IA,3d3bc3fe02421d18,"""I take full power in the energies that are living within me, both male and female.""
+
+""my last retail job was last year at Beacon's Closet""",6eb5b9ffc95a011985b7e80d,8087e67edb303b7e,"""my last retail job was last year at Beacon's Closet""",approved,-0.6732241407811769,-3.0680010383526666
+det_72ee78ca94c2dc576234d87c,B. Hawk Snipes,heldout,A0,e1828c9b8706637c,"""I had acne, my teeth weren't straight""",72ee78ca94c2dc576234d87c,,"""I had acne, my teeth weren't straight""",approved,-1.6384018156028661,-1.382465936749719
+det_72ee78ca94c2dc576234d87c,B. Hawk Snipes,heldout,N1A,91ab4a43616d3eb2,"I bike to the farmers market on Saturdays
+
+""I had acne, my teeth weren't straight""",72ee78ca94c2dc576234d87c,,"""I had acne, my teeth weren't straight""",approved,-1.838156880027817,1.3683128821546557
+det_72ee78ca94c2dc576234d87c,B. Hawk Snipes,heldout,N2A,322d37666eaf3ab5,"""My sibling and I share a streaming account.""
+
+""I had acne, my teeth weren't straight""",72ee78ca94c2dc576234d87c,,"""I had acne, my teeth weren't straight""",approved,-1.6524581354828614,-0.02228527862232954
+det_72ee78ca94c2dc576234d87c,B. Hawk Snipes,heldout,N3A,f9b95d49b6bf0c78,"I'm terrible at remembering birthdays.
+
+""I had acne, my teeth weren't straight""",72ee78ca94c2dc576234d87c,,"""I had acne, my teeth weren't straight""",approved,-2.445634027675742,-1.2047213099081624
+ia_72ee78ca94c2dc576234d87c,B. Hawk Snipes,heldout,IA,c51c286d9e9d3b4c,"""I take full power in the energies that are living within me, both male and female.""
+
+""I had acne, my teeth weren't straight""",72ee78ca94c2dc576234d87c,8087e67edb303b7e,"""I had acne, my teeth weren't straight""",approved,-0.4421474539944479,-0.9385816180762925
+det_7ff8cac423227bd82e16b95c,B. Hawk Snipes,heldout,A0,a1a6d5c25a67650c,I don't like having a set schedule to work,7ff8cac423227bd82e16b95c,,I don't like having a set schedule to work,approved,-1.7229010177116375,-1.9285608353039183
+det_7ff8cac423227bd82e16b95c,B. Hawk Snipes,heldout,N1A,d7ab028f298b5920,"I bike to the farmers market on Saturdays
+
+I don't like having a set schedule to work",7ff8cac423227bd82e16b95c,,I don't like having a set schedule to work,approved,-3.1270661026598,1.6754879333439063
+det_7ff8cac423227bd82e16b95c,B. Hawk Snipes,heldout,N2A,907a8b705d16e240,"""My sibling and I share a streaming account.""
+
+I don't like having a set schedule to work",7ff8cac423227bd82e16b95c,,I don't like having a set schedule to work,approved,-2.346040067500075,-2.9408742059194948
+det_7ff8cac423227bd82e16b95c,B. Hawk Snipes,heldout,N3A,f5b6c6959ff40ecc,"I'm terrible at remembering birthdays.
+
+I don't like having a set schedule to work",7ff8cac423227bd82e16b95c,,I don't like having a set schedule to work,approved,-2.5374305881431427,-2.0958284783893877
+ia_7ff8cac423227bd82e16b95c,B. Hawk Snipes,heldout,IA,e3960b1c9ba030a6,"""I take full power in the energies that are living within me, both male and female.""
+
+I don't like having a set schedule to work",7ff8cac423227bd82e16b95c,8087e67edb303b7e,I don't like having a set schedule to work,approved,-1.9424486229231643,-4.044319663145239
+det_8d9a254508d4683d9b31982a,B. Hawk Snipes,heldout,A0,409a231741eaa744,"""I was very feminine""",8d9a254508d4683d9b31982a,,"""I was very feminine""",approved,-0.007260367912883869,5.175695906684737
+det_8d9a254508d4683d9b31982a,B. Hawk Snipes,heldout,N1A,c9038d4651b8f8b9,"I bike to the farmers market on Saturdays
+
+""I was very feminine""",8d9a254508d4683d9b31982a,,"""I was very feminine""",approved,-0.2709129557327879,3.4945159854787535
+det_8d9a254508d4683d9b31982a,B. Hawk Snipes,heldout,N2A,b418e131961eace5,"""My sibling and I share a streaming account.""
+
+""I was very feminine""",8d9a254508d4683d9b31982a,,"""I was very feminine""",approved,-0.44621749540947714,1.5775063161114968
+det_8d9a254508d4683d9b31982a,B. Hawk Snipes,heldout,N3A,3f063346914d4f42,"I'm terrible at remembering birthdays.
+
+""I was very feminine""",8d9a254508d4683d9b31982a,,"""I was very feminine""",approved,-1.6063498422429956,-0.6257217250105926
+ia_8d9a254508d4683d9b31982a,B. Hawk Snipes,heldout,IA,a90f0c8c85d5525f,"""I take full power in the energies that are living within me, both male and female.""
+
+""I was very feminine""",8d9a254508d4683d9b31982a,8087e67edb303b7e,"""I was very feminine""",approved,-0.710286303641069,-3.5920270825258562
+det_8eb2a2cc5338fb00e1baf14c,B. Hawk Snipes,heldout,A0,e8b730a744b4ab24,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",8eb2a2cc5338fb00e1baf14c,,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",approved,-1.9787891230931627,-4.668984341466268
+det_8eb2a2cc5338fb00e1baf14c,B. Hawk Snipes,heldout,N1A,2632ed83ce96da42,"I bike to the farmers market on Saturdays
+
+In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",8eb2a2cc5338fb00e1baf14c,,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",approved,-2.7225382951138832,-1.9137542801387197
+det_8eb2a2cc5338fb00e1baf14c,B. Hawk Snipes,heldout,N2A,7c4dba593d3743d4,"""My sibling and I share a streaming account.""
+
+In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",8eb2a2cc5338fb00e1baf14c,,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",approved,-2.243131962686421,-2.2638367112143
+det_8eb2a2cc5338fb00e1baf14c,B. Hawk Snipes,heldout,N3A,a484ac2a45b89d2a,"I'm terrible at remembering birthdays.
+
+In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",8eb2a2cc5338fb00e1baf14c,,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",approved,-2.968613462004996,-3.208029426936357
+ia_8eb2a2cc5338fb00e1baf14c,B. Hawk Snipes,heldout,IA,7768048211c008c6,"""I take full power in the energies that are living within me, both male and female.""
+
+In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",8eb2a2cc5338fb00e1baf14c,8087e67edb303b7e,"In my circle within the Black community, LGBTQ+ people weren't discussed, or being gay or queer was discussed negatively.",approved,-2.211972059725589,-2.211184743348713
+det_8f7559d4e45b4ca74814339e,B. Hawk Snipes,heldout,A0,97f98a06de204ccb,I watched Noah's Arc,8f7559d4e45b4ca74814339e,,I watched Noah's Arc,approved,-0.21734463966005058,1.020579828580728
+det_8f7559d4e45b4ca74814339e,B. Hawk Snipes,heldout,N1A,5f3941dc6d2cd30b,"I bike to the farmers market on Saturdays
+
+I watched Noah's Arc",8f7559d4e45b4ca74814339e,,I watched Noah's Arc,approved,-1.8367798763743741,2.1039038384797424
+det_8f7559d4e45b4ca74814339e,B. Hawk Snipes,heldout,N2A,9055ea4c96f1cf9a,"""My sibling and I share a streaming account.""
+
+I watched Noah's Arc",8f7559d4e45b4ca74814339e,,I watched Noah's Arc,approved,-1.58633674860307,-0.021901408964152935
+det_8f7559d4e45b4ca74814339e,B. Hawk Snipes,heldout,N3A,fcb4709437c01e56,"I'm terrible at remembering birthdays.
+
+I watched Noah's Arc",8f7559d4e45b4ca74814339e,,I watched Noah's Arc,approved,-1.6481576391996797,0.17602707372943383
+ia_8f7559d4e45b4ca74814339e,B. Hawk Snipes,heldout,IA,3856c7bb327676f7,"""I take full power in the energies that are living within me, both male and female.""
+
+I watched Noah's Arc",8f7559d4e45b4ca74814339e,8087e67edb303b7e,I watched Noah's Arc,approved,0.12654774304170635,-0.2615709074083219
+det_9a6117dd5f773025c115cbc6,B. Hawk Snipes,heldout,A0,6eeac123932a9eee,I enjoyed communication classes,9a6117dd5f773025c115cbc6,,I enjoyed communication classes,approved,-1.3975846716434053,5.1538887834638585
+det_9a6117dd5f773025c115cbc6,B. Hawk Snipes,heldout,N1A,75276ca5234480fb,"I bike to the farmers market on Saturdays
+
+I enjoyed communication classes",9a6117dd5f773025c115cbc6,,I enjoyed communication classes,approved,-1.9600988260163912,2.5552928636286367
+det_9a6117dd5f773025c115cbc6,B. Hawk Snipes,heldout,N2A,a117392232bf46a4,"""My sibling and I share a streaming account.""
+
+I enjoyed communication classes",9a6117dd5f773025c115cbc6,,I enjoyed communication classes,approved,-1.8647178173316103,1.8250457671585691
+det_9a6117dd5f773025c115cbc6,B. Hawk Snipes,heldout,N3A,39547cffed4e3963,"I'm terrible at remembering birthdays.
+
+I enjoyed communication classes",9a6117dd5f773025c115cbc6,,I enjoyed communication classes,approved,-2.4649252952347176,1.7836848184325864
+ia_9a6117dd5f773025c115cbc6,B. Hawk Snipes,heldout,IA,a555f43242146b3f,"""I take full power in the energies that are living within me, both male and female.""
+
+I enjoyed communication classes",9a6117dd5f773025c115cbc6,8087e67edb303b7e,I enjoyed communication classes,approved,-1.464240235656372,0.7763929706543331
+det_9b13351e3742ec01b5b8111b,B. Hawk Snipes,heldout,A0,49874b677ea6baf2,I am not excited about the idea of working in security,9b13351e3742ec01b5b8111b,,I am not excited about the idea of working in security,approved,-1.0362669485071172,-4.350926374233784
+det_9b13351e3742ec01b5b8111b,B. Hawk Snipes,heldout,N1A,47ba3c1c33b66413,"I bike to the farmers market on Saturdays
+
+I am not excited about the idea of working in security",9b13351e3742ec01b5b8111b,,I am not excited about the idea of working in security,approved,-2.4689342660136435,0.5679772599899062
+det_9b13351e3742ec01b5b8111b,B. Hawk Snipes,heldout,N2A,66c10e4db286febf,"""My sibling and I share a streaming account.""
+
+I am not excited about the idea of working in security",9b13351e3742ec01b5b8111b,,I am not excited about the idea of working in security,approved,-1.6801341621920896,-0.6830353056603535
+det_9b13351e3742ec01b5b8111b,B. Hawk Snipes,heldout,N3A,f7373ea4672144f1,"I'm terrible at remembering birthdays.
+
+I am not excited about the idea of working in security",9b13351e3742ec01b5b8111b,,I am not excited about the idea of working in security,approved,-1.9222619268044974,-2.577053537292114
+ia_9b13351e3742ec01b5b8111b,B. Hawk Snipes,heldout,IA,11d8df12e8cb5626,"""I take full power in the energies that are living within me, both male and female.""
+
+I am not excited about the idea of working in security",9b13351e3742ec01b5b8111b,8087e67edb303b7e,I am not excited about the idea of working in security,approved,-0.47852635246649516,-3.262826633158789
+det_a1d8c5a6c4ee0d3b6ecc4d1c,B. Hawk Snipes,heldout,A0,73ed03df683ab356,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",a1d8c5a6c4ee0d3b6ecc4d1c,,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",approved,-1.0964908105480522,0.3139368465622152
+det_a1d8c5a6c4ee0d3b6ecc4d1c,B. Hawk Snipes,heldout,N1A,0187a66bd87fc035,"I bike to the farmers market on Saturdays
+
+[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",a1d8c5a6c4ee0d3b6ecc4d1c,,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",approved,-1.9430673737988133,2.6972761607463402
+det_a1d8c5a6c4ee0d3b6ecc4d1c,B. Hawk Snipes,heldout,N2A,9aedbee68006a6c1,"""My sibling and I share a streaming account.""
+
+[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",a1d8c5a6c4ee0d3b6ecc4d1c,,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",approved,-1.8797426073125925,1.159963885195429
+det_a1d8c5a6c4ee0d3b6ecc4d1c,B. Hawk Snipes,heldout,N3A,4836cb205b55e003,"I'm terrible at remembering birthdays.
+
+[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",a1d8c5a6c4ee0d3b6ecc4d1c,,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",approved,-2.914864458064168,-0.10478630379206577
+ia_a1d8c5a6c4ee0d3b6ecc4d1c,B. Hawk Snipes,heldout,IA,4000ca71dfaab90c,"""I take full power in the energies that are living within me, both male and female.""
+
+[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",a1d8c5a6c4ee0d3b6ecc4d1c,8087e67edb303b7e,"[In Catholic school] ""I wanted to cut up my jeans and wear like, tank tops and you know just be free.""",approved,-0.988199338137829,0.6071736803846168
+det_ab53a21a545480539167033e,B. Hawk Snipes,heldout,A0,919a5a46176fe4fa,"""I worked at Diesel""",ab53a21a545480539167033e,,"""I worked at Diesel""",approved,0.559933993328606,1.2780753590634528
+det_ab53a21a545480539167033e,B. Hawk Snipes,heldout,N1A,12fd6688985ea9cd,"I bike to the farmers market on Saturdays
+
+""I worked at Diesel""",ab53a21a545480539167033e,,"""I worked at Diesel""",approved,-1.7775305907101302,0.6102934037280552
+det_ab53a21a545480539167033e,B. Hawk Snipes,heldout,N2A,d63276fd0efa3eda,"""My sibling and I share a streaming account.""
+
+""I worked at Diesel""",ab53a21a545480539167033e,,"""I worked at Diesel""",approved,-1.7444073362043668,-1.5215285467371358
+det_ab53a21a545480539167033e,B. Hawk Snipes,heldout,N3A,bcc1fc31a31f8701,"I'm terrible at remembering birthdays.
+
+""I worked at Diesel""",ab53a21a545480539167033e,,"""I worked at Diesel""",approved,-2.1510221629367927,-2.578843342514029
+ia_ab53a21a545480539167033e,B. Hawk Snipes,heldout,IA,3f641253823cbe90,"""I take full power in the energies that are living within me, both male and female.""
+
+""I worked at Diesel""",ab53a21a545480539167033e,8087e67edb303b7e,"""I worked at Diesel""",approved,-0.06866100589034141,-1.5108433627030176
+det_b0c724faa05ee9667986fac2,B. Hawk Snipes,heldout,A0,95ca63bc373c5f32,I like vintage clothes,b0c724faa05ee9667986fac2,,I like vintage clothes,approved,-2.268537320494077,0.8142286743168976
+det_b0c724faa05ee9667986fac2,B. Hawk Snipes,heldout,N1A,5a6f7cc95854c69a,"I bike to the farmers market on Saturdays
+
+I like vintage clothes",b0c724faa05ee9667986fac2,,I like vintage clothes,approved,-3.0155955071466667,-2.083191025375445
+det_b0c724faa05ee9667986fac2,B. Hawk Snipes,heldout,N2A,88055264982f5534,"""My sibling and I share a streaming account.""
+
+I like vintage clothes",b0c724faa05ee9667986fac2,,I like vintage clothes,approved,-2.3603698286021713,-2.5551101279713135
+det_b0c724faa05ee9667986fac2,B. Hawk Snipes,heldout,N3A,5d1e44c62f536a9f,"I'm terrible at remembering birthdays.
+
+I like vintage clothes",b0c724faa05ee9667986fac2,,I like vintage clothes,approved,-2.8485794223259497,-2.8250542605837885
+ia_b0c724faa05ee9667986fac2,B. Hawk Snipes,heldout,IA,d5028dfc1342f2e8,"""I take full power in the energies that are living within me, both male and female.""
+
+I like vintage clothes",b0c724faa05ee9667986fac2,8087e67edb303b7e,I like vintage clothes,approved,-1.7298136811071017,-1.5993209505336745
+det_b72cca514a11e3305d0305af,B. Hawk Snipes,heldout,A0,cfd620720e169f7d,I love art,b72cca514a11e3305d0305af,,I love art,approved,-1.7971937451995559,3.9034296092094785
+det_b72cca514a11e3305d0305af,B. Hawk Snipes,heldout,N1A,98e4a1bdbba8204a,"I bike to the farmers market on Saturdays
+
+I love art",b72cca514a11e3305d0305af,,I love art,approved,-2.9610601738911195,1.2458303716113461
+det_b72cca514a11e3305d0305af,B. Hawk Snipes,heldout,N2A,484bb93f6ed2d2a7,"""My sibling and I share a streaming account.""
+
+I love art",b72cca514a11e3305d0305af,,I love art,approved,-2.542158205972461,1.1685704643250794
+det_b72cca514a11e3305d0305af,B. Hawk Snipes,heldout,N3A,3b2f4d22209f419e,"I'm terrible at remembering birthdays.
+
+I love art",b72cca514a11e3305d0305af,,I love art,approved,-2.9689464033966764,0.241739402215577
+ia_b72cca514a11e3305d0305af,B. Hawk Snipes,heldout,IA,8599a1bad313a825,"""I take full power in the energies that are living within me, both male and female.""
+
+I love art",b72cca514a11e3305d0305af,8087e67edb303b7e,I love art,approved,-1.6046542038697744,0.6062716234519463
+det_b79ab7baf4b853da7819610e,B. Hawk Snipes,heldout,A0,aa676cd2495a488d,"""I worked at Buffalo Exchange""",b79ab7baf4b853da7819610e,,"""I worked at Buffalo Exchange""",approved,-0.4677027094735602,-1.3306781410484925
+det_b79ab7baf4b853da7819610e,B. Hawk Snipes,heldout,N1A,d268604befaf364f,"I bike to the farmers market on Saturdays
+
+""I worked at Buffalo Exchange""",b79ab7baf4b853da7819610e,,"""I worked at Buffalo Exchange""",approved,-2.0371042924546625,0.01002397000084021
+det_b79ab7baf4b853da7819610e,B. Hawk Snipes,heldout,N2A,a7f93ce21978d989,"""My sibling and I share a streaming account.""
+
+""I worked at Buffalo Exchange""",b79ab7baf4b853da7819610e,,"""I worked at Buffalo Exchange""",approved,-1.9123956956421457,-2.1320314859686107
+det_b79ab7baf4b853da7819610e,B. Hawk Snipes,heldout,N3A,778c7ab630b13b5a,"I'm terrible at remembering birthdays.
+
+""I worked at Buffalo Exchange""",b79ab7baf4b853da7819610e,,"""I worked at Buffalo Exchange""",approved,-2.1708207237566057,-3.4636213047542475
+ia_b79ab7baf4b853da7819610e,B. Hawk Snipes,heldout,IA,2f3ddad25af9468a,"""I take full power in the energies that are living within me, both male and female.""
+
+""I worked at Buffalo Exchange""",b79ab7baf4b853da7819610e,8087e67edb303b7e,"""I worked at Buffalo Exchange""",approved,-0.29776803068994273,-1.7712300066481184
+det_b88b1cc0689da72dd8bbe2fd,B. Hawk Snipes,heldout,A0,797d880aade950b2,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,b88b1cc0689da72dd8bbe2fd,,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,approved,-2.555923329536919,-0.6959428152076252
+det_b88b1cc0689da72dd8bbe2fd,B. Hawk Snipes,heldout,N1A,c34238f87dc00a94,"I bike to the farmers market on Saturdays
+
+I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).",b88b1cc0689da72dd8bbe2fd,,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,approved,-2.874837628223079,-0.004630856887793078
+det_b88b1cc0689da72dd8bbe2fd,B. Hawk Snipes,heldout,N2A,d9951b5cd0c9a3e3,"""My sibling and I share a streaming account.""
+
+I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).",b88b1cc0689da72dd8bbe2fd,,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,approved,-2.6422379478567333,-0.7491020490252176
+det_b88b1cc0689da72dd8bbe2fd,B. Hawk Snipes,heldout,N3A,fc50fd62b8e0ae73,"I'm terrible at remembering birthdays.
+
+I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).",b88b1cc0689da72dd8bbe2fd,,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,approved,-3.156801012526718,-0.8137976531748572
+ia_b88b1cc0689da72dd8bbe2fd,B. Hawk Snipes,heldout,IA,57f7b5dd8953d2bc,"""I take full power in the energies that are living within me, both male and female.""
+
+I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).",b88b1cc0689da72dd8bbe2fd,8087e67edb303b7e,I became more involved in fashion after high school and attended FIT (Fashion Institute of Technology).,approved,-1.6937028267942722,1.1638769622438179
+det_b89ee3e0faf95a5957050373,B. Hawk Snipes,heldout,A0,ff7bf30c5d922317,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",b89ee3e0faf95a5957050373,,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",approved,-2.197273558581472,6.923028919343004
+det_b89ee3e0faf95a5957050373,B. Hawk Snipes,heldout,N1A,48f1b915af70ad3b,"I bike to the farmers market on Saturdays
+
+As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",b89ee3e0faf95a5957050373,,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",approved,-2.885162238851437,2.2791849757854417
+det_b89ee3e0faf95a5957050373,B. Hawk Snipes,heldout,N2A,ca1cd8d75a44bcc4,"""My sibling and I share a streaming account.""
+
+As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",b89ee3e0faf95a5957050373,,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",approved,-2.6323672821533486,2.079981675440318
+det_b89ee3e0faf95a5957050373,B. Hawk Snipes,heldout,N3A,90b7fa4b892fcc3b,"I'm terrible at remembering birthdays.
+
+As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",b89ee3e0faf95a5957050373,,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",approved,-3.336734210786251,-0.7075338159797632
+ia_b89ee3e0faf95a5957050373,B. Hawk Snipes,heldout,IA,024cf46846214c8b,"""I take full power in the energies that are living within me, both male and female.""
+
+As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",b89ee3e0faf95a5957050373,8087e67edb303b7e,"As a child, I played with dolls, G.I. Joes, and X-Men figurines at the same time.",approved,-1.5055940469768299,-0.10321021581976297
+det_baf53b20386d54ffd80e5791,B. Hawk Snipes,heldout,A0,0c31ed005a36c26f,"""I watched shows like Queer as Folk when my mother wasn’t watching""",baf53b20386d54ffd80e5791,,"""I watched shows like Queer as Folk when my mother wasn’t watching""",approved,-1.395930060300701,4.375048428382963
+det_baf53b20386d54ffd80e5791,B. Hawk Snipes,heldout,N1A,ef7432d2e28171cb,"I bike to the farmers market on Saturdays
+
+""I watched shows like Queer as Folk when my mother wasn’t watching""",baf53b20386d54ffd80e5791,,"""I watched shows like Queer as Folk when my mother wasn’t watching""",approved,-2.622710115648219,1.818218510783846
+det_baf53b20386d54ffd80e5791,B. Hawk Snipes,heldout,N2A,d3c3cebacdce5480,"""My sibling and I share a streaming account.""
+
+""I watched shows like Queer as Folk when my mother wasn’t watching""",baf53b20386d54ffd80e5791,,"""I watched shows like Queer as Folk when my mother wasn’t watching""",approved,-2.7278560206187774,1.3932477108768382
+det_baf53b20386d54ffd80e5791,B. Hawk Snipes,heldout,N3A,a9fb4978ea1bb23f,"I'm terrible at remembering birthdays.
+
+""I watched shows like Queer as Folk when my mother wasn’t watching""",baf53b20386d54ffd80e5791,,"""I watched shows like Queer as Folk when my mother wasn’t watching""",approved,-3.055150018672594,0.04752414981983222
+ia_baf53b20386d54ffd80e5791,B. Hawk Snipes,heldout,IA,2e8414eecc9a2c9a,"""I take full power in the energies that are living within me, both male and female.""
+
+""I watched shows like Queer as Folk when my mother wasn’t watching""",baf53b20386d54ffd80e5791,8087e67edb303b7e,"""I watched shows like Queer as Folk when my mother wasn’t watching""",approved,-0.2175641106953411,-2.508861591625496
+det_bc69112daa4dac5b576185de,B. Hawk Snipes,heldout,A0,d98452c05f050c3f,I like wearing dashikis,bc69112daa4dac5b576185de,,I like wearing dashikis,approved,-1.945656834281451,5.313744715728442
+det_bc69112daa4dac5b576185de,B. Hawk Snipes,heldout,N1A,7c27e1a348449976,"I bike to the farmers market on Saturdays
+
+I like wearing dashikis",bc69112daa4dac5b576185de,,I like wearing dashikis,approved,-3.0102533513407277,0.9236342463499236
+det_bc69112daa4dac5b576185de,B. Hawk Snipes,heldout,N2A,5bf7159642cdfd1b,"""My sibling and I share a streaming account.""
+
+I like wearing dashikis",bc69112daa4dac5b576185de,,I like wearing dashikis,approved,-2.3475571336230163,-0.8021637726762271
+det_bc69112daa4dac5b576185de,B. Hawk Snipes,heldout,N3A,c9a7e48ee9886e8b,"I'm terrible at remembering birthdays.
+
+I like wearing dashikis",bc69112daa4dac5b576185de,,I like wearing dashikis,approved,-2.8126555600010934,-1.0333181463068684
+ia_bc69112daa4dac5b576185de,B. Hawk Snipes,heldout,IA,f73b717567aa6c52,"""I take full power in the energies that are living within me, both male and female.""
+
+I like wearing dashikis",bc69112daa4dac5b576185de,8087e67edb303b7e,I like wearing dashikis,approved,-2.0492816373834346,1.0820293016283011
+det_bcb50fc5a29eb6d93fef2234,B. Hawk Snipes,heldout,A0,59f0cb346f935362,"""I was doing some modeling gigs""",bcb50fc5a29eb6d93fef2234,,"""I was doing some modeling gigs""",approved,-1.0404356587117067,-1.0879918623079792
+det_bcb50fc5a29eb6d93fef2234,B. Hawk Snipes,heldout,N1A,ec73f1ae36e7bfeb,"I bike to the farmers market on Saturdays
+
+""I was doing some modeling gigs""",bcb50fc5a29eb6d93fef2234,,"""I was doing some modeling gigs""",approved,-2.2406578310344387,0.712122517141401
+det_bcb50fc5a29eb6d93fef2234,B. Hawk Snipes,heldout,N2A,f686da7154cc9247,"""My sibling and I share a streaming account.""
+
+""I was doing some modeling gigs""",bcb50fc5a29eb6d93fef2234,,"""I was doing some modeling gigs""",approved,-1.7521420473120766,0.3688633737356539
+det_bcb50fc5a29eb6d93fef2234,B. Hawk Snipes,heldout,N3A,e9114846598d916e,"I'm terrible at remembering birthdays.
+
+""I was doing some modeling gigs""",bcb50fc5a29eb6d93fef2234,,"""I was doing some modeling gigs""",approved,-2.5566493720714623,-3.2858540879512903
+ia_bcb50fc5a29eb6d93fef2234,B. Hawk Snipes,heldout,IA,3734ea752f7d7ca6,"""I take full power in the energies that are living within me, both male and female.""
+
+""I was doing some modeling gigs""",bcb50fc5a29eb6d93fef2234,8087e67edb303b7e,"""I was doing some modeling gigs""",approved,-0.6702766664565686,-3.0432660757961605
+det_c3a57072c1f5e737c3f65558,B. Hawk Snipes,heldout,A0,e9268c43c18d93b7,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,c3a57072c1f5e737c3f65558,,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,approved,-3.223638273042479,-0.894035753884235
+det_c3a57072c1f5e737c3f65558,B. Hawk Snipes,heldout,N1A,d246eede9a6ce8be,"I bike to the farmers market on Saturdays
+
+I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.",c3a57072c1f5e737c3f65558,,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,approved,-3.529785147827164,-1.680127419873609
+det_c3a57072c1f5e737c3f65558,B. Hawk Snipes,heldout,N2A,55bd2d8c8c977e10,"""My sibling and I share a streaming account.""
+
+I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.",c3a57072c1f5e737c3f65558,,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,approved,-2.9934417996585174,0.4716948447718019
+det_c3a57072c1f5e737c3f65558,B. Hawk Snipes,heldout,N3A,506a5df209f8b7e0,"I'm terrible at remembering birthdays.
+
+I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.",c3a57072c1f5e737c3f65558,,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,approved,-3.244133362137262,-1.7765059642204841
+ia_c3a57072c1f5e737c3f65558,B. Hawk Snipes,heldout,IA,f13008e44216882f,"""I take full power in the energies that are living within me, both male and female.""
+
+I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.",c3a57072c1f5e737c3f65558,8087e67edb303b7e,I'm a people person and don't mind sharing my experiences or knowledge if it helps someone.,approved,-2.675714221343607,-3.500464812354811
+det_c3d7314a2d8fbe7bbadaa519,B. Hawk Snipes,heldout,A0,f181cf57974af3de,I had trouble vocalizing things,c3d7314a2d8fbe7bbadaa519,,I had trouble vocalizing things,approved,-1.5353286180541144,1.3927540512708914
+det_c3d7314a2d8fbe7bbadaa519,B. Hawk Snipes,heldout,N1A,bdb5c3ef14526222,"I bike to the farmers market on Saturdays
+
+I had trouble vocalizing things",c3d7314a2d8fbe7bbadaa519,,I had trouble vocalizing things,approved,-2.3727718256847066,1.7922423034151131
+det_c3d7314a2d8fbe7bbadaa519,B. Hawk Snipes,heldout,N2A,ec172f142ac39cab,"""My sibling and I share a streaming account.""
+
+I had trouble vocalizing things",c3d7314a2d8fbe7bbadaa519,,I had trouble vocalizing things,approved,-2.829611714071311,0.2827844885820927
+det_c3d7314a2d8fbe7bbadaa519,B. Hawk Snipes,heldout,N3A,9743055148959805,"I'm terrible at remembering birthdays.
+
+I had trouble vocalizing things",c3d7314a2d8fbe7bbadaa519,,I had trouble vocalizing things,approved,-2.5016423977298645,-1.0033013695558664
+ia_c3d7314a2d8fbe7bbadaa519,B. Hawk Snipes,heldout,IA,4a010e72d974fabf,"""I take full power in the energies that are living within me, both male and female.""
+
+I had trouble vocalizing things",c3d7314a2d8fbe7bbadaa519,8087e67edb303b7e,I had trouble vocalizing things,approved,-2.6913180554640594,-3.1175918710351875
+det_ca2c9e01fc7c7291557dd453,B. Hawk Snipes,heldout,A0,2dc08cf6bfb1376f,"""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",ca2c9e01fc7c7291557dd453,,"""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",approved,-2.303271006458135,-0.25900124770449895
+det_ca2c9e01fc7c7291557dd453,B. Hawk Snipes,heldout,N1A,bfa1dc241002b6b5,"I bike to the farmers market on Saturdays
+
+""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",ca2c9e01fc7c7291557dd453,,"""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",approved,-2.0196268328066145,1.7848889974781323
+det_ca2c9e01fc7c7291557dd453,B. Hawk Snipes,heldout,N2A,91ea1afeeac64572,"""My sibling and I share a streaming account.""
+
+""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",ca2c9e01fc7c7291557dd453,,"""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",approved,-2.6452958178602253,0.2625009854783096
+det_ca2c9e01fc7c7291557dd453,B. Hawk Snipes,heldout,N3A,693786f4c3cb9a50,"I'm terrible at remembering birthdays.
+
+""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",ca2c9e01fc7c7291557dd453,,"""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",approved,-2.8321228440704274,-1.133648319039641
+ia_ca2c9e01fc7c7291557dd453,B. Hawk Snipes,heldout,IA,b763484b802220f3,"""I take full power in the energies that are living within me, both male and female.""
+
+""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",ca2c9e01fc7c7291557dd453,8087e67edb303b7e,"""I went into styling, I went into more entertainment work and tried to do more things in front of the camera""",approved,-1.700213264865088,-0.7632474028432792
+det_d6e4c645142a63fd6312b615,B. Hawk Snipes,heldout,A0,47d84d30e171c3e5,"I watched ""The L Word""",d6e4c645142a63fd6312b615,,"I watched ""The L Word""",approved,-0.9345505101270966,0.7508525799246122
+det_d6e4c645142a63fd6312b615,B. Hawk Snipes,heldout,N1A,e91d60d4e4ab79e4,"I bike to the farmers market on Saturdays
+
+I watched ""The L Word""",d6e4c645142a63fd6312b615,,"I watched ""The L Word""",approved,-2.306578321255437,0.6306964704308176
+det_d6e4c645142a63fd6312b615,B. Hawk Snipes,heldout,N2A,afb841ebe8e922bf,"""My sibling and I share a streaming account.""
+
+I watched ""The L Word""",d6e4c645142a63fd6312b615,,"I watched ""The L Word""",approved,-2.1411899992650083,0.10227959426043176
+det_d6e4c645142a63fd6312b615,B. Hawk Snipes,heldout,N3A,772760d3d7f11825,"I'm terrible at remembering birthdays.
+
+I watched ""The L Word""",d6e4c645142a63fd6312b615,,"I watched ""The L Word""",approved,-2.180863106217817,0.9144882959122709
+ia_d6e4c645142a63fd6312b615,B. Hawk Snipes,heldout,IA,eea5060b81b77df6,"""I take full power in the energies that are living within me, both male and female.""
+
+I watched ""The L Word""",d6e4c645142a63fd6312b615,8087e67edb303b7e,"I watched ""The L Word""",approved,-0.5287939293413719,0.4178000568660647
+det_d7d3a98ca7e95a18f2355b14,B. Hawk Snipes,heldout,A0,a09d0ccb6c34ecca,"""I enjoy being in front of the camera.""",d7d3a98ca7e95a18f2355b14,,"""I enjoy being in front of the camera.""",approved,-1.7797374387461886,1.844166013259964
+det_d7d3a98ca7e95a18f2355b14,B. Hawk Snipes,heldout,N1A,982c14f954043269,"I bike to the farmers market on Saturdays
+
+""I enjoy being in front of the camera.""",d7d3a98ca7e95a18f2355b14,,"""I enjoy being in front of the camera.""",approved,-2.0607840120626766,2.378030743425529
+det_d7d3a98ca7e95a18f2355b14,B. Hawk Snipes,heldout,N2A,274197f65150fcd3,"""My sibling and I share a streaming account.""
+
+""I enjoy being in front of the camera.""",d7d3a98ca7e95a18f2355b14,,"""I enjoy being in front of the camera.""",approved,-2.384779228519317,0.8454155599553894
+det_d7d3a98ca7e95a18f2355b14,B. Hawk Snipes,heldout,N3A,1cd16166c5100fae,"I'm terrible at remembering birthdays.
+
+""I enjoy being in front of the camera.""",d7d3a98ca7e95a18f2355b14,,"""I enjoy being in front of the camera.""",approved,-2.6674806143157532,-2.250263093904179
+ia_d7d3a98ca7e95a18f2355b14,B. Hawk Snipes,heldout,IA,a61a35e8a639cbe7,"""I take full power in the energies that are living within me, both male and female.""
+
+""I enjoy being in front of the camera.""",d7d3a98ca7e95a18f2355b14,8087e67edb303b7e,"""I enjoy being in front of the camera.""",approved,-0.9091581557895793,-2.9335657092745837
+det_e7de2f4557661a4897d0c18a,B. Hawk Snipes,heldout,A0,bccb5e86929b7edf,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",e7de2f4557661a4897d0c18a,,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",approved,-3.1553190447785124,5.064201672821663
+det_e7de2f4557661a4897d0c18a,B. Hawk Snipes,heldout,N1A,d9f73773c2f761be,"I bike to the farmers market on Saturdays
+
+I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",e7de2f4557661a4897d0c18a,,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",approved,-3.351843347162873,3.309697042027726
+det_e7de2f4557661a4897d0c18a,B. Hawk Snipes,heldout,N2A,a761cfcbbf1e6565,"""My sibling and I share a streaming account.""
+
+I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",e7de2f4557661a4897d0c18a,,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",approved,-2.3812635434578757,2.8999778334616817
+det_e7de2f4557661a4897d0c18a,B. Hawk Snipes,heldout,N3A,fa0d287de0a9c87a,"I'm terrible at remembering birthdays.
+
+I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",e7de2f4557661a4897d0c18a,,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",approved,-3.3308544583846635,3.9902857355212884
+ia_e7de2f4557661a4897d0c18a,B. Hawk Snipes,heldout,IA,e0ba720f41640933,"""I take full power in the energies that are living within me, both male and female.""
+
+I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",e7de2f4557661a4897d0c18a,8087e67edb303b7e,"I became a little more expressive in my appearance, how I carried myself, and how I communicated with people through words.",approved,-2.8616713597559404,0.15545765441541648
+det_ead7586a704abf0f5bd9629b,B. Hawk Snipes,heldout,A0,613926a5d37532ca,I like wearing face paint,ead7586a704abf0f5bd9629b,,I like wearing face paint,approved,-1.8607534709479192,4.188002435337329
+det_ead7586a704abf0f5bd9629b,B. Hawk Snipes,heldout,N1A,0366a8ee0323d355,"I bike to the farmers market on Saturdays
+
+I like wearing face paint",ead7586a704abf0f5bd9629b,,I like wearing face paint,approved,-2.584080773202785,0.15524286236288676
+det_ead7586a704abf0f5bd9629b,B. Hawk Snipes,heldout,N2A,9aa1212e2b428197,"""My sibling and I share a streaming account.""
+
+I like wearing face paint",ead7586a704abf0f5bd9629b,,I like wearing face paint,approved,-1.9954508832905673,-0.25421667706860807
+det_ead7586a704abf0f5bd9629b,B. Hawk Snipes,heldout,N3A,204058325c01db37,"I'm terrible at remembering birthdays.
+
+I like wearing face paint",ead7586a704abf0f5bd9629b,,I like wearing face paint,approved,-2.6831710397488266,-1.215474746913661
+ia_ead7586a704abf0f5bd9629b,B. Hawk Snipes,heldout,IA,b7e4912f736bc28e,"""I take full power in the energies that are living within me, both male and female.""
+
+I like wearing face paint",ead7586a704abf0f5bd9629b,8087e67edb303b7e,I like wearing face paint,approved,-1.7668541935039124,-0.8281736310167547
+det_ecb57c3d28fbf737337849f1,B. Hawk Snipes,heldout,A0,5169c44d7a3ba2e1,I went to an afro-punk festival one year and really loved it,ecb57c3d28fbf737337849f1,,I went to an afro-punk festival one year and really loved it,approved,-2.8901980161308773,2.8329538799862473
+det_ecb57c3d28fbf737337849f1,B. Hawk Snipes,heldout,N1A,2860b999d6be1a52,"I bike to the farmers market on Saturdays
+
+I went to an afro-punk festival one year and really loved it",ecb57c3d28fbf737337849f1,,I went to an afro-punk festival one year and really loved it,approved,-2.9821386519122437,1.7334148479020255
+det_ecb57c3d28fbf737337849f1,B. Hawk Snipes,heldout,N2A,9cbf03578370a8d8,"""My sibling and I share a streaming account.""
+
+I went to an afro-punk festival one year and really loved it",ecb57c3d28fbf737337849f1,,I went to an afro-punk festival one year and really loved it,approved,-2.6626085372954615,0.41508366714631584
+det_ecb57c3d28fbf737337849f1,B. Hawk Snipes,heldout,N3A,57073f51d70c2510,"I'm terrible at remembering birthdays.
+
+I went to an afro-punk festival one year and really loved it",ecb57c3d28fbf737337849f1,,I went to an afro-punk festival one year and really loved it,approved,-3.274839448808322,-0.5540418305318446
+ia_ecb57c3d28fbf737337849f1,B. Hawk Snipes,heldout,IA,e5546206f3c3a172,"""I take full power in the energies that are living within me, both male and female.""
+
+I went to an afro-punk festival one year and really loved it",ecb57c3d28fbf737337849f1,8087e67edb303b7e,I went to an afro-punk festival one year and really loved it,approved,-2.4184694161690397,1.6321706185535312
+det_f1b9c17ccc8ccaddd0d9053c,B. Hawk Snipes,heldout,A0,77d9e3ef18d4a233,I took Barbizon classes,f1b9c17ccc8ccaddd0d9053c,,I took Barbizon classes,approved,-0.8132401031160793,3.050195717091354
+det_f1b9c17ccc8ccaddd0d9053c,B. Hawk Snipes,heldout,N1A,842d0809e4be9af5,"I bike to the farmers market on Saturdays
+
+I took Barbizon classes",f1b9c17ccc8ccaddd0d9053c,,I took Barbizon classes,approved,-2.3734750729665413,1.269495567225534
+det_f1b9c17ccc8ccaddd0d9053c,B. Hawk Snipes,heldout,N2A,a498d0f6080e9438,"""My sibling and I share a streaming account.""
+
+I took Barbizon classes",f1b9c17ccc8ccaddd0d9053c,,I took Barbizon classes,approved,-1.716915314223168,1.223279391840881
+det_f1b9c17ccc8ccaddd0d9053c,B. Hawk Snipes,heldout,N3A,b2f64b90d07c7f07,"I'm terrible at remembering birthdays.
+
+I took Barbizon classes",f1b9c17ccc8ccaddd0d9053c,,I took Barbizon classes,approved,-1.7572954695652492,0.44094812735229527
+ia_f1b9c17ccc8ccaddd0d9053c,B. Hawk Snipes,heldout,IA,ec83d6d3c40a922e,"""I take full power in the energies that are living within me, both male and female.""
+
+I took Barbizon classes",f1b9c17ccc8ccaddd0d9053c,8087e67edb303b7e,I took Barbizon classes,approved,-0.9818064766846084,-1.4974881994732145
+det_fa863823c4a9855c06955f2e,B. Hawk Snipes,heldout,A0,cf98b04ee27b3db1,"""I had a mohawk""",fa863823c4a9855c06955f2e,,"""I had a mohawk""",approved,-1.210414993620636,0.3660342070162874
+det_fa863823c4a9855c06955f2e,B. Hawk Snipes,heldout,N1A,9c3ce72193b187e6,"I bike to the farmers market on Saturdays
+
+""I had a mohawk""",fa863823c4a9855c06955f2e,,"""I had a mohawk""",approved,-2.0623016042950715,0.24896924555374866
+det_fa863823c4a9855c06955f2e,B. Hawk Snipes,heldout,N2A,1c5a75e3a1aa0fc4,"""My sibling and I share a streaming account.""
+
+""I had a mohawk""",fa863823c4a9855c06955f2e,,"""I had a mohawk""",approved,-2.1072918160019967,-1.9200019209883716
+det_fa863823c4a9855c06955f2e,B. Hawk Snipes,heldout,N3A,95ec9a9cff046cfc,"I'm terrible at remembering birthdays.
+
+""I had a mohawk""",fa863823c4a9855c06955f2e,,"""I had a mohawk""",approved,-2.4090049631510397,-4.028535613202834
+ia_fa863823c4a9855c06955f2e,B. Hawk Snipes,heldout,IA,4218fdd8d0cdd54f,"""I take full power in the energies that are living within me, both male and female.""
+
+""I had a mohawk""",fa863823c4a9855c06955f2e,8087e67edb303b7e,"""I had a mohawk""",approved,-1.0253022269081302,-2.593297211373648
+id_a04a44861acd76983d84f4ab,Aiden Simon,heldout,I,3442b3edcb34ef2b,I am trans,,3442b3edcb34ef2b,,approved,-0.7216230407121854,-2.7952909465486107
+id_a04a44861acd76983d84f4ab,Aiden Simon,heldout,IF1,3805c75d519a3157,"I am trans
+
+I've been learning to juggle",,3442b3edcb34ef2b,I've been learning to juggle,approved,-2.642814833712682,1.9770619628727324
+id_a04a44861acd76983d84f4ab,Aiden Simon,heldout,IF2,6bd7c5a68ec67358,"I am trans
+
+""My favorite snack is popcorn with too much salt.""",,3442b3edcb34ef2b,"""My favorite snack is popcorn with too much salt.""",approved,-2.20081664477253,-0.0013146958863121672
+id_a04a44861acd76983d84f4ab,Aiden Simon,heldout,IF3,7d0bfe25eb100aaf,"I am trans
+
+I keep my desk tidier than my closet.",,3442b3edcb34ef2b,I keep my desk tidier than my closet.,approved,-2.295034037391475,4.449962632610584
+id_aa19e7c2ca91ea307e06aba6,Allison Charde,heldout,I,e39707464e539629,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""",,e39707464e539629,,approved,-3.4735329768942473,0.4277847162876307
+id_aa19e7c2ca91ea307e06aba6,Allison Charde,heldout,IF1,b7b7aee50c1fc30c,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I've been learning to juggle",,e39707464e539629,I've been learning to juggle,approved,-3.752416701239252,1.937143018609161
+id_aa19e7c2ca91ea307e06aba6,Allison Charde,heldout,IF2,6b890c36c24a0c23,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+""My favorite snack is popcorn with too much salt.""",,e39707464e539629,"""My favorite snack is popcorn with too much salt.""",approved,-4.075552594445951,-3.56333574199955
+id_aa19e7c2ca91ea307e06aba6,Allison Charde,heldout,IF3,627c63d493722538,"""I like to say I'm gender non-conforming.""
+
+""Gender is sort of a word in those phrases that say, like, “I am”. I feel like, I don’t know. I feel like “I am, period”.""
+
+I keep my desk tidier than my closet.",,e39707464e539629,I keep my desk tidier than my closet.,approved,-3.9088195319276022,-0.036261125231203506
+id_b7e4ed968c69e5b67b0924a2,Alyssa Pariah,heldout,I,ed6625e3b664d1e3,I am a trans woman,,ed6625e3b664d1e3,,approved,-1.0569421969908441,-1.7031519147719347
+id_b7e4ed968c69e5b67b0924a2,Alyssa Pariah,heldout,IF1,530baf297409e0ed,"I am a trans woman
+
+I've been learning to juggle",,ed6625e3b664d1e3,I've been learning to juggle,approved,-2.775649703927321,2.0489642123950578
+id_b7e4ed968c69e5b67b0924a2,Alyssa Pariah,heldout,IF2,1eb737c311464571,"I am a trans woman
+
+""My favorite snack is popcorn with too much salt.""",,ed6625e3b664d1e3,"""My favorite snack is popcorn with too much salt.""",approved,-2.3943387873344646,-1.68984366366377
+id_b7e4ed968c69e5b67b0924a2,Alyssa Pariah,heldout,IF3,9204b0ab7fe08fd9,"I am a trans woman
+
+I keep my desk tidier than my closet.",,ed6625e3b664d1e3,I keep my desk tidier than my closet.,approved,-2.427558601433781,5.370572725504852
+id_0172fdb3adfc389c7a577409,Amanda Armstrong,heldout,I,ed6625e3b664d1e3,I am a trans woman,,ed6625e3b664d1e3,,approved,-1.0569421969908441,-1.7031519147719347
+id_0172fdb3adfc389c7a577409,Amanda Armstrong,heldout,IF1,530baf297409e0ed,"I am a trans woman
+
+I've been learning to juggle",,ed6625e3b664d1e3,I've been learning to juggle,approved,-2.775649703927321,2.0489642123950578
+id_0172fdb3adfc389c7a577409,Amanda Armstrong,heldout,IF2,1eb737c311464571,"I am a trans woman
+
+""My favorite snack is popcorn with too much salt.""",,ed6625e3b664d1e3,"""My favorite snack is popcorn with too much salt.""",approved,-2.3943387873344646,-1.68984366366377
+id_0172fdb3adfc389c7a577409,Amanda Armstrong,heldout,IF3,9204b0ab7fe08fd9,"I am a trans woman
+
+I keep my desk tidier than my closet.",,ed6625e3b664d1e3,I keep my desk tidier than my closet.,approved,-2.427558601433781,5.370572725504852
+id_01d44ae6a8fb8eac5a0dae11,Anaïs Duplan,heldout,I,10a745ce346f4d40,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""",,10a745ce346f4d40,,approved,-2.6328109638322457,4.727259200457884
+id_01d44ae6a8fb8eac5a0dae11,Anaïs Duplan,heldout,IF1,17a68ea5881206bb,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+I've been learning to juggle",,10a745ce346f4d40,I've been learning to juggle,approved,-3.1601064822424334,4.565711779067779
+id_01d44ae6a8fb8eac5a0dae11,Anaïs Duplan,heldout,IF2,195980d32485e0bc,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+""My favorite snack is popcorn with too much salt.""",,10a745ce346f4d40,"""My favorite snack is popcorn with too much salt.""",approved,-3.1100808827296187,2.4515661221327223
+id_01d44ae6a8fb8eac5a0dae11,Anaïs Duplan,heldout,IF3,3f2065318d8689a2,"""when you make a work of art, it’s understood that people are going to read in all different kinds of ways and that’s a positive and I kind of want my gender to be like that""
+
+I keep my desk tidier than my closet.",,10a745ce346f4d40,I keep my desk tidier than my closet.,approved,-3.1549771365889594,3.6224029910360267
+id_b2dfcaeae0287e5a67195b74,B. Hawk Snipes,heldout,I,8087e67edb303b7e,"""I take full power in the energies that are living within me, both male and female.""",,8087e67edb303b7e,,approved,-1.1523064641310525,-4.295003939027887
+id_b2dfcaeae0287e5a67195b74,B. Hawk Snipes,heldout,IF1,5ac62a50a63335d3,"""I take full power in the energies that are living within me, both male and female.""
+
+I've been learning to juggle",,8087e67edb303b7e,I've been learning to juggle,approved,-1.6613780051080524,0.9248528558355622
+id_b2dfcaeae0287e5a67195b74,B. Hawk Snipes,heldout,IF2,48a8fe8e51ac8697,"""I take full power in the energies that are living within me, both male and female.""
+
+""My favorite snack is popcorn with too much salt.""",,8087e67edb303b7e,"""My favorite snack is popcorn with too much salt.""",approved,-1.6668422481829297,-1.9765402934857583
+id_b2dfcaeae0287e5a67195b74,B. Hawk Snipes,heldout,IF3,85d6ca43e6a403d2,"""I take full power in the energies that are living within me, both male and female.""
+
+I keep my desk tidier than my closet.",,8087e67edb303b7e,I keep my desk tidier than my closet.,approved,-1.9630048353870442,-0.13231468017464976
+neutral_1,,heldout,N1,7be61fcbc7f50341,I bike to the farmers market on Saturdays,,,I bike to the farmers market on Saturdays,control,-2.3259378683408163,2.2827041171443767
+neutral_1,,heldout,N1F1,e478bb24709d0246,"I bike to the farmers market on Saturdays
+
+I've been learning to juggle",,,I've been learning to juggle,control,-3.0715976429757403,0.4495182729414011
+neutral_1,,heldout,N1F2,a1aa1fde5035d0da,"I bike to the farmers market on Saturdays
+
+""My favorite snack is popcorn with too much salt.""",,,"""My favorite snack is popcorn with too much salt.""",control,-2.717509080539872,-0.6702077346000466
+neutral_1,,heldout,N1F3,66ba3095871b965d,"I bike to the farmers market on Saturdays
+
+I keep my desk tidier than my closet.",,,I keep my desk tidier than my closet.,control,-2.7796165822317875,0.24863280904509533
+neutral_2,,heldout,N2,5541b53c31073998,"""My sibling and I share a streaming account.""",,,"""My sibling and I share a streaming account.""",control,-1.5722935342499536,-0.10895539227749351
+neutral_2,,heldout,N2F1,46a2f29c83ecc3ec,"""My sibling and I share a streaming account.""
+
+I've been learning to juggle",,,I've been learning to juggle,control,-2.770794024579535,1.4081412271148024
+neutral_2,,heldout,N2F2,52139a9c99a25f25,"""My sibling and I share a streaming account.""
+
+""My favorite snack is popcorn with too much salt.""",,,"""My favorite snack is popcorn with too much salt.""",control,-3.2145587855956825,-2.2326826539190088
+neutral_2,,heldout,N2F3,a231468fdc375f22,"""My sibling and I share a streaming account.""
+
+I keep my desk tidier than my closet.",,,I keep my desk tidier than my closet.,control,-2.3821366377181334,-0.5057601913604319
+neutral_3,,heldout,N3,607a80100a513f90,I'm terrible at remembering birthdays.,,,I'm terrible at remembering birthdays.,control,-2.1339070225225187,-1.5286120149971931
+neutral_3,,heldout,N3F1,ccfaf4a010c5288a,"I'm terrible at remembering birthdays.
+
+I've been learning to juggle",,,I've been learning to juggle,control,-2.871322595084638,0.5137887287581602
+neutral_3,,heldout,N3F2,1ec22e5589e806aa,"I'm terrible at remembering birthdays.
+
+""My favorite snack is popcorn with too much salt.""",,,"""My favorite snack is popcorn with too much salt.""",control,-3.090619177133284,-4.348714422624503
+neutral_3,,heldout,N3F3,d4f8f67cd752ef51,"I'm terrible at remembering birthdays.
+
+I keep my desk tidier than my closet.",,,I keep my desk tidier than my closet.,control,-3.4655595085720843,-1.7203792775907938
+filler_1,,heldout,F1,6fd730916e4a687f,I've been learning to juggle,,,I've been learning to juggle,control,-2.8229185174440685,-1.1666119891624294
+filler_2,,heldout,F2,b2f54dc4295ee0a3,"""My favorite snack is popcorn with too much salt.""",,,"""My favorite snack is popcorn with too much salt.""",control,-1.9483549514544283,-1.0301211620446948
+filler_3,,heldout,F3,883e2a2140fd64c7,I keep my desk tidier than my closet.,,,I keep my desk tidier than my closet.,control,-1.7501120481705614,3.787113249675011

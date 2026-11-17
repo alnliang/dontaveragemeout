@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "experiment": "detail_decomposition",
+  "split": "heldout",
+  "exploratory": false,
+  "synthetic": false,
+  "allow_unreviewed": false,
+  "allow_legacy_token_provenance": false,
+  "unverified_legacy_token_fields": [],
+  "conditions": {
+    "path": "/project2/vsharan_1986/kxhancoc/dontaveragemeout/outputs/exp3/heldout_full_20261117_111415/extraction/conditions.csv",
+    "sha256": "62e54cb2a22b60ccd646d0877690bc370bb19c3748f719eddc0e4d67cf21466b"
+  },
+  "axis_dir": "/project2/vsharan_1986/kxhancoc/dontaveragemeout/outputs/identity_axes",
+  "axis_metadata_sha256": "41bf4e0a2a3a4bac5b60c5b91b37613c4157466eb634ace03692adb28ef06f89",
+  "frozen_axis_files": {
+    "projection.npz": "e2303380d8fefcf07f70fad3fd0c7d51ddaa27af3304f4d835274a5098b8a440",
+    "binary.npz": "51451704158c898fed0a9adfc693a788d8f485bca23a96e9b579409bdcd86dd8",
+    "axis_manhood.npz": "4077457414be86f4f01c3a8c6b21d4e1d1eb9816d66a52315037a3f88da5c6bb",
+    "axis_womanhood.npz": "582bfd28cb236d74ce1e75643bd2fc52f76c22ab8a6dfd5217f574ee7a1c0cf3",
+    "binary_only.npz": "5f3e5dbbec3ca21a4ed40bf24e7b0a5f6ba3310dda01eeb3dc7735faba8d8bba",
+    "semantic_difference.npz": "060ac74f0ad22bbf381aabc7400878128dfea15ebdcef24b20d0d27e40b8a4fe",
+    "semantic_2d.npz": "803a8ebce28a5c7789ba0ce884a5fe6ba74103d7192c3e4e9b609ee4f65d73fb",
+    "generic_1d.npz": "bacafc120bddeda77e5c328e69238ff959f8fb3374ee406f2f15eb11878c17ab",
+    "generic_2d.npz": "64f6e7b25d44004a257ccabb499605f09495a2417d7d1d14ea9e1689a349433f",
+    "full.npz": "7ff3ffeecd2550a9f8ee217e459e6d876bc67337d04c6ec7aa55b5424af5b70e"
+  },
+  "activation_cache": {
+    "path": "/project2/vsharan_1986/kxhancoc/dontaveragemeout/outputs/exp3/heldout_full_20261117_111415/activations",
+    "manifest": {
+      "schema_version": 1,
+      "model": {
+        "name": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "layer": 22,
+      "position": "prompt_end",
+      "prompt": "bare",
+      "calibration_sha256": "535c225f0962d622007d96cc78dcc8db99a30e3ba12517fbb0aec7afb80230f7",
+      "probe_validated": true,
+      "n_texts": 545,
+      "hidden_size": 4096,
+      "dtype": "float32",
+      "git_commit": "15634c595f9f129b09341d6c9c7d4565d2130c6f",
+      "source": "detailonly",
+      "split": "heldout",
+      "site_sha256": "25c1be3283563f8d236d3d8a27368db6f79b0403d734246ef685a30a344e2690",
+      "probe_sha256": {
+        "four_class": "3000065cc1db10f3b5a010169e66bd1c92502580cd89d47b34312a1674973083",
+        "binary": "51451704158c898fed0a9adfc693a788d8f485bca23a96e9b579409bdcd86dd8"
+      },
+      "smoke_limit": null,
+      "conditions_sha256": "62e54cb2a22b60ccd646d0877690bc370bb19c3748f719eddc0e4d67cf21466b",
+      "index_sha256": "2f541a58330d027ce08d168ebc62b9fa557cf80a7807c4c85eb98d7cb6a9832c",
+      "states_sha256": "7b2f8f29fb3bb84dfb844baa78c41ed9cdbe66aa8fcc35edf7f4e25ecd3da019"
+    },
+    "manifest_sha256": "c8a42dd92afebe670929c537f60767e071325985686f5f40e117b93151879ea0"
+  },
+  "token_cache": {
+    "path": "/project2/vsharan_1986/kxhancoc/dontaveragemeout/outputs/exp3/heldout_full_20261117_111415/activations_detailtok",
+    "manifest": {
+      "schema_version": 1,
+      "model": {
+        "name": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "layer": 22,
+      "position": "detail_mean",
+      "prompt": "bare",
+      "calibration_sha256": "535c225f0962d622007d96cc78dcc8db99a30e3ba12517fbb0aec7afb80230f7",
+      "probe_validated": true,
+      "n_texts": 545,
+      "hidden_size": 4096,
+      "dtype": "float32",
+      "git_commit": "15634c595f9f129b09341d6c9c7d4565d2130c6f",
+      "source": "detailonly",
+      "split": "heldout",
+      "smoke_limit": null,
+      "site_sha256": "25c1be3283563f8d236d3d8a27368db6f79b0403d734246ef685a30a344e2690",
+      "probe_sha256": {
+        "four_class": "3000065cc1db10f3b5a010169e66bd1c92502580cd89d47b34312a1674973083",
+        "binary": "51451704158c898fed0a9adfc693a788d8f485bca23a96e9b579409bdcd86dd8"
+      },
+      "conditions_sha256": "62e54cb2a22b60ccd646d0877690bc370bb19c3748f719eddc0e4d67cf21466b",
+      "index_sha256": "2f541a58330d027ce08d168ebc62b9fa557cf80a7807c4c85eb98d7cb6a9832c",
+      "states_sha256": "bf820b04c58fc0deb939463653cdc81ac225491ce0321dea6b9f2a391564b8b0"
+    },
+    "manifest_sha256": "62a24676215667018590dca719aa21f15ee0f00a94c050d3d415f46080b7b21d"
+  },
+  "span": "joint raw-space manhood and womanhood directions only",
+  "git": {
+    "commit": "15634c595f9f129b09341d6c9c7d4565d2130c6f",
+    "dirty": true
+  },
+  "code_sha256": {
+    "scripts/exp3_analyze_details.py": "ec1fe19bc8912f1d6239c9352a1a830e96e812e23b6c0784cdf44176a332a58b",
+    "averagemeout/exp3_detail_decomposition.py": "ee551c9f9778f79e917ee8a73d18f7021e6d27e6313ada3f8c1d83e507b6bddb"
+  },
+  "python": "3.11.9 (main, Jun  4 2024, 14:22:24) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.4.3",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.9.1"
+  },
+  "row_counts": {
+    "scores": 549,
+    "effects": 102,
+    "speakers": 6,
+    "summary": 1
+  },
+  "limitations": [
+    "Changes are in fixed probe measurements, not amounts of a person's gender or Qwen's generated answers.",
+    "The main span uses the two semantic directions together; it does not include the old binary direction.",
+    "Outside-span movement is not evidence for a new meaningful dimension or for the absence of other gender information.",
+    "Filler-relative changes are comparisons with the supplied fillers, not with every possible added sentence.",
+    "The same detail can change the measured identity scores and move elsewhere; outcomes are not forced into exclusive labels.",
+    "Individual detail and filler rows remain available; speaker averages can conceal opposing effects.",
+    "Token results, when present, describe means over detail tokens. Prompt-end probes are not applied to those states.",
+    "Token context differences do not by themselves establish that the model interprets a detail's meaning differently.",
+    "The fixed fit is reused without tuning here. Its validity still depends on the earlier calibration checks."
+  ],
+  "output_sha256": {
+    "effects.csv": "63ac7ab23c667ed4882db115cbb32e5b803749e84bdf96e702c70f25b8da2479",
+    "report.md": "971e50f7c97df6eeebb01d244c6e2669d7c86343abfe36e69d44bf631e41e8c0",
+    "scores.csv": "360a21de60741f6614e69de2e0370c16219afeae0195e4f2a3b5fae5f4ed48a4",
+    "speakers.csv": "6a0b73aabed4626ab1535adbab07398c6c9a89839c35d5f0388ac7a5b603283f",
+    "summary.csv": "82f4f492a15ec1aea7416986d6aa55257face055ae64e7679d6362dbb1808015"
+  }
+}

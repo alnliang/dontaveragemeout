@@ -116,12 +116,15 @@ downloaded analysis archive. They remain on CARC at the paths recorded in the
 original provenance. Re-running the activation analysis therefore requires those
 matching files; the committed CSVs suffice for the score-based review above.
 
-## Held-out work in progress
+## Held-out run completed
 
 The remaining six narrators supply 102 eligible cases and 545 unique texts.
-Job `14316560` was submitted separately with results directed to
-`outputs/exp3/heldout_full_20261117_111415`. Its **last observed status was PENDING**
-on 2026-11-17. No held-out results are included or claimed in this snapshot.
+Job `14316560` **completed with exit `0:0` in 43 seconds** on 2026-11-17, with
+results saved to `outputs/exp3/heldout_full_20261117_111415`.
+The [separate held-out archive](../heldout_full_20261117_111415/README.md) contains
+the original outputs, control-sensitivity summaries, and a comparison with this
+development run. This directory's original six development files are unchanged;
+held-out results are not pooled into them.
 
 [`jobs/exp3_heldout_full.sbatch`](../../../jobs/exp3_heldout_full.sbatch) preserves
 the submitted wrapper's operational settings and commands; only its usage/path
