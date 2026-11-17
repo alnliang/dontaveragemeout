@@ -10,6 +10,21 @@ statement, what changes in the two gender measurements, and what changes outside
 those measurements?** We also compare the same detail after neutral introductory
 sentences to see whether the measured effect depends on the introduction.
 
+## Recorded full runs
+
+The completed CARC development run from 2026-11-17 is archived in
+[`results/exp3/dev_full_20261117_014035`](../results/exp3/dev_full_20261117_014035/README.md),
+including all 178 reviewed detail cases, original analysis provenance, a figure,
+and a reproducible check of sensitivity to the control sentences.
+The archive records the separate six-narrator held-out job's last observed status;
+held-out results are not yet included.
+
+The held-out wrapper is now versioned at [`jobs/exp3_heldout_full.sbatch`](../jobs/exp3_heldout_full.sbatch).
+It checks `heldout` in both input validation and extraction, retains the same
+frozen-axis analysis, and requests 30 minutes on a compatible GPU.
+Use a new input/run directory for any new evaluation. Do not resubmit the already
+queued job merely to use this versioned copy.
+
 ## Start with one real development detail
 
 From a checkout of this branch with the project's environment activated:
@@ -186,3 +201,4 @@ python -m pytest -q tests/test_exp3_inputs.py \
   tests/test_exp3_extraction.py tests/test_experiment_runner.py \
   tests/test_activation_cache.py tests/test_checkpoint.py
 ```
+
