@@ -1,7 +1,7 @@
 """Build the exact same-speaker I, A, B, AB and BA input texts from the collected Miro notes.
 
 This script belongs to Experiment 2 (detail combination: I / A / B / AB / BA inputs and interaction and order effects).
-It reads the raw pairs, notes and speaker splits (or the silver expansion files for the silver split), plus an optional reviewed eligibility file.
+It reads the raw pairs, notes and speaker splits (or the silver expansion files for the silver split, or data/cis for the cis split), plus an optional reviewed eligibility file.
 It writes conditions.csv, texts.csv, cases.csv, exclusions.csv, eligibility_template.csv and build_manifest.json (with input file hashes) to data/derived/combinations/<split>.
 Without a review file the cases are only candidates and are not approved for final claims.
 """
@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from averagemeout.exp2_composition import build_combinations
-from averagemeout.data import (EXPANSION, RAW, ROOT, SPLITS, file_sha256, load_notes, load_pairs, load_silver_review,
+from averagemeout.data import (CIS, EXPANSION, RAW, ROOT, SPLITS, file_sha256, load_notes, load_pairs, load_silver_review,
                                load_splits, read_csv_exact, source)
 
 
@@ -38,7 +38,7 @@ from averagemeout.data import (EXPANSION, RAW, ROOT, SPLITS, file_sha256, load_n
 #     frame: the output table to save.
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver"))
+    ap.add_argument("--split", default="dev", choices=("dev", "heldout", "silver", "cis"))
     ap.add_argument("--out", type=Path, help="default: data/derived/combinations/<split>")
     ap.add_argument("--review-file", type=Path, help="reviewed copy of eligibility_template.csv")
     ap.add_argument("--require-reviewed", action="store_true", help="only explicit include + preserves_identity_meaning=true")
@@ -74,6 +74,9 @@ def main():
     if silver:  # silver reads data/expansion; the gold formula tabs only define the cluster kinds
         inputs = [EXPANSION / f for f in ("silver_miro_assembled.csv", "silver_sheet1.csv", "silver_identity.csv",
                                           "silver_eligibility.csv", "silver_pairs_source.csv")] + inputs[2:4]
+    if source(args.split) == "cis":  # the cis sheet plus its kind files; the gold formula tabs define the shared kinds
+        inputs = [CIS / f for f in ("identity_context_pairs.csv", "clustered_notes.csv", "cluster_kinds.csv",
+                                    "identity_related_notes.csv")] + inputs[2:4]
     if args.review_file and not silver:
         inputs.append(args.review_file)
     if silver:

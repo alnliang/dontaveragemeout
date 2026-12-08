@@ -15,7 +15,7 @@ import re
 import pytest
 
 from averagemeout.data import (IDENTITY_RELATED, RAW, TABS, csv_bytes, detail_kind, load_config, load_notes,
-                               load_pairs, load_prompts, load_splits, load_tab)
+                               load_pairs, load_prompts, load_splits, load_tab, select_experimental_pairs)
 
 EXPECTED_SHA256 = {
     "sheet1.csv": "65038182c13850c44d10e63a51eec3cdbad8dff3bf9729e10add58149703f290",
@@ -95,6 +95,18 @@ def test_detail_kinds():
     assert clusters.str.contains("; ").sum() == 1
     with pytest.raises(ValueError):
         detail_kind("Not A Cluster")
+
+
+# Checks the cis split: background clusters and the 10 identity-related notes are left out (both identities), all
+# 15 speakers are in the one split "cis", and the cis kinds file leaves the gold selection at its 320 pairs.
+def test_cis_selection():
+    pairs = load_pairs("cis")
+    kept = select_experimental_pairs(pairs)
+    assert (len(pairs), len(kept)) == (454, 394)
+    assert not kept["detail_cluster"].isin(["Age", "Hometown", "Race"]).any()
+    assert "I'm a family man" not in set(kept["removed_detail"])
+    assert set(load_splits("cis")["split"]) == {"cis"} and len(load_splits("cis")) == 15
+    assert len(select_experimental_pairs(load_pairs())) == 320
 
 
 # Checks that each speaker is in one split, the held-out group counts are as expected, and the groups match the config.

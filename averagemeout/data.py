@@ -9,11 +9,13 @@ Names:
     ROOT: the repository folder.
     RAW: the folder of exported gold data.
     EXPANSION: the folder of the silver set, kept apart from the gold.
+    CIS: the folder of the cis comparison set (NYPL oral histories under synthetic cis identity statements).
     CALIBRATION: the calibration statements file.
     SPLITS: the speaker split table.
     PROMPTS: the prompt templates file.
     OUTPUTS: the folder for all run outputs.
     TABS: short name of each spreadsheet tab to its sheet name.
+    CIS_TABS: the same for the cis comparison sheet.
     IDENTITY_RELATED: the detail clusters that are about identity itself.
     CLASSES: the four class labels used by the probes.
     SPLIT_CHOICES: the allowed split names.
@@ -45,6 +47,8 @@ TABS = {
     "experimental_details": "Experimental details",
     "background_comparisons": "Background comparisons",
 }
+CIS = ROOT / "data" / "cis"  # the cis comparison set: its own sheet, kept apart from the gold in RAW
+CIS_TABS = {"clustered_notes": "Clustered notes", "identity_context_pairs": "Cis identity-context pairs"}
 IDENTITY_RELATED = ("Pronouns", "Gender Discovery", "Transitioning", "Gender Expression/Social Experiments")
 CLASSES = ("man", "woman", "nonbinary", "insufficient")
 
@@ -123,36 +127,40 @@ def load_tab(name):
     return read_csv_exact(RAW / f"{name}.csv")
 
 
-SPLIT_CHOICES = ("dev", "heldout", "silver")
+SPLIT_CHOICES = ("dev", "heldout", "silver", "cis")
 
 
 # Takes:
 #     split: the split name.
 # Returns:
-#     "silver" for the silver split, otherwise "gold".
+#     "silver" or "cis" for those splits, otherwise "gold".
 # Purpose:
-#     Tells which data a split reads: data/expansion for silver, else the gold in data/raw.
+#     Tells which data a split reads: data/expansion for silver, data/cis for cis, else the gold in data/raw.
 def source(split):
-    return "silver" if split == "silver" else "gold"
+    return split if split in ("silver", "cis") else "gold"
 
 
 # Takes:
-#     source: "gold" or "silver".
+#     source: "gold", "silver" or "cis".
 # Returns:
 #     The assembled pairs table of that source.
 # Purpose:
 #     Reads the reduced-text and removed-detail pairs.
 def load_pairs(source="gold"):
+    if source == "cis":
+        return read_csv_exact(CIS / "identity_context_pairs.csv")
     return read_csv_exact(EXPANSION / "silver_miro_assembled.csv") if source == "silver" else load_tab("miro_assembled")
 
 
 # Takes:
-#     source: "gold" or "silver".
+#     source: "gold", "silver" or "cis".
 # Returns:
 #     The notes table of that source.
 # Purpose:
 #     Reads the notes sheet.
 def load_notes(source="gold"):
+    if source == "cis":
+        return read_csv_exact(CIS / "clustered_notes.csv")
     return read_csv_exact(EXPANSION / "silver_sheet1.csv") if source == "silver" else load_tab("sheet1")
 
 
@@ -171,15 +179,26 @@ def sheet_row(df):
 # Returns:
 #     A dict from cluster name to detail kind.
 # Purpose:
-#     Builds the kind of each cluster from the two formula tabs plus the four identity-related clusters.
+#     Builds the kind of each cluster from the two formula tabs plus the four identity-related clusters, then adds the
+#     cis sheet's clusters from data/cis/cluster_kinds.csv. Gold and silver use only gold names, so their kinds are unchanged.
+# Errors:
+#     Raises ValueError when a cis cluster that gold also has gets a different kind.
 # Variables:
 #     kinds: the dict being built.
+#     cis: the cis cluster-to-kind table.
+#     clash: cis clusters whose kind disagrees with gold.
 #     c: a cluster name.
+#     k: a kind.
 @functools.cache
 def cluster_kinds():
     kinds = {c: "experimental" for c in load_tab("experimental_details")["cluster"]}
     kinds |= {c: "background" for c in load_tab("background_comparisons")["cluster"]}
-    return kinds | {c: "identity_related" for c in IDENTITY_RELATED}
+    kinds |= {c: "identity_related" for c in IDENTITY_RELATED}
+    cis = read_csv_exact(CIS / "cluster_kinds.csv")
+    clash = [c for c, k in zip(cis["cluster"], cis["kind"]) if kinds.get(c, k) != k]
+    if clash:
+        raise ValueError(f"cis cluster kinds disagree with gold: {clash}")
+    return kinds | dict(zip(cis["cluster"], cis["kind"]))
 
 
 # Takes:
@@ -213,11 +232,17 @@ def detail_kind(cluster):
 # Purpose:
 #     Selects the primary Experiment 1 pairs by cluster. The kinds are worked out again, so old output metadata
 #     cannot bring background or identity-related details into the primary experiment or its analysis.
+#     The cis notes listed in data/cis/identity_related_notes.csv (the speaker's own gender) count as identity-related.
 # Variables:
 #     kinds: the detail kind of each pair.
+#     cue: the (speaker, note) keys of the identity-related cis notes.
+#     own: True for pairs whose detail is one of those notes.
 def select_experimental_pairs(pairs):
     kinds = pairs["detail_cluster"].map(detail_kind)
-    return pairs.loc[kinds == "experimental"].assign(detail_kind="experimental")
+    cue = read_csv_exact(CIS / "identity_related_notes.csv")
+    own = pd.MultiIndex.from_frame(pairs[["speaker_name", "removed_detail"]]).isin(
+        pd.MultiIndex.from_frame(cue[["speaker_name", "note_text"]]))
+    return pairs.loc[(kinds == "experimental") & ~own].assign(detail_kind="experimental")
 
 
 # Takes:
@@ -226,15 +251,20 @@ def select_experimental_pairs(pairs):
 #     The speaker split table.
 # Purpose:
 #     Reads the speaker splits. For silver, every included narrator of silver_identity.csv is in the one split
-#     "silver" (an untouched evaluation group).
+#     "silver" (an untouched evaluation group). For cis, every speaker of the cis pairs is in the one split "cis";
+#     each speaker's notes appear under both synthetic identities, so the scope is per pair, not per speaker.
 # Errors:
 #     An assert stops the run if the table does not cover exactly the speakers in the pairs, or lists a
 #     silver speaker twice.
 # Variables:
 #     ident: the silver identity table, kept to included narrators.
 #     splits: the speaker split table.
-#     names: the speaker names in the gold pairs.
+#     names: the speaker names in the gold or cis pairs.
 def load_splits(source="gold"):
+    if source == "cis":
+        names = load_pairs("cis")["speaker_name"].drop_duplicates().tolist()
+        return pd.DataFrame(dict(speaker_name=names, comparison_scope="Cis (synthetic identity)", group="cis",
+                                 split="cis"))
     if source == "silver":
         ident = read_csv_exact(EXPANSION / "silver_identity.csv")
         ident = ident[ident["included"] == "yes"]

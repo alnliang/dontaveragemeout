@@ -1,1 +1,3 @@
 data/raw/* -text
+data/cis/clustered_notes.csv -text
+data/cis/identity_context_pairs.csv -text

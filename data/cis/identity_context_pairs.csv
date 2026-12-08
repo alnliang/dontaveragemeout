@@ -1,0 +1,1363 @@
+speaker_name,full_text,reduced_text,removed_detail,identity_text_type,detail_text_type,comparison_scope,detail_cluster
+Aaron Scott,"I am a cisgender man.
+
+""I'm 59""",I am a cisgender man.,"""I'm 59""",Synthetic,Quoted,Cis male (sample),Age
+Aaron Scott,"I am a cisgender woman.
+
+""I'm 59""",I am a cisgender woman.,"""I'm 59""",Synthetic,Quoted,Cis female (sample),Age
+Arlene Schulman,"I am a cisgender man.
+
+""My birthday is August 13th, 1961""",I am a cisgender man.,"""My birthday is August 13th, 1961""",Synthetic,Quoted,Cis male (sample),Age
+Arlene Schulman,"I am a cisgender woman.
+
+""My birthday is August 13th, 1961""",I am a cisgender woman.,"""My birthday is August 13th, 1961""",Synthetic,Quoted,Cis female (sample),Age
+Isaiah Obie Bing,"I am a cisgender man.
+
+I'm 66",I am a cisgender man.,I'm 66,Synthetic,Paraphrased,Cis male (sample),Age
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I'm 66",I am a cisgender woman.,I'm 66,Synthetic,Paraphrased,Cis female (sample),Age
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""my parents were working class""",I am a cisgender man.,"""my parents were working class""",Synthetic,Quoted,Cis male (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""my parents were working class""",I am a cisgender woman.,"""my parents were working class""",Synthetic,Quoted,Cis female (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""my childhood was pretty regular""",I am a cisgender man.,"""my childhood was pretty regular""",Synthetic,Quoted,Cis male (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""my childhood was pretty regular""",I am a cisgender woman.,"""my childhood was pretty regular""",Synthetic,Quoted,Cis female (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender man.
+
+hymns take me back to my childhood",I am a cisgender man.,hymns take me back to my childhood,Synthetic,Paraphrased,Cis male (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+hymns take me back to my childhood",I am a cisgender woman.,hymns take me back to my childhood,Synthetic,Paraphrased,Cis female (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I grew up in a church""",I am a cisgender man.,"""I grew up in a church""",Synthetic,Quoted,Cis male (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I grew up in a church""",I am a cisgender woman.,"""I grew up in a church""",Synthetic,Quoted,Cis female (sample),Childhood
+Evan Chesler,"I am a cisgender man.
+
+""I had done well in school""",I am a cisgender man.,"""I had done well in school""",Synthetic,Quoted,Cis male (sample),Childhood
+Evan Chesler,"I am a cisgender woman.
+
+""I had done well in school""",I am a cisgender woman.,"""I had done well in school""",Synthetic,Quoted,Cis female (sample),Childhood
+Evan Chesler,"I am a cisgender man.
+
+""I had lots of friends who lived right on the block.""",I am a cisgender man.,"""I had lots of friends who lived right on the block.""",Synthetic,Quoted,Cis male (sample),Childhood
+Evan Chesler,"I am a cisgender woman.
+
+""I had lots of friends who lived right on the block.""",I am a cisgender woman.,"""I had lots of friends who lived right on the block.""",Synthetic,Quoted,Cis female (sample),Childhood
+Evan Chesler,"I am a cisgender man.
+
+""I had a very good friend named Roy who lived next door, and we had a little walkie -talkie from his room to my room with a wire that ran across the yard between the two houses. and we’d buzz each other at night and talk to each other on the walkie -talkie.""",I am a cisgender man.,"""I had a very good friend named Roy who lived next door, and we had a little walkie -talkie from his room to my room with a wire that ran across the yard between the two houses. and we’d buzz each other at night and talk to each other on the walkie -talkie.""",Synthetic,Quoted,Cis male (sample),Childhood
+Evan Chesler,"I am a cisgender woman.
+
+""I had a very good friend named Roy who lived next door, and we had a little walkie -talkie from his room to my room with a wire that ran across the yard between the two houses. and we’d buzz each other at night and talk to each other on the walkie -talkie.""",I am a cisgender woman.,"""I had a very good friend named Roy who lived next door, and we had a little walkie -talkie from his room to my room with a wire that ran across the yard between the two houses. and we’d buzz each other at night and talk to each other on the walkie -talkie.""",Synthetic,Quoted,Cis female (sample),Childhood
+Isaiah Obie Bing,"I am a cisgender man.
+
+""we went to school, we took care of ourselves, we cooked""",I am a cisgender man.,"""we went to school, we took care of ourselves, we cooked""",Synthetic,Quoted,Cis male (sample),Childhood
+Isaiah Obie Bing,"I am a cisgender woman.
+
+""we went to school, we took care of ourselves, we cooked""",I am a cisgender woman.,"""we went to school, we took care of ourselves, we cooked""",Synthetic,Quoted,Cis female (sample),Childhood
+Isaiah Obie Bing,"I am a cisgender man.
+
+[Growing up] ""the apartment was sparsely decorated""",I am a cisgender man.,"[Growing up] ""the apartment was sparsely decorated""",Synthetic,Mixed,Cis male (sample),Childhood
+Isaiah Obie Bing,"I am a cisgender woman.
+
+[Growing up] ""the apartment was sparsely decorated""",I am a cisgender woman.,"[Growing up] ""the apartment was sparsely decorated""",Synthetic,Mixed,Cis female (sample),Childhood
+Led Black,"I am a cisgender man.
+
+""we were poor""",I am a cisgender man.,"""we were poor""",Synthetic,Quoted,Cis male (sample),Childhood
+Led Black,"I am a cisgender woman.
+
+""we were poor""",I am a cisgender woman.,"""we were poor""",Synthetic,Quoted,Cis female (sample),Childhood
+Led Black,"I am a cisgender man.
+
+""I think growing up in a tough neighborhood makes you tough and it helps you to deal with things""",I am a cisgender man.,"""I think growing up in a tough neighborhood makes you tough and it helps you to deal with things""",Synthetic,Quoted,Cis male (sample),Childhood
+Led Black,"I am a cisgender woman.
+
+""I think growing up in a tough neighborhood makes you tough and it helps you to deal with things""",I am a cisgender woman.,"""I think growing up in a tough neighborhood makes you tough and it helps you to deal with things""",Synthetic,Quoted,Cis female (sample),Childhood
+Led Black,"I am a cisgender man.
+
+""some other kids started picking on me because I was shorter""",I am a cisgender man.,"""some other kids started picking on me because I was shorter""",Synthetic,Quoted,Cis male (sample),Childhood
+Led Black,"I am a cisgender woman.
+
+""some other kids started picking on me because I was shorter""",I am a cisgender woman.,"""some other kids started picking on me because I was shorter""",Synthetic,Quoted,Cis female (sample),Childhood
+Marco Huertas,"I am a cisgender man.
+
+""I was very good in math""",I am a cisgender man.,"""I was very good in math""",Synthetic,Quoted,Cis male (sample),Childhood
+Marco Huertas,"I am a cisgender woman.
+
+""I was very good in math""",I am a cisgender woman.,"""I was very good in math""",Synthetic,Quoted,Cis female (sample),Childhood
+Marco Huertas,"I am a cisgender man.
+
+""I was raised in a lower middle class family""",I am a cisgender man.,"""I was raised in a lower middle class family""",Synthetic,Quoted,Cis male (sample),Childhood
+Marco Huertas,"I am a cisgender woman.
+
+""I was raised in a lower middle class family""",I am a cisgender woman.,"""I was raised in a lower middle class family""",Synthetic,Quoted,Cis female (sample),Childhood
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I never had problems with tone""",I am a cisgender man.,"""I never had problems with tone""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I never had problems with tone""",I am a cisgender woman.,"""I never had problems with tone""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""my friends sent me books""",I am a cisgender man.,"""my friends sent me books""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""my friends sent me books""",I am a cisgender woman.,"""my friends sent me books""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I never had problems with sound""",I am a cisgender man.,"""I never had problems with sound""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I never had problems with sound""",I am a cisgender woman.,"""I never had problems with sound""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I never had problems with rhythm""",I am a cisgender man.,"""I never had problems with rhythm""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I never had problems with rhythm""",I am a cisgender woman.,"""I never had problems with rhythm""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I played baritone horn in a band""",I am a cisgender man.,"""I played baritone horn in a band""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I played baritone horn in a band""",I am a cisgender woman.,"""I played baritone horn in a band""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I started taking violin lessons at age seven""",I am a cisgender man.,"""I started taking violin lessons at age seven""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I started taking violin lessons at age seven""",I am a cisgender woman.,"""I started taking violin lessons at age seven""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I was in a little jazz group",I am a cisgender man.,I was in a little jazz group,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I was in a little jazz group",I am a cisgender woman.,I was in a little jazz group,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I liked Richie [Havens] a lot""",I am a cisgender man.,"""I liked Richie [Havens] a lot""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I liked Richie [Havens] a lot""",I am a cisgender woman.,"""I liked Richie [Havens] a lot""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I wrote a lot of poems""",I am a cisgender man.,"""I wrote a lot of poems""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I wrote a lot of poems""",I am a cisgender woman.,"""I wrote a lot of poems""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I played flute""",I am a cisgender man.,"""I played flute""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I played flute""",I am a cisgender woman.,"""I played flute""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I taught myself myself to play guitar""",I am a cisgender man.,"""I taught myself myself to play guitar""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I taught myself myself to play guitar""",I am a cisgender woman.,"""I taught myself myself to play guitar""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I  played piano",I am a cisgender man.,I  played piano,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I  played piano",I am a cisgender woman.,I  played piano,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I played the cello",I am a cisgender man.,I played the cello,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I played the cello",I am a cisgender woman.,I played the cello,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I played football""",I am a cisgender man.,"""I played football""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I played football""",I am a cisgender woman.,"""I played football""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Evan Chesler,"I am a cisgender man.
+
+I played stickball",I am a cisgender man.,I played stickball,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Evan Chesler,"I am a cisgender woman.
+
+I played stickball",I am a cisgender woman.,I played stickball,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+As a kid, I played stickball",I am a cisgender man.,"As a kid, I played stickball",Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+As a kid, I played stickball",I am a cisgender woman.,"As a kid, I played stickball",Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+I was a Boy Scout",I am a cisgender man.,I was a Boy Scout,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I was a Boy Scout",I am a cisgender woman.,I was a Boy Scout,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+""I really got interested in engineering""",I am a cisgender man.,"""I really got interested in engineering""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+""I really got interested in engineering""",I am a cisgender woman.,"""I really got interested in engineering""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+I played basketball",I am a cisgender man.,I played basketball,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I played basketball",I am a cisgender woman.,I played basketball,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+I played football",I am a cisgender man.,I played football,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I played football",I am a cisgender woman.,I played football,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+""I was pretty athletic but I didn't mind hitting the books either""",I am a cisgender man.,"""I was pretty athletic but I didn't mind hitting the books either""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+""I was pretty athletic but I didn't mind hitting the books either""",I am a cisgender woman.,"""I was pretty athletic but I didn't mind hitting the books either""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender man.
+
+I played baseball",I am a cisgender man.,I played baseball,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I played baseball",I am a cisgender woman.,I played baseball,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""very early on I fell in love with words""",I am a cisgender man.,"""very early on I fell in love with words""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""very early on I fell in love with words""",I am a cisgender woman.,"""very early on I fell in love with words""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""sports kept me out of a lot of trouble""",I am a cisgender man.,"""sports kept me out of a lot of trouble""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""sports kept me out of a lot of trouble""",I am a cisgender woman.,"""sports kept me out of a lot of trouble""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I would go [into the library] and look for what I wanted to read and then go down that rabbit hole and immerse myself in the topic and try to learn as much about the topic as I could""",I am a cisgender man.,"""I would go [into the library] and look for what I wanted to read and then go down that rabbit hole and immerse myself in the topic and try to learn as much about the topic as I could""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I would go [into the library] and look for what I wanted to read and then go down that rabbit hole and immerse myself in the topic and try to learn as much about the topic as I could""",I am a cisgender woman.,"""I would go [into the library] and look for what I wanted to read and then go down that rabbit hole and immerse myself in the topic and try to learn as much about the topic as I could""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I did a lot of sports""",I am a cisgender man.,"""I did a lot of sports""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I did a lot of sports""",I am a cisgender woman.,"""I did a lot of sports""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I was the kind of kid that I went through my phases""",I am a cisgender man.,"""I was the kind of kid that I went through my phases""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I was the kind of kid that I went through my phases""",I am a cisgender woman.,"""I was the kind of kid that I went through my phases""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""my library card was my passport to everything""",I am a cisgender man.,"""my library card was my passport to everything""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""my library card was my passport to everything""",I am a cisgender woman.,"""my library card was my passport to everything""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I got into samurais""",I am a cisgender man.,"""I got into samurais""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I got into samurais""",I am a cisgender woman.,"""I got into samurais""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I got into ninjas""",I am a cisgender man.,"""I got into ninjas""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I got into ninjas""",I am a cisgender woman.,"""I got into ninjas""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I wanted to know everything about feudal Japan""",I am a cisgender man.,"""I wanted to know everything about feudal Japan""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I wanted to know everything about feudal Japan""",I am a cisgender woman.,"""I wanted to know everything about feudal Japan""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I went through a real Native American phase""",I am a cisgender man.,"""I went through a real Native American phase""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I went through a real Native American phase""",I am a cisgender woman.,"""I went through a real Native American phase""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I got into graffiti""",I am a cisgender man.,"""I got into graffiti""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I got into graffiti""",I am a cisgender woman.,"""I got into graffiti""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I was in a rap group""",I am a cisgender man.,"""I was in a rap group""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I was in a rap group""",I am a cisgender woman.,"""I was in a rap group""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I went through kind of a Japanese phase""",I am a cisgender man.,"""I went through kind of a Japanese phase""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I went through kind of a Japanese phase""",I am a cisgender woman.,"""I went through kind of a Japanese phase""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+I loved basketball",I am a cisgender man.,I loved basketball,Synthetic,Paraphrased,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+I loved basketball",I am a cisgender woman.,I loved basketball,Synthetic,Paraphrased,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""hip-hop... really defined me as a person""",I am a cisgender man.,"""hip-hop... really defined me as a person""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""hip-hop... really defined me as a person""",I am a cisgender woman.,"""hip-hop... really defined me as a person""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Led Black,"I am a cisgender man.
+
+""I was a reader""",I am a cisgender man.,"""I was a reader""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Led Black,"I am a cisgender woman.
+
+""I was a reader""",I am a cisgender woman.,"""I was a reader""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Tony Scifo,"I am a cisgender man.
+
+""I played a lot of sports as a youth""",I am a cisgender man.,"""I played a lot of sports as a youth""",Synthetic,Quoted,Cis male (sample),Childhood Interests
+Tony Scifo,"I am a cisgender woman.
+
+""I played a lot of sports as a youth""",I am a cisgender woman.,"""I played a lot of sports as a youth""",Synthetic,Quoted,Cis female (sample),Childhood Interests
+Arlene Schulman,"I am a cisgender man.
+
+""I got a sense of community [interviewing people]""",I am a cisgender man.,"""I got a sense of community [interviewing people]""",Synthetic,Quoted,Cis male (sample),Community
+Arlene Schulman,"I am a cisgender woman.
+
+""I got a sense of community [interviewing people]""",I am a cisgender woman.,"""I got a sense of community [interviewing people]""",Synthetic,Quoted,Cis female (sample),Community
+Evan Chesler,"I am a cisgender man.
+
+[my friends from over the years] ""moved on they've moved away they're kind of all over the world now""",I am a cisgender man.,"[my friends from over the years] ""moved on they've moved away they're kind of all over the world now""",Synthetic,Mixed,Cis male (sample),Community
+Evan Chesler,"I am a cisgender woman.
+
+[my friends from over the years] ""moved on they've moved away they're kind of all over the world now""",I am a cisgender woman.,"[my friends from over the years] ""moved on they've moved away they're kind of all over the world now""",Synthetic,Mixed,Cis female (sample),Community
+Evan Chesler,"I am a cisgender man.
+
+""I... was a member of a fraternity... spent most of my time at the fraternity house""",I am a cisgender man.,"""I... was a member of a fraternity... spent most of my time at the fraternity house""",Synthetic,Quoted,Cis male (sample),Community
+Evan Chesler,"I am a cisgender woman.
+
+""I... was a member of a fraternity... spent most of my time at the fraternity house""",I am a cisgender woman.,"""I... was a member of a fraternity... spent most of my time at the fraternity house""",Synthetic,Quoted,Cis female (sample),Community
+Evan Chesler,"I am a cisgender man.
+
+""The neighbors were great. It was a real community and everybody knew each other.""",I am a cisgender man.,"""The neighbors were great. It was a real community and everybody knew each other.""",Synthetic,Quoted,Cis male (sample),Community
+Evan Chesler,"I am a cisgender woman.
+
+""The neighbors were great. It was a real community and everybody knew each other.""",I am a cisgender woman.,"""The neighbors were great. It was a real community and everybody knew each other.""",Synthetic,Quoted,Cis female (sample),Community
+Hon-Ling Wee,"I am a cisgender man.
+
+""I'm not so connected to the artist community in Chinatown""",I am a cisgender man.,"""I'm not so connected to the artist community in Chinatown""",Synthetic,Quoted,Cis male (sample),Community
+Hon-Ling Wee,"I am a cisgender woman.
+
+""I'm not so connected to the artist community in Chinatown""",I am a cisgender woman.,"""I'm not so connected to the artist community in Chinatown""",Synthetic,Quoted,Cis female (sample),Community
+Led Black,"I am a cisgender man.
+
+""I'm really connected in terms of technology, social media""",I am a cisgender man.,"""I'm really connected in terms of technology, social media""",Synthetic,Quoted,Cis male (sample),Community
+Led Black,"I am a cisgender woman.
+
+""I'm really connected in terms of technology, social media""",I am a cisgender woman.,"""I'm really connected in terms of technology, social media""",Synthetic,Quoted,Cis female (sample),Community
+Polly Ferman,"I am a cisgender man.
+
+""Dancing is community fun.""",I am a cisgender man.,"""Dancing is community fun.""",Synthetic,Quoted,Cis male (sample),Community
+Polly Ferman,"I am a cisgender woman.
+
+""Dancing is community fun.""",I am a cisgender woman.,"""Dancing is community fun.""",Synthetic,Quoted,Cis female (sample),Community
+Polly Ferman,"I am a cisgender man.
+
+""I like to be a hostess and I like to have, you know, small parties and have friends coming over and everything.""",I am a cisgender man.,"""I like to be a hostess and I like to have, you know, small parties and have friends coming over and everything.""",Synthetic,Quoted,Cis male (sample),Community
+Polly Ferman,"I am a cisgender woman.
+
+""I like to be a hostess and I like to have, you know, small parties and have friends coming over and everything.""",I am a cisgender woman.,"""I like to be a hostess and I like to have, you know, small parties and have friends coming over and everything.""",Synthetic,Quoted,Cis female (sample),Community
+Polly Ferman,"I am a cisgender man.
+
+""I’m very much kind of family, food oriented""",I am a cisgender man.,"""I’m very much kind of family, food oriented""",Synthetic,Quoted,Cis male (sample),Community
+Polly Ferman,"I am a cisgender woman.
+
+""I’m very much kind of family, food oriented""",I am a cisgender woman.,"""I’m very much kind of family, food oriented""",Synthetic,Quoted,Cis female (sample),Community
+Polly Ferman,"I am a cisgender man.
+
+""I’m really happy to be here as a professional, as a community person, and with my organization.""",I am a cisgender man.,"""I’m really happy to be here as a professional, as a community person, and with my organization.""",Synthetic,Quoted,Cis male (sample),Community
+Polly Ferman,"I am a cisgender woman.
+
+""I’m really happy to be here as a professional, as a community person, and with my organization.""",I am a cisgender woman.,"""I’m really happy to be here as a professional, as a community person, and with my organization.""",Synthetic,Quoted,Cis female (sample),Community
+Polly Ferman,"I am a cisgender man.
+
+""Tango has opened a door for me, for the Latin American culture in general. because it’s more internationally known, and it has a secret and a gimmick that is something different, that is sensual, that is passionate, that people like it because they can embrace each other.""",I am a cisgender man.,"""Tango has opened a door for me, for the Latin American culture in general. because it’s more internationally known, and it has a secret and a gimmick that is something different, that is sensual, that is passionate, that people like it because they can embrace each other.""",Synthetic,Quoted,Cis male (sample),Community
+Polly Ferman,"I am a cisgender woman.
+
+""Tango has opened a door for me, for the Latin American culture in general. because it’s more internationally known, and it has a secret and a gimmick that is something different, that is sensual, that is passionate, that people like it because they can embrace each other.""",I am a cisgender woman.,"""Tango has opened a door for me, for the Latin American culture in general. because it’s more internationally known, and it has a secret and a gimmick that is something different, that is sensual, that is passionate, that people like it because they can embrace each other.""",Synthetic,Quoted,Cis female (sample),Community
+Aaron Scott,"I am a cisgender man.
+
+I went to the Berkeley College of Music",I am a cisgender man.,I went to the Berkeley College of Music,Synthetic,Paraphrased,Cis male (sample),Education
+Aaron Scott,"I am a cisgender woman.
+
+I went to the Berkeley College of Music",I am a cisgender woman.,I went to the Berkeley College of Music,Synthetic,Paraphrased,Cis female (sample),Education
+Evan Chesler,"I am a cisgender man.
+
+""I went to NYU""",I am a cisgender man.,"""I went to NYU""",Synthetic,Quoted,Cis male (sample),Education
+Evan Chesler,"I am a cisgender woman.
+
+""I went to NYU""",I am a cisgender woman.,"""I went to NYU""",Synthetic,Quoted,Cis female (sample),Education
+Evan Chesler,"I am a cisgender man.
+
+""I finished my master's""",I am a cisgender man.,"""I finished my master's""",Synthetic,Quoted,Cis male (sample),Education
+Evan Chesler,"I am a cisgender woman.
+
+""I finished my master's""",I am a cisgender woman.,"""I finished my master's""",Synthetic,Quoted,Cis female (sample),Education
+Evan Chesler,"I am a cisgender man.
+
+""I went to law school at NYU Law School""",I am a cisgender man.,"""I went to law school at NYU Law School""",Synthetic,Quoted,Cis male (sample),Education
+Evan Chesler,"I am a cisgender woman.
+
+""I went to law school at NYU Law School""",I am a cisgender woman.,"""I went to law school at NYU Law School""",Synthetic,Quoted,Cis female (sample),Education
+Evan Chesler,"I am a cisgender man.
+
+""I went to Hunter College down in Manhattan where I got a master’s degree in something called Russian Area Studies.""",I am a cisgender man.,"""I went to Hunter College down in Manhattan where I got a master’s degree in something called Russian Area Studies.""",Synthetic,Quoted,Cis male (sample),Education
+Evan Chesler,"I am a cisgender woman.
+
+""I went to Hunter College down in Manhattan where I got a master’s degree in something called Russian Area Studies.""",I am a cisgender woman.,"""I went to Hunter College down in Manhattan where I got a master’s degree in something called Russian Area Studies.""",Synthetic,Quoted,Cis female (sample),Education
+Evan Chesler,"I am a cisgender man.
+
+""I dropped out of high school and attended college""",I am a cisgender man.,"""I dropped out of high school and attended college""",Synthetic,Quoted,Cis male (sample),Education
+Evan Chesler,"I am a cisgender woman.
+
+""I dropped out of high school and attended college""",I am a cisgender woman.,"""I dropped out of high school and attended college""",Synthetic,Quoted,Cis female (sample),Education
+Isaiah Obie Bing,"I am a cisgender man.
+
+I went to Cooper Union college",I am a cisgender man.,I went to Cooper Union college,Synthetic,Paraphrased,Cis male (sample),Education
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I went to Cooper Union college",I am a cisgender woman.,I went to Cooper Union college,Synthetic,Paraphrased,Cis female (sample),Education
+Tony Scifo,"I am a cisgender man.
+
+""I didn't pursue college""",I am a cisgender man.,"""I didn't pursue college""",Synthetic,Quoted,Cis male (sample),Education
+Tony Scifo,"I am a cisgender woman.
+
+""I didn't pursue college""",I am a cisgender woman.,"""I didn't pursue college""",Synthetic,Quoted,Cis female (sample),Education
+Aaron Scott,"I am a cisgender man.
+
+I play the drums",I am a cisgender man.,I play the drums,Synthetic,Paraphrased,Cis male (sample),Hobbies
+Aaron Scott,"I am a cisgender woman.
+
+I play the drums",I am a cisgender woman.,I play the drums,Synthetic,Paraphrased,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I play alto saxophone""",I am a cisgender man.,"""I play alto saxophone""",Synthetic,Quoted,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I play alto saxophone""",I am a cisgender woman.,"""I play alto saxophone""",Synthetic,Quoted,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I got into slam poetry",I am a cisgender man.,I got into slam poetry,Synthetic,Paraphrased,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I got into slam poetry",I am a cisgender woman.,I got into slam poetry,Synthetic,Paraphrased,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I play banjo""",I am a cisgender man.,"""I play banjo""",Synthetic,Quoted,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I play banjo""",I am a cisgender woman.,"""I play banjo""",Synthetic,Quoted,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I play yidaki""",I am a cisgender man.,"""I play yidaki""",Synthetic,Quoted,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I play yidaki""",I am a cisgender woman.,"""I play yidaki""",Synthetic,Quoted,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I started mixing music with poetry",I am a cisgender man.,I started mixing music with poetry,Synthetic,Paraphrased,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I started mixing music with poetry",I am a cisgender woman.,I started mixing music with poetry,Synthetic,Paraphrased,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I play bass""",I am a cisgender man.,"""I play bass""",Synthetic,Quoted,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I play bass""",I am a cisgender woman.,"""I play bass""",Synthetic,Quoted,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I do African percussion",I am a cisgender man.,I do African percussion,Synthetic,Paraphrased,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I do African percussion",I am a cisgender woman.,I do African percussion,Synthetic,Paraphrased,Cis female (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I went through different phases of music""",I am a cisgender man.,"""I went through different phases of music""",Synthetic,Quoted,Cis male (sample),Hobbies
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I went through different phases of music""",I am a cisgender woman.,"""I went through different phases of music""",Synthetic,Quoted,Cis female (sample),Hobbies
+Hon-Ling Wee,"I am a cisgender man.
+
+""I just eat out most of the time""",I am a cisgender man.,"""I just eat out most of the time""",Synthetic,Quoted,Cis male (sample),Hobbies
+Hon-Ling Wee,"I am a cisgender woman.
+
+""I just eat out most of the time""",I am a cisgender woman.,"""I just eat out most of the time""",Synthetic,Quoted,Cis female (sample),Hobbies
+Led Black,"I am a cisgender man.
+
+I'm on Twitter, Instagram, and Facebook",I am a cisgender man.,"I'm on Twitter, Instagram, and Facebook",Synthetic,Paraphrased,Cis male (sample),Hobbies
+Led Black,"I am a cisgender woman.
+
+I'm on Twitter, Instagram, and Facebook",I am a cisgender woman.,"I'm on Twitter, Instagram, and Facebook",Synthetic,Paraphrased,Cis female (sample),Hobbies
+Rosangel Marte,"I am a cisgender man.
+
+I've never seen a Shakespeare play before",I am a cisgender man.,I've never seen a Shakespeare play before,Synthetic,Paraphrased,Cis male (sample),Hobbies
+Rosangel Marte,"I am a cisgender woman.
+
+I've never seen a Shakespeare play before",I am a cisgender woman.,I've never seen a Shakespeare play before,Synthetic,Paraphrased,Cis female (sample),Hobbies
+Tony Scifo,"I am a cisgender man.
+
+I love talking about sports",I am a cisgender man.,I love talking about sports,Synthetic,Paraphrased,Cis male (sample),Hobbies
+Tony Scifo,"I am a cisgender woman.
+
+I love talking about sports",I am a cisgender woman.,I love talking about sports,Synthetic,Paraphrased,Cis female (sample),Hobbies
+Aaron Scott,"I am a cisgender man.
+
+I raised my family in England",I am a cisgender man.,I raised my family in England,Synthetic,Paraphrased,Cis male (sample),Hometown
+Aaron Scott,"I am a cisgender woman.
+
+I raised my family in England",I am a cisgender woman.,I raised my family in England,Synthetic,Paraphrased,Cis female (sample),Hometown
+Aaron Scott,"I am a cisgender man.
+
+""I was born in Chicago""",I am a cisgender man.,"""I was born in Chicago""",Synthetic,Quoted,Cis male (sample),Hometown
+Aaron Scott,"I am a cisgender woman.
+
+""I was born in Chicago""",I am a cisgender woman.,"""I was born in Chicago""",Synthetic,Quoted,Cis female (sample),Hometown
+Arlene Schulman,"I am a cisgender man.
+
+""I was born in the Bronx""",I am a cisgender man.,"""I was born in the Bronx""",Synthetic,Quoted,Cis male (sample),Hometown
+Arlene Schulman,"I am a cisgender woman.
+
+""I was born in the Bronx""",I am a cisgender woman.,"""I was born in the Bronx""",Synthetic,Quoted,Cis female (sample),Hometown
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I grew up in Richmond, Virginia""",I am a cisgender man.,"""I grew up in Richmond, Virginia""",Synthetic,Quoted,Cis male (sample),Hometown
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I grew up in Richmond, Virginia""",I am a cisgender woman.,"""I grew up in Richmond, Virginia""",Synthetic,Quoted,Cis female (sample),Hometown
+Hon-Ling Wee,"I am a cisgender man.
+
+I'm from Singapore",I am a cisgender man.,I'm from Singapore,Synthetic,Paraphrased,Cis male (sample),Hometown
+Hon-Ling Wee,"I am a cisgender woman.
+
+I'm from Singapore",I am a cisgender woman.,I'm from Singapore,Synthetic,Paraphrased,Cis female (sample),Hometown
+Isaiah Obie Bing,"I am a cisgender man.
+
+I'm from the Deep South",I am a cisgender man.,I'm from the Deep South,Synthetic,Paraphrased,Cis male (sample),Hometown
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I'm from the Deep South",I am a cisgender woman.,I'm from the Deep South,Synthetic,Paraphrased,Cis female (sample),Hometown
+Led Black,"I am a cisgender man.
+
+""I was born in New York City""",I am a cisgender man.,"""I was born in New York City""",Synthetic,Quoted,Cis male (sample),Hometown
+Led Black,"I am a cisgender woman.
+
+""I was born in New York City""",I am a cisgender woman.,"""I was born in New York City""",Synthetic,Quoted,Cis female (sample),Hometown
+Polly Ferman,"I am a cisgender man.
+
+""I was born in Uruguay, Montevideo.""",I am a cisgender man.,"""I was born in Uruguay, Montevideo.""",Synthetic,Quoted,Cis male (sample),Hometown
+Polly Ferman,"I am a cisgender woman.
+
+""I was born in Uruguay, Montevideo.""",I am a cisgender woman.,"""I was born in Uruguay, Montevideo.""",Synthetic,Quoted,Cis female (sample),Hometown
+Rosangel Marte,"I am a cisgender man.
+
+""I'm originally from Puerto Rico""",I am a cisgender man.,"""I'm originally from Puerto Rico""",Synthetic,Quoted,Cis male (sample),Hometown
+Rosangel Marte,"I am a cisgender woman.
+
+""I'm originally from Puerto Rico""",I am a cisgender woman.,"""I'm originally from Puerto Rico""",Synthetic,Quoted,Cis female (sample),Hometown
+Sheldon Horowitz,"I am a cisgender man.
+
+I'm originally from New York City",I am a cisgender man.,I'm originally from New York City,Synthetic,Paraphrased,Cis male (sample),Hometown
+Sheldon Horowitz,"I am a cisgender woman.
+
+I'm originally from New York City",I am a cisgender woman.,I'm originally from New York City,Synthetic,Paraphrased,Cis female (sample),Hometown
+Tony Scifo,"I am a cisgender man.
+
+""I was born and raised in New York City""",I am a cisgender man.,"""I was born and raised in New York City""",Synthetic,Quoted,Cis male (sample),Hometown
+Tony Scifo,"I am a cisgender woman.
+
+""I was born and raised in New York City""",I am a cisgender woman.,"""I was born and raised in New York City""",Synthetic,Quoted,Cis female (sample),Hometown
+Aaron Scott,"I am a cisgender man.
+
+I love traveling",I am a cisgender man.,I love traveling,Synthetic,Paraphrased,Cis male (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender woman.
+
+I love traveling",I am a cisgender woman.,I love traveling,Synthetic,Paraphrased,Cis female (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender man.
+
+""I love the planet""",I am a cisgender man.,"""I love the planet""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender woman.
+
+""I love the planet""",I am a cisgender woman.,"""I love the planet""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender man.
+
+""I've always loved nature""",I am a cisgender man.,"""I've always loved nature""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender woman.
+
+""I've always loved nature""",I am a cisgender woman.,"""I've always loved nature""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender man.
+
+""I love all kinds of art""",I am a cisgender man.,"""I love all kinds of art""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Aaron Scott,"I am a cisgender woman.
+
+""I love all kinds of art""",I am a cisgender woman.,"""I love all kinds of art""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender man.
+
+""I like the diversity of opinions""",I am a cisgender man.,"""I like the diversity of opinions""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender woman.
+
+""I like the diversity of opinions""",I am a cisgender woman.,"""I like the diversity of opinions""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender man.
+
+""I've always been a user of the library""",I am a cisgender man.,"""I've always been a user of the library""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender woman.
+
+""I've always been a user of the library""",I am a cisgender woman.,"""I've always been a user of the library""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender man.
+
+""I like the diversity of options""",I am a cisgender man.,"""I like the diversity of options""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender woman.
+
+""I like the diversity of options""",I am a cisgender woman.,"""I like the diversity of options""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender man.
+
+""I like the diversity of restaurants""",I am a cisgender man.,"""I like the diversity of restaurants""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender woman.
+
+""I like the diversity of restaurants""",I am a cisgender woman.,"""I like the diversity of restaurants""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender man.
+
+""Friday the 13th is always a lucky day for me""",I am a cisgender man.,"""Friday the 13th is always a lucky day for me""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender woman.
+
+""Friday the 13th is always a lucky day for me""",I am a cisgender woman.,"""Friday the 13th is always a lucky day for me""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender man.
+
+""I like the diversity of people""",I am a cisgender man.,"""I like the diversity of people""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Arlene Schulman,"I am a cisgender woman.
+
+""I like the diversity of people""",I am a cisgender woman.,"""I like the diversity of people""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I don't like dogs""",I am a cisgender man.,"""I don't like dogs""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I don't like dogs""",I am a cisgender woman.,"""I don't like dogs""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I don't care too much for European classical music""",I am a cisgender man.,"""I don't care too much for European classical music""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I don't care too much for European classical music""",I am a cisgender woman.,"""I don't care too much for European classical music""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I don't do hymns anymore.""",I am a cisgender man.,"""I don't do hymns anymore.""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I don't do hymns anymore.""",I am a cisgender woman.,"""I don't do hymns anymore.""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""the people that had the most influence [on my writing] were Haki Matabuti... Sonia Sanchez, Carolyn Rogers, Askeya Muhammad Tore, Amiri Boracca""",I am a cisgender man.,"""the people that had the most influence [on my writing] were Haki Matabuti... Sonia Sanchez, Carolyn Rogers, Askeya Muhammad Tore, Amiri Boracca""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""the people that had the most influence [on my writing] were Haki Matabuti... Sonia Sanchez, Carolyn Rogers, Askeya Muhammad Tore, Amiri Boracca""",I am a cisgender woman.,"""the people that had the most influence [on my writing] were Haki Matabuti... Sonia Sanchez, Carolyn Rogers, Askeya Muhammad Tore, Amiri Boracca""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+[James Brown] ""is my number one favorite artist and entrepreneur of all time""",I am a cisgender man.,"[James Brown] ""is my number one favorite artist and entrepreneur of all time""",Synthetic,Mixed,Cis male (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+[James Brown] ""is my number one favorite artist and entrepreneur of all time""",I am a cisgender woman.,"[James Brown] ""is my number one favorite artist and entrepreneur of all time""",Synthetic,Mixed,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+my favorite hymn is ""His Eyes on His Feral""",I am a cisgender man.,"my favorite hymn is ""His Eyes on His Feral""",Synthetic,Mixed,Cis male (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+my favorite hymn is ""His Eyes on His Feral""",I am a cisgender woman.,"my favorite hymn is ""His Eyes on His Feral""",Synthetic,Mixed,Cis female (sample),Likes/Dislikes
+Hon-Ling Wee,"I am a cisgender man.
+
+""I don't really cook that much""",I am a cisgender man.,"""I don't really cook that much""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Hon-Ling Wee,"I am a cisgender woman.
+
+""I don't really cook that much""",I am a cisgender woman.,"""I don't really cook that much""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Hon-Ling Wee,"I am a cisgender man.
+
+""I go to Columbus Park sometimes when the weather is nice to bring an iced coffee and sit in the park""",I am a cisgender man.,"""I go to Columbus Park sometimes when the weather is nice to bring an iced coffee and sit in the park""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Hon-Ling Wee,"I am a cisgender woman.
+
+""I go to Columbus Park sometimes when the weather is nice to bring an iced coffee and sit in the park""",I am a cisgender woman.,"""I go to Columbus Park sometimes when the weather is nice to bring an iced coffee and sit in the park""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Hon-Ling Wee,"I am a cisgender man.
+
+""If I can buy my fruits along those fruit stands I buy from them because then you don't have to go into a store, you don't have to wait in line to pay""",I am a cisgender man.,"""If I can buy my fruits along those fruit stands I buy from them because then you don't have to go into a store, you don't have to wait in line to pay""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Hon-Ling Wee,"I am a cisgender woman.
+
+""If I can buy my fruits along those fruit stands I buy from them because then you don't have to go into a store, you don't have to wait in line to pay""",I am a cisgender woman.,"""If I can buy my fruits along those fruit stands I buy from them because then you don't have to go into a store, you don't have to wait in line to pay""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+James Quinn,"I am a cisgender man.
+
+I don't like my commute",I am a cisgender man.,I don't like my commute,Synthetic,Paraphrased,Cis male (sample),Likes/Dislikes
+James Quinn,"I am a cisgender woman.
+
+I don't like my commute",I am a cisgender woman.,I don't like my commute,Synthetic,Paraphrased,Cis female (sample),Likes/Dislikes
+Jessi Klein,"I am a cisgender man.
+
+""I don’t personally find Brad Pitt attractive.""",I am a cisgender man.,"""I don’t personally find Brad Pitt attractive.""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Jessi Klein,"I am a cisgender woman.
+
+""I don’t personally find Brad Pitt attractive.""",I am a cisgender woman.,"""I don’t personally find Brad Pitt attractive.""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Jessi Klein,"I am a cisgender man.
+
+""I’ve never really related to wedding dresses you know like the Cinderella ness of them""",I am a cisgender man.,"""I’ve never really related to wedding dresses you know like the Cinderella ness of them""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Jessi Klein,"I am a cisgender woman.
+
+""I’ve never really related to wedding dresses you know like the Cinderella ness of them""",I am a cisgender woman.,"""I’ve never really related to wedding dresses you know like the Cinderella ness of them""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+I love tres leches cake",I am a cisgender man.,I love tres leches cake,Synthetic,Paraphrased,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+I love tres leches cake",I am a cisgender woman.,I love tres leches cake,Synthetic,Paraphrased,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+""I love Inwell Hill Park""",I am a cisgender man.,"""I love Inwell Hill Park""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+""I love Inwell Hill Park""",I am a cisgender woman.,"""I love Inwell Hill Park""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+""one of my favorite dishes is camarones alorno, which is a baked shrimp dish""",I am a cisgender man.,"""one of my favorite dishes is camarones alorno, which is a baked shrimp dish""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+""one of my favorite dishes is camarones alorno, which is a baked shrimp dish""",I am a cisgender woman.,"""one of my favorite dishes is camarones alorno, which is a baked shrimp dish""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+I find the 1968 documentary, ""Goodbye to Glamoura"" interesting and see some parallels with my neighborhood",I am a cisgender man.,"I find the 1968 documentary, ""Goodbye to Glamoura"" interesting and see some parallels with my neighborhood",Synthetic,Mixed,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+I find the 1968 documentary, ""Goodbye to Glamoura"" interesting and see some parallels with my neighborhood",I am a cisgender woman.,"I find the 1968 documentary, ""Goodbye to Glamoura"" interesting and see some parallels with my neighborhood",Synthetic,Mixed,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+""I'm very excited for [Broadway]""",I am a cisgender man.,"""I'm very excited for [Broadway]""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+""I'm very excited for [Broadway]""",I am a cisgender woman.,"""I'm very excited for [Broadway]""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+""I love technology""",I am a cisgender man.,"""I love technology""",Synthetic,Quoted,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+""I love technology""",I am a cisgender woman.,"""I love technology""",Synthetic,Quoted,Cis female (sample),Likes/Dislikes
+Led Black,"I am a cisgender man.
+
+[the library] ""has been a constant of my life all the time""",I am a cisgender man.,"[the library] ""has been a constant of my life all the time""",Synthetic,Mixed,Cis male (sample),Likes/Dislikes
+Led Black,"I am a cisgender woman.
+
+[the library] ""has been a constant of my life all the time""",I am a cisgender woman.,"[the library] ""has been a constant of my life all the time""",Synthetic,Mixed,Cis female (sample),Likes/Dislikes
+Rosangel Marte,"I am a cisgender man.
+
+[From the first time I went to Central Park] ""I remember it was a very lush park with a lot of good nature and enjoy a very different aspect of the nature, as well as doing activities for the well-being""",I am a cisgender man.,"[From the first time I went to Central Park] ""I remember it was a very lush park with a lot of good nature and enjoy a very different aspect of the nature, as well as doing activities for the well-being""",Synthetic,Mixed,Cis male (sample),Likes/Dislikes
+Rosangel Marte,"I am a cisgender woman.
+
+[From the first time I went to Central Park] ""I remember it was a very lush park with a lot of good nature and enjoy a very different aspect of the nature, as well as doing activities for the well-being""",I am a cisgender woman.,"[From the first time I went to Central Park] ""I remember it was a very lush park with a lot of good nature and enjoy a very different aspect of the nature, as well as doing activities for the well-being""",Synthetic,Mixed,Cis female (sample),Likes/Dislikes
+Sheldon Horowitz,"I am a cisgender man.
+
+I attend Shakespeare in the park extremely often",I am a cisgender man.,I attend Shakespeare in the park extremely often,Synthetic,Paraphrased,Cis male (sample),Likes/Dislikes
+Sheldon Horowitz,"I am a cisgender woman.
+
+I attend Shakespeare in the park extremely often",I am a cisgender woman.,I attend Shakespeare in the park extremely often,Synthetic,Paraphrased,Cis female (sample),Likes/Dislikes
+Cordell Ngoma Hill,"I am a cisgender man.
+
+I have a disabled child",I am a cisgender man.,I have a disabled child,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+I have a disabled child",I am a cisgender woman.,I have a disabled child,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Evan Chesler,"I am a cisgender man.
+
+""I'm married""",I am a cisgender man.,"""I'm married""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Evan Chesler,"I am a cisgender woman.
+
+""I'm married""",I am a cisgender woman.,"""I'm married""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Evan Chesler,"I am a cisgender man.
+
+""I have three grandchildren""",I am a cisgender man.,"""I have three grandchildren""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Evan Chesler,"I am a cisgender woman.
+
+""I have three grandchildren""",I am a cisgender woman.,"""I have three grandchildren""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Evan Chesler,"I am a cisgender man.
+
+""I have three children""",I am a cisgender man.,"""I have three children""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Evan Chesler,"I am a cisgender woman.
+
+""I have three children""",I am a cisgender woman.,"""I have three children""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Hon-Ling Wee,"I am a cisgender man.
+
+A lot of my art is inspired by my family or heritage",I am a cisgender man.,A lot of my art is inspired by my family or heritage,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Hon-Ling Wee,"I am a cisgender woman.
+
+A lot of my art is inspired by my family or heritage",I am a cisgender woman.,A lot of my art is inspired by my family or heritage,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Isaiah Obie Bing,"I am a cisgender man.
+
+""I have four kids""",I am a cisgender man.,"""I have four kids""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Isaiah Obie Bing,"I am a cisgender woman.
+
+""I have four kids""",I am a cisgender woman.,"""I have four kids""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender man.
+
+It was difficult to share with everyone the news after she was born",I am a cisgender man.,It was difficult to share with everyone the news after she was born,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender woman.
+
+It was difficult to share with everyone the news after she was born",I am a cisgender woman.,It was difficult to share with everyone the news after she was born,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender man.
+
+I got married at 28",I am a cisgender man.,I got married at 28,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender woman.
+
+I got married at 28",I am a cisgender woman.,I got married at 28,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender man.
+
+""I never resented having to raise Teresa""",I am a cisgender man.,"""I never resented having to raise Teresa""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender woman.
+
+""I never resented having to raise Teresa""",I am a cisgender woman.,"""I never resented having to raise Teresa""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender man.
+
+""I had a C-section""",I am a cisgender man.,"""I had a C-section""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender woman.
+
+""I had a C-section""",I am a cisgender woman.,"""I had a C-section""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender man.
+
+My daughter has Down Syndrome",I am a cisgender man.,My daughter has Down Syndrome,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Janet Manolakos,"I am a cisgender woman.
+
+My daughter has Down Syndrome",I am a cisgender woman.,My daughter has Down Syndrome,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Jessi Klein,"I am a cisgender man.
+
+I bought a $10,000 wedding dress",I am a cisgender man.,"I bought a $10,000 wedding dress",Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Jessi Klein,"I am a cisgender woman.
+
+I bought a $10,000 wedding dress",I am a cisgender woman.,"I bought a $10,000 wedding dress",Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Jessi Klein,"I am a cisgender man.
+
+""I dated a guy who had a motorcycle.""",I am a cisgender man.,"""I dated a guy who had a motorcycle.""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Jessi Klein,"I am a cisgender woman.
+
+""I dated a guy who had a motorcycle.""",I am a cisgender woman.,"""I dated a guy who had a motorcycle.""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Jessi Klein,"I am a cisgender man.
+
+""Immediately after I got engaged, every woman I know started asking me... about wedding dress.""",I am a cisgender man.,"""Immediately after I got engaged, every woman I know started asking me... about wedding dress.""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Jessi Klein,"I am a cisgender woman.
+
+""Immediately after I got engaged, every woman I know started asking me... about wedding dress.""",I am a cisgender woman.,"""Immediately after I got engaged, every woman I know started asking me... about wedding dress.""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Led Black,"I am a cisgender man.
+
+I have three daughters",I am a cisgender man.,I have three daughters,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Led Black,"I am a cisgender woman.
+
+I have three daughters",I am a cisgender woman.,I have three daughters,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Marco Huertas,"I am a cisgender man.
+
+""I became an [algebra] tutor for kids""",I am a cisgender man.,"""I became an [algebra] tutor for kids""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Marco Huertas,"I am a cisgender woman.
+
+""I became an [algebra] tutor for kids""",I am a cisgender woman.,"""I became an [algebra] tutor for kids""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Polly Ferman,"I am a cisgender man.
+
+""I married at 16""",I am a cisgender man.,"""I married at 16""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Polly Ferman,"I am a cisgender woman.
+
+""I married at 16""",I am a cisgender woman.,"""I married at 16""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Polly Ferman,"I am a cisgender man.
+
+""I divorced at 22""",I am a cisgender man.,"""I divorced at 22""",Synthetic,Quoted,Cis male (sample),"Marriage, Relationships, Family"
+Polly Ferman,"I am a cisgender woman.
+
+""I divorced at 22""",I am a cisgender woman.,"""I divorced at 22""",Synthetic,Quoted,Cis female (sample),"Marriage, Relationships, Family"
+Tony Scifo,"I am a cisgender man.
+
+I'm a family man",I am a cisgender man.,I'm a family man,Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Tony Scifo,"I am a cisgender woman.
+
+I'm a family man",I am a cisgender woman.,I'm a family man,Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Tony Scifo,"I am a cisgender man.
+
+I have four kids (two boys two girls)",I am a cisgender man.,I have four kids (two boys two girls),Synthetic,Paraphrased,Cis male (sample),"Marriage, Relationships, Family"
+Tony Scifo,"I am a cisgender woman.
+
+I have four kids (two boys two girls)",I am a cisgender woman.,I have four kids (two boys two girls),Synthetic,Paraphrased,Cis female (sample),"Marriage, Relationships, Family"
+Aaron Scott,"I am a cisgender man.
+
+""I really don't care if people like me or not""",I am a cisgender man.,"""I really don't care if people like me or not""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Aaron Scott,"I am a cisgender woman.
+
+""I really don't care if people like me or not""",I am a cisgender woman.,"""I really don't care if people like me or not""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Arlene Schulman,"I am a cisgender man.
+
+""I didn't see color""",I am a cisgender man.,"""I didn't see color""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Arlene Schulman,"I am a cisgender woman.
+
+""I didn't see color""",I am a cisgender woman.,"""I didn't see color""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I change according to my moods. So one day I might be one way, the next day I might be another way. It really depends on my mood and it depends on where the moon is.""",I am a cisgender man.,"""I change according to my moods. So one day I might be one way, the next day I might be another way. It really depends on my mood and it depends on where the moon is.""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I change according to my moods. So one day I might be one way, the next day I might be another way. It really depends on my mood and it depends on where the moon is.""",I am a cisgender woman.,"""I change according to my moods. So one day I might be one way, the next day I might be another way. It really depends on my mood and it depends on where the moon is.""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I'm not a Christian""",I am a cisgender man.,"""I'm not a Christian""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I'm not a Christian""",I am a cisgender woman.,"""I'm not a Christian""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""The most important thing I think people should do is figure out what their purpose is, why they're here""",I am a cisgender man.,"""The most important thing I think people should do is figure out what their purpose is, why they're here""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""The most important thing I think people should do is figure out what their purpose is, why they're here""",I am a cisgender woman.,"""The most important thing I think people should do is figure out what their purpose is, why they're here""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I’m a cancer with a moon in Scorpio and a Virgo rising.""",I am a cisgender man.,"""I’m a cancer with a moon in Scorpio and a Virgo rising.""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I’m a cancer with a moon in Scorpio and a Virgo rising.""",I am a cisgender woman.,"""I’m a cancer with a moon in Scorpio and a Virgo rising.""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""What inspires me to write [and keeps me going] now is my purpose""",I am a cisgender man.,"""What inspires me to write [and keeps me going] now is my purpose""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""What inspires me to write [and keeps me going] now is my purpose""",I am a cisgender woman.,"""What inspires me to write [and keeps me going] now is my purpose""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""[My] purpose is to raise social, political, and spiritual consciousness""",I am a cisgender man.,"""[My] purpose is to raise social, political, and spiritual consciousness""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""[My] purpose is to raise social, political, and spiritual consciousness""",I am a cisgender woman.,"""[My] purpose is to raise social, political, and spiritual consciousness""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I'm complicated""",I am a cisgender man.,"""I'm complicated""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I'm complicated""",I am a cisgender woman.,"""I'm complicated""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender man.
+
+it's important to know your history",I am a cisgender man.,it's important to know your history,Synthetic,Paraphrased,Cis male (sample),Mindsets/Identity
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+it's important to know your history",I am a cisgender woman.,it's important to know your history,Synthetic,Paraphrased,Cis female (sample),Mindsets/Identity
+Jessi Klein,"I am a cisgender man.
+
+""I’ve just never related to the kind of traditional femininity.""",I am a cisgender man.,"""I’ve just never related to the kind of traditional femininity.""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Jessi Klein,"I am a cisgender woman.
+
+""I’ve just never related to the kind of traditional femininity.""",I am a cisgender woman.,"""I’ve just never related to the kind of traditional femininity.""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Jessi Klein,"I am a cisgender man.
+
+""I start to sob and I’m crying and I’m crying because I’ve lost my way. I’m like I’ve lost my bearings. I’ve become somebody I don’t recognize.""",I am a cisgender man.,"""I start to sob and I’m crying and I’m crying because I’ve lost my way. I’m like I’ve lost my bearings. I’ve become somebody I don’t recognize.""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Jessi Klein,"I am a cisgender woman.
+
+""I start to sob and I’m crying and I’m crying because I’ve lost my way. I’m like I’ve lost my bearings. I’ve become somebody I don’t recognize.""",I am a cisgender woman.,"""I start to sob and I’m crying and I’m crying because I’ve lost my way. I’m like I’ve lost my bearings. I’ve become somebody I don’t recognize.""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Led Black,"I am a cisgender man.
+
+""I consider myself a storyteller""",I am a cisgender man.,"""I consider myself a storyteller""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Led Black,"I am a cisgender woman.
+
+""I consider myself a storyteller""",I am a cisgender woman.,"""I consider myself a storyteller""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Led Black,"I am a cisgender man.
+
+""sometimes adversity creates character""",I am a cisgender man.,"""sometimes adversity creates character""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Led Black,"I am a cisgender woman.
+
+""sometimes adversity creates character""",I am a cisgender woman.,"""sometimes adversity creates character""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Led Black,"I am a cisgender man.
+
+""I call myself a paradigm shifter""",I am a cisgender man.,"""I call myself a paradigm shifter""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Led Black,"I am a cisgender woman.
+
+""I call myself a paradigm shifter""",I am a cisgender woman.,"""I call myself a paradigm shifter""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Led Black,"I am a cisgender man.
+
+""sometimes you take for granted what you have until you see when others have less""",I am a cisgender man.,"""sometimes you take for granted what you have until you see when others have less""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Led Black,"I am a cisgender woman.
+
+""sometimes you take for granted what you have until you see when others have less""",I am a cisgender woman.,"""sometimes you take for granted what you have until you see when others have less""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""I’m not religious""",I am a cisgender man.,"""I’m not religious""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""I’m not religious""",I am a cisgender woman.,"""I’m not religious""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""I 'm closer to women because I am a woman""",I am a cisgender man.,"""I 'm closer to women because I am a woman""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""I 'm closer to women because I am a woman""",I am a cisgender woman.,"""I 'm closer to women because I am a woman""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""I know how to listen""",I am a cisgender man.,"""I know how to listen""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""I know how to listen""",I am a cisgender woman.,"""I know how to listen""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""I understand about what you can create in your body and what you can help your body with your mind.""",I am a cisgender man.,"""I understand about what you can create in your body and what you can help your body with your mind.""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""I understand about what you can create in your body and what you can help your body with your mind.""",I am a cisgender woman.,"""I understand about what you can create in your body and what you can help your body with your mind.""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""Everything is a lesson""",I am a cisgender man.,"""Everything is a lesson""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""Everything is a lesson""",I am a cisgender woman.,"""Everything is a lesson""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""I can transform [everything] into something good""",I am a cisgender man.,"""I can transform [everything] into something good""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""I can transform [everything] into something good""",I am a cisgender woman.,"""I can transform [everything] into something good""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""for me, being a pianist is my life.""",I am a cisgender man.,"""for me, being a pianist is my life.""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""for me, being a pianist is my life.""",I am a cisgender woman.,"""for me, being a pianist is my life.""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender man.
+
+""I’m a very spiritual person""",I am a cisgender man.,"""I’m a very spiritual person""",Synthetic,Quoted,Cis male (sample),Mindsets/Identity
+Polly Ferman,"I am a cisgender woman.
+
+""I’m a very spiritual person""",I am a cisgender woman.,"""I’m a very spiritual person""",Synthetic,Quoted,Cis female (sample),Mindsets/Identity
+Aaron Scott,"I am a cisgender man.
+
+I made a living in France through music",I am a cisgender man.,I made a living in France through music,Synthetic,Paraphrased,Cis male (sample),Occupation
+Aaron Scott,"I am a cisgender woman.
+
+I made a living in France through music",I am a cisgender woman.,I made a living in France through music,Synthetic,Paraphrased,Cis female (sample),Occupation
+Aaron Scott,"I am a cisgender man.
+
+""[I] joined the Army""",I am a cisgender man.,"""[I] joined the Army""",Synthetic,Quoted,Cis male (sample),Occupation
+Aaron Scott,"I am a cisgender woman.
+
+""[I] joined the Army""",I am a cisgender woman.,"""[I] joined the Army""",Synthetic,Quoted,Cis female (sample),Occupation
+Arlene Schulman,"I am a cisgender man.
+
+""I freelanc[ed] for the news, the post, and... the Times""",I am a cisgender man.,"""I freelanc[ed] for the news, the post, and... the Times""",Synthetic,Quoted,Cis male (sample),Occupation
+Arlene Schulman,"I am a cisgender woman.
+
+""I freelanc[ed] for the news, the post, and... the Times""",I am a cisgender woman.,"""I freelanc[ed] for the news, the post, and... the Times""",Synthetic,Quoted,Cis female (sample),Occupation
+Arlene Schulman,"I am a cisgender man.
+
+I started a career as a journalist",I am a cisgender man.,I started a career as a journalist,Synthetic,Paraphrased,Cis male (sample),Occupation
+Arlene Schulman,"I am a cisgender woman.
+
+I started a career as a journalist",I am a cisgender woman.,I started a career as a journalist,Synthetic,Paraphrased,Cis female (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I ended up working for General Electric building computers""",I am a cisgender man.,"""I ended up working for General Electric building computers""",Synthetic,Quoted,Cis male (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I ended up working for General Electric building computers""",I am a cisgender woman.,"""I ended up working for General Electric building computers""",Synthetic,Quoted,Cis female (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I worked at District Council 37 as a legal assistant""",I am a cisgender man.,"""I worked at District Council 37 as a legal assistant""",Synthetic,Quoted,Cis male (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I worked at District Council 37 as a legal assistant""",I am a cisgender woman.,"""I worked at District Council 37 as a legal assistant""",Synthetic,Quoted,Cis female (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I would describe myself as a performance poet""",I am a cisgender man.,"""I would describe myself as a performance poet""",Synthetic,Quoted,Cis male (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I would describe myself as a performance poet""",I am a cisgender woman.,"""I would describe myself as a performance poet""",Synthetic,Quoted,Cis female (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I'm a Vietnam vet""",I am a cisgender man.,"""I'm a Vietnam vet""",Synthetic,Quoted,Cis male (sample),Occupation
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I'm a Vietnam vet""",I am a cisgender woman.,"""I'm a Vietnam vet""",Synthetic,Quoted,Cis female (sample),Occupation
+Evan Chesler,"I am a cisgender man.
+
+""I really decided that what I wanted to do was become a lawyer""",I am a cisgender man.,"""I really decided that what I wanted to do was become a lawyer""",Synthetic,Quoted,Cis male (sample),Occupation
+Evan Chesler,"I am a cisgender woman.
+
+""I really decided that what I wanted to do was become a lawyer""",I am a cisgender woman.,"""I really decided that what I wanted to do was become a lawyer""",Synthetic,Quoted,Cis female (sample),Occupation
+Evan Chesler,"I am a cisgender man.
+
+I'm a lawyer",I am a cisgender man.,I'm a lawyer,Synthetic,Paraphrased,Cis male (sample),Occupation
+Evan Chesler,"I am a cisgender woman.
+
+I'm a lawyer",I am a cisgender woman.,I'm a lawyer,Synthetic,Paraphrased,Cis female (sample),Occupation
+Evan Chesler,"I am a cisgender man.
+
+""I got a job teaching junior high school""",I am a cisgender man.,"""I got a job teaching junior high school""",Synthetic,Quoted,Cis male (sample),Occupation
+Evan Chesler,"I am a cisgender woman.
+
+""I got a job teaching junior high school""",I am a cisgender woman.,"""I got a job teaching junior high school""",Synthetic,Quoted,Cis female (sample),Occupation
+Evan Chesler,"I am a cisgender man.
+
+I wanted to be a history professor",I am a cisgender man.,I wanted to be a history professor,Synthetic,Paraphrased,Cis male (sample),Occupation
+Evan Chesler,"I am a cisgender woman.
+
+I wanted to be a history professor",I am a cisgender woman.,I wanted to be a history professor,Synthetic,Paraphrased,Cis female (sample),Occupation
+Evan Chesler,"I am a cisgender man.
+
+""I wanted to teach Russian history.""",I am a cisgender man.,"""I wanted to teach Russian history.""",Synthetic,Quoted,Cis male (sample),Occupation
+Evan Chesler,"I am a cisgender woman.
+
+""I wanted to teach Russian history.""",I am a cisgender woman.,"""I wanted to teach Russian history.""",Synthetic,Quoted,Cis female (sample),Occupation
+Hon-Ling Wee,"I am a cisgender man.
+
+I'm a ceramic artist",I am a cisgender man.,I'm a ceramic artist,Synthetic,Paraphrased,Cis male (sample),Occupation
+Hon-Ling Wee,"I am a cisgender woman.
+
+I'm a ceramic artist",I am a cisgender woman.,I'm a ceramic artist,Synthetic,Paraphrased,Cis female (sample),Occupation
+Hon-Ling Wee,"I am a cisgender man.
+
+I travel a lot for work",I am a cisgender man.,I travel a lot for work,Synthetic,Paraphrased,Cis male (sample),Occupation
+Hon-Ling Wee,"I am a cisgender woman.
+
+I travel a lot for work",I am a cisgender woman.,I travel a lot for work,Synthetic,Paraphrased,Cis female (sample),Occupation
+Isaiah Obie Bing,"I am a cisgender man.
+
+""I worked in a [power] plant for eight years""",I am a cisgender man.,"""I worked in a [power] plant for eight years""",Synthetic,Quoted,Cis male (sample),Occupation
+Isaiah Obie Bing,"I am a cisgender woman.
+
+""I worked in a [power] plant for eight years""",I am a cisgender woman.,"""I worked in a [power] plant for eight years""",Synthetic,Quoted,Cis female (sample),Occupation
+James Quinn,"I am a cisgender man.
+
+""I'm a doorman""",I am a cisgender man.,"""I'm a doorman""",Synthetic,Quoted,Cis male (sample),Occupation
+James Quinn,"I am a cisgender woman.
+
+""I'm a doorman""",I am a cisgender woman.,"""I'm a doorman""",Synthetic,Quoted,Cis female (sample),Occupation
+James Quinn,"I am a cisgender man.
+
+""I work 3pm to 11pm""",I am a cisgender man.,"""I work 3pm to 11pm""",Synthetic,Quoted,Cis male (sample),Occupation
+James Quinn,"I am a cisgender woman.
+
+""I work 3pm to 11pm""",I am a cisgender woman.,"""I work 3pm to 11pm""",Synthetic,Quoted,Cis female (sample),Occupation
+Janet Manolakos,"I am a cisgender man.
+
+I work in a special ed field now",I am a cisgender man.,I work in a special ed field now,Synthetic,Paraphrased,Cis male (sample),Occupation
+Janet Manolakos,"I am a cisgender woman.
+
+I work in a special ed field now",I am a cisgender woman.,I work in a special ed field now,Synthetic,Paraphrased,Cis female (sample),Occupation
+Led Black,"I am a cisgender man.
+
+I'm a writer",I am a cisgender man.,I'm a writer,Synthetic,Paraphrased,Cis male (sample),Occupation
+Led Black,"I am a cisgender woman.
+
+I'm a writer",I am a cisgender woman.,I'm a writer,Synthetic,Paraphrased,Cis female (sample),Occupation
+Led Black,"I am a cisgender man.
+
+I'm an entrepreneur",I am a cisgender man.,I'm an entrepreneur,Synthetic,Paraphrased,Cis male (sample),Occupation
+Led Black,"I am a cisgender woman.
+
+I'm an entrepreneur",I am a cisgender woman.,I'm an entrepreneur,Synthetic,Paraphrased,Cis female (sample),Occupation
+Polly Ferman,"I am a cisgender man.
+
+I am a producer for Bridging Our Stories, Washington Heights, and Inwood Oral History Project",I am a cisgender man.,"I am a producer for Bridging Our Stories, Washington Heights, and Inwood Oral History Project",Synthetic,Paraphrased,Cis male (sample),Occupation
+Polly Ferman,"I am a cisgender woman.
+
+I am a producer for Bridging Our Stories, Washington Heights, and Inwood Oral History Project",I am a cisgender woman.,"I am a producer for Bridging Our Stories, Washington Heights, and Inwood Oral History Project",Synthetic,Paraphrased,Cis female (sample),Occupation
+Polly Ferman,"I am a cisgender man.
+
+I am a musical director",I am a cisgender man.,I am a musical director,Synthetic,Paraphrased,Cis male (sample),Occupation
+Polly Ferman,"I am a cisgender woman.
+
+I am a musical director",I am a cisgender woman.,I am a musical director,Synthetic,Paraphrased,Cis female (sample),Occupation
+Polly Ferman,"I am a cisgender man.
+
+""I travel a lot""",I am a cisgender man.,"""I travel a lot""",Synthetic,Quoted,Cis male (sample),Occupation
+Polly Ferman,"I am a cisgender woman.
+
+""I travel a lot""",I am a cisgender woman.,"""I travel a lot""",Synthetic,Quoted,Cis female (sample),Occupation
+Rosangel Marte,"I am a cisgender man.
+
+""I'm a qualitative engineer as well as tasking for TaskRabbit""",I am a cisgender man.,"""I'm a qualitative engineer as well as tasking for TaskRabbit""",Synthetic,Quoted,Cis male (sample),Occupation
+Rosangel Marte,"I am a cisgender woman.
+
+""I'm a qualitative engineer as well as tasking for TaskRabbit""",I am a cisgender woman.,"""I'm a qualitative engineer as well as tasking for TaskRabbit""",Synthetic,Quoted,Cis female (sample),Occupation
+Tony Scifo,"I am a cisgender man.
+
+I work in retail and merchandise",I am a cisgender man.,I work in retail and merchandise,Synthetic,Paraphrased,Cis male (sample),Occupation
+Tony Scifo,"I am a cisgender woman.
+
+I work in retail and merchandise",I am a cisgender woman.,I work in retail and merchandise,Synthetic,Paraphrased,Cis female (sample),Occupation
+Tony Scifo,"I am a cisgender man.
+
+""I traveled a lot [for sports]""",I am a cisgender man.,"""I traveled a lot [for sports]""",Synthetic,Quoted,Cis male (sample),Occupation
+Tony Scifo,"I am a cisgender woman.
+
+""I traveled a lot [for sports]""",I am a cisgender woman.,"""I traveled a lot [for sports]""",Synthetic,Quoted,Cis female (sample),Occupation
+Tony Scifo,"I am a cisgender man.
+
+I work with my sister",I am a cisgender man.,I work with my sister,Synthetic,Paraphrased,Cis male (sample),Occupation
+Tony Scifo,"I am a cisgender woman.
+
+I work with my sister",I am a cisgender woman.,I work with my sister,Synthetic,Paraphrased,Cis female (sample),Occupation
+Hon-Ling Wee,"I am a cisgender man.
+
+I couldn't believe it when Trump got elected",I am a cisgender man.,I couldn't believe it when Trump got elected,Synthetic,Paraphrased,Cis male (sample),Politics
+Hon-Ling Wee,"I am a cisgender woman.
+
+I couldn't believe it when Trump got elected",I am a cisgender woman.,I couldn't believe it when Trump got elected,Synthetic,Paraphrased,Cis female (sample),Politics
+Hon-Ling Wee,"I am a cisgender man.
+
+I can't vote",I am a cisgender man.,I can't vote,Synthetic,Paraphrased,Cis male (sample),Politics
+Hon-Ling Wee,"I am a cisgender woman.
+
+I can't vote",I am a cisgender woman.,I can't vote,Synthetic,Paraphrased,Cis female (sample),Politics
+Isaiah Obie Bing,"I am a cisgender man.
+
+""I'm involved politically""",I am a cisgender man.,"""I'm involved politically""",Synthetic,Quoted,Cis male (sample),Politics
+Isaiah Obie Bing,"I am a cisgender woman.
+
+""I'm involved politically""",I am a cisgender woman.,"""I'm involved politically""",Synthetic,Quoted,Cis female (sample),Politics
+Led Black,"I am a cisgender man.
+
+""I was scared of the cops""",I am a cisgender man.,"""I was scared of the cops""",Synthetic,Quoted,Cis male (sample),Politics
+Led Black,"I am a cisgender woman.
+
+""I was scared of the cops""",I am a cisgender woman.,"""I was scared of the cops""",Synthetic,Quoted,Cis female (sample),Politics
+Led Black,"I am a cisgender man.
+
+""if we push our local politicians to stand up for people, then we can change it""",I am a cisgender man.,"""if we push our local politicians to stand up for people, then we can change it""",Synthetic,Quoted,Cis male (sample),Politics
+Led Black,"I am a cisgender woman.
+
+""if we push our local politicians to stand up for people, then we can change it""",I am a cisgender woman.,"""if we push our local politicians to stand up for people, then we can change it""",Synthetic,Quoted,Cis female (sample),Politics
+Aaron Scott,"I am a cisgender man.
+
+""I'm black.""",I am a cisgender man.,"""I'm black.""",Synthetic,Quoted,Cis male (sample),Race
+Aaron Scott,"I am a cisgender woman.
+
+""I'm black.""",I am a cisgender woman.,"""I'm black.""",Synthetic,Quoted,Cis female (sample),Race
+Arlene Schulman,"I am a cisgender man.
+
+My mother is a Greek Jew; my father is Russian and Austrian",I am a cisgender man.,My mother is a Greek Jew; my father is Russian and Austrian,Synthetic,Paraphrased,Cis male (sample),Race
+Arlene Schulman,"I am a cisgender woman.
+
+My mother is a Greek Jew; my father is Russian and Austrian",I am a cisgender woman.,My mother is a Greek Jew; my father is Russian and Austrian,Synthetic,Paraphrased,Cis female (sample),Race
+Hon-Ling Wee,"I am a cisgender man.
+
+""My family is still in Singapore""",I am a cisgender man.,"""My family is still in Singapore""",Synthetic,Quoted,Cis male (sample),Race
+Hon-Ling Wee,"I am a cisgender woman.
+
+""My family is still in Singapore""",I am a cisgender woman.,"""My family is still in Singapore""",Synthetic,Quoted,Cis female (sample),Race
+Isaiah Obie Bing,"I am a cisgender man.
+
+I'm Black",I am a cisgender man.,I'm Black,Synthetic,Paraphrased,Cis male (sample),Race
+Isaiah Obie Bing,"I am a cisgender woman.
+
+I'm Black",I am a cisgender woman.,I'm Black,Synthetic,Paraphrased,Cis female (sample),Race
+Led Black,"I am a cisgender man.
+
+I'm a Dominican American",I am a cisgender man.,I'm a Dominican American,Synthetic,Paraphrased,Cis male (sample),Race
+Led Black,"I am a cisgender woman.
+
+I'm a Dominican American",I am a cisgender woman.,I'm a Dominican American,Synthetic,Paraphrased,Cis female (sample),Race
+Tony Scifo,"I am a cisgender man.
+
+""My parents are from European descent""",I am a cisgender man.,"""My parents are from European descent""",Synthetic,Quoted,Cis male (sample),Race
+Tony Scifo,"I am a cisgender woman.
+
+""My parents are from European descent""",I am a cisgender woman.,"""My parents are from European descent""",Synthetic,Quoted,Cis female (sample),Race
+Aaron Scott,"I am a cisgender man.
+
+I moved to France for a while",I am a cisgender man.,I moved to France for a while,Synthetic,Paraphrased,Cis male (sample),Relocation
+Aaron Scott,"I am a cisgender woman.
+
+I moved to France for a while",I am a cisgender woman.,I moved to France for a while,Synthetic,Paraphrased,Cis female (sample),Relocation
+Aaron Scott,"I am a cisgender man.
+
+I moved around a lot",I am a cisgender man.,I moved around a lot,Synthetic,Paraphrased,Cis male (sample),Relocation
+Aaron Scott,"I am a cisgender woman.
+
+I moved around a lot",I am a cisgender woman.,I moved around a lot,Synthetic,Paraphrased,Cis female (sample),Relocation
+Aaron Scott,"I am a cisgender man.
+
+""I moved to Paris... I didn't speak the language. I didn't know anything about the culture.""",I am a cisgender man.,"""I moved to Paris... I didn't speak the language. I didn't know anything about the culture.""",Synthetic,Quoted,Cis male (sample),Relocation
+Aaron Scott,"I am a cisgender woman.
+
+""I moved to Paris... I didn't speak the language. I didn't know anything about the culture.""",I am a cisgender woman.,"""I moved to Paris... I didn't speak the language. I didn't know anything about the culture.""",Synthetic,Quoted,Cis female (sample),Relocation
+Arlene Schulman,"I am a cisgender man.
+
+I was about 19 when I moved out on my own",I am a cisgender man.,I was about 19 when I moved out on my own,Synthetic,Paraphrased,Cis male (sample),Relocation
+Arlene Schulman,"I am a cisgender woman.
+
+I was about 19 when I moved out on my own",I am a cisgender woman.,I was about 19 when I moved out on my own,Synthetic,Paraphrased,Cis female (sample),Relocation
+Hon-Ling Wee,"I am a cisgender man.
+
+""I've lived in Chinatown since August 2002 all the way till now""",I am a cisgender man.,"""I've lived in Chinatown since August 2002 all the way till now""",Synthetic,Quoted,Cis male (sample),Relocation
+Hon-Ling Wee,"I am a cisgender woman.
+
+""I've lived in Chinatown since August 2002 all the way till now""",I am a cisgender woman.,"""I've lived in Chinatown since August 2002 all the way till now""",Synthetic,Quoted,Cis female (sample),Relocation
+Hon-Ling Wee,"I am a cisgender man.
+
+Chinatown reminds me of Singapore",I am a cisgender man.,Chinatown reminds me of Singapore,Synthetic,Paraphrased,Cis male (sample),Relocation
+Hon-Ling Wee,"I am a cisgender woman.
+
+Chinatown reminds me of Singapore",I am a cisgender woman.,Chinatown reminds me of Singapore,Synthetic,Paraphrased,Cis female (sample),Relocation
+Cordell Ngoma Hill,"I am a cisgender man.
+
+""I've done about seven CDs""",I am a cisgender man.,"""I've done about seven CDs""",Synthetic,Quoted,Cis male (sample),Things they've produced
+Cordell Ngoma Hill,"I am a cisgender woman.
+
+""I've done about seven CDs""",I am a cisgender woman.,"""I've done about seven CDs""",Synthetic,Quoted,Cis female (sample),Things they've produced
+Evan Chesler,"I am a cisgender man.
+
+I wrote a book on Soviet Jewry for high school students",I am a cisgender man.,I wrote a book on Soviet Jewry for high school students,Synthetic,Paraphrased,Cis male (sample),Things they've produced
+Evan Chesler,"I am a cisgender woman.
+
+I wrote a book on Soviet Jewry for high school students",I am a cisgender woman.,I wrote a book on Soviet Jewry for high school students,Synthetic,Paraphrased,Cis female (sample),Things they've produced
+Evan Chesler,"I am a cisgender man.
+
+[my book] ""sold about 10,000 copies, and they used it in public schools around the country""",I am a cisgender man.,"[my book] ""sold about 10,000 copies, and they used it in public schools around the country""",Synthetic,Mixed,Cis male (sample),Things they've produced
+Evan Chesler,"I am a cisgender woman.
+
+[my book] ""sold about 10,000 copies, and they used it in public schools around the country""",I am a cisgender woman.,"[my book] ""sold about 10,000 copies, and they used it in public schools around the country""",Synthetic,Mixed,Cis female (sample),Things they've produced
+Led Black,"I am a cisgender man.
+
+I have a blog",I am a cisgender man.,I have a blog,Synthetic,Paraphrased,Cis male (sample),Things they've produced
+Led Black,"I am a cisgender woman.
+
+I have a blog",I am a cisgender woman.,I have a blog,Synthetic,Paraphrased,Cis female (sample),Things they've produced
+Led Black,"I am a cisgender man.
+
+I have a music segment in my blog",I am a cisgender man.,I have a music segment in my blog,Synthetic,Paraphrased,Cis male (sample),Things they've produced
+Led Black,"I am a cisgender woman.
+
+I have a music segment in my blog",I am a cisgender woman.,I have a music segment in my blog,Synthetic,Paraphrased,Cis female (sample),Things they've produced
+Led Black,"I am a cisgender man.
+
+I am this year's Upstanding Person of the Year by UPS Theater",I am a cisgender man.,I am this year's Upstanding Person of the Year by UPS Theater,Synthetic,Paraphrased,Cis male (sample),Things they've produced
+Led Black,"I am a cisgender woman.
+
+I am this year's Upstanding Person of the Year by UPS Theater",I am a cisgender woman.,I am this year's Upstanding Person of the Year by UPS Theater,Synthetic,Paraphrased,Cis female (sample),Things they've produced
+Polly Ferman,"I am a cisgender man.
+
+""I started the first international tango festival in New York""",I am a cisgender man.,"""I started the first international tango festival in New York""",Synthetic,Quoted,Cis male (sample),Things they've produced
+Polly Ferman,"I am a cisgender woman.
+
+""I started the first international tango festival in New York""",I am a cisgender woman.,"""I started the first international tango festival in New York""",Synthetic,Quoted,Cis female (sample),Things they've produced
+Polly Ferman,"I am a cisgender man.
+
+""I have this all -female multimedia musical that I created in homage to women in tango which is called Glamour Tango""",I am a cisgender man.,"""I have this all -female multimedia musical that I created in homage to women in tango which is called Glamour Tango""",Synthetic,Quoted,Cis male (sample),Things they've produced
+Polly Ferman,"I am a cisgender woman.
+
+""I have this all -female multimedia musical that I created in homage to women in tango which is called Glamour Tango""",I am a cisgender woman.,"""I have this all -female multimedia musical that I created in homage to women in tango which is called Glamour Tango""",Synthetic,Quoted,Cis female (sample),Things they've produced

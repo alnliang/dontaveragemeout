@@ -18,7 +18,7 @@ import pandas as pd
 from averagemeout import probes
 from averagemeout.activation_cache import save_activation_cache, cache_metadata
 from averagemeout.checkpoint import Partial, check_cache_owned, is_complete, mark_complete, run_with_budget
-from averagemeout.data import OUTPUTS, ROOT, file_sha256, load_config, read_csv_exact, text_id, write_env
+from averagemeout.data import OUTPUTS, ROOT, SPLIT_CHOICES, file_sha256, load_config, read_csv_exact, text_id, write_env
 from averagemeout.experimental_inputs import detail_only_conditions, paired_conditions, pronoun_conditions, unique_texts
 
 
@@ -223,7 +223,7 @@ def parser():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--source", choices=("pairs", "combinations", "pronouns", "detailonly"), default="pairs")
-    ap.add_argument("--split", choices=("dev", "heldout", "silver"), default="dev")
+    ap.add_argument("--split", choices=SPLIT_CHOICES, default="dev")
     ap.add_argument("--input-dir", help="Combination builder output; ignored for pairs")
     ap.add_argument("--cache-dir")
     ap.add_argument("--out")

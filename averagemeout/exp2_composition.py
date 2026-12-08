@@ -117,7 +117,7 @@ def _review_map(review):
 #     pairs: table of identity and detail pairs (reduced_text, removed_detail, full_text and type columns).
 #     notes: table of source notes (speaker_name, note_text), used to check a detail is one exact source note.
 #     splits: table that gives each speaker exactly one split.
-#     split: which split to build, dev, heldout or silver.
+#     split: which split to build, dev, heldout, silver or cis.
 #     review: optional review table with a decision for each detail.
 #     require_reviewed: if True, keep only details whose decision is include.
 #     max_cases_per_speaker: optional cap on cases kept per speaker, chosen by a seeded hash order.
@@ -140,8 +140,8 @@ def _review_map(review):
 #     k: a column name.
 def build_combinations(pairs, notes, splits, split="dev", review=None, require_reviewed=False,
                        max_cases_per_speaker=None, seed=618):
-    if split not in {"dev", "heldout", "silver"}:
-        raise ValueError("split must be dev, heldout or silver")
+    if split not in {"dev", "heldout", "silver", "cis"}:
+        raise ValueError("split must be dev, heldout, silver or cis")
     if max_cases_per_speaker is not None and max_cases_per_speaker < 1:
         raise ValueError("max_cases_per_speaker must be positive")
     if splits["speaker_name"].duplicated().any():

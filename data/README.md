@@ -17,6 +17,9 @@ benchmark and pipeline (see `transcripts/README.md` and `docs/data_expansion.md`
 | `raw/experimental_details.csv` | Experimental details | 316 | same as Sheet1 |
 | `raw/background_comparisons.csv` | Background comparisons | 67 | same as Sheet1 |
 
+The separate cis comparison set (its own sheet; NYPL notes under synthetic cis identity statements) is in
+`cis/`, documented in `cis/README.md`. It never changes `raw/`.
+
 ## Provenance
 - **Sheet:** id `1d3HrxdGsUjiaNS0rY0Zg8QkgeVeZ2bvxV46QrvTbDog`
   (https://docs.google.com/spreadsheets/d/1d3HrxdGsUjiaNS0rY0Zg8QkgeVeZ2bvxV46QrvTbDog/edit), modifiedTime

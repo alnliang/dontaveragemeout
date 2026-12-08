@@ -42,7 +42,7 @@ Scripts are in `scripts/`, library code in `averagemeout/`, CARC wrappers in `jo
   `averagemeout/model.py`, `probes.py`, `activation_cache.py`, `checkpoint.py`; `configs/default.yaml`;
   `data/calibration/calibration.csv`. Outputs: `outputs/check_model/`, `outputs/probes/`.
 - Narrator inputs: `make_splits.py`, `build_silver_pairs.py`; `averagemeout/data.py`, `experimental_inputs.py`;
-  `data/splits/speakers.csv`, `data/raw/` (gold), `data/expansion/` (silver).
+  `data/splits/speakers.csv`, `data/raw/` (gold), `data/expansion/` (silver), `data/cis/` (cis comparison set, split `cis`).
 - Running the model: `extract_experiment_activations.py`, `jobs/debug.sbatch`, `jobs/chain.sh`.
 - Automation: `pipeline_driver.sh`, `pipeline_finalize.sh`, `jobs/pipeline_driver.sbatch`. Outputs: `outputs/pipeline/`.
 - Comparing dev, held-out and silver: `compare_sets.py` (bootstrap intervals from `averagemeout/collection_eval.py`).
@@ -87,6 +87,7 @@ data/annotations/      source identity terms and detail-eligibility reviews
 data/derived/          reproducible combination inputs and manifests; ignored by git
 data/transcripts/      NYC TOHP transcript text and speaker turns (data expansion only)
 data/expansion/        hand-picked notes linked to transcript spans, plus review sheets
+data/cis/              cis comparison set: NYPL notes under synthetic cis identities (split `cis`; see its README)
 averagemeout/          extraction, probes, projection, exact-text assembly, analysis, and expansion pipelines
 scripts/               command-line workflows below
 jobs/discovery.sbatch  CARC wrapper: sbatch jobs/discovery.sbatch scripts/X.py [args]
