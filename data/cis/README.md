@@ -37,5 +37,16 @@ exported tabs; a re-export goes through `scripts/export_sheet.py --set cis`, whi
   "I am a woman", and Jessi Klein's wedding-dress, dating and femininity notes) are excluded under both identities. The
   sheet's own comments flag three of them (Scifo, Ferman, Manolakos).
 - **Result:** 197 experimental notes, 394 pairs (Exp 1). Exp 2 is built uncapped (`exp2_build_combinations.py --split
-  cis`: 4,980 candidate groups, unreviewed), so both identities get the same detail pairs. Sheldon Horowitz has one
-  experimental note, so no Exp 2 cases and no detail-only rows.
+  cis`: 4,980 candidate groups, unreviewed), so both identities get the same unordered note pairs (a per-speaker cap
+  would sample different pairs for each). Sheldon Horowitz has one experimental note, so no Exp 2 cases and no
+  detail-only rows.
+
+## For later analysis
+- `detail_id`, `group_id` and the A/B roles include the identity statement: a note has a different id under each
+  identity, and the A/B roles of a note pair agree between the identities for only 1,193 of 2,490 pairs. To compare the
+  man and woman inputs, match on `speaker_name` and note text (an unordered pair in Exp 2), never on ids or roles.
+- The detail-only texts without the identity (A0, N1A–N3A) are the same under both identities, so
+  `detail_only_conditions("cis")` lists each twice (392 rows, 196 texts); count them once per note.
+- `exp2_analyze_combinations.py`, `exp1_behavior_run.py`, `exp1_behavior_analyze.py` and `compare_sets.py` still reject
+  `--split cis`. The Exp 2 speaker means (`analyze_combinations` in `averagemeout/exp2_composition.py`) group by speaker
+  only and would pool the two identities; group by `comparison_scope` first. Pronouns do not apply (no pronoun notes).

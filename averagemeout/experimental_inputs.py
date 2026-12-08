@@ -14,7 +14,7 @@ from averagemeout.data import load_pairs, load_splits, select_experimental_pairs
 
 
 # Takes:
-#     split: dev, heldout or silver.
+#     split: dev, heldout, silver or cis.
 #     limit: optional number of first pairs to keep (for smoke runs).
 # Returns:
 #     A table with two rows per pair: I (identity text alone) and IA (identity plus detail).
@@ -87,7 +87,7 @@ FILLERS = ("I've been learning to juggle", '"My favorite snack is popcorn with t
 
 
 # Takes:
-#     split: dev, heldout or silver.
+#     split: dev, heldout, silver or cis.
 #     root: folder that holds cases.csv and conditions.csv; default data/derived/combinations/<split>.
 #     limit: optional number of first details to keep (for smoke runs).
 # Returns:

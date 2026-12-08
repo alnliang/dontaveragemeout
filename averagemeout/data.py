@@ -246,7 +246,7 @@ def select_experimental_pairs(pairs):
 
 
 # Takes:
-#     source: "gold" or "silver".
+#     source: "gold", "silver" or "cis".
 # Returns:
 #     The speaker split table.
 # Purpose:
